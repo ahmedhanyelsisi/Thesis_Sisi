@@ -1,5 +1,22 @@
-\label{ch:unbalance}
-\section{Introduction}
+%claude
+% =====================================================================
+% Chapter: Unbalanced grid operating conditions of three-phase AFE rectifiers
+% Required packages: amsmath, amssymb, mathtools, bm, booktabs, tabularx, rotating,
+%                    graphicx, tikz (arrows.meta, calc, positioning), pgfplots
+% =====================================================================
+\providecommand{\jj}{\mathrm{j}}
+\providecommand{\sv}[1]{\underline{#1}}          % complex space vector / sequence phasor
+\providecommand{\Tr}{\mathsf{T}}
+\providecommand{\dd}{\mathrm{d}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\chapter{Unbalanced Grid Operating Conditions of Three-Phase Active Front-End Rectifiers}
+\label{ch:unbalanced}
+
+\section{Introduction to Unbalanced Grid Operating Conditions}
+\label{sec:intro_unbalance}
+
 The previous chapters presented the modeling and control of the three-phase active front-end (AFE) rectifier under balanced grid conditions. Chapter~2 introduced the rectifier model and vector-oriented control, while Chapter~3 discussed finite-control-set and modulated model predictive control approaches. Under balanced sinusoidal operation, the three grid voltages have equal magnitudes and are separated by $120^\circ$. In this case, the fundamental voltage and current components can be represented as constant quantities in a synchronous reference frame, which simplifies the design of the current controller and the regulation of active and reactive power.
 
 In practical power systems, however, the grid voltages may become unbalanced because of asymmetrical faults, unequal loads, or differences in the impedances of the three phases. Under these conditions, the grid voltage contains both positive- and negative-sequence components. The negative-sequence component rotates in the opposite direction to the positive-sequence component and appears as a double-frequency oscillation in the positive synchronous reference frame. Consequently, a controller designed for balanced operation may experience oscillations in its measured variables and increased difficulty in tracking the desired grid currents.
@@ -10,37 +27,163 @@ The control objectives under unbalanced conditions are not always independent. F
 
 This chapter extends the analysis of the previous chapters to unbalanced grid operation. It first describes the positive- and negative-sequence components and their representation in stationary and synchronous reference frames. It then examines their effects on grid currents, instantaneous power, and DC-link voltage that arise under voltage unbalance. This analysis establishes the background for assessing and developing AFE rectifier control strategies under non-ideal grid conditions.
 
-\section{Transformations and sequence components}
-For a phase quantity \(x_{abc}=[x_a,x_b,x_c]^T\), the amplitude-invariant Clarke transformation is
-\begin{equation}\label{eq:ch4-clarke}
-\begin{bmatrix}x_\alpha\\x_\beta\\x_0\end{bmatrix}=
-\frac23\begin{bmatrix}1&-\frac12&-\frac12\\0&\frac{\sqrt3}{2}&-\frac{\sqrt3}{2}\\\frac12&\frac12&\frac12\end{bmatrix}
-\begin{bmatrix}x_a\\x_b\\x_c\end{bmatrix}.
-\end{equation}
-Its inverse is
+\section{Mathematical Representation of Unbalanced Three-Phase Voltages}
+\label{sec:math_voltages}
+
+Let $x_a(t),x_b(t),x_c(t)$ be the phase quantities of a three-phase system at fundamental frequency $\omega$, and let their complex phasors be $X_a,X_b,X_c$. Accordingly, the phasors are resolved into three balanced sets,
 \begin{equation}
-\begin{bmatrix}x_a\\x_b\\x_c\end{bmatrix}=
-\begin{bmatrix}1&0&1\\-\frac12&\frac{\sqrt3}{2}&1\\-\frac12&-\frac{\sqrt3}{2}&1\end{bmatrix}
-\begin{bmatrix}x_\alpha\\x_\beta\\x_0\end{bmatrix}.
+\begin{bmatrix} X^{0}\\ X^{+}\\ X^{-}\end{bmatrix}
+=\frac13
+\begin{bmatrix} 1&1&1\\ 1&a&a^{2}\\ 1&a^{2}&a\end{bmatrix}
+\begin{bmatrix} X_a\\ X_b\\ X_c\end{bmatrix},
+\qquad a=e^{\jj 2\pi/3},
+\label{eq:fortescue}
 \end{equation}
-The zero-sequence variable is the arithmetic mean of the phase quantities. Zero-sequence voltage may exist relative to a chosen reference; however, a conventional three-wire AFE has \(i_a+i_b+i_c=0\), so zero-sequence line current cannot flow. Other topologies with an appropriate return path permit additional control variables \cite{ma2015}.
-
-Let \(\underline x=x_\alpha+jx_\beta\), \(\theta=\omega t+\theta_0\), and \(\underline X^\pm=x_d^\pm+jx_q^\pm\). Under a fundamental-frequency steady-state model,
-\begin{equation}\label{eq:seq}
-\underline x=\underline X^+e^{j\theta}+\underline X^-e^{-j\theta}.
+and the inverse is
+\begin{equation}
+X_a=X^{0}+X^{+}+X^{-},\quad
+X_b=X^{0}+a^{2}X^{+}+aX^{-},\quad
+X_c=X^{0}+aX^{+}+a^{2}X^{-}.
+\label{eq:fortescue_inv}
 \end{equation}
-Positive and negative sequences rotate in opposite directions because of their opposite phase order. This expression applies separately to grid voltage \(\underline v_{\mathrm{s}}=v_\alpha+jv_\beta\), converter voltage \(\underline v_{\mathrm{conv}}=v_{\mathrm{conv}\alpha}+jv_{\mathrm{conv}\beta}\), and current \(\underline i=i_\alpha+ji_\beta\). The sequence coefficients \(\underline V_{\mathrm{s}}^\pm=v_{\mathrm{s}d}^\pm+jv_{\mathrm{s}q}^\pm\) represent the grid voltage in the corresponding synchronous frames. The voltage unbalance factor is \(u=|\underline V_{\mathrm{s}}^-|/|\underline V_{\mathrm{s}}^+|\), provided that \(|\underline V_{\mathrm{s}}^+|>0\).
-
-For \(s=+1\) or \(-1\), the positive or negative Park transformation is
-\begin{equation}\label{eq:ch4-park}
-\begin{bmatrix}x_d^s\\x_q^s\end{bmatrix}=
-\begin{bmatrix}\cos\theta&s\sin\theta\\-s\sin\theta&\cos\theta\end{bmatrix}
-\begin{bmatrix}x_\alpha\\x_\beta\end{bmatrix},\quad
-\underline x_{dq}^s=e^{-js\theta}\underline x.
+The positive-sequence set has phase order $a\to b\to c$ and the negative-sequence set the reverse order $a\to c\to b$. The zero-sequence set is three equal phasors. A voltage system is balanced exactly when $X^{-}=X^{0}=0$, and its departure from balance is conventionally measured by the voltage unbalance factor
+\begin{equation}
+u=\frac{|E^{-}|}{|E^{+}|},
+\label{eq:vuf}
 \end{equation}
-The inverse is \(\underline x=e^{js\theta}\underline x_{dq}^s\). In the positive frame, \eqref{eq:seq} becomes \(\underline X^++\underline X^-e^{-j2\theta}\); in the negative frame it becomes \(\underline X^-+\underline X^+e^{j2\theta}\). Hence each sequence is constant in its own frame and the opposite sequence appears at twice the fundamental frequency. This property underlies dual-frame current control \cite{song1999}.
+Take a sag in phase~$a$ only, to $h\,E$ with $0\le h\le1$, phases~$b$ and~$c$ staying nominal. Then \eqref{eq:fortescue} gives
+\begin{equation}
+E^{+}=\frac{2+h}{3}E,\qquad E^{-}=E^{0}=\frac{h-1}{3}E,\qquad u=\frac{1-h}{2+h}.
+\label{eq:single_phase_sag}
+\end{equation}
+A complete collapse of phase~$a$ ($h=0$) therefore gives $u=0.5$, and the zero-sequence component is as large as the negative-sequence one. A general sag therefore contains all three sequences, as Ma et al.\ \cite{ma2015} stress, and the fault type decides how much of each.
 
-\section{Model of AFE Rectifier and DC-link}
+\section{Representation in the Stationary $\alpha\beta$ Reference Frame}
+\label{sec:alphabeta}
+
+\subsection{Clarke transformation and space vectors}
+
+For a three-wire system we use the amplitude-invariant Clarke transformation,
+\begin{equation}
+\begin{bmatrix}x_\alpha\\ x_\beta\end{bmatrix}
+=\frac23
+\begin{bmatrix}1&-\tfrac12&-\tfrac12\\[2pt] 0&\tfrac{\sqrt3}{2}&-\tfrac{\sqrt3}{2}\end{bmatrix}
+\begin{bmatrix}x_a\\ x_b\\ x_c\end{bmatrix},
+\qquad
+\begin{bmatrix}x_a\\ x_b\\ x_c\end{bmatrix}
+=\begin{bmatrix}1&0\\ -\tfrac12&\tfrac{\sqrt3}{2}\\ -\tfrac12&-\tfrac{\sqrt3}{2}\end{bmatrix}
+\begin{bmatrix}x_\alpha\\ x_\beta\end{bmatrix},
+\label{eq:clarke}
+\end{equation}
+valid when $x_a+x_b+x_c=0$. The $2/3$ scaling means that a balanced set of amplitude $X$ becomes an $\alpha\beta$ pair of amplitude $X$. The price is a factor $3/2$ in every power expression where the complex space vector is
+\begin{equation}
+\sv{x}=x_\alpha+\jj x_\beta=\tfrac23\left(x_a+a\,x_b+a^{2}x_c\right).
+\label{eq:spacevector}
+\end{equation}
+Applying \eqref{eq:spacevector} to \eqref{eq:abc_time} and using $1+a+a^{2}=0$ gives the central result of this section: the unbalanced voltage vector is the sum of two vectors of constant length turning in opposite directions,
+\begin{equation}
+\sv{e}(t)=\sv{e}^{+}(t)+\sv{e}^{-}(t)=\sv{E}^{+}e^{\jj\omega t}+\sv{E}^{-}e^{-\jj\omega t},
+\qquad
+\sv{E}^{\pm}=E_d^{\pm}+\jj E_q^{\pm}.
+\label{eq:evector}
+\end{equation}
+The complex constants $\sv{E}^{\pm}$ carry the amplitude and the initial phase of each sequence; their real and imaginary parts are the $d$ and $q$ components that will appear in the synchronous frames of Section~\ref{sec:dq}. Taking real and imaginary parts of \eqref{eq:evector},
+\begin{equation}
+\begin{aligned}
+e_\alpha&=(E_d^{+}+E_d^{-})\cos\omega t-(E_q^{+}-E_q^{-})\sin\omega t,\\
+e_\beta&=(E_d^{+}-E_d^{-})\sin\omega t+(E_q^{+}+E_q^{-})\cos\omega t.
+\end{aligned}
+\label{eq:ealphabeta}
+\end{equation}
+Both components are sinusoids of frequency $\omega$ but with different amplitudes and with a phase difference other than $90^\circ$, which is how unbalance shows up in the stationary frame (Fig.~\ref{fig:vectors}). The tip of $\sv{e}$ traces an ellipse whose semi-axes are $|\sv{E}^{+}|+|\sv{E}^{-}|$ and $\big||\sv{E}^{+}|-|\sv{E}^{-}|\big|$; the circle of the balanced case is recovered for $\sv{E}^{-}=0$. The same decomposition holds for the currents, $\sv{i}=\sv{I}^{+}e^{\jj\omega t}+\sv{I}^{-}e^{-\jj\omega t}$, and the converter voltage $\sv{v}$, which must contain both sequences to control both current sequences.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  % axes
+  \draw[->,gray] (-2.6,0) -- (2.8,0) node[right] {$\alpha$};
+  \draw[->,gray] (0,-1.7) -- (0,1.9) node[above] {$\beta$};
+  % ellipse traced by the tip of e
+  \draw[thick,dashed,blue!60!black] (0,0) ellipse (2.0cm and 1.0cm);
+  % positive and negative vectors at an instant
+  \coordinate (P) at (1.1,0.95);
+  \coordinate (N) at ($(P)+(0.75,-0.55)$);
+  \draw[->,very thick,red!70!black] (0,0) -- (P) node[midway,above left] {$\sv{e}^{+}$};
+  \draw[->,very thick,green!50!black] (P) -- (N) node[midway,above right] {$\sv{e}^{-}$};
+  \draw[->,thick] (0,0) -- (N) node[right] {$\sv{e}$};
+  % rotation arrows
+  \draw[->,red!70!black] (0.55,0.15) arc (15:55:0.6);
+  \node[red!70!black] at (0.8,0.5) {\scriptsize $+\omega$};
+  \draw[->,green!50!black] ($(P)+(0.0,-0.55)$) arc (-90:-130:0.45);
+  \node[green!50!black] at ($(P)+(-0.15,-0.8)$) {\scriptsize $-\omega$};
+  \node[blue!60!black,anchor=west] at (1.4,-1.25) {\scriptsize locus of $\sv{e}$ (ellipse)};
+\end{tikzpicture}
+\caption{Unbalanced fundamental voltage as the sum of two counter-rotating space vectors in the stationary frame. The vector $\sv{e}^{+}$ turns anticlockwise at $+\omega$, $\sv{e}^{-}$ clockwise at $-\omega$, and the tip of $\sv{e}$ describes an ellipse.}
+\label{fig:vectors}
+\end{figure}
+
+\subsection{Quadrature signals and the stationary-frame form used by Li et al.}
+
+In order to avoid rotating transformations altogether by working with each $\alpha\beta$ signal together with a copy delayed by a quarter of the fundamental period. If $x'$ denotes $x$ lagging by $90^\circ$, then each sequence vector is delayed in the sense of its own rotation: a delay of $T/4$ multiplies $e^{\jj\omega t}$ by $-\jj$ and $e^{-\jj\omega t}$ by $+\jj$. Hence
+\begin{equation}
+\sv{e}'=-\jj\,\sv{e}^{+}+\jj\,\sv{e}^{-},
+\qquad
+\sv{e}^{+}=\tfrac12\left(\sv{e}+\jj\,\sv{e}'\right),\quad
+\sv{e}^{-}=\tfrac12\left(\sv{e}-\jj\,\sv{e}'\right).
+\label{eq:quadrature}
+\end{equation}
+These relations are derived here, not copied from the papers. They show that $(\sv{e},\sv{e}')$ carries the same information as $(\sv{e}^{+},\sv{e}^{-})$, so sequence-dependent quantities can be written without any rotating frame or sequence separation; the price is that $\sv{e}'$ has to be generated, This can be done by storing sampled data or with a harmonic-insensitive resonant filter \cite{li2010tpel}. For two sinusoids $x,y$ of the same frequency, with delayed copies $x',y'$, a short trigonometric calculation gives
+\begin{equation}
+\overline{xy}=\tfrac12\,(xy+x'y'),\qquad
+\widetilde{xy}=\tfrac12\,(xy-x'y'),
+\label{eq:avg_ripple_delay}
+\end{equation}
+where the overbar is the mean and the tilde the $2\omega$ ripple. Substituting $x\to e_\alpha$, $y\to i_\alpha$ and so on yields the dc and ripple parts of the power in terms of instantaneous and delayed variables. Because the pole voltage obeys $e=L\,\dd i/\dd t+v$ (resistance neglected), the same trick turns the delayed pole voltage into $v'_{\alpha\beta}=e'_{\alpha\beta}-\omega L\,i_{\alpha\beta}$ which removes the need to delay the control variables themselves.
+
+\section{Representation in the Positive and Negative Synchronous $dq$ Frames}
+\label{sec:dq}
+
+Let $\theta=\omega t$ be the angle supplied by the phase-locked loop (the grid phase is absorbed in $\sv{E}^{\pm}$). The positive synchronous frame rotates at $+\omega$ and the negative one at $-\omega$,
+\begin{equation}
+\sv{x}_{dq}^{+}=e^{-\jj\theta}\sv{x},\qquad
+\sv{x}_{dq}^{-}=e^{+\jj\theta}\sv{x}.
+\label{eq:park_complex}
+\end{equation}
+Written with real matrices, with $\bm{R}(\theta)$ the rotation matrix,
+\begin{equation}
+\begin{bmatrix}x_d^{+}\\ x_q^{+}\end{bmatrix}
+=\bm{R}(\theta)\begin{bmatrix}x_\alpha\\ x_\beta\end{bmatrix},\quad
+\begin{bmatrix}x_d^{-}\\ x_q^{-}\end{bmatrix}
+=\bm{R}(-\theta)\begin{bmatrix}x_\alpha\\ x_\beta\end{bmatrix},\quad
+\bm{R}(\theta)=\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix},
+\label{eq:park_real}
+\end{equation}
+with the inverse $\bm{R}^{-1}(\pm\theta)=\bm{R}(\mp\theta)$. Inserting \eqref{eq:evector} into \eqref{eq:park_complex}:
+\begin{equation}
+\sv{x}_{dq}^{+}=\sv{X}^{+}+\sv{X}^{-}e^{-\jj2\omega t},\qquad
+\sv{x}_{dq}^{-}=\sv{X}^{-}+\sv{X}^{+}e^{+\jj2\omega t}.
+\label{eq:dq_content}
+\end{equation}
+In the positive frame the vector of the positive sequence stands still and is therefore a dc quantity; the negative sequence, which was already turning at $-\omega$, is now seen from a frame turning at $+\omega$ and so appears at $-2\omega$, that is as a $2\omega$ oscillation. The negative frame does the reverse. In components,
+\begin{equation}
+\begin{aligned}
+x_d^{+}&=X_d^{+}+X_d^{-}\cos2\omega t+X_q^{-}\sin2\omega t, &
+x_q^{+}&=X_q^{+}+X_q^{-}\cos2\omega t-X_d^{-}\sin2\omega t,\\
+x_d^{-}&=X_d^{-}+X_d^{+}\cos2\omega t-X_q^{+}\sin2\omega t, &
+x_q^{-}&=X_q^{-}+X_q^{+}\cos2\omega t+X_d^{+}\sin2\omega t.
+\end{aligned}
+\label{eq:dq_components}
+\end{equation}
+The two frames are tied together by $\sv{x}_{dq}^{-}=e^{\jj2\omega t}\sv{x}_{dq}^{+}$, and the stationary quantity is rebuilt from the sequence constants by
+\begin{equation}
+\sv{x}=\sv{X}^{+}e^{\jj\omega t}+\sv{X}^{-}e^{-\jj\omega t}
+=e^{\jj\omega t}\sv{x}_{dq}^{+,\mathrm{dc}}+e^{-\jj\omega t}\sv{x}_{dq}^{-,\mathrm{dc}},
+\label{eq:reconstruct}
+\end{equation}
+where the superscript ``dc'' denotes the part that is constant in the corresponding frame, namely $\sv{X}^{\pm}$ themselves.
+
+\section{Mathematical Model of the AFE Rectifier Under Grid Unbalance}
+\label{sec:model}
 \begin{figure}[htbp]
     \centering
 
@@ -290,316 +433,188 @@ For an ideal converter, DC-link capacitance \(C\), voltage \(V_{\mathrm{dc}}\), 
 \end{equation}
 Converter losses can be included as an additional subtraction. Equations \eqref{eq:energy} and \eqref{eq:dc} show why the grid input power and power supplied to the DC link cannot generally be treated as identical \cite{li2010journal}.
 
-\section{Instantaneous active and reactive powers}
-For a zero-sequence-free system, choose
-\begin{equation}\label{eq:pq}
-p=\frac32(v_\alpha i_\alpha+v_\beta i_\beta),\qquad
-q=\frac32(v_\beta i_\alpha-v_\alpha i_\beta).
-\end{equation}
-Thus \(p+jq=\tfrac32\underline v_{\mathrm{s}}\,\underline i^*\). The \(3/2\) factor results from amplitude-invariant Clarke scaling. In this convention, positive \(q\) corresponds to a current lagging positive-sequence voltage.
+\section{Circuit equations and sign convention}
 
-Let \(A=\underline V_{\mathrm{s}}^+\underline I^{+*}+\underline V_{\mathrm{s}}^-\underline I^{-*}\), \(B=\underline V_{\mathrm{s}}^+\underline I^{-*}\) and \(D=\underline V_{\mathrm{s}}^-\underline I^{+*}\). Substitution of \eqref{eq:seq} gives
-\begin{equation}\label{eq:complex}
-p+jq=\frac32\left(A+Be^{j2\theta}+De^{-j2\theta}\right).
-\end{equation}
-Opposite-sequence products produce power oscillations at twice the grid frequency. The power waveforms are
+Figure~\ref{fig:powerflow} shows the system considered from here on. The grid, with phase voltages $e_{a,b,c}$ behind a neutral $n$, feeds the bridge through three identical filter branches of inductance $L$ and series resistance $r$. The bridge terminal voltages relative to the source neutral are $v_{a,b,c}$, the dc-link capacitor is $C$, and the load draws the current $i_L$. We take the line current $i_{a,b,c}$ to be positive when it flows from the grid into the converter, so that \emph{positive active power means rectification}. Active power is $p=\tfrac32\,\Re\{\sv{e}\,\sv{i}^{*}\}$ and reactive power is
 \begin{equation}
-p=P_0+P_c\cos2\theta+P_s\sin2\theta,\quad
-q=Q_0+Q_c\cos2\theta+Q_s\sin2\theta.
+q=\tfrac32\,\Im\{\sv{e}\,\sv{i}^{*}\}=\tfrac32\left(e_\beta i_\alpha-e_\alpha i_\beta\right),
+\label{eq:q_def}
 \end{equation}
-The coefficients are
-\begin{equation}\label{eq:coeff}
-\begin{aligned}
-P_0&=\tfrac32\Re A,& Q_0&=\tfrac32\Im A,\\
-P_c&=\tfrac32\Re(B+D),& P_s&=-\tfrac32\Im(B-D),\\
-Q_c&=\tfrac32\Im(B+D),& Q_s&=\tfrac32\Re(B-D).
-\end{aligned}
-\end{equation}
-These coefficients are explicit functions of positive- and negative-sequence \(dq\) components through the definitions of \(A\), \(B\) and \(D\). Additional voltage or current harmonics generate other power frequencies. The particular instantaneous reactive-power definition matters: Li et al. use an orthogonal time-delayed voltage in their unbalanced-grid formulation, so its ripple terms must not be silently equated with \eqref{eq:pq} \cite{li2010journal}.
+so that $q>0$ means that the converter draws \emph{inductive} reactive power from the grid under balanced conditions. With the current positive when flowing out of the converter; to carry their expressions to the rectifier, currents and hence $p$ and $q$ change sign.
 
-For compact reference generation, define \(a_+=v_{\mathrm{s}d}^+\), \(a_-=v_{\mathrm{s}d}^-\), \(b_+=v_{\mathrm{s}q}^+\), and \(b_-=v_{\mathrm{s}q}^-\), where \(v_{\mathrm{s}d}^+\) and \(v_{\mathrm{s}q}^+\) are the positive-sequence grid voltage components and \(v_{\mathrm{s}d}^-\) and \(v_{\mathrm{s}q}^-\) are the negative-sequence components. Let \(\bm i=[i_d^+,i_q^+,i_d^-,i_q^-]^T\) be the current vector. Then
-\begin{equation}\label{eq:matrix}
-\begin{bmatrix}P_0\\Q_0\\P_c\\P_s\\Q_c\\Q_s\end{bmatrix}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,node distance=1.2cm,
+  blk/.style={draw,thick,rounded corners=2pt,minimum height=1.0cm,align=center,font=\small},
+  lab/.style={font=\scriptsize,align=center}]
+  \node[blk] (grid) {Grid\\ $\sv{e}=\sv{e}^{+}+\sv{e}^{-}$};
+  \node[blk,right=1.5cm of grid] (filt) {Filter\\ $r,\;L$};
+  \node[blk,right=1.5cm of filt] (conv) {AFE bridge\\ $\sv{v}$};
+  \node[blk,right=1.5cm of conv] (dc) {DC link\\ $C,\;V_{dc}$};
+  \node[blk,right=1.2cm of dc] (load) {Load\\ $p_{L}$};
+  \draw[->,thick] (grid) -- node[above,lab] {$p_{\mathrm{in}}$} (filt);
+  \draw[->,thick] (filt) -- node[above,lab] {$p_{\mathrm{out}}$} (conv);
+  \draw[->,thick] (conv) -- node[above,lab] {$p_{\mathrm{out}}$} (dc);
+  \draw[->,thick] (dc) -- node[above,lab] {$p_{\mathrm{load}}$} (load);
+  \draw[->,thick,red!70!black] (filt.south) -- ++(0,-0.8) node[below,lab,red!70!black] {$p_{r}+p_{\mathrm{L}}$\\ (loss + stored-energy rate)};
+  \draw[->,thick,blue!60!black] (dc.south) -- ++(0,-0.8) node[below,lab,blue!60!black] {$\tfrac{\dd}{\dd t}\!\left(\tfrac12CV_{dc}^{2}\right)$};
+\end{tikzpicture}
+\caption{Power flow through the AFE rectifier. The grid-side power $p_{\mathrm{in}}$ differs from the bridge power $p_{\mathrm{out}}$ by the resistive loss and the rate of change of energy stored in the filter inductors; $p_{\mathrm{out}}$ in turn minus the load power charges the dc-link capacitor.}
+\label{fig:powerflow}
+\end{figure}
+
+In the $abc$ domain each phase obeys $e_k-v_k=L\,\dd i_k/\dd t+r\,i_k$. With the Clarke transformation \eqref{eq:clarke}, and no zero-sequence term to carry, the three equations collapse to
+\begin{equation}
+L\frac{\dd\sv{i}}{\dd t}=\sv{e}-\sv{v}-r\,\sv{i},
+\qquad\text{i.e.}\qquad
+\begin{bmatrix}e_\alpha\\ e_\beta\end{bmatrix}=
+L\frac{\dd}{\dd t}\begin{bmatrix}i_\alpha\\ i_\beta\end{bmatrix}+r\begin{bmatrix}i_\alpha\\ i_\beta\end{bmatrix}+\begin{bmatrix}v_\alpha\\ v_\beta\end{bmatrix},
+\label{eq:model_alphabeta}
+\end{equation}
+
+
+\section{Sequence-frame dynamics}
+
+Writing $\sv{i}=e^{\jj\omega t}\sv{i}^{+}_{dq}$ in the positive frame gives $\dd\sv{i}/\dd t=e^{\jj\omega t}(\dd\sv{i}^{+}_{dq}/\dd t+\jj\omega\sv{i}^{+}_{dq})$, and in the negative frame $\sv{i}=e^{-\jj\omega t}\sv{i}^{-}_{dq}$ gives $\dd\sv{i}/\dd t=e^{-\jj\omega t}(\dd\sv{i}^{-}_{dq}/\dd t-\jj\omega\sv{i}^{-}_{dq})$. Substituting into \eqref{eq:model_alphabeta} and multiplying by $e^{\mp\jj\omega t}$ gives the two decoupled systems
+\begin{align}
+L\frac{\dd\sv{i}^{+}_{dq}}{\dd t}&=\sv{e}^{+}_{dq}-\sv{v}^{+}_{dq}-(r+\jj\omega L)\,\sv{i}^{+}_{dq},
+\label{eq:model_pos}\\
+L\frac{\dd\sv{i}^{-}_{dq}}{\dd t}&=\sv{e}^{-}_{dq}-\sv{v}^{-}_{dq}-(r-\jj\omega L)\,\sv{i}^{-}_{dq},
+\label{eq:model_neg}
+\end{align}
+in which the $\sv{e}^{\pm}_{dq}$ and $\sv{v}^{\pm}_{dq}$ contain the $2\omega$ cross terms of \eqref{eq:dq_content} unless the sequences have been separated. In components,
+\begin{equation}
+\begin{aligned}
+L\dot i_d^{\pm}&=e_d^{\pm}-v_d^{\pm}-r\,i_d^{\pm}\pm\omega L\,i_q^{\pm},\\
+L\dot i_q^{\pm}&=e_q^{\pm}-v_q^{\pm}-r\,i_q^{\pm}\mp\omega L\,i_d^{\pm},
+\end{aligned}
+\label{eq:model_dq_components}
+\end{equation}
+where the upper sign belongs to the positive and the lower to the negative frame. The cross-coupling has opposite signs in the two frames because the frames turn in opposite directions. In steady state the derivatives vanish and
+\begin{equation}
+\sv{V}^{+}=\sv{E}^{+}-(r+\jj\omega L)\sv{I}^{+},\qquad
+\sv{V}^{-}=\sv{E}^{-}-(r-\jj\omega L)\sv{I}^{-},
+\label{eq:steady_state}
+\end{equation}
+which gives the converter voltage needed to impose a chosen current pair. The terms $\jj\omega L\sv{I}^{\pm}$ are the decoupling terms of the control law of Song and Nam. The two subsystems are independent: the positive-sequence current depends only on positive-sequence voltages and likewise for the negative sequence.
+
+\section{DC-link dynamics and power balance}
+
+On the dc side, $C\,\dd V_{dc}/\dd t=i_{dc}-i_L$, and with a lossless bridge the bridge power is $p_{\mathrm{out}}=V_{dc}\,i_{dc}=\tfrac32\,\Re\{\sv{v}\,\sv{i}^{*}\}$, in agreement with the modulation relation (5) of \cite{li2010tpel}. Multiplying the capacitor equation by $V_{dc}$,
+\begin{equation}
+\frac{\dd}{\dd t}\!\left(\tfrac12CV_{dc}^{2}\right)=p_{\mathrm{out}}-p_{\mathrm{load}}.
+\label{eq:dc_energy}
+\end{equation}
+On the ac side, multiplying \eqref{eq:model_alphabeta} by $\tfrac32\sv{i}^{*}$ and taking real parts gives
+\begin{equation}
+p_{\mathrm{in}}=p_{\mathrm{out}}+p_{L}+p_{r},\qquad
+p_{L}=\frac{\dd}{\dd t}\!\left(\tfrac34L\,|\sv{i}|^{2}\right),\quad
+p_{r}=\tfrac32\,r\,|\sv{i}|^{2}.
+\label{eq:ac_balance}
+\end{equation}
+The grid power is therefore \emph{not} the power that reaches the dc link: the filter inductors absorb the instantaneous power $p_L$, the rate of change of the magnetic energy $\tfrac34L|\sv{i}|^{2}$. Under unbalanced currents $|\sv{i}|^{2}=|\sv{I}^{+}|^{2}+|\sv{I}^{-}|^{2}+2\Re\{\sv{I}^{+}\sv{I}^{-*}e^{\jj2\omega t}\}$ is not constant, so $p_L$ has no average but does have a $2\omega$ component,
+\begin{equation}
+p_{L}(t)=-3\,\omega L\,\Im\!\left\{\sv{I}^{+}\sv{I}^{-*}e^{\jj2\omega t}\right\},
+\qquad |\tilde p_L|=3\,\omega L\,|\sv{I}^{+}||\sv{I}^{-}|.
+\label{eq:pL}
+\end{equation}
+This term is the hinge of Section~\ref{sec:dclink}. It vanishes only when one of the two current sequences vanishes, and it grows with the filter reactance.
+
+\section{Instantaneous Active and Reactive Power Under Unbalanced Conditions}
+\label{sec:power_unbalanced}
+
+\subsection{Derivation of the coefficients}
+
+With $p+\jj q=\tfrac32\sv{e}\sv{i}^{*}$ and the sequence forms of $\sv{e}$ and $\sv{i}$,
+\begin{equation}
+\tfrac23\,(p+\jj q)=\sv{E}^{+}\sv{I}^{+*}+\sv{E}^{-}\sv{I}^{-*}
++\sv{E}^{+}\sv{I}^{-*}e^{\jj2\omega t}+\sv{E}^{-}\sv{I}^{+*}e^{-\jj2\omega t}.
+\label{eq:S_expand}
+\end{equation}
+The first two terms are constant and the last two oscillate at $2\omega$. They are the product of a vector with a vector turning in the \emph{opposite} direction: relative to each other the two vectors turn at $2\omega$, and nothing else is available to cancel the product. That is the physical origin of the double-frequency oscillation. Same-sequence products do not oscillate because $e^{\jj\omega t}e^{-\jj\omega t}=1$. Define $\sv{A}=\sv{E}^{+}\sv{I}^{-*}$ and $\sv{B}=\sv{E}^{-}\sv{I}^{+*}$. Taking real and imaginary parts of \eqref{eq:S_expand} gives
+\begin{align}
+p(t)&=P_0+P_{c2}\cos2\omega t+P_{s2}\sin2\omega t,\label{eq:p_general}\\
+q(t)&=Q_0+Q_{c2}\cos2\omega t+Q_{s2}\sin2\omega t,\label{eq:q_general}
+\end{align}
+with the coefficients
+\begin{equation}
+\begin{aligned}
+P_0&=\tfrac32\left(E_d^{+}I_d^{+}+E_q^{+}I_q^{+}+E_d^{-}I_d^{-}+E_q^{-}I_q^{-}\right),\\
+Q_0&=\tfrac32\left(E_q^{+}I_d^{+}-E_d^{+}I_q^{+}+E_q^{-}I_d^{-}-E_d^{-}I_q^{-}\right),\\
+P_{c2}&=\tfrac32\left(E_d^{-}I_d^{+}+E_q^{-}I_q^{+}+E_d^{+}I_d^{-}+E_q^{+}I_q^{-}\right),\\
+P_{s2}&=\tfrac32\left(E_q^{-}I_d^{+}-E_d^{-}I_q^{+}-E_q^{+}I_d^{-}+E_d^{+}I_q^{-}\right),\\
+Q_{c2}&=\tfrac32\left(E_q^{-}I_d^{+}-E_d^{-}I_q^{+}+E_q^{+}I_d^{-}-E_d^{+}I_q^{-}\right),\\
+Q_{s2}&=\tfrac32\left(E_d^{+}I_d^{-}+E_q^{+}I_q^{-}-E_d^{-}I_d^{+}-E_q^{-}I_q^{+}\right).
+\end{aligned}
+\label{eq:coefficients}
+\end{equation}
+This agreement holds in the convention of this chapter, with the negative frame rotating at $-\omega$;the negative-sequence voltage is parametrized with a differently signed $q$ component, so their amplitude--phase expressions look different although the coefficient formulas coincide. We also checked \eqref{eq:coefficients} numerically against $p=e_ai_a+e_bi_b+e_ci_c$ for random sequence amplitudes.
+
+\subsection{Matrix form and its use}
+
+Stacking the average terms and the oscillation terms against the four unknown current components gives
+\begin{equation}
+\begin{bmatrix}P_0\\Q_0\\P_{s2}\\P_{c2}\\Q_{c2}\\Q_{s2}\end{bmatrix}
 =\frac32
-\begin{bmatrix}
-a_+&b_+&a_-&b_-\\
-b_+&-a_+&b_-&-a_-\\
-a_-&b_-&a_+&b_+\\
-b_-&-a_-&-b_+&a_+\\
-b_-&-a_-&b_+&-a_+\\
--a_-&-b_-&a_+&b_+
-\end{bmatrix}\bm i.
+\underbrace{\begin{bmatrix}
+E_d^{+}&E_q^{+}&E_d^{-}&E_q^{-}\\
+E_q^{+}&-E_d^{+}&E_q^{-}&-E_d^{-}\\
+E_q^{-}&-E_d^{-}&-E_q^{+}&E_d^{+}\\
+E_d^{-}&E_q^{-}&E_d^{+}&E_q^{+}\\
+E_q^{-}&-E_d^{-}&E_q^{+}&-E_d^{+}\\
+-E_d^{-}&-E_q^{-}&E_d^{+}&E_q^{+}
+\end{bmatrix}}_{\bm{M}_E}
+\begin{bmatrix}I_d^{+}\\I_q^{+}\\I_d^{-}\\I_q^{-}\end{bmatrix}.
+\label{eq:matrix6}
 \end{equation}
+Two properties of $\bm{M}_E$ shape the rest of the chapter. First, whenever $\sv{E}^{+}$ and $\sv{E}^{-}$ are not both zero, the $6\times4$ matrix has rank four; there are six power quantities to prescribe but only four free current components, so at most four independent power conditions can be imposed. Second, the four oscillation rows are invertible combinations of $\Re\sv{A},\Im\sv{A},\Re\sv{B},\Im\sv{B}$ ($P_{c2}\propto\Re\sv{A}+\Re\sv{B}$, $P_{s2}\propto\Im\sv{B}-\Im\sv{A}$, $Q_{c2}\propto\Im\sv{A}+\Im\sv{B}$, $Q_{s2}\propto\Re\sv{A}-\Re\sv{B}$). Hence, if all four vanish, then $\sv{A}=\sv{B}=0$, which for $\sv{E}^{\pm}\neq0$ forces $\sv{I}^{+}=\sv{I}^{-}=0$ and with them $P_0=Q_0=0$. In words: the $2\omega$ terms of $p$ and $q$ cannot be zero simultaneously unless no power is transferred.
 
-The four real current components cannot generally impose six independent power coefficients. Selecting four independent rows permits a solution when the resulting matrix is nonsingular, subject to current and converter-voltage constraints.
+\section{Average versus second-harmonic terms, and harmonics}
 
-\section{DC-link ripple under unbalanced conditions}
-Suppose the net converter-terminal power has a small double-frequency component \(\widehat P_2\cos(2\omega t+\phi)\), with approximately constant load power. Write \(V_{\mathrm{dc}}=V_0+\widetilde v\), where \(|\widetilde v|\ll V_0\). Linearizing \eqref{eq:dc} gives
-\begin{equation}\label{eq:ripple}
-CV_0\frac{d\widetilde v}{dt}=\widehat P_2\cos(2\omega t+\phi),\qquad
-\widehat V_2\simeq\frac{\widehat P_2}{2\omega CV_0}.
-\end{equation}
-The amplitudes are peak values; the ripple frequency is \(100\) Hz for a \(50\)-Hz supply and \(120\) Hz for a \(60\)-Hz supply. This approximation excludes switching ripple and assumes a nearly constant DC-side load. From \eqref{eq:energy}, eliminating grid active-power ripple does not necessarily eliminate converter-terminal power ripple, because filter magnetic energy and resistive loss may still oscillate.
+The average powers $P_0,Q_0$ involve only same-sequence products and are what the outer loops regulate. The oscillation terms involve cross-sequence products and exist only if both $\sv{E}^{-}$ and some current of the opposite sequence are non-zero; a pure fundamental unbalance produces only $2\omega$ oscillations. Other voltage harmonics produce further frequencies which include the $5$th, $7$th, $11$th and $13$th harmonic sequences and obtain oscillations at the orders $x\pm1$ times the fundamental, such as $4\omega,6\omega,10\omega,12\omega$, in addition to $2\omega$. Only the fundamental model is retained here, since it captures the dominant effect and permits closed forms.
 
-\section{Current-reference control objectives}
-Four fundamental current components allow a choice such as prescribed \(P_0,Q_0\) and \(P_c=P_s=0\), prescribed \(P_0,Q_0\) and \(Q_c=Q_s=0\), or prescribed average powers with zero negative-sequence current. In practice the demands must also respect phase-current and converter-voltage limits.
+\section{Stationary-frame form}
 
-For example, when \(Q_0=0\), \(\Delta=|\underline V_{\mathrm{s}}^+|^2-|\underline V_{\mathrm{s}}^-|^2\ne0\), and \(P^\star\) is the desired average grid power, the references
-\begin{equation}\label{eq:ipc}
-\underline I^{+\star}=\frac{2P^\star}{3\Delta}\underline V_{\mathrm{s}}^+,\qquad
-\underline I^{-\star}=-\frac{2P^\star}{3\Delta}\underline V_{\mathrm{s}}^-
-\end{equation}
-give \(P_0=P^\star\), \(Q_0=0\), and \(P_c=P_s=0\) in \eqref{eq:complex}. The denominator illustrates the growing current demand as the sequence magnitudes approach equality. Current limiting and power curtailment may then be necessary.
-
-Alternatively, set \(\underline I^-=0\) to obtain balanced fundamental currents. For desired average powers \(P^\star,Q^\star\),
-\begin{equation}\label{eq:balanced}
-\underline I^{+\star}=\frac{2}{3}\frac{P^\star-jQ^\star}{\underline V_{\mathrm{s}}^{+*}}.
-\end{equation}
-This achieves the desired average powers but generally leaves both active- and reactive-power ripple because negative-sequence voltage interacts with positive-sequence current.
-
-\section{Continuous-time power-flow analysis in stationary and \(dq\) frames}
-\label{sec:li_wu_continuous}
-This section rewrites the principal relationships in real-valued, component and matrix form expressing equations in the stationary-frame. Grid voltage is \(v\), current directed toward the converter is \(i\), and converter AC terminal voltage is \(v_{\mathrm{conv}}\). \(p_{\mathrm{in}}\) denotes grid-side power and \(p_{\mathrm{out}}\) denotes converter-terminal power. The output of the AFE rectifier is connected to the DC link, whereas the input terminal is on the grid side of the AC filter. The AC-filter resistance is \(R\), its inductance is \(L\), and \(\theta(t)=\omega t+\theta_0\) unless stated otherwise.
-
-The relationships below are continuous-time averaged converter equations. Quantities evaluated from ideal switching states can contain components at the switching frequency. The fundamental-frequency power coefficients are obtained after adopting the stated averaged-waveform model. A fixed-frequency, sinusoidal steady state is assumed only where a constant sequence coefficient or quarter-cycle delay is explicitly introduced. The differential equations themselves do not require steady state.
-
-\subsection{Three-phase and stationary-frame converter equations}
-Let the upper-switch functions of the three bridge legs be \(S_a,S_b,S_c\). For an ideal two-level converter and a three-wire AC connection. The AC terminal voltages relative to the floating AC neutral are expressed as:
-\begin{equation}\label{eq:li_switching_abc}
-\begin{bmatrix}v_{\mathrm{conv}a}\\v_{\mathrm{conv}b}\\v_{\mathrm{conv}c}\end{bmatrix}
-=\frac{V_{\mathrm{dc}}}{3}
-\begin{bmatrix}
-2&-1&-1\\-1&2&-1\\-1&-1&2
-\end{bmatrix}
-\begin{bmatrix}S_a\\S_b\\S_c\end{bmatrix}.
-\end{equation}
-The same equation can be used for the averaged switching functions in an averaged model. The AC-side continuous-time model is
-\begin{equation}\label{eq:li_dynamics_ab}
-\begin{aligned}
-L\frac{di_\alpha}{dt}&=v_\alpha-Ri_\alpha-v_{\mathrm{conv}\alpha},\\
-L\frac{di_\beta}{dt}&=v_\beta-Ri_\beta-v_{\mathrm{conv}\beta},\\
-v_{\mathrm{conv}\alpha}&=V_{\mathrm{dc}}s_\alpha,\qquad
-v_{\mathrm{conv}\beta}=V_{\mathrm{dc}}s_\beta .
-\end{aligned}
-\end{equation}
-Here \(s_\alpha,s_\beta\) are the amplitude-invariant Clarke components of the three switching functions. Their relationship to the phase variables follows from \eqref{eq:ch4-clarke}; no zero-sequence current is present in the ideal three-wire model. If the converter is commanded with averaged switching functions, \eqref{eq:li_dynamics_ab} describes the fundamental and low-frequency behavior rather than individual switching transitions.
-
-The DC-link current equation is
-\begin{equation}\label{eq:li_dc_current}
-C\frac{dV_{\mathrm{dc}}}{dt}
-=i_{\rm rec}-i_{\rm load},\qquad
-i_{\rm rec}=\frac32\left(s_\alpha i_\alpha+s_\beta i_\beta\right).
-\end{equation}
-The direction of \(i_{\rm rec}\) is positive into the DC-link node. Multiplying \eqref{eq:li_dc_current} by \(V_{\mathrm{dc}}\) yields
-\begin{equation}\label{eq:li_dc_power_ct}
-\frac{d}{dt}\!\left(\frac12CV_{\mathrm{dc}}^2\right)
-=\frac32\left(v_{\mathrm{conv}\alpha} i_\alpha+v_{\mathrm{conv}\beta} i_\beta\right)
--V_{\mathrm{dc}}i_{\rm load}.
-\end{equation}
-The bridge is assumed lossless in \eqref{eq:li_dc_power_ct}. The formula remains valid for a time-varying \(V_{\mathrm{dc}}\), provided \(v_{\mathrm{conv}\alpha}=V_{\mathrm{dc}}s_\alpha\) and \(v_{\mathrm{conv}\beta}=V_{\mathrm{dc}}s_\beta\) are evaluated at the same instant. It makes clear that a constant converter power alone does not produce constant voltage if the load power varies at the same time.
-
-\subsection{Positive- and negative-sequence in \(dq\) frame}
-For a steady fundamental voltage and current, write the individual sequence components in real form. For any stationary-frame vector \((x_\alpha,x_\beta)\),
-\begin{equation}\label{eq:li_real_sequence}
-\begin{aligned}
-x_\alpha={}&x_d^+\cos\theta-x_q^+\sin\theta
-+x_d^-\cos\theta+x_q^-\sin\theta,\\
-x_\beta={}&x_d^+\sin\theta+x_q^+\cos\theta
--x_d^-\sin\theta+x_q^-\cos\theta .
-\end{aligned}
-\end{equation}
-The coefficients \(x_d^+,x_q^+\) are expressed in the positive synchronous frame and \(x_d^-,x_q^-\) in the negative synchronous frame. Equation \eqref{eq:li_real_sequence} applies separately to grid voltage \(v\), current \(i\), converter voltage \(v_{\mathrm{conv}}\), and the averaged switching vector \(s\), provided the corresponding fundamental sequence coefficients are used. It is equivalent to the compact complex representation in \eqref{eq:seq} but shows every sine and cosine explicitly.
-
-The sequence current dynamics are obtained from \eqref{eq:li_dynamics_ab} by the transformations in \eqref{eq:ch4-park}:
-\begin{equation}\label{eq:li_wu_dq_expanded}
-\begin{aligned}
-L\frac{di_d^+}{dt}&=v_{\mathrm{s}d}^+-Ri_d^+-v_{\mathrm{conv}d}^++\omega Li_q^+,&
-L\frac{di_q^+}{dt}&=v_{\mathrm{s}q}^+-Ri_q^+-v_{\mathrm{conv}q}^+-\omega Li_d^+,\\
-L\frac{di_d^-}{dt}&=v_{\mathrm{s}d}^--Ri_d^--v_{\mathrm{conv}d}^--\omega Li_q^-,&
-L\frac{di_q^-}{dt}&=v_{\mathrm{s}q}^--Ri_q^--v_{\mathrm{conv}q}^-+\omega Li_d^- .
-\end{aligned}
-\end{equation}
-The opposite signs of the cross-coupling terms follow from opposite frame rotation. The equations describe the dynamics of separately identified sequence components; expressing the total measured current in either frame still includes the opposite-sequence \(2\omega\) term. If the grid frequency changes, \(\omega\) in the frame equations is replaced by \(d\theta/dt\), and the validity of any fixed \(T/4\) delay must be reconsidered.
-
-\subsection{Grid active and reactive powers in \(dq\) frame}
-With amplitude-invariant scaling, the grid-side power definitions in \eqref{eq:pq} are
-\begin{equation}\label{eq:li_pq_real}
-p_{\mathrm{in}}=\frac32(v_\alpha i_\alpha+v_\beta i_\beta),\qquad
-q_{\mathrm{in}}=\frac32(v_\beta i_\alpha-v_\alpha i_\beta).
-\end{equation}
-Substituting \eqref{eq:li_real_sequence} for the voltage and current gives
-\begin{equation}\label{eq:li_grid_pq_ripple}
-\begin{aligned}
-p_{\mathrm{in}}&=P_{\mathrm{in},0}+P_{\mathrm{in},c}\cos2\theta+P_{\mathrm{in},s}\sin2\theta,\\
-q_{\mathrm{in}}&=Q_{\mathrm{in},0}+Q_{\mathrm{in},c}\cos2\theta+Q_{\mathrm{in},s}\sin2\theta .
-\end{aligned}
-\end{equation}
-The six coefficients can be written directly in \(dq\) components:
-\begin{equation}\label{eq:li_grid_P_real}
-\begin{aligned}
-P_{\mathrm{in},0}&=\frac32(v_{\mathrm{s}d}^+i_d^++v_{\mathrm{s}q}^+i_q^+
-                  +v_{\mathrm{s}d}^-i_d^-+v_{\mathrm{s}q}^-i_q^-),\\
-P_{\mathrm{in},c}&=\frac32(v_{\mathrm{s}d}^-i_d^++v_{\mathrm{s}q}^-i_q^+
-                  +v_{\mathrm{s}d}^+i_d^-+v_{\mathrm{s}q}^+i_q^-),\\
-P_{\mathrm{in},s}&=\frac32(v_{\mathrm{s}q}^-i_d^+-v_{\mathrm{s}d}^-i_q^+
-                  -v_{\mathrm{s}q}^+i_d^-+v_{\mathrm{s}d}^+i_q^-).
-\end{aligned}
-\end{equation}
-The coefficient \(P_{\mathrm{in},0}\) contains products of voltage and current from the same sequence. The coefficients \(P_{\mathrm{in},c}\) and \(P_{\mathrm{in},s}\) contain cross-sequence products. The latter therefore disappear for balanced positive-sequence voltage and current, but can persist if either the negative-sequence voltage or current is nonzero.
-
-Using the cross-product reactive-power convention in \eqref{eq:li_pq_real}, the reactive coefficients are
-\begin{equation}\label{eq:li_grid_Q_real}
-\begin{aligned}
-Q_{\mathrm{in},0}&=\frac32(v_{\mathrm{s}q}^+i_d^+-v_{\mathrm{s}d}^+i_q^+
-                  +v_{\mathrm{s}q}^-i_d^--v_{\mathrm{s}d}^-i_q^-),\\
-Q_{\mathrm{in},c}&=\frac32(v_{\mathrm{s}q}^-i_d^+-v_{\mathrm{s}d}^-i_q^+
-                  +v_{\mathrm{s}q}^+i_d^--v_{\mathrm{s}d}^+i_q^-),\\
-Q_{\mathrm{in},s}&=\frac32(-v_{\mathrm{s}d}^-i_d^+-v_{\mathrm{s}q}^-i_q^+
-                  +v_{\mathrm{s}d}^+i_d^-+v_{\mathrm{s}q}^+i_q^-).
-\end{aligned}
-\end{equation}
-These equations are the expanded real form of \eqref{eq:matrix}. They do not add independent control degrees of freedom: the four fundamental current variables remain \(i_d^+,i_q^+,i_d^-,i_q^-\). With two prescribed average powers, only two further independent scalar constraints can generally be imposed without changing topology or adding other current components.
-
-\subsection{Converter-terminal power components in \(dq\) frame}
-it is emphasized that the instantaneous input, filter and output powers must satisfy the same energy balance \cite{wu2008}. In stationary coordinates the resistance and inductor powers are
-\begin{equation}\label{eq:li_wu_filter_ct}
-\begin{aligned}
-p_R&=\frac32R(i_\alpha^2+i_\beta^2),\\
-p_L&=\frac32L\left(i_\alpha\frac{di_\alpha}{dt}
-                      +i_\beta\frac{di_\beta}{dt}\right)
-     =\frac{dW_L}{dt},\\
-p_{\mathrm{out}}&=p_{\mathrm{in}}-p_R-p_L .
-\end{aligned}
-\end{equation}
-These are continuous-time identities for equal \(R,L\), including transients and current harmonics. The instantaneous inductor power can have either sign because the inductor alternately stores and releases energy; it should not be treated as a dissipative loss.
-
-For fixed fundamental sequence currents, define
-\begin{equation}\label{eq:li_wu_hj}
-\begin{aligned}
-S_i&=(i_d^+)^2+(i_q^+)^2+(i_d^-)^2+(i_q^-)^2,\\
-H&=i_d^+i_d^-+i_q^+i_q^-,\qquad
-J=i_q^+i_d^--i_d^+i_q^- .
-\end{aligned}
-\end{equation}
-Direct expansion of \eqref{eq:li_real_sequence} gives
-\begin{equation}\label{eq:li_wu_filter_2w}
-\begin{aligned}
-p_R&=\frac32RS_i+3R(H\cos2\theta-J\sin2\theta),\\
-p_L&=-3\omega L(H\sin2\theta+J\cos2\theta).
-\end{aligned}
-\end{equation}
-If either current sequence is zero, \(H=J=0\), so the ideal fundamental-current contribution to \(p_L\) is zero and \(p_R\) is constant. With both sequences present, their interaction creates the double-frequency filter-power terms in \eqref{eq:li_wu_filter_2w}. This is an important distinction from the grid-power oscillation, which also depends on the negative-sequence voltage.
-
-Writing \(p_{\mathrm{out}}=P_{\mathrm{out},0}+P_{\mathrm{out},c}\cos2\theta+P_{\mathrm{out},s}\sin2\theta\), substitution into \eqref{eq:li_wu_filter_ct} yields
-\begin{equation}\label{eq:li_wu_output_coeff}
-\begin{aligned}
-P_{\mathrm{out},0}&=P_{\mathrm{in},0}-\frac32RS_i,\\
-P_{\mathrm{out},c}&=P_{\mathrm{in},c}-3RH+3\omega LJ,\\
-P_{\mathrm{out},s}&=P_{\mathrm{in},s}+3RJ+3\omega LH .
-\end{aligned}
-\end{equation}
-These three equations connect the input-power coefficients to the converter-terminal power and show explicitly why \(P_{\mathrm{in},c}=P_{\mathrm{in},s}=0\) does not generally imply \(P_{\mathrm{out},c}=P_{\mathrm{out},s}=0\). Conversely, some control strategies can enforce \(P_{\mathrm{out},c}=P_{\mathrm{out},s}=0\) by allowing nonzero input-power coefficients. The associated converter-power ripple amplitude is
-\begin{equation}\label{eq:li_wu_output_amplitude}
-\widehat P_{\mathrm{out},2}=\sqrt{P_{\mathrm{out},c}^{\,2}+P_{\mathrm{out},s}^{\,2}}.
-\end{equation}
-Equations \eqref{eq:li_wu_filter_2w}--\eqref{eq:li_wu_output_amplitude} assume constant fundamental sequence-current coefficients. During transients, \eqref{eq:li_wu_filter_ct} remains the appropriate starting point because derivatives of the changing sequence components contribute to the inductor power.
-
-\subsection{Harmonic response of DC-link voltage}
-Under the assumption of a resistive DC load, it is shown how oscillating converter output current leads to DC-link voltage ripple \cite{wu2008}. For a load resistance \(R_l\), define \(G=1/R_l\). Equation \eqref{eq:li_dc_current} becomes
-\begin{equation}\label{eq:wu_resistive_ode}
-C\frac{dV_{\mathrm{dc}}}{dt}+GV_{\mathrm{dc}}=i_{\rm rec}(t).
-\end{equation}
-This equation is exact for a constant resistor and a prescribed rectifier output current. Its solution is
-\begin{equation}\label{eq:wu_resistive_solution}
-V_{\mathrm{dc}}(t)=V_{\mathrm{dc}}(0)e^{-Gt/C}
-+\frac1C\int_0^t e^{-G(t-\tau)/C}i_{\rm rec}(\tau)\,d\tau .
-\end{equation}
-The first term is the natural response. The second term shows the filtering of the current supplied by the bridge. In a closed-loop rectifier, \(i_{\rm rec}\) depends on the AC current, switching command, and DC voltage; the expression is not an assertion that this current is independent of the rest of the system.
-
-For an illustrative steady periodic current component at angular frequency \(\Omega\), let
+In order to write the same quantities without $\sv{E}^{\pm}$, using \eqref{eq:avg_ripple_delay}:
 \begin{equation}
-i_{\rm rec}=I_0+I_c\cos\Omega t+I_s\sin\Omega t .
+\bar p_{\mathrm{in}}=\tfrac34\left(e_\alpha i_\alpha+e_\beta i_\beta+e'_\alpha i'_\alpha+e'_\beta i'_\beta\right),\qquad
+\tilde p_{\mathrm{in}}=\tfrac34\left(e_\alpha i_\alpha+e_\beta i_\beta-e'_\alpha i'_\alpha-e'_\beta i'_\beta\right).
+\label{eq:li_p}
 \end{equation}
-After the natural response has decayed, \(V_{\mathrm{dc}}=V_0+V_c\cos\Omega t+V_s\sin\Omega t\), where
-\begin{equation}\label{eq:wu_voltage_coefficients}
-\begin{aligned}
-V_0&=\frac{I_0}{G},\\
-V_c&=\frac{GI_c-\Omega C I_s}{G^2+(\Omega C)^2},\\
-V_s&=\frac{\Omega C I_c+GI_s}{G^2+(\Omega C)^2},\\
-\widehat V_\Omega&=\frac{\sqrt{I_c^2+I_s^2}}{\sqrt{G^2+(\Omega C)^2}} .
-\end{aligned}
+Both forms describe the same power; they only differ by whether the sequences or the delayed signals are used as intermediate variables. A word of caution about reactive power: Li et al.\ define it from the $90^{\circ}$-delayed voltage, $q_{\mathrm{in}}=\tfrac32(e'_\alpha i_\alpha+e'_\beta i_\beta)$. By \eqref{eq:quadrature} the delayed vector is $-\jj\sv{e}^{+}+\jj\sv{e}^{-}$, whereas the cross-product definition \eqref{eq:q_def} corresponds to $-\jj(\sv{e}^{+}+\sv{e}^{-})$; the two agree for positive-sequence voltages and differ in the sign of the negative-sequence contribution otherwise.
+
+\section{Effect of Unbalanced Grid Voltages on the DC-Link Voltage}
+\label{sec:dclink}
+
+\subsection{From rectifier power ripple to voltage ripple}
+
+Equation \eqref{eq:dc_energy} is the starting point. Write $V_{dc}=V_0+\tilde v$ and $p_{\mathrm{out}}=\bar p_{\mathrm{out}}+\tilde p_{\mathrm{out}}$, and assume that the load power is constant and equal to $\bar p_{\mathrm{out}}$. Then $CV_0\dot{\tilde v}+C\tilde v\dot{\tilde v}=\tilde p_{\mathrm{out}}$. If $|\tilde v|\ll V_0$ the second term can be dropped and the voltage ripple is the integral of the power ripple. For $\tilde p_{\mathrm{out}}=P_c\cos2\omega t+P_s\sin2\omega t$,
+\begin{equation}
+\tilde v(t)\approx\frac{P_c\sin2\omega t-P_s\cos2\omega t}{2\omega\,C\,V_0},
+\qquad
+\Delta V=\frac{\sqrt{P_c^{2}+P_s^{2}}}{2\omega\,C\,V_0}\ \ (\text{amplitude}).
+\label{eq:dcripple}
 \end{equation}
-At \(\Omega=2\omega\), these equations describe the second-harmonic current contribution to the DC-link voltage for the specified resistive load. The load conductance affects both magnitude and phase. The simpler power-ripple approximation in \eqref{eq:ripple} neglects that load response and is valid under its separately stated constant-load-power and small-ripple assumptions; it must not be substituted for \eqref{eq:wu_voltage_coefficients} without checking the load model.
+The approximation is a small-signal one and also assumes a lossless bridge, a load power that does not respond to the ripple (a resistive load adds damping that is negligible when $2\omega RC\gg1$), and an outer voltage loop too slow to react at $2\omega$. The message is robust: the ripple is proportional to the \emph{bridge-side} power ripple and inversely proportional to $C$, $V_0$ and the ripple frequency. For the same power ripple, a $60$\,Hz grid gives a $120$\,Hz ripple whose amplitude is $5/6$ of that produced by the $100$\,Hz ripple of a $50$\,Hz grid, because $\Delta V\propto1/(2\omega)$.
 
-More generally, if the output current has components at \(2\omega,4\omega,\ldots\), each component can be inserted into \eqref{eq:wu_voltage_coefficients} using its own \(\Omega\), and the resulting voltage components superposed because \eqref{eq:wu_resistive_ode} is linear in \(V_{\mathrm{dc}}\) for a prescribed current. The bridge output power, however, is the product \(p_{\mathrm{out}}=V_{\mathrm{dc}}i_{\rm rec}\). Multiplying two waveforms containing DC, \(2\omega\), and \(4\omega\) terms can generate DC and components at \(2\omega,4\omega,6\omega\), and \(8\omega\). This product explains the higher even-order power terms and their presence depends on the harmonic content and operating conditions and is not implied by a model containing only constant fundamental sequence coefficients.
+\subsection{Why grid-side power control is not enough}
 
-%\subsection{Second- and fourth-harmonic bridge current in \(dq\) form}
-% Consider a simplified harmonic model in which the averaged switching vector contains positive- and negative-sequence fundamental components, while the AC current contains fundamental and third-harmonic components. Let \(S_d^\pm,S_q^\pm\) be the fundamental switching coefficients, \(i_d^\pm,i_q^\pm\) the fundamental current coefficients, and \(i_{3d}^\pm,i_{3q}^\pm\) the third-harmonic coefficients in frames rotating at \(\pm3\omega\). This is a restricted illustration, not a complete converter harmonic model; switching harmonics, other current orders and time-varying coefficients can add further terms.
-
-%For compact real \(dq\) notation define
-%\begin{equation}\label{eq:wu_dot_cross}
-%\begin{aligned}
-%D(\bm S,\bm i)&=S_d i_d+S_q i_q,\\
-%K(\bm S,\bm i)&=S_q i_d-S_d i_q.
-%\end{aligned}
-%\end{equation}
-%Substituting these components into \eqref{eq:li_dc_current} yields
-%\begin{equation}\label{eq:wu_idc_024}
-%i_{\rm rec}=I_0+I_{2c}\cos2\theta+I_{2s}\sin2\theta
-                  %+I_{4c}\cos4\theta+I_{4s}\sin4\theta .
-%\end{equation}
-%The average component is
-%\begin{equation}
-%I_0=\frac32\left[D(\bm S^+,\bm i^+)+D(\bm S^-,\bm i^-)\right].
-%\end{equation}
-%The double-frequency coefficients are
-%\begin{equation}\label{eq:wu_i2}
-%\begin{aligned}
-%I_{2c}=\frac32\bigl[&
-%D(\bm S^+,\bm i^-)+D(\bm S^-,\bm i^+)\\
-%&+D(\bm S^-,\bm i_3^-)+D(\bm S^+,\bm i_3^+)\bigr],\\
-%I_{2s}=\frac32\bigl[&
-%-K(\bm S^+,\bm i^-)+K(\bm S^-,\bm i^+)\\
-%&-K(\bm S^-,\bm i_3^-)+K(\bm S^+,\bm i_3^+)\bigr].
-%\end{aligned}
-%\end{equation}
-%The fourth-frequency coefficients are
-%\begin{equation}\label{eq:wu_i4}
-%\begin{aligned}
-%I_{4c}&=\frac32\left[D(\bm S^+,\bm i_3^-)
-                         %+D(\bm S^-,\bm i_3^+)\right],\\
-%I_{4s}&=\frac32\left[-K(\bm S^+,\bm i_3^-)
-                         %+K(\bm S^-,\bm i_3^+)\right].
-%\end{aligned}
-%\end{equation}
-%The first two terms of each double-frequency coefficient come from fundamental positive--negative interactions. The remaining terms in \eqref{eq:wu_i2} and all terms in \eqref{eq:wu_i4} depend on the assumed third-harmonic currents. Thus a \(4\omega\) component in this example is not created by a pair of fixed fundamental sequences alone.
-
-%For a resistive load, the corresponding second- and fourth-harmonic DC voltage coefficients follow by applying \eqref{eq:wu_voltage_coefficients} separately with \(\Omega=2\omega\), \((I_c,I_s)=(I_{2c},I_{2s})\), and with \(\Omega=4\omega\), \((I_c,I_s)=(I_{4c},I_{4s})\). Their peak magnitudes are
-%\begin{equation}\label{eq:wu_v24}
-%\begin{aligned}
-%\widehat V_2&=\frac{\sqrt{I_{2c}^2+I_{2s}^2}}
-                    %{\sqrt{G^2+(2\omega C)^2}},\\
-%\widehat V_4&=\frac{\sqrt{I_{4c}^2+I_{4s}^2}}
-                    %{\sqrt{G^2+(4\omega C)^2}} .
-%\end{aligned}
-%\end{equation}
-%These are derived representations of the harmonic coupling described by Wu et al., written in the chapter's frame convention. They apply to the specified assumed switching and current spectra and a constant resistive load; they are not a claim that the cited paper used exactly the same symbols or truncation.
-
-\subsection{AC current harmonics and their coupling to power components}
-The fundamental-sequence model gives a particularly compact \(0\) and \(2\omega\) power decomposition. To include current harmonics without assuming a particular controller, write the stationary current as a sum of rotating components
-\begin{equation}\label{eq:wu_harmonic_general}
-\begin{aligned}
-i_\alpha(t)&=\sum_h I_h\cos(\sigma_h h\omega t+\phi_h),\\
-i_\beta(t)&=\sum_h I_h\sin(\sigma_h h\omega t+\phi_h),
-\qquad \sigma_h\in\{-1,+1\}.
-\end{aligned}
+Solving \eqref{eq:ac_balance} for the bridge power and neglecting the resistive ripple $|\tilde p_r|=3r|\sv{I}^{+}||\sv{I}^{-}|$, which is smaller than $|\tilde p_L|$ by the factor $r/\omega L$,
+\begin{equation}
+\tilde p_{\mathrm{out}}=\tilde p_{\mathrm{in}}-\tilde p_{L},\qquad
+\tilde p_L=-3\omega L\,\Im\{\sv{I}^{+}\sv{I}^{-*}e^{\jj2\omega t}\}.
+\label{eq:pout_ripple}
 \end{equation}
-Here \(h\) is a positive harmonic order, \(\sigma_h\) describes its rotation direction, and \(I_h\) is a peak space-vector magnitude. A fundamental voltage interacting with a current component of order \(h\) can produce power components at the corresponding sum or difference of their signed angular frequencies. Thus a third-harmonic current can contribute \(2\omega\) or \(4\omega\) terms depending on its sequence, while higher odd-order currents can produce higher even-order power terms. Interactions among multiple current harmonics also affect \(p_R\) and \(p_L\) through the quadratic expressions in \eqref{eq:li_wu_filter_ct}.
-
-In a conventional three-wire system, zero-sequence line current cannot flow. A triplen harmonic that is identical in all three phase currents is therefore excluded; any third-harmonic component considered in a three-wire analysis must be compatible with the zero-sum phase-current constraint. The existence and magnitude of a third- or higher-order current are properties of the converter and closed-loop response, not unavoidable consequences of voltage unbalance alone.
+Suppose a controller removes the oscillation of the grid-side active power, $\tilde p_{\mathrm{in}}=0$. This needs $P_{c2}=P_{s2}=0$, and it requires $\sv{I}^{-}=-k\sv{E}^{-}\neq0$ whenever $\sv{E}^{-}\neq0$. The filter inductor then oscillates in energy, and $\tilde p_{\mathrm{out}}=-\tilde p_L$ does \emph{not} vanish. Its amplitude is $3\omega L|\sv{I}^{+}||\sv{I}^{-}|$. With $|\sv{I}^{-}|=u|\sv{I}^{+}|$ and $S\approx\tfrac32|\sv{E}^{+}||\sv{I}^{+}|$, the relative size is
+\begin{equation}
+\frac{|\tilde p_L|}{S}\approx 2\,x_L\,u,\qquad x_L=\frac{\omega L|\sv{I}^{+}|}{|\sv{E}^{+}|},
+\label{eq:pL_rel}
+\end{equation}
+so a per-unit reactance of $0.1$ and an unbalance factor of $0.3$ already leave a bridge-side ripple of about $6\,\%$ of the apparent power. The ripple-free input active power does not guarantee ripple-free output active power, because the instantaneous power of the filter inductors, which also oscillates at twice the fundamental frequency, is superposed on it.
+The converse follows at once. If the output power is made constant, $\tilde p_{\mathrm{out}}=0$, then $\tilde p_{\mathrm{in}}=\tilde p_L\neq0$ (neglecting $r$): the grid sees an oscillating active power equal to the filter's. Input power control and output power control therefore hold constant two different quantities whose difference is $\tilde p_L$, and no strategy with $\sv{I}^{-}\neq0$ can make both constant. The grid voltage is used in the power expressions and report a regulated dc link; this is consistent with a small filter contribution.
 
 \newpage
-\subsection{Modeling and Simulations}
+\section{Modeling and Simulations}
 This section validates the complete drive model and controllers through a focused suite of studies: (i) steady-state operation to verify ripple, losses, and harmonic content; (ii) low-speed operation to probe back-EMF limits and non-idealities; (iii)  dynamic performance under speed/current steps; (iv) parameter variation to gauge robustness against model mismatch; and (v) load variation to assess torque disturbance rejection.
 \subsubsection{Steady State Operation}
 With an ideal plant/inverter (no non-linearities or disturbances), the modulated MPC (SVM-based) holds 1000 rpm with very low harmonic content across loads: at low load (10\% rated torque, \(0.3~\mathrm{N\,m}\)) the phase-current THD is 0.4\% (see Fig.~\ref{fig:M2PCIdeal_1000rpm_low}), and at medium load (50\% rated torque, \(1.75~\mathrm{N\,m}\)) it is 0.7\% (see Fig.~\ref{fig:M2PCIdeal_1000rpm_med}). The improved spectral cleanliness stems from optimizing a continuous average voltage each sample and realizing it via SVM at fixed switching frequency, which suppresses staircase ripple. In this ideal setting the modulated MPC delivers robust steady-state operation with lower THD than PI at the same speed/load and far below FCS, while maintaining tight speed regulation.
