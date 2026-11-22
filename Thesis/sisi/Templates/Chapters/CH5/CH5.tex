@@ -5,7 +5,8 @@
 %   amsmath, amssymb, mathtools, bm, booktabs, tabularx, graphicx, float,
 %   caption, subcaption, xcolor, tikz (arrows.meta, calc, positioning, fit,
 %   shapes.geometric)
-% Notation follows Chapter 4 (\sv, \jj, \dd, \Re, \Im are defined there).
+% Symbols follow Chapter 3 (v_s, v_conv, i, R, L, V_dc); macros \sv, \jj,
+% \dd, \Re, \Im are defined in Chapter 4.
 % =====================================================================
 \providecommand{\jj}{\mathrm{j}}
 \providecommand{\sv}[1]{\underline{#1}}
@@ -26,7 +27,7 @@ Chapter~\ref{ch:unbalanced} showed that this situation changes when the grid vol
 
 If the controller of Chapter~3 is left unchanged under unbalanced conditions, three difficulties appear. First, constant references in the positive frame force the negative-sequence current to zero. The grid currents are then balanced, but the active power oscillates at $2\omega$ with an amplitude proportional to the unbalance factor, and the DC-link voltage ripples. Second, the DC-link voltage controller sees this ripple and passes part of it into $i_d^{\ast}$. The current reference, and therefore the grid current, becomes distorted. Third, the prediction model of Chapter~3 holds the $dq$ grid voltage constant over the prediction horizon. This assumption is no longer valid when $v_{\mathrm{s}d}$ and $v_{\mathrm{s}q}$ contain $2\omega$ components.
 
-Many power control strategies have been proposed for operation under unbalanced grid voltage. They are generally grouped into input-power control (IPC) \cite{rioual1996,song1999}, input--output power control (IOPC) \cite{suh2002pesc,suh2002ias,suh2006tia,suh2006tpwrd,wu2008analysis,wu2008repetitive,stankovic2001}, and output-power control (OPC) \cite{yin2008}. Of these, IOPC keeps the DC-link voltage free of double-frequency ripple while maintaining unity power factor at the grid terminals in the average sense \cite{li2010tpel}. Its usual drawback is computational. The conventional formulation requires the solution of nonlinear equations, or the extraction of the sequence components of the pole voltages and grid currents. Li et~al.\ \cite{li2010tpel} removed this drawback by formulating the instantaneous powers with quadrature (delayed) signals in a single stationary frame. Their IOPC current references are obtained in closed form without rotating transformations, phase detection, or sequence extraction.
+Many power control strategies have been proposed for operation under unbalanced grid voltage. They are generally grouped into input-power control (IPC) \cite{rioual1996,song1999}, input--output power control (IOPC) \cite{suh2002pesc,suh2002ias,suh2006tia,suh2006tpwrd,wu2008analysis,wu2008repetitive,stankovic2001}, and output-power control (OPC) \cite{yin2008}. Of these, IOPC keeps the DC-link voltage free of double-frequency ripple while maintaining unity power factor at the grid terminals in the average sense \cite{li2010tpel}. Its usual drawback is computational. The conventional formulation requires the solution of nonlinear equations, or the extraction of the sequence components of the converter voltages and grid currents. Li et~al.\ \cite{li2010tpel} removed this drawback by formulating the instantaneous powers with quadrature (delayed) signals in a single stationary frame. Their IOPC current references are obtained in closed form without rotating transformations, phase detection, or sequence extraction.
 
 This chapter proposes a controller that combines the stationary-frame IOPC reference generator with the M2PC of Chapter~3. The main contributions are as follows.
 \begin{itemize}
@@ -44,24 +45,7 @@ The chapter is organized as follows. Section~\ref{sec:c5-objectives} defines the
 
 \subsection{Notation and link with the previous chapters}
 
-The notation of Chapter~\ref{ch:unbalanced} is retained. The grid voltage is $\sv{e}=e_\alpha+\jj e_\beta$, the converter pole voltage is $\sv{v}=v_\alpha+\jj v_\beta$, and the grid current, positive when flowing from the grid into the rectifier, is $\sv{i}=i_\alpha+\jj i_\beta$. The filter has inductance $L$ and series resistance $r$. These quantities correspond to $v_{\mathrm{s}}$, $v_{\mathrm{conv}}$, and $R$ in Chapter~3, as listed in Table~\ref{tab:c5-notation}. The amplitude-invariant Clarke transformation \eqref{eq:clarke} is used throughout, so every power expression carries the factor $3/2$.
-
-\begin{table}[H]
-\centering
-\caption{Correspondence between the symbols of Chapter~3 and those of Chapters~4 and~5.}
-\label{tab:c5-notation}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Quantity & Chapter~3 & Chapters~4--5\\
-\midrule
-Grid (source) voltage & $v_{\mathrm{s}d},\,v_{\mathrm{s}q}$ & $e_\alpha,\,e_\beta$ (or $e_d,\,e_q$)\\
-Converter pole voltage & $v_{\mathrm{conv}d},\,v_{\mathrm{conv}q}$ & $v_\alpha,\,v_\beta$ (or $v_d,\,v_q$)\\
-Grid current & $i_d,\,i_q$ & $i_\alpha,\,i_\beta$ (or $i_d,\,i_q$)\\
-Filter resistance / inductance & $R,\ L$ & $r,\ L$\\
-Sampling period & $T_s$ & $T_s$\\
-\bottomrule
-\end{tabular}
-\end{table}
+The symbols of the M2PC of Chapter~3 are used throughout this chapter, written as space vectors in the stationary $\alpha\beta$ frame. The grid (source) voltage is $\sv{v}_{\mathrm{s}}=v_{\mathrm{s}\alpha}+\jj v_{\mathrm{s}\beta}$, the converter terminal voltage is $\sv{v}_{\mathrm{conv}}=v_{\mathrm{conv}\alpha}+\jj v_{\mathrm{conv}\beta}$, and the grid current, positive when flowing from the grid into the rectifier, is $\sv{i}=i_\alpha+\jj i_\beta$. Their synchronous-frame components are $v_{\mathrm{s}d},v_{\mathrm{s}q}$, $v_{\mathrm{conv}d},v_{\mathrm{conv}q}$, and $i_d,i_q$, as in Chapter~3. The filter has inductance $L$ and series resistance $R$, the DC-link voltage is $V_{\mathrm{dc}}$, and the sampling period is $T_s$. The steady-state sequence vectors are written $\sv{V}_{\mathrm{s}}^{\pm}$, $\sv{V}_{\mathrm{conv}}^{\pm}$, and $\sv{I}^{\pm}$. Where results of Chapter~\ref{ch:unbalanced} are cited, they are used in this notation. The amplitude-invariant Clarke transformation \eqref{eq:clarke} is used throughout, so every power expression carries the factor $3/2$.
 
 For a quantity $\sv{x}$ at the fundamental frequency, $\sv{x}'$ denotes the same quantity lagging by $90^\circ$, that is, delayed by a quarter of the fundamental period. As shown in \eqref{eq:quadrature}, the pair $(\sv{x},\sv{x}')$ carries the same information as the two sequence vectors,
 \begin{equation}
@@ -75,7 +59,7 @@ Two real products of planar vectors are used repeatedly:
 \sv{x}\crs\sv{y}=x_\alpha y_\beta-x_\beta y_\alpha=\Im\{\sv{x}^{*}\sv{y}\}.
 \label{eq:c5-dotcross}
 \end{equation}
-With these definitions, the active power at the grid terminals is $p_{\mathrm{in}}=\tfrac32\,\sv{e}\dotp\sv{i}$, and the bridge power is $p_{\mathrm{out}}=\tfrac32\,\sv{v}\dotp\sv{i}$. As in Chapter~3, the superscript $\ast$ on $\sv{i}$ or $\sv{v}$ denotes a reference value, as in $\sv{i}^{\ast}$ and $\sv{v}^{\ast}$. On sequence quantities and on the constant $\sv{\Delta}$ introduced below, the superscript $*$ denotes complex conjugation, as in Chapter~\ref{ch:unbalanced}. Sequence components of the current reference are written $\sv{i}^{\pm}_{\mathrm{ref}}$ to avoid ambiguity.
+With these definitions, the active power at the grid terminals is $p_{\mathrm{in}}=\tfrac32\,\sv{v}_{\mathrm{s}}\dotp\sv{i}$, and the bridge power is $p_{\mathrm{out}}=\tfrac32\,\sv{v}_{\mathrm{conv}}\dotp\sv{i}$. As in Chapter~3, the superscript $\ast$ on $\sv{i}$ or $\sv{v}_{\mathrm{conv}}$ denotes a reference value, as in $\sv{i}^{\ast}$ and $\sv{v}_{\mathrm{conv}}^{\ast}$. On sequence quantities and on the constant $\sv{\Delta}$ introduced below, the superscript $*$ denotes complex conjugation, as in Chapter~\ref{ch:unbalanced}. Sequence components of the current reference are written $\sv{i}^{\pm}_{\mathrm{ref}}$ to avoid ambiguity.
 
 \subsection{Candidate control objectives}
 
@@ -85,7 +69,7 @@ Under unbalanced grid voltage, the following objectives can be considered for th
   \item[(O2)] \emph{Unity power factor}: the average reactive power at the grid terminals is zero, $\bar q_{\mathrm{in}}=0$.
   \item[(O3)] \emph{Constant grid active power}: $\tilde p_{\mathrm{in}}=0$.
   \item[(O4)] \emph{Constant grid reactive power}: $\tilde q_{\mathrm{in}}=0$.
-  \item[(O5)] \emph{Ripple-free DC-link power}: $\tilde p_{\mathrm{out}}=0$. By \eqref{eq:dc_energy}, this removes the $2\omega$ ripple of $V_{dc}$.
+  \item[(O5)] \emph{Ripple-free DC-link power}: $\tilde p_{\mathrm{out}}=0$. By \eqref{eq:dc_energy}, this removes the $2\omega$ ripple of $V_{\mathrm{dc}}$.
   \item[(O6)] \emph{Balanced sinusoidal grid currents}: $\sv{I}^{-}=0$.
 \end{enumerate}
 These objectives are subject to the current rating of the converter and to the voltage that the bridge can synthesize from the available DC-link voltage.
@@ -106,12 +90,12 @@ This observation organizes all the strategies discussed in the next section. Eac
 
 All strategies share the same outer loop, as in Chapter~3. A PI controller acts on the DC-link voltage error and produces a DC current command. Multiplying this command by the measured DC-link voltage gives the active power reference \cite{li2010tpel}:
 \begin{equation}
-i_{dc}^{\ast}[k]=K_{p,v}\,\varepsilon_v[k]+K_{i,v}\,T_s\sum_{m=0}^{k}\varepsilon_v[m],\qquad
-\varepsilon_v[k]=V_{dc}^{\ast}-V_{dc}[k],\qquad
-\Pref[k]=V_{dc}[k]\,i_{dc}^{\ast}[k].
+i_{\mathrm{dc}}^{\ast}[k]=K_{p,v}\,\varepsilon_v[k]+K_{i,v}\,T_s\sum_{m=0}^{k}\varepsilon_v[m],\qquad
+\varepsilon_v[k]=V_{\mathrm{dc}}^{\ast}-V_{\mathrm{dc}}[k],\qquad
+\Pref[k]=V_{\mathrm{dc}}[k]\,i_{\mathrm{dc}}^{\ast}[k].
 \label{eq:c5-outer}
 \end{equation}
-By \eqref{eq:dc_energy}, the average DC-link energy is constant only when $\bar p_{\mathrm{out}}=p_{\mathrm{load}}$. The integral action supplies the losses and the average power of the filter resistance, so $V_{dc}$ settles at its reference. A feed-forward term $V_{dc}\,i_L$ may be added to $\Pref$ to improve the response to load steps. The loop bandwidth is kept well below $2\omega$. As discussed in Section~\ref{subsec:c5-ipc}, any $2\omega$ ripple of $V_{dc}$ that enters $\Pref$ distorts the current references.
+By \eqref{eq:dc_energy}, the average DC-link energy is constant only when $\bar p_{\mathrm{out}}=p_{\mathrm{load}}$. The integral action supplies the losses and the average power of the filter resistance, so $V_{\mathrm{dc}}$ settles at its reference. A feed-forward term $V_{\mathrm{dc}}\,i_L$ may be added to $\Pref$ to improve the response to load steps. The loop bandwidth is kept well below $2\omega$. As discussed in Section~\ref{subsec:c5-ipc}, any $2\omega$ ripple of $V_{\mathrm{dc}}$ that enters $\Pref$ distorts the current references.
 
 % =====================================================================
 \section{Review of Power Control Strategies for Unbalanced Operation}
@@ -173,10 +157,10 @@ Figure~\ref{fig:c5-strategies} shows where each strategy places its conditions a
 \begin{tikzpicture}[>=Stealth, font=\small,
   blk/.style={draw,thick,rounded corners=2pt,minimum height=1.0cm,minimum width=1.9cm,align=center},
   tag/.style={draw=cFiveAccent, fill=cFiveAccent!6, rounded corners=1.5pt, align=left, font=\footnotesize, inner sep=3pt}]
-  \node[blk] (grid) at (0,0) {Grid\\ $\sv{e}$};
-  \node[blk] (filt) at (3.6,0) {Filter\\ $r,\;L$};
-  \node[blk] (conv) at (7.4,0) {AFE bridge\\ $\sv{v}$};
-  \node[blk] (dc)   at (10.9,0) {DC link\\ $C,\;V_{dc}$};
+  \node[blk] (grid) at (0,0) {Grid\\ $\sv{v}_{\mathrm{s}}$};
+  \node[blk] (filt) at (3.6,0) {Filter\\ $R,\;L$};
+  \node[blk] (conv) at (7.4,0) {AFE bridge\\ $\sv{v}_{\mathrm{conv}}$};
+  \node[blk] (dc)   at (10.9,0) {DC link\\ $C,\;V_{\mathrm{dc}}$};
   \draw[->,thick] (grid) -- node[above,font=\scriptsize,pos=0.62] {$p_{\mathrm{in}},\,q_{\mathrm{in}}$} (filt);
   \draw[->,thick] (filt) -- node[above,font=\scriptsize,pos=0.62] {$p_{\mathrm{out}},\,q_{\mathrm{out}}$} (conv);
   \draw[->,thick] (conv) -- node[above,font=\scriptsize] {$p_{\mathrm{out}}$} (dc);
@@ -197,12 +181,12 @@ Figure~\ref{fig:c5-strategies} shows where each strategy places its conditions a
 
 The simplest response to unbalance is to keep injecting balanced currents. This corresponds to (O1), (O2), and (O6), and it is the behavior obtained when the controller of Chapter~3 tracks constant positive-frame references. Strategies that inject only positive-sequence current are frequently discussed in the context of grid-fault operation \cite{timbus2006}. With $\sv{I}^{-}=0$, \eqref{eq:coefficients} gives
 \begin{equation}
-\sv{I}^{+}=\frac{2\Pref}{3}\,\frac{\sv{E}^{+}}{|\sv{E}^{+}|^{2}},\qquad \sv{I}^{-}=0,
+\sv{I}^{+}=\frac{2\Pref}{3}\,\frac{\sv{V}_{\mathrm{s}}^{+}}{|\sv{V}_{\mathrm{s}}^{+}|^{2}},\qquad \sv{I}^{-}=0,
 \qquad
-|\tilde p_{\mathrm{in}}|=|\tilde p_{\mathrm{out}}|=\tfrac32\,|\sv{E}^{-}||\sv{I}^{+}|=u\,\Pref ,
+|\tilde p_{\mathrm{in}}|=|\tilde p_{\mathrm{out}}|=\tfrac32\,|\sv{V}_{\mathrm{s}}^{-}||\sv{I}^{+}|=u\,\Pref ,
 \label{eq:c5-bpsc}
 \end{equation}
-where $u$ is the voltage unbalance factor \eqref{eq:vuf}. The filter power $p_L$ \eqref{eq:pL} vanishes because one current sequence is zero, so the grid-side and bridge-side ripples are equal. Their amplitude grows linearly with the unbalance. For example, $u=0.15$ produces a power ripple of $15\,\%$ of the transferred power. By \eqref{eq:dcripple}, the resulting DC-link ripple has amplitude $u\Pref/(2\omega CV_0)$. The currents are balanced, but the DC link must absorb the full power oscillation. In addition, the stationary-frame reference $\sv{i}^{\ast}=\tfrac{2\Pref}{3}\,\sv{e}^{+}/|\sv{e}^{+}|^{2}$ needs the positive-sequence voltage. This in turn needs sequence extraction or the quadrature voltage $\sv{e}'$.
+where $u$ is the voltage unbalance factor \eqref{eq:vuf}. The filter power $p_L$ \eqref{eq:pL} vanishes because one current sequence is zero, so the grid-side and bridge-side ripples are equal. Their amplitude grows linearly with the unbalance. For example, $u=0.15$ produces a power ripple of $15\,\%$ of the transferred power. By \eqref{eq:dcripple}, the resulting DC-link ripple has amplitude $u\Pref/(2\omega C\,V_{\mathrm{dc}})$. The currents are balanced, but the DC link must absorb the full power oscillation. In addition, the stationary-frame reference $\sv{i}^{\ast}=\tfrac{2\Pref}{3}\,\sv{v}_{\mathrm{s}}^{+}/|\sv{v}_{\mathrm{s}}^{+}|^{2}$ needs the positive-sequence voltage. This in turn needs sequence extraction or the quadrature voltage $\sv{v}_{\mathrm{s}}'$.
 
 \subsection{Input-power control (IPC)}
 \label{subsec:c5-ipc}
@@ -211,41 +195,41 @@ IPC imposes (O1), (O2), and (O3): the grid supplies a constant active power at u
 \begin{equation}
 \begin{bmatrix}I_d^{+}\\ I_q^{+}\\ I_d^{-}\\ I_q^{-}\end{bmatrix}
 =\frac{2\Pref}{3D_{\mathrm{IPC}}}
-\begin{bmatrix}E_d^{+}\\ E_q^{+}\\ -E_d^{-}\\ -E_q^{-}\end{bmatrix},
+\begin{bmatrix}V_{\mathrm{s}d}^{+}\\ V_{\mathrm{s}q}^{+}\\ -V_{\mathrm{s}d}^{-}\\ -V_{\mathrm{s}q}^{-}\end{bmatrix},
 \qquad
-D_{\mathrm{IPC}}=|\sv{E}^{+}|^{2}-|\sv{E}^{-}|^{2}.
+D_{\mathrm{IPC}}=|\sv{V}_{\mathrm{s}}^{+}|^{2}-|\sv{V}_{\mathrm{s}}^{-}|^{2}.
 \label{eq:c5-ipc-dq}
 \end{equation}
 The negative-sequence current is opposite in phase to the negative-sequence voltage, and its ratio to the positive-sequence current is $|\sv{I}^{-}|/|\sv{I}^{+}|=u$.
 
-In the stationary frame, Li et~al.\ \cite{li2010tpel} expressed the same references through the instantaneous and quadrature grid voltages only. Since $\sv{e}^{+}-\sv{e}^{-}=\jj\,\sv{e}'$ by \eqref{eq:c5-seqinst}, \eqref{eq:c5-ipc-dq} becomes
+In the stationary frame, Li et~al.\ \cite{li2010tpel} expressed the same references through the instantaneous and quadrature grid voltages only. Since $\sv{v}_{\mathrm{s}}^{+}-\sv{v}_{\mathrm{s}}^{-}=\jj\,\sv{v}_{\mathrm{s}}'$ by \eqref{eq:c5-seqinst}, \eqref{eq:c5-ipc-dq} becomes
 \begin{equation}
-\sv{i}^{\ast}_{\mathrm{IPC}}=\frac{2\Pref}{3D_{\mathrm{IPC}}}\,\jj\,\sv{e}',
+\sv{i}^{\ast}_{\mathrm{IPC}}=\frac{2\Pref}{3D_{\mathrm{IPC}}}\,\jj\,\sv{v}_{\mathrm{s}}',
 \qquad\text{i.e.}\qquad
 \begin{bmatrix}i_\alpha^{\ast}\\ i_\beta^{\ast}\end{bmatrix}
-=\frac{2\Pref}{3\,(e_\beta e'_\alpha-e_\alpha e'_\beta)}
-\begin{bmatrix}-e'_\beta\\ e'_\alpha\end{bmatrix},
+=\frac{2\Pref}{3\,(v_{\mathrm{s}\beta} v'_{\mathrm{s}\alpha}-v_{\mathrm{s}\alpha} v'_{\mathrm{s}\beta})}
+\begin{bmatrix}-v'_{\mathrm{s}\beta}\\ v'_{\mathrm{s}\alpha}\end{bmatrix},
 \label{eq:c5-ipc-ab}
 \end{equation}
-where $D_{\mathrm{IPC}}=\sv{e}'\crs\sv{e}=e'_\alpha e_\beta-e'_\beta e_\alpha$. This denominator equals $|\sv{E}^{+}|^{2}-|\sv{E}^{-}|^{2}$ and is constant in steady state. No delayed control variable is needed.
+where $D_{\mathrm{IPC}}=\sv{v}_{\mathrm{s}}'\crs\sv{v}_{\mathrm{s}}=v'_{\mathrm{s}\alpha} v_{\mathrm{s}\beta}-v'_{\mathrm{s}\beta} v_{\mathrm{s}\alpha}$. This denominator equals $|\sv{V}_{\mathrm{s}}^{+}|^{2}-|\sv{V}_{\mathrm{s}}^{-}|^{2}$ and is constant in steady state. No delayed control variable is needed.
 
 IPC has two important drawbacks. First, as shown in Chapter~\ref{ch:unbalanced}, holding $p_{\mathrm{in}}$ constant leaves the filter power at the bridge, $\tilde p_{\mathrm{out}}=-\tilde p_L$, with amplitude $3\omega L|\sv{I}^{+}||\sv{I}^{-}|$ \eqref{eq:pout_ripple}. The DC-link voltage therefore still oscillates. By \eqref{eq:dcripple}, the amplitude of the oscillation is
 \begin{equation}
-\Delta V_{\mathrm{IPC}}\approx\frac{3\omega L|\sv{I}^{+}||\sv{I}^{-}|}{2\omega CV_0}=\frac{3L\,|\sv{I}^{+}||\sv{I}^{-}|}{2CV_0},
+\Delta V_{\mathrm{IPC}}\approx\frac{3\omega L|\sv{I}^{+}||\sv{I}^{-}|}{2\omega C\,V_{\mathrm{dc}}}=\frac{3L\,|\sv{I}^{+}||\sv{I}^{-}|}{2C\,V_{\mathrm{dc}}},
 \label{eq:c5-ipc-ripple}
 \end{equation}
-which, perhaps surprisingly, does not depend on the grid frequency. Second, because $\Pref$ is formed from $V_{dc}$ \eqref{eq:c5-outer}, this ripple re-enters the reference calculation and distorts the current references. Under the same unbalanced conditions, Li et~al.\ reported phase-current THD values of about $9$--$11\,\%$ under IPC, against roughly $1$--$4\,\%$ for OPC and IOPC \cite{li2010tpel}. Hwang et~al.\ \cite{hwang2007} used resonant controllers to suppress the DC-link ripple in IPC, at the cost of third-harmonic current injection. Finally, \eqref{eq:c5-ipc-ab} becomes singular when $|\sv{E}^{+}|=|\sv{E}^{-}|$, for example during a complete phase-to-phase short circuit.
+which, perhaps surprisingly, does not depend on the grid frequency. Second, because $\Pref$ is formed from $V_{\mathrm{dc}}$ \eqref{eq:c5-outer}, this ripple re-enters the reference calculation and distorts the current references. Under the same unbalanced conditions, Li et~al.\ reported phase-current THD values of about $9$--$11\,\%$ under IPC, against roughly $1$--$4\,\%$ for OPC and IOPC \cite{li2010tpel}. Hwang et~al.\ \cite{hwang2007} used resonant controllers to suppress the DC-link ripple in IPC, at the cost of third-harmonic current injection. Finally, \eqref{eq:c5-ipc-ab} becomes singular when $|\sv{V}_{\mathrm{s}}^{+}|=|\sv{V}_{\mathrm{s}}^{-}|$, for example during a complete phase-to-phase short circuit.
 
 \subsection{Output-power control (OPC)}
 \label{subsec:c5-opc}
 
-Yin et~al.\ \cite{yin2008} proposed to impose the conditions at the bridge terminals instead: $\bar p_{\mathrm{out}}=\Pref$, $\bar q_{\mathrm{out}}=0$, and $\tilde p_{\mathrm{out}}=0$. Because the bridge power is held constant, the DC-link voltage is free of $2\omega$ ripple, and the reference calculation is simple. In the stationary frame, the references have the same form as \eqref{eq:c5-ipc-ab} with the pole voltage in place of the grid voltage \cite{li2010tpel}:
+Yin et~al.\ \cite{yin2008} proposed to impose the conditions at the bridge terminals instead: $\bar p_{\mathrm{out}}=\Pref$, $\bar q_{\mathrm{out}}=0$, and $\tilde p_{\mathrm{out}}=0$. Because the bridge power is held constant, the DC-link voltage is free of $2\omega$ ripple, and the reference calculation is simple. In the stationary frame, the references have the same form as \eqref{eq:c5-ipc-ab} with the converter voltage in place of the grid voltage \cite{li2010tpel}:
 \begin{equation}
-\sv{i}^{\ast}_{\mathrm{OPC}}=\frac{2\Pref}{3D_{\mathrm{OPC}}}\,\jj\,\sv{v}',
-\qquad D_{\mathrm{OPC}}=\sv{v}'\crs\sv{v}=|\sv{V}^{+}|^{2}-|\sv{V}^{-}|^{2}.
+\sv{i}^{\ast}_{\mathrm{OPC}}=\frac{2\Pref}{3D_{\mathrm{OPC}}}\,\jj\,\sv{v}_{\mathrm{conv}}',
+\qquad D_{\mathrm{OPC}}=\sv{v}_{\mathrm{conv}}'\crs\sv{v}_{\mathrm{conv}}=|\sv{V}_{\mathrm{conv}}^{+}|^{2}-|\sv{V}_{\mathrm{conv}}^{-}|^{2}.
 \label{eq:c5-opc}
 \end{equation}
-The delayed pole voltage $\sv{v}'$ is obtained from measured quantities through \eqref{eq:c5-vprime} below.
+The delayed converter voltage $\sv{v}_{\mathrm{conv}}'$ is obtained from measured quantities through \eqref{eq:c5-vprime} below.
 
 The price of OPC is that unity power factor holds at the bridge terminals rather than at the grid. The filter reactance then draws reactive power from the grid even under balanced conditions, and the grid current is larger for the same active power. Under unbalance, OPC gave the lowest current THD of the three methods, but a clearly non-zero average reactive power at the grid. Yin et~al.\ also extracted the sequence components of the input currents \cite{yin2008}, which reduces the simplicity of the method.
 
@@ -259,14 +243,14 @@ IOPC combines the grid-side average conditions of IPC with the ripple condition 
 \end{equation}
 The DC-link voltage is therefore ripple-free, and the grid operates at unity power factor in the average sense. This is the best combination for an AFE rectifier whose purpose is to deliver a stiff DC voltage while appearing to the grid as a resistive load \cite{li2010tpel}.
 
-The difficulty is that the ripple of $p_{\mathrm{out}}$ depends on the pole voltage, which itself depends on the current. With the steady-state relations \eqref{eq:steady_state}, $\sv{V}^{\pm}=\sv{E}^{\pm}-(r\pm\jj\omega L)\sv{I}^{\pm}$, the condition $\tilde p_{\mathrm{out}}=0$ reads
+The difficulty is that the ripple of $p_{\mathrm{out}}$ depends on the converter voltage, which itself depends on the current. With the steady-state relations \eqref{eq:steady_state}, $\sv{V}_{\mathrm{conv}}^{\pm}=\sv{V}_{\mathrm{s}}^{\pm}-(R\pm\jj\omega L)\sv{I}^{\pm}$, the condition $\tilde p_{\mathrm{out}}=0$ reads
 \begin{equation}
-\sv{V}^{+}\sv{I}^{-*}+\sv{V}^{-*}\sv{I}^{+}=0
+\sv{V}_{\mathrm{conv}}^{+}\sv{I}^{-*}+\sv{V}_{\mathrm{conv}}^{-*}\sv{I}^{+}=0
 \;\;\Longleftrightarrow\;\;
-\big[\sv{E}^{+}-(r+\jj\omega L)\sv{I}^{+}\big]\sv{I}^{-*}+\big[\sv{E}^{-}-(r-\jj\omega L)\sv{I}^{-}\big]^{*}\sv{I}^{+}=0,
+\big[\sv{V}_{\mathrm{s}}^{+}-(R+\jj\omega L)\sv{I}^{+}\big]\sv{I}^{-*}+\big[\sv{V}_{\mathrm{s}}^{-}-(R-\jj\omega L)\sv{I}^{-}\big]^{*}\sv{I}^{+}=0,
 \label{eq:c5-iopc-nonlin}
 \end{equation}
-which is quadratic in the unknown currents. Suh, Tijeras, and Lipo \cite{suh2002pesc,suh2002ias} solved the resulting nonlinear equations in the synchronous frame. Suh and Lipo later showed that the problem becomes linear if the pole voltages are replaced by their command values \cite{suh2006tia}, and they analyzed the instantaneous power flow under generalized unbalance \cite{suh2006tpwrd}. Wu et~al.\ analyzed the same power flow and used repetitive current controllers to reduce both DC-link and supply-side harmonics \cite{wu2008analysis,wu2008repetitive}. Stankovi\'c and Lipo \cite{stankovic2001} obtained the IOPC references from the sequence components and transformed them into the $abc$ frame for hysteresis control. This approach requires considerable computation \cite{suh2006tia}. Stankovi\'c and Chen \cite{stankovic2009} later proposed a feed-forward method in the $abc$ frame based on a phasor model, which needs accurate parameters. Roiu et~al.\ \cite{roiu2008} and Etxeberria-Otadui et~al.\ \cite{etxeberria2007} implemented IOPC-type strategies in the stationary frame with resonant current controllers.
+which is quadratic in the unknown currents. Suh, Tijeras, and Lipo \cite{suh2002pesc,suh2002ias} solved the resulting nonlinear equations in the synchronous frame. Suh and Lipo later showed that the problem becomes linear if the converter voltages are replaced by their command values \cite{suh2006tia}, and they analyzed the instantaneous power flow under generalized unbalance \cite{suh2006tpwrd}. Wu et~al.\ analyzed the same power flow and used repetitive current controllers to reduce both DC-link and supply-side harmonics \cite{wu2008analysis,wu2008repetitive}. Stankovi\'c and Lipo \cite{stankovic2001} obtained the IOPC references from the sequence components and transformed them into the $abc$ frame for hysteresis control. This approach requires considerable computation \cite{suh2006tia}. Stankovi\'c and Chen \cite{stankovic2009} later proposed a feed-forward method in the $abc$ frame based on a phasor model, which needs accurate parameters. Roiu et~al.\ \cite{roiu2008} and Etxeberria-Otadui et~al.\ \cite{etxeberria2007} implemented IOPC-type strategies in the stationary frame with resonant current controllers.
 
 In nearly all of these methods, the sequence components of the voltages, or of the control variables, are extracted explicitly. The extraction introduces a delay of up to a quarter of the fundamental period and adds complexity \cite{li2010tpel,timbus2006}. Faster extraction methods exist \cite{yazdani2009}, but avoiding the extraction altogether is preferable. The stationary-frame formulation of Li et~al.\ \cite{li2010tpel} achieves this. The IOPC conditions \eqref{eq:c5-iopc-cond} are written as a linear system in the instantaneous and quadrature signals, which is solved in closed form. The delayed control variables are then eliminated with the inductor equation. This formulation is the basis of the proposed controller and is developed in Section~\ref{sec:c5-iopc}.
 
@@ -283,7 +267,7 @@ Model predictive control offers a further alternative. As shown in Chapter~3, M2
 
 \subsection{Comparative assessment}
 
-Table~\ref{tab:c5-qualitative} summarizes the properties of the four strategies. To quantify the differences under the conditions of this thesis, the steady-state sequence model of Chapter~\ref{ch:unbalanced} was evaluated for each strategy. The evaluation uses the rectifier parameters of \cite{li2010tpel}: $L=1.5$\,mH, $C=1650\,\mu$F, $V_{dc}=300$\,V, a $160$\,V line-to-line $50$\,Hz grid, and $\Pref=9$\,kW. The unbalance is a sag of phase~$a$ to $h=0.6$ \eqref{eq:single_phase_sag}, which gives $u=0.154$. The filter resistance is neglected and current tracking is assumed ideal. The results are listed in Table~\ref{tab:c5-analytic}. They are analytical steady-state values that illustrate the trade-offs, not simulation or experimental results.
+Table~\ref{tab:c5-qualitative} summarizes the properties of the four strategies. To quantify the differences under the conditions of this thesis, the steady-state sequence model of Chapter~\ref{ch:unbalanced} was evaluated for each strategy. The evaluation uses the rectifier parameters of \cite{li2010tpel}: $L=1.5$\,mH, $C=1650\,\mu$F, $V_{\mathrm{dc}}=300$\,V, a $160$\,V line-to-line $50$\,Hz grid, and $\Pref=9$\,kW. The unbalance is a sag of phase~$a$ to $h=0.6$ \eqref{eq:single_phase_sag}, which gives $u=0.154$. The filter resistance is neglected and current tracking is assumed ideal. The results are listed in Table~\ref{tab:c5-analytic}. They are analytical steady-state values that illustrate the trade-offs, not simulation or experimental results.
 
 \begin{table}[htbp]
 \centering
@@ -295,11 +279,11 @@ Table~\ref{tab:c5-qualitative} summarizes the properties of the four strategies.
  & BPSC & IPC & OPC & IOPC\\
 \midrule
 Imposed conditions & $\bar p_{\mathrm{in}},\,\bar q_{\mathrm{in}},\,\sv{I}^{-}=0$ & $\bar p_{\mathrm{in}},\,\bar q_{\mathrm{in}},\,\tilde p_{\mathrm{in}}$ & $\bar p_{\mathrm{out}},\,\bar q_{\mathrm{out}},\,\tilde p_{\mathrm{out}}$ & $\bar p_{\mathrm{in}},\,\bar q_{\mathrm{in}},\,\tilde p_{\mathrm{out}}$\\
-Grid currents & Balanced & Unbalanced, $|\sv{I}^-|/|\sv{I}^+|=u$ & Unbalanced & Unbalanced, $|\sv{I}^-|/|\sv{I}^+|=|\sv{V}^-|/|\sv{V}^+|$\\
+Grid currents & Balanced & Unbalanced, $|\sv{I}^-|/|\sv{I}^+|=u$ & Unbalanced & Unbalanced, $|\sv{I}^-|/|\sv{I}^+|=|\sv{V}_{\mathrm{conv}}^-|/|\sv{V}_{\mathrm{conv}}^+|$\\
 Grid active-power ripple & $u\Pref$ & Zero & Non-zero & $=\tilde p_L$\\
 DC-link voltage ripple & Large & $\propto L|\sv{I}^{+}||\sv{I}^{-}|$ & Zero & Zero\\
 Average power factor at the grid & Unity & Unity & Not unity & Unity\\
-Reference calculation & Needs $\sv{e}^{+}$ & Grid voltage only & Pole voltage & Grid and pole voltage\\
+Reference calculation & Needs $\sv{v}_{\mathrm{s}}^{+}$ & Grid voltage only & Converter voltage & Grid and converter voltage\\
 Complexity & Low & Low & Low & Moderate\\
 \bottomrule
 \end{tabularx}
@@ -307,7 +291,7 @@ Complexity & Low & Low & Low & Moderate\\
 
 \begin{table}[htbp]
 \centering
-\caption{Analytical steady-state comparison for a sag of phase~$a$ to $h=0.6$ ($u=0.154$), $\Pref=9$\,kW, and the rectifier parameters of \cite{li2010tpel}, with $r=0$ and ideal current tracking. Here $\bar q_{\mathrm{in}}$ follows the quadrature-voltage definition of \cite{li2010tpel} and $Q_0$ the cross-product definition \eqref{eq:q_def}.}
+\caption{Analytical steady-state comparison for a sag of phase~$a$ to $h=0.6$ ($u=0.154$), $\Pref=9$\,kW, and the rectifier parameters of \cite{li2010tpel}, with $R=0$ and ideal current tracking. Here $\bar q_{\mathrm{in}}$ follows the quadrature-voltage definition of \cite{li2010tpel} and $Q_0$ the cross-product definition \eqref{eq:q_def}.}
 \label{tab:c5-analytic}
 \small
 \begin{tabular}{@{}lcccc@{}}
@@ -321,7 +305,7 @@ Bridge power ripple $|\tilde p_{\mathrm{out}}|$ (W) & 1385 & 641 & 0 & 0\\
 DC-link ripple amplitude $\Delta V$ (V) & 4.45 & 2.06 & 0 & 0\\
 $\bar q_{\mathrm{in}}$ (var) & 0 & 0 & 2254 & 0\\
 $Q_0$ (var) & 0 & 0 & 2149 & $-165$\\
-$|\sv{V}^{+}|+|\sv{V}^{-}|$ (V) & 133.4 & 133.9 & 127.1 & 132.5\\
+$|\sv{V}_{\mathrm{conv}}^{+}|+|\sv{V}_{\mathrm{conv}}^{-}|$ (V) & 133.4 & 133.9 & 127.1 & 132.5\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -336,7 +320,7 @@ IOPC is selected as the power control strategy of the proposed controller for th
 \begin{enumerate}
   \item It is the only strategy that keeps both the DC-link voltage free of double-frequency ripple and the grid at unity average power factor. These are the two primary requirements of an AFE rectifier.
   \item With a ripple-free DC-link voltage, $\Pref$ in \eqref{eq:c5-outer} is free of $2\omega$ components. The current references therefore remain undistorted without a notch filter in the voltage loop.
-  \item In the evaluated case, it gives the lowest peak phase current among the strategies that inject negative-sequence current, and its current unbalance is set by the smaller pole-voltage unbalance \eqref{eq:c5-iopc-ratio}. Both ease the current rating of the converter under unbalance.
+  \item In the evaluated case, it gives the lowest peak phase current among the strategies that inject negative-sequence current, and its current unbalance is set by the smaller converter-voltage unbalance \eqref{eq:c5-iopc-ratio}. Both ease the current rating of the converter under unbalance.
   \item With the stationary formulation of \cite{li2010tpel}, its references are available in closed form from instantaneous signals. The main historical drawback of IOPC, namely nonlinear equations and sequence extraction, is thereby removed.
   \item The references are sinusoidal in the stationary frame. M2PC can track them directly once they are predicted two samples ahead. This avoids the PR regulators, and their tuning, that IOPC normally requires.
 \end{enumerate}
@@ -352,34 +336,34 @@ Equation~\eqref{eq:avg_ripple_delay} of Chapter~\ref{ch:unbalanced} gave the mea
 \big(\widetilde{\sv{x}\dotp\sv{y}}\big)'=\tfrac12\left(\sv{x}'\dotp\sv{y}+\sv{x}\dotp\sv{y}'\right).
 \label{eq:c5-identities}
 \end{equation}
-The third identity gives the ripple delayed by a quarter of \emph{its own} period, $T/8$. It is needed because a $2\omega$ oscillation vanishes identically only if both the oscillation and its quadrature vanish at every instant. Applying \eqref{eq:c5-identities} to $p_{\mathrm{in}}=\tfrac32\sv{e}\dotp\sv{i}$ and $p_{\mathrm{out}}=\tfrac32\sv{v}\dotp\sv{i}$ gives
+The third identity gives the ripple delayed by a quarter of \emph{its own} period, $T/8$. It is needed because a $2\omega$ oscillation vanishes identically only if both the oscillation and its quadrature vanish at every instant. Applying \eqref{eq:c5-identities} to $p_{\mathrm{in}}=\tfrac32\sv{v}_{\mathrm{s}}\dotp\sv{i}$ and $p_{\mathrm{out}}=\tfrac32\sv{v}_{\mathrm{conv}}\dotp\sv{i}$ gives
 \begin{align}
-\bar p_{\mathrm{in}}&=\tfrac34\left(\sv{e}\dotp\sv{i}+\sv{e}'\dotp\sv{i}'\right), &
-\tilde p_{\mathrm{in}}&=\tfrac34\left(\sv{e}\dotp\sv{i}-\sv{e}'\dotp\sv{i}'\right), &
-\tilde p_{\mathrm{in}}'&=\tfrac34\left(\sv{e}'\dotp\sv{i}+\sv{e}\dotp\sv{i}'\right),
+\bar p_{\mathrm{in}}&=\tfrac34\left(\sv{v}_{\mathrm{s}}\dotp\sv{i}+\sv{v}_{\mathrm{s}}'\dotp\sv{i}'\right), &
+\tilde p_{\mathrm{in}}&=\tfrac34\left(\sv{v}_{\mathrm{s}}\dotp\sv{i}-\sv{v}_{\mathrm{s}}'\dotp\sv{i}'\right), &
+\tilde p_{\mathrm{in}}'&=\tfrac34\left(\sv{v}_{\mathrm{s}}'\dotp\sv{i}+\sv{v}_{\mathrm{s}}\dotp\sv{i}'\right),
 \label{eq:c5-pin}\\
-\bar p_{\mathrm{out}}&=\tfrac34\left(\sv{v}\dotp\sv{i}+\sv{v}'\dotp\sv{i}'\right), &
-\tilde p_{\mathrm{out}}&=\tfrac34\left(\sv{v}\dotp\sv{i}-\sv{v}'\dotp\sv{i}'\right), &
-\tilde p_{\mathrm{out}}'&=\tfrac34\left(\sv{v}'\dotp\sv{i}+\sv{v}\dotp\sv{i}'\right).
+\bar p_{\mathrm{out}}&=\tfrac34\left(\sv{v}_{\mathrm{conv}}\dotp\sv{i}+\sv{v}_{\mathrm{conv}}'\dotp\sv{i}'\right), &
+\tilde p_{\mathrm{out}}&=\tfrac34\left(\sv{v}_{\mathrm{conv}}\dotp\sv{i}-\sv{v}_{\mathrm{conv}}'\dotp\sv{i}'\right), &
+\tilde p_{\mathrm{out}}'&=\tfrac34\left(\sv{v}_{\mathrm{conv}}'\dotp\sv{i}+\sv{v}_{\mathrm{conv}}\dotp\sv{i}'\right).
 \label{eq:c5-pout}
 \end{align}
 The expression for $\bar p_{\mathrm{in}}$ is \eqref{eq:li_p}. In the notation of \cite{li2010tpel}, the conditions $\tilde p_{\mathrm{in}}=\tilde p'_{\mathrm{in}}=0$ are equivalent to $k_{\mathrm{in}1}=k_{\mathrm{in}2}=0$, and $\tilde p_{\mathrm{out}}=\tilde p'_{\mathrm{out}}=0$ to $k_{\mathrm{out}1}=k_{\mathrm{out}2}=0$.
 
 Following \cite{li2010tpel}, the reactive power is defined with the quadrature voltage,
 \begin{equation}
-q_{\mathrm{in}}=\tfrac32\,\sv{e}'\dotp\sv{i},\qquad
-\bar q_{\mathrm{in}}=\tfrac34\left(\sv{e}'\dotp\sv{i}-\sv{e}\dotp\sv{i}'\right),\qquad
-\tilde q_{\mathrm{in}}=\tfrac34\left(\sv{e}'\dotp\sv{i}+\sv{e}\dotp\sv{i}'\right).
+q_{\mathrm{in}}=\tfrac32\,\sv{v}_{\mathrm{s}}'\dotp\sv{i},\qquad
+\bar q_{\mathrm{in}}=\tfrac34\left(\sv{v}_{\mathrm{s}}'\dotp\sv{i}-\sv{v}_{\mathrm{s}}\dotp\sv{i}'\right),\qquad
+\tilde q_{\mathrm{in}}=\tfrac34\left(\sv{v}_{\mathrm{s}}'\dotp\sv{i}+\sv{v}_{\mathrm{s}}\dotp\sv{i}'\right).
 \label{eq:c5-qin}
 \end{equation}
 As noted in Section~\ref{sec:power_unbalanced}, this definition agrees with the cross-product definition \eqref{eq:q_def} for positive-sequence quantities but differs in the sign of the negative-sequence term. In sequence form,
 \begin{equation}
-\bar q_{\mathrm{in}}=\tfrac32\left(\Im\{\sv{E}^{+}\sv{I}^{+*}\}-\Im\{\sv{E}^{-}\sv{I}^{-*}\}\right),
+\bar q_{\mathrm{in}}=\tfrac32\left(\Im\{\sv{V}_{\mathrm{s}}^{+}\sv{I}^{+*}\}-\Im\{\sv{V}_{\mathrm{s}}^{-}\sv{I}^{-*}\}\right),
 \qquad
-Q_0=\tfrac32\left(\Im\{\sv{E}^{+}\sv{I}^{+*}\}+\Im\{\sv{E}^{-}\sv{I}^{-*}\}\right).
+Q_0=\tfrac32\left(\Im\{\sv{V}_{\mathrm{s}}^{+}\sv{I}^{+*}\}+\Im\{\sv{V}_{\mathrm{s}}^{-}\sv{I}^{-*}\}\right).
 \label{eq:c5-qdefs}
 \end{equation}
-The two definitions coincide whenever $\sv{I}^{-}$ is in phase or in antiphase with $\sv{E}^{-}$, as under BPSC and IPC. Under IOPC they differ slightly, which explains the small $Q_0$ in Table~\ref{tab:c5-analytic}. The quadrature definition is kept here because it produces the linear system of the next section. It is also argued to be more suitable for unbalanced systems \cite{suh2006tia,suh2006tpwrd}.
+The two definitions coincide whenever $\sv{I}^{-}$ is in phase or in antiphase with $\sv{V}_{\mathrm{s}}^{-}$, as under BPSC and IPC. Under IOPC they differ slightly, which explains the small $Q_0$ in Table~\ref{tab:c5-analytic}. The quadrature definition is kept here because it produces the linear system of the next section. It is also argued to be more suitable for unbalanced systems \cite{suh2006tia,suh2006tpwrd}.
 
 % =====================================================================
 \section{IOPC Current Reference Generation in the Stationary Frame}
@@ -392,108 +376,108 @@ The IOPC conditions \eqref{eq:c5-iopc-cond} are $\bar p_{\mathrm{in}}=\Pref$ and
 \begin{bmatrix}\Pref\\ 0\\ 0\\ 0\end{bmatrix}
 =\frac34
 \begin{bmatrix}
-e_\alpha & e_\beta & e'_\alpha & e'_\beta\\
-e'_\alpha & e'_\beta & -e_\alpha & -e_\beta\\
-v_\alpha & v_\beta & -v'_\alpha & -v'_\beta\\
-v'_\alpha & v'_\beta & v_\alpha & v_\beta
+v_{\mathrm{s}\alpha} & v_{\mathrm{s}\beta} & v'_{\mathrm{s}\alpha} & v'_{\mathrm{s}\beta}\\
+v'_{\mathrm{s}\alpha} & v'_{\mathrm{s}\beta} & -v_{\mathrm{s}\alpha} & -v_{\mathrm{s}\beta}\\
+v_{\mathrm{conv}\alpha} & v_{\mathrm{conv}\beta} & -v'_{\mathrm{conv}\alpha} & -v'_{\mathrm{conv}\beta}\\
+v'_{\mathrm{conv}\alpha} & v'_{\mathrm{conv}\beta} & v_{\mathrm{conv}\alpha} & v_{\mathrm{conv}\beta}
 \end{bmatrix}
 \begin{bmatrix}i_\alpha\\ i_\beta\\ i'_\alpha\\ i'_\beta\end{bmatrix}.
 \label{eq:c5-iopc-matrix}
 \end{equation}
-The first two rows involve only the grid voltage, and the last two only the pole voltage. If the pole voltage in rows three and four is replaced by the grid voltage, the system becomes that of IPC. If the grid voltage in rows one and two is replaced by the pole voltage, it becomes that of OPC. Equation~\eqref{eq:c5-iopc-matrix} is the stationary-frame counterpart of the matrix relation \eqref{eq:matrix6} of Chapter~\ref{ch:unbalanced}, with the IOPC rows selected.
+The first two rows involve only the grid voltage, and the last two only the converter voltage. If the converter voltage in rows three and four is replaced by the grid voltage, the system becomes that of IPC. If the grid voltage in rows one and two is replaced by the converter voltage, it becomes that of OPC. Equation~\eqref{eq:c5-iopc-matrix} is the stationary-frame counterpart of the matrix relation \eqref{eq:matrix6} of Chapter~\ref{ch:unbalanced}, with the IOPC rows selected.
 
 \subsection{Closed-form solution}
 
-The system \eqref{eq:c5-iopc-matrix} can be inverted directly, as in \cite{li2010tpel}. A compact form of the solution follows from writing the rows with the instantaneous sequence vectors \eqref{eq:c5-seqinst}. Substituting $\sv{x}=\sv{x}^{+}+\sv{x}^{-}$ and $\sv{x}'=-\jj\sv{x}^{+}+\jj\sv{x}^{-}$ for $\sv{e}$, $\sv{v}$, and $\sv{i}$, rows three and four combine into one complex equation, and rows one and two into another:
+The system \eqref{eq:c5-iopc-matrix} can be inverted directly, as in \cite{li2010tpel}. A compact form of the solution follows from writing the rows with the instantaneous sequence vectors \eqref{eq:c5-seqinst}. Substituting $\sv{x}=\sv{x}^{+}+\sv{x}^{-}$ and $\sv{x}'=-\jj\sv{x}^{+}+\jj\sv{x}^{-}$ for $\sv{v}_{\mathrm{s}}$, $\sv{v}_{\mathrm{conv}}$, and $\sv{i}$, rows three and four combine into one complex equation, and rows one and two into another:
 \begin{equation}
-\sv{v}^{+}\sv{i}^{-*}+\sv{v}^{-*}\sv{i}^{+}=0,
+\sv{v}_{\mathrm{conv}}^{+}\sv{i}^{-*}+\sv{v}_{\mathrm{conv}}^{-*}\sv{i}^{+}=0,
 \qquad
-\big(\sv{e}^{+}-\sv{v}^{-}\sv{e}^{-*}/\sv{v}^{+*}\big)\,\sv{i}^{+*}=\frac{2\Pref}{3}.
+\big(\sv{v}_{\mathrm{s}}^{+}-\sv{v}_{\mathrm{conv}}^{-}\sv{v}_{\mathrm{s}}^{-*}/\sv{v}_{\mathrm{conv}}^{+*}\big)\,\sv{i}^{+*}=\frac{2\Pref}{3}.
 \label{eq:c5-seqconditions}
 \end{equation}
 The first equation is the bridge ripple condition of \eqref{eq:c5-iopc-nonlin}. The second combines the average active and reactive power conditions after $\sv{i}^{-}$ has been eliminated with the first. Solving the two equations gives the sequence currents
 \begin{equation}
-\sv{i}^{+}_{\mathrm{ref}}=\frac{2\Pref}{3}\,\frac{\sv{v}^{+}}{\sv{\Delta}},\qquad
-\sv{i}^{-}_{\mathrm{ref}}=-\frac{2\Pref}{3}\,\frac{\sv{v}^{-}}{\sv{\Delta}^{*}},\qquad
-\sv{\Delta}=\sv{e}^{+*}\sv{v}^{+}-\sv{e}^{-}\sv{v}^{-*}=\sv{E}^{+*}\sv{V}^{+}-\sv{E}^{-}\sv{V}^{-*}.
+\sv{i}^{+}_{\mathrm{ref}}=\frac{2\Pref}{3}\,\frac{\sv{v}_{\mathrm{conv}}^{+}}{\sv{\Delta}},\qquad
+\sv{i}^{-}_{\mathrm{ref}}=-\frac{2\Pref}{3}\,\frac{\sv{v}_{\mathrm{conv}}^{-}}{\sv{\Delta}^{*}},\qquad
+\sv{\Delta}=\sv{v}_{\mathrm{s}}^{+*}\sv{v}_{\mathrm{conv}}^{+}-\sv{v}_{\mathrm{s}}^{-}\sv{v}_{\mathrm{conv}}^{-*}=\sv{V}_{\mathrm{s}}^{+*}\sv{V}_{\mathrm{conv}}^{+}-\sv{V}_{\mathrm{s}}^{-}\sv{V}_{\mathrm{conv}}^{-*}.
 \label{eq:c5-iopc-seq}
 \end{equation}
-The rotating factors $e^{\pm\jj\omega t}$ cancel in each product, so $\sv{\Delta}$ is a complex constant in steady state. This corresponds to the constant denominator $D_{\mathrm{IOPC}}$ of \cite{li2010tpel}. Equation~\eqref{eq:c5-iopc-seq} has a clear physical meaning. The positive-sequence current follows the positive-sequence pole voltage, scaled by a common complex gain. The negative-sequence current follows the negative-sequence pole voltage with the conjugate gain and the opposite sign, so that the cross-sequence products cancel in $p_{\mathrm{out}}$. Since $|\sv{\Delta}|=|\sv{\Delta}^{*}|$, a direct consequence is
+The rotating factors $e^{\pm\jj\omega t}$ cancel in each product, so $\sv{\Delta}$ is a complex constant in steady state. This corresponds to the constant denominator $D_{\mathrm{IOPC}}$ of \cite{li2010tpel}. Equation~\eqref{eq:c5-iopc-seq} has a clear physical meaning. The positive-sequence current follows the positive-sequence converter voltage, scaled by a common complex gain. The negative-sequence current follows the negative-sequence converter voltage with the conjugate gain and the opposite sign, so that the cross-sequence products cancel in $p_{\mathrm{out}}$. Since $|\sv{\Delta}|=|\sv{\Delta}^{*}|$, a direct consequence is
 \begin{equation}
-\frac{|\sv{I}^{-}|}{|\sv{I}^{+}|}=\frac{|\sv{V}^{-}|}{|\sv{V}^{+}|}.
+\frac{|\sv{I}^{-}|}{|\sv{I}^{+}|}=\frac{|\sv{V}_{\mathrm{conv}}^{-}|}{|\sv{V}_{\mathrm{conv}}^{+}|}.
 \label{eq:c5-iopc-ratio}
 \end{equation}
-Under IOPC, the current unbalance therefore equals the unbalance of the pole voltage, not that of the grid voltage.
+Under IOPC, the current unbalance therefore equals the unbalance of the converter voltage, not that of the grid voltage.
 
 To return to the stationary frame, write $\sv{\Delta}=a+\jj b$ and express $a$ and $b$ through \eqref{eq:c5-seqinst} and \eqref{eq:c5-dotcross} in terms of the instantaneous and quadrature signals:
 \begin{equation}
-a=\tfrac12\left(\sv{e}'\crs\sv{v}-\sv{e}\crs\sv{v}'\right),\qquad
-b=\tfrac12\left(\sv{e}\crs\sv{v}+\sv{e}'\crs\sv{v}'\right).
+a=\tfrac12\left(\sv{v}_{\mathrm{s}}'\crs\sv{v}_{\mathrm{conv}}-\sv{v}_{\mathrm{s}}\crs\sv{v}_{\mathrm{conv}}'\right),\qquad
+b=\tfrac12\left(\sv{v}_{\mathrm{s}}\crs\sv{v}_{\mathrm{conv}}+\sv{v}_{\mathrm{s}}'\crs\sv{v}_{\mathrm{conv}}'\right).
 \label{eq:c5-ab}
 \end{equation}
 Adding the two sequence currents of \eqref{eq:c5-iopc-seq} then gives the IOPC current reference and its quadrature:
 \begin{equation}
 \boxed{\;
-\sv{i}^{\ast}=G\,\jj\left(a\,\sv{v}'-b\,\sv{v}\right),\qquad
-\sv{i}^{\ast\prime}=-G\,\jj\left(a\,\sv{v}+b\,\sv{v}'\right),\qquad
+\sv{i}^{\ast}=G\,\jj\left(a\,\sv{v}_{\mathrm{conv}}'-b\,\sv{v}_{\mathrm{conv}}\right),\qquad
+\sv{i}^{\ast\prime}=-G\,\jj\left(a\,\sv{v}_{\mathrm{conv}}+b\,\sv{v}_{\mathrm{conv}}'\right),\qquad
 G=\frac{2\Pref}{3\left(a^{2}+b^{2}\right)}\; }
 \label{eq:c5-iopc-ref}
 \end{equation}
 or, in components,
 \begin{equation}
 \begin{aligned}
-i_\alpha^{\ast}&=G\left(b\,v_\beta-a\,v'_\beta\right), & i_\beta^{\ast}&=G\left(a\,v'_\alpha-b\,v_\alpha\right),\\
-i_\alpha^{\ast\prime}&=G\left(a\,v_\beta+b\,v'_\beta\right), & i_\beta^{\ast\prime}&=-G\left(a\,v_\alpha+b\,v'_\alpha\right).
+i_\alpha^{\ast}&=G\left(b\,v_{\mathrm{conv}\beta}-a\,v'_{\mathrm{conv}\beta}\right), & i_\beta^{\ast}&=G\left(a\,v'_{\mathrm{conv}\alpha}-b\,v_{\mathrm{conv}\alpha}\right),\\
+i_\alpha^{\ast\prime}&=G\left(a\,v_{\mathrm{conv}\beta}+b\,v'_{\mathrm{conv}\beta}\right), & i_\beta^{\ast\prime}&=-G\left(a\,v_{\mathrm{conv}\alpha}+b\,v'_{\mathrm{conv}\alpha}\right).
 \end{aligned}
 \label{eq:c5-iopc-ref-comp}
 \end{equation}
 Equation~\eqref{eq:c5-iopc-ref} is an algebraically equivalent, compact form of the closed-form solution of \cite{li2010tpel}. It was checked numerically against the direct solution of \eqref{eq:c5-iopc-matrix} and against the steady-state power conditions \eqref{eq:c5-iopc-cond} for random unbalanced sequence sets. The quadrature reference $\sv{i}^{\ast\prime}$ is obtained at no extra cost. It is used in Section~\ref{subsec:c5-refpred} to predict the reference.
 
-For a balanced grid, $\sv{v}'=-\jj\sv{v}$, $a+\jj b=\sv{e}^{*}\sv{v}$, and \eqref{eq:c5-iopc-ref} reduces to
+For a balanced grid, $\sv{v}_{\mathrm{conv}}'=-\jj\sv{v}_{\mathrm{conv}}$, $a+\jj b=\sv{v}_{\mathrm{s}}^{*}\sv{v}_{\mathrm{conv}}$, and \eqref{eq:c5-iopc-ref} reduces to
 \begin{equation}
-\sv{i}^{\ast}=\frac{2\Pref}{3}\,\frac{\sv{e}}{|\sv{e}|^{2}},
+\sv{i}^{\ast}=\frac{2\Pref}{3}\,\frac{\sv{v}_{\mathrm{s}}}{|\sv{v}_{\mathrm{s}}|^{2}},
 \label{eq:c5-balanced}
 \end{equation}
-which is the unity-power-factor reference of Chapter~3. In the positive synchronous frame aligned with $\sv{e}$, this reference is $i_d^{\ast}=2\Pref/(3|\sv{e}|)$ and $i_q^{\ast}=0$. The proposed controller is therefore an extension of the controller of Chapter~3: the two coincide when the grid is balanced.
+which is the unity-power-factor reference of Chapter~3. In the positive synchronous frame aligned with $\sv{v}_{\mathrm{s}}$, this reference is $i_d^{\ast}=2\Pref/(3|\sv{v}_{\mathrm{s}}|)$ and $i_q^{\ast}=0$. The proposed controller is therefore an extension of the controller of Chapter~3: the two coincide when the grid is balanced.
 
 \subsection{Elimination of the delayed control variables}
 \label{subsec:c5-vprime}
 
-The reference \eqref{eq:c5-iopc-ref} contains the delayed pole voltage $\sv{v}'$. Generating it by a quarter-period delay of the control variable would put that delay inside the control loop, which must be avoided \cite{li2010tpel}. Instead, $\sv{v}'$ is obtained from the filter equation \eqref{eq:model_alphabeta}, $\sv{e}=L\,\dd\sv{i}/\dd t+r\,\sv{i}+\sv{v}$. For a fundamental-frequency current, $\dd\sv{i}/\dd t=-\omega\,\sv{i}'$, because each axis is a sinusoid $x=X\cos(\omega t+\varphi)$ whose quadrature is $x'=X\sin(\omega t+\varphi)$. Hence
+The reference \eqref{eq:c5-iopc-ref} contains the delayed converter voltage $\sv{v}_{\mathrm{conv}}'$. Generating it by a quarter-period delay of the control variable would put that delay inside the control loop, which must be avoided \cite{li2010tpel}. Instead, $\sv{v}_{\mathrm{conv}}'$ is obtained from the filter equation \eqref{eq:model_alphabeta}, $\sv{v}_{\mathrm{s}}=L\,\dd\sv{i}/\dd t+R\,\sv{i}+\sv{v}_{\mathrm{conv}}$. For a fundamental-frequency current, $\dd\sv{i}/\dd t=-\omega\,\sv{i}'$, because each axis is a sinusoid $x=X\cos(\omega t+\varphi)$ whose quadrature is $x'=X\sin(\omega t+\varphi)$. Hence
 \begin{equation}
-\sv{v}=\sv{e}-r\,\sv{i}+\omega L\,\sv{i}',\qquad
-\sv{v}'=\sv{e}'-r\,\sv{i}'-\omega L\,\sv{i}.
+\sv{v}_{\mathrm{conv}}=\sv{v}_{\mathrm{s}}-R\,\sv{i}+\omega L\,\sv{i}',\qquad
+\sv{v}_{\mathrm{conv}}'=\sv{v}_{\mathrm{s}}'-R\,\sv{i}'-\omega L\,\sv{i}.
 \label{eq:c5-vprime-full}
 \end{equation}
 The filter resistance is small and is neglected in this step \cite{li2010tpel}, which gives
 \begin{equation}
-\sv{v}'=\sv{e}'-\omega L\,\sv{i}.
+\sv{v}_{\mathrm{conv}}'=\sv{v}_{\mathrm{s}}'-\omega L\,\sv{i}.
 \label{eq:c5-vprime}
 \end{equation}
-Equation~\eqref{eq:c5-vprime} contains only the quadrature grid voltage and the instantaneous current, so no delayed control variable is needed. The non-delayed pole voltage $\sv{v}$ in \eqref{eq:c5-ab} and \eqref{eq:c5-iopc-ref} is the average voltage applied by the modulator during the present sampling period. In the M2PC of Chapter~3, this voltage is already stored by the unit delay $z^{-1}$ (Fig.~\ref{fig:m2pc-flowchart}). It is therefore available without any additional computation.
+Equation~\eqref{eq:c5-vprime} contains only the quadrature grid voltage and the instantaneous current, so no delayed control variable is needed. The non-delayed converter voltage $\sv{v}_{\mathrm{conv}}$ in \eqref{eq:c5-ab} and \eqref{eq:c5-iopc-ref} is the average voltage applied by the modulator during the present sampling period. In the M2PC of Chapter~3, this voltage is already stored by the unit delay $z^{-1}$ (Fig.~\ref{fig:m2pc-flowchart}). It is therefore available without any additional computation.
 
 Following the simplification of \cite{suh2006tia}, the measured current in \eqref{eq:c5-vprime} may be replaced by the previous current reference. This removes current measurement noise from the reference calculation, at the cost of a small error during transients.
 
 \subsection{Generation of the quadrature grid voltage}
 \label{subsec:c5-qsg}
 
-The quadrature grid voltage $\sv{e}'$ is the only signal that must be generated. Two methods are available \cite{li2010tpel}:
+The quadrature grid voltage $\sv{v}_{\mathrm{s}}'$ is the only signal that must be generated. Two methods are available \cite{li2010tpel}:
 \begin{enumerate}
-  \item \emph{Storage of sampled data}: $\sv{e}'[k]=\sv{e}[k-N]$ with $N=T/(4T_s)$. For example, $N=50$ for $f_s=10$\,kHz and $50$\,Hz. This is exact for a clean sinusoid, but it is sensitive to voltage distortion and disturbances and requires an integer $N$.
+  \item \emph{Storage of sampled data}: $\sv{v}_{\mathrm{s}}'[k]=\sv{v}_{\mathrm{s}}[k-N]$ with $N=T/(4T_s)$. For example, $N=50$ for $f_s=10$\,kHz and $50$\,Hz. This is exact for a clean sinusoid, but it is sensitive to voltage distortion and disturbances and requires an integer $N$.
   \item \emph{Resonant quadrature-signal generator}: Li et~al.\ adopted the resonant-filter method of \cite{timbus2006} without its sequence-separation step. Each axis is filtered by a second-order generalized integrator,
   \begin{equation}
-  \frac{\hat e_x(s)}{e_x(s)}=\frac{k_{q}\,\omega\,s}{s^{2}+k_{q}\,\omega\,s+\omega^{2}},\qquad
-  \frac{\hat e'_x(s)}{e_x(s)}=\frac{k_{q}\,\omega^{2}}{s^{2}+k_{q}\,\omega\,s+\omega^{2}},\qquad x\in\{\alpha,\beta\}.
+  \frac{\hat v_{\mathrm{s}x}(s)}{v_{\mathrm{s}x}(s)}=\frac{k_{q}\,\omega\,s}{s^{2}+k_{q}\,\omega\,s+\omega^{2}},\qquad
+  \frac{\hat v'_{\mathrm{s}x}(s)}{v_{\mathrm{s}x}(s)}=\frac{k_{q}\,\omega^{2}}{s^{2}+k_{q}\,\omega\,s+\omega^{2}},\qquad x\in\{\alpha,\beta\}.
   \label{eq:c5-sogi}
   \end{equation}
-  At $s=\jj\omega$, the first transfer function equals one and the second equals $-\jj$, so $\hat e'_x$ lags $\hat e_x$ by exactly $90^\circ$ at the fundamental frequency. Harmonics are attenuated by the band-pass and low-pass characteristics. The gain $k_{q}$, typically $\sqrt2$, sets the trade-off between selectivity and settling time. The filtered voltage $\hat{\sv{e}}$ is used in place of $\sv{e}$ in \eqref{eq:c5-ab}, so that both signals of the pair have the same phase.
+  At $s=\jj\omega$, the first transfer function equals one and the second equals $-\jj$, so $\hat v'_{\mathrm{s}x}$ lags $\hat v_{\mathrm{s}x}$ by exactly $90^\circ$ at the fundamental frequency. Harmonics are attenuated by the band-pass and low-pass characteristics. The gain $k_{q}$, typically $\sqrt2$, sets the trade-off between selectivity and settling time. The filtered voltage $\hat{\sv{v}}_{\mathrm{s}}$ is used in place of $\sv{v}_{\mathrm{s}}$ in \eqref{eq:c5-ab}, so that both signals of the pair have the same phase.
 \end{enumerate}
 The second method is adopted in this work. It is discretized with the same forward-Euler integrators used for the prediction model, or with the Tustin method if a more accurate phase is needed. The frequency $\omega$ is taken from the frequency output of the PLL of Chapter~3, or from a frequency-locked loop. The grid angle $\theta$ itself is no longer needed by the controller.
 
 \subsection{Singularity protection, current limiting, and voltage feasibility}
 \label{subsec:c5-limits}
 
-\paragraph{Singularity.} The gain $G$ in \eqref{eq:c5-iopc-ref} is unbounded when $|\sv{\Delta}|\to0$, that is, when $\sv{E}^{-}\sv{V}^{-*}$ approaches $\sv{E}^{+*}\sv{V}^{+}$. This happens only when the negative-sequence voltage is as large as the positive-sequence one, for example in a complete phase-to-phase fault. In that situation, no power control strategy of this type can transfer power with bounded currents. The denominator is therefore limited to a minimum value, $a^{2}+b^{2}\geq\Delta_{\min}^{2}$, with $\Delta_{\min}$ a small fraction of the rated value $|\sv{E}^{+}|^{2}$.
+\paragraph{Singularity.} The gain $G$ in \eqref{eq:c5-iopc-ref} is unbounded when $|\sv{\Delta}|\to0$, that is, when $\sv{V}_{\mathrm{s}}^{-}\sv{V}_{\mathrm{conv}}^{-*}$ approaches $\sv{V}_{\mathrm{s}}^{+*}\sv{V}_{\mathrm{conv}}^{+}$. This happens only when the negative-sequence voltage is as large as the positive-sequence one, for example in a complete phase-to-phase fault. In that situation, no power control strategy of this type can transfer power with bounded currents. The denominator is therefore limited to a minimum value, $a^{2}+b^{2}\geq\Delta_{\min}^{2}$, with $\Delta_{\min}$ a small fraction of the rated value $|\sv{V}_{\mathrm{s}}^{+}|^{2}$.
 
 \paragraph{Current limiting.} The peak phase current cannot exceed the semi-major axis of the current ellipse, $|\sv{I}^{+}|+|\sv{I}^{-}|$ (Section~\ref{sec:alphabeta}). Both sequence magnitudes are available instantaneously from the reference pair through \eqref{eq:c5-seqinst}:
 \begin{equation}
@@ -507,12 +491,12 @@ Because \eqref{eq:c5-iopc-ref} is linear in $\Pref$, the limit $\hat I^{\ast}\le
 \end{equation}
 and by freezing the integrator of \eqref{eq:c5-outer} while the limit is active (anti-windup). The scaling keeps the current waveform and therefore preserves the IOPC properties at reduced power.
 
-\paragraph{Voltage feasibility.} Under unbalance, the tip of the pole voltage vector traces an ellipse with semi-major axis $|\sv{V}^{+}|+|\sv{V}^{-}|$. The linear range of space-vector modulation is the circle inscribed in the voltage hexagon, of radius $V_{dc}/\sqrt3$. Linear operation over the whole fundamental period therefore requires
+\paragraph{Voltage feasibility.} Under unbalance, the tip of the converter voltage vector traces an ellipse with semi-major axis $|\sv{V}_{\mathrm{conv}}^{+}|+|\sv{V}_{\mathrm{conv}}^{-}|$. The linear range of space-vector modulation is the circle inscribed in the voltage hexagon, of radius $V_{\mathrm{dc}}/\sqrt3$. Linear operation over the whole fundamental period therefore requires
 \begin{equation}
-V_{dc}\;\geq\;\sqrt3\left(|\sv{V}^{+}|+|\sv{V}^{-}|\right).
+V_{\mathrm{dc}}\;\geq\;\sqrt3\left(|\sv{V}_{\mathrm{conv}}^{+}|+|\sv{V}_{\mathrm{conv}}^{-}|\right).
 \label{eq:c5-vdcmin}
 \end{equation}
-This condition is stricter than in the balanced case, where only $|\sv{V}^{+}|$ appears. For the example of Table~\ref{tab:c5-analytic}, it requires $V_{dc}\geq229.5$\,V, which the $300$\,V DC link satisfies with margin.
+This condition is stricter than in the balanced case, where only $|\sv{V}_{\mathrm{conv}}^{+}|$ appears. For the example of Table~\ref{tab:c5-analytic}, it requires $V_{\mathrm{dc}}\geq229.5$\,V, which the $300$\,V DC link satisfies with margin.
 
 \subsection{Prediction of the current reference}
 \label{subsec:c5-refpred}
@@ -537,7 +521,7 @@ With $n=2$, \eqref{eq:c5-refpred} gives $\sv{i}^{\ast}[k+2]$ exactly in steady s
 
 The proposed controller retains the cascaded structure of Chapter~3: an outer DC-link voltage loop and an inner modulated predictive current controller. Two modifications are introduced. First, the current reference is generated by the IOPC calculation \eqref{eq:c5-iopc-ref} instead of the fixed $dq$ reference $(i_d^{\ast},\,0)$. Second, the inner controller works in the stationary $\alpha\beta$ frame, where the IOPC references are naturally expressed. The structure is shown in Fig.~\ref{fig:c5-blockdiagram}.
 
-At each sampling instant, the grid voltages, grid currents, and DC-link voltage are measured and transformed to the $\alpha\beta$ frame. The quadrature-signal generator supplies $\sv{e}'$. The DC-link loop provides $\Pref$, and the IOPC block computes the current reference and its quadrature, using the applied pole voltage held by the unit delay. The reference is predicted to $k+2$ by \eqref{eq:c5-refpred}. The M2PC then follows the procedure of Chapter~3. It predicts the effect of every voltage vector, computes the duty cycles of every pair of adjacent active vectors, evaluates the duty-weighted cost function, and applies the best pair together with a zero vector through SVM at a fixed switching frequency.
+At each sampling instant, the grid voltages, grid currents, and DC-link voltage are measured and transformed to the $\alpha\beta$ frame. The quadrature-signal generator supplies $\sv{v}_{\mathrm{s}}'$. The DC-link loop provides $\Pref$, and the IOPC block computes the current reference and its quadrature, using the applied converter voltage held by the unit delay. The reference is predicted to $k+2$ by \eqref{eq:c5-refpred}. The M2PC then follows the procedure of Chapter~3. It predicts the effect of every voltage vector, computes the duty cycles of every pair of adjacent active vectors, evaluates the duty-weighted cost function, and applies the best pair together with a zero vector through SVM at a fixed switching frequency.
 
 \begin{figure}[htbp]
 \centering
@@ -550,55 +534,55 @@ At each sampling instant, the grid voltages, grid currents, and DC-link voltage 
   sum/.style={draw, circle, inner sep=0pt, minimum size=4.5mm},
   lab/.style={font=\scriptsize, inner sep=1pt}]
   % ---------------- plant row
-  \node[blk, minimum width=1.9cm] (grid) at (0,0) {Unbalanced\\grid $\sv{e}$};
-  \node[blk, minimum width=1.6cm] (filt) at (2.9,0) {Filter\\$r,\,L$};
+  \node[blk, minimum width=1.9cm] (grid) at (0,0) {Unbalanced\\grid $\sv{v}_{\mathrm{s}}$};
+  \node[blk, minimum width=1.6cm] (filt) at (2.9,0) {Filter\\$R,\,L$};
   \node[blk, minimum width=2.2cm] (afe)  at (7.0,0) {Two-level\\AFE rectifier};
   \node[blk, minimum width=1.9cm] (dc)   at (12.3,0) {DC link $C$\\and load};
   \draw[->,thick] (grid) -- node[above,lab]{$\sv{i}$} (filt);
   \draw[->,thick] (filt) -- (afe);
-  \draw[->,thick] (afe) -- node[above,lab]{$i_{dc}$} (dc);
+  \draw[->,thick] (afe) -- node[above,lab]{$i_{\mathrm{dc}}$} (dc);
   % ---------------- inner (vertical) chain under the bridge
   \node[blk] (svm) at (7.0,-1.8) {SVM (fixed $f_{sw}$)};
   \node[key, text width=4.4cm] (m2pc) at (7.0,-3.75) {Modulated MPC in $\alpha\beta$\\
      prediction \eqref{eq:c5-pred1}--\eqref{eq:c5-predn}\\ duty cycles \eqref{eq:c5-duty}, cost \eqref{eq:c5-J}};
   \node[key] (pred) at (7.0,-5.85) {Reference prediction\\$\sv{i}^{\ast}[k{+}2]$ \eqref{eq:c5-refpred}};
   \node[key, text width=3.4cm] (iopc) at (7.0,-7.9) {IOPC reference\\$\sv{i}^{\ast},\ \sv{i}^{\ast\prime}$ \eqref{eq:c5-iopc-ref}\\
-     $\sv{v}'=\sv{e}'-\omega L\sv{i}$ \eqref{eq:c5-vprime}};
+     $\sv{v}_{\mathrm{conv}}'=\sv{v}_{\mathrm{s}}'-\omega L\sv{i}$ \eqref{eq:c5-vprime}};
   \draw[->] (svm) -- node[right,lab]{$S_a,S_b,S_c$} (afe);
   \draw[->] (m2pc) -- node[left,lab]{$V_{i^\star},V_{j^\star};\ d_0,d_1,d_2$} (svm);
   \draw[->] (pred) -- (m2pc);
   \draw[->] (iopc) -- node[right,lab]{$\sv{i}^{\ast},\,\sv{i}^{\ast\prime}$} (pred);
   % ---------------- measurements and quadrature signals (left)
   \node[blk] (clarke) at (1.2,-2.2) {$abc/\alpha\beta$\\\eqref{eq:clarke}};
-  \draw[->] (1.2,0) -- (clarke.north) node[pos=0.45,right,lab]{$e_{abc},\,i_{abc}$};
+  \draw[->] (1.2,0) -- (clarke.north) node[pos=0.45,right,lab]{$v_{\mathrm{s}abc},\,i_{abc}$};
   \node[key] (qsg) at (1.2,-7.9) {Quadrature\\signal gen.\\\eqref{eq:c5-sogi}};
-  \draw[->] (clarke) -- node[left,lab]{$\sv{e}$} (qsg);
+  \draw[->] (clarke) -- node[left,lab]{$\sv{v}_{\mathrm{s}}$} (qsg);
   % current bus (x = 4.6)
   \draw[->] (clarke.east) -- (4.0,-2.2) node[above,lab,pos=0.5]{$\sv{i}$}
         |- ([yshift=3mm]m2pc.west);
   \draw[->] (4.0,-2.2) |- ([yshift=3mm]iopc.west);
   \fill (4.0,-3.45) circle (1.2pt);
   % voltage bus (x = 3.8)
-  \draw[->] ([yshift=-3mm]qsg.east) -- node[below,lab,pos=0.35]{$\hat{\sv{e}},\,\sv{e}'$} ([yshift=-3mm]iopc.west);
+  \draw[->] ([yshift=-3mm]qsg.east) -- node[below,lab,pos=0.35]{$\hat{\sv{v}}_{\mathrm{s}},\,\sv{v}_{\mathrm{s}}'$} ([yshift=-3mm]iopc.west);
   \draw[->] (3.3,-8.2) |- ([yshift=-3mm]m2pc.west);
   \fill (3.3,-8.2) circle (1.2pt);
   % ---------------- outer DC-link loop (right column, x = 11.2)
   \node[sum] (sv) at (12.3,-2.4) {};
   \node[lab, anchor=south east] at (sv.north west) {$-$};
   \node[lab, anchor=north west] at (sv.south east) {$+$};
-  \draw[->] (dc.south) -- node[right,lab,pos=0.35]{$V_{dc}$} (sv.north);
-  \draw[<-] (sv.east) -- ++(0.7,0) node[right,lab]{$V_{dc}^{\ast}$};
+  \draw[->] (dc.south) -- node[right,lab,pos=0.35]{$V_{\mathrm{dc}}$} (sv.north);
+  \draw[<-] (sv.east) -- ++(0.7,0) node[right,lab]{$V_{\mathrm{dc}}^{\ast}$};
   \node[blk] (pi) at (12.3,-3.9) {PI \eqref{eq:c5-outer}};
   \draw[->] (sv) -- (pi);
-  \node[blk] (mult) at (12.3,-5.5) {$\times\,V_{dc}$, limit\\\eqref{eq:c5-plim}};
-  \draw[->] (pi) -- node[right,lab]{$i_{dc}^{\ast}$} (mult);
+  \node[blk] (mult) at (12.3,-5.5) {$\times\,V_{\mathrm{dc}}$, limit\\\eqref{eq:c5-plim}};
+  \draw[->] (pi) -- node[right,lab]{$i_{\mathrm{dc}}^{\ast}$} (mult);
   \draw[->] (mult.south) |- node[pos=0.75,below,lab]{$\Pref$} ([yshift=-3mm]iopc.east);
-  \draw[->] (12.3,-1.8) -- node[above,lab,pos=0.5]{$V_{dc}$} (svm.east);
+  \draw[->] (12.3,-1.8) -- node[above,lab,pos=0.5]{$V_{\mathrm{dc}}$} (svm.east);
   \fill (12.3,-1.8) circle (1.2pt);
   % ---------------- unit delay (applied average voltage)
   \node[blk] (z) at (10.4,-5.85) {$z^{-1}$};
-  \draw[->, densely dashed, cFiveAccent] (m2pc.east) -| node[pos=0.35,above,lab]{$\sv{v}[k{+}1]$} (z.north);
-  \draw[->, densely dashed, cFiveAccent] (z.south) |- node[pos=0.6,above,lab]{$\sv{v}[k]$} ([yshift=3mm]iopc.east);
+  \draw[->, densely dashed, cFiveAccent] (m2pc.east) -| node[pos=0.35,above,lab]{$\sv{v}_{\mathrm{conv}}[k{+}1]$} (z.north);
+  \draw[->, densely dashed, cFiveAccent] (z.south) |- node[pos=0.6,above,lab]{$\sv{v}_{\mathrm{conv}}[k]$} ([yshift=3mm]iopc.east);
 \end{tikzpicture}
 \endgroup}
 \caption{Structure of the proposed IOPC-based modulated model predictive controller. The highlighted blocks are new with respect to the controller of Chapter~3 (Fig.~\ref{fig:m2pc-diagram}). No grid angle, rotating transformation, sequence extraction, or resonant regulator is required.}
@@ -609,7 +593,7 @@ At each sampling instant, the grid voltages, grid currents, and DC-link voltage 
 
 The filter model \eqref{eq:model_alphabeta}, discretized with the forward-Euler method as in Chapter~3, gives
 \begin{equation}
-\hat{\sv{i}}[k+1]=\left(1-\frac{rT_s}{L}\right)\sv{i}[k]+\frac{T_s}{L}\left(\sv{e}[k]-\sv{v}[k]\right).
+\hat{\sv{i}}[k+1]=\left(1-\frac{RT_s}{L}\right)\sv{i}[k]+\frac{T_s}{L}\left(\sv{v}_{\mathrm{s}}[k]-\sv{v}_{\mathrm{conv}}[k]\right).
 \label{eq:c5-pred1}
 \end{equation}
 This is the stationary-frame counterpart of \eqref{eq:m2pc-fe-vector}. The two are related by $\sv{i}_{dq}=e^{-\jj\theta}\sv{i}$ \eqref{eq:park_complex}. Rotating \eqref{eq:c5-pred1} into the synchronous frame produces the cross-coupling terms $\pm\omega L\,i_{q,d}$ of \eqref{eq:m2pc-fe-vector}, to first order in $\omega T_s$. Both models therefore describe the same plant. In the stationary frame, however, the coupling terms are absent, the frequency $\omega$ does not appear in the model, and no transformation with $\cos\theta$ or $\sin\theta$ is needed. Because both the IOPC reference and the cost function \eqref{eq:c5-gn} are expressed in $\alpha\beta$, no Park transformation remains in the controller.
@@ -618,16 +602,16 @@ This is the stationary-frame counterpart of \eqref{eq:m2pc-fe-vector}. The two a
 
 The second prediction step requires the grid voltage at $k+1$. In Chapter~3, the $dq$ grid voltage was held constant over the horizon, which is exact only for a balanced grid. Under unbalance, the positive-frame voltage oscillates at $2\omega$ \eqref{eq:dq_components}, and holding it constant would bias the second-step prediction. In the stationary frame, the quadrature-rotation predictor \eqref{eq:c5-refpred} applies to the grid voltage just as to the reference:
 \begin{equation}
-\hat{\sv{e}}[k+1]=\cos(\omega T_s)\,\hat{\sv{e}}[k]-\sin(\omega T_s)\,\sv{e}'[k].
+\hat{\sv{v}}_{\mathrm{s}}[k+1]=\cos(\omega T_s)\,\hat{\sv{v}}_{\mathrm{s}}[k]-\sin(\omega T_s)\,\sv{v}_{\mathrm{s}}'[k].
 \label{eq:c5-epred}
 \end{equation}
 This predictor is exact for any combination of positive- and negative-sequence voltages, because each axis is a single sinusoid at $\omega$.
 
 \subsection{Delay compensation and two-step prediction}
 
-As in Chapter~3, the voltage $\sv{v}[k]$ calculated in the previous period is applied during the present period. The current at $k+1$ is predicted with this voltage by \eqref{eq:c5-pred1}. The decision variable is the voltage applied during $[k+1,\,k+2]$. For each active vector $V_n$, $n=1,\dots,6$, and for the zero vector $V_0$, the two-step prediction is
+As in Chapter~3, the voltage $\sv{v}_{\mathrm{conv}}[k]$ calculated in the previous period is applied during the present period. The current at $k+1$ is predicted with this voltage by \eqref{eq:c5-pred1}. The decision variable is the voltage applied during $[k+1,\,k+2]$. For each active vector $V_n$, $n=1,\dots,6$, and for the zero vector $V_0$, the two-step prediction is
 \begin{equation}
-\hat{\sv{i}}^{\,n}[k+2]=\left(1-\frac{rT_s}{L}\right)\hat{\sv{i}}[k+1]+\frac{T_s}{L}\left(\hat{\sv{e}}[k+1]-\sv{V}_n\right)
+\hat{\sv{i}}^{\,n}[k+2]=\left(1-\frac{RT_s}{L}\right)\hat{\sv{i}}[k+1]+\frac{T_s}{L}\left(\hat{\sv{v}}_{\mathrm{s}}[k+1]-\sv{V}_n\right)
 =\hat{\sv{i}}^{\,0}[k+2]-\frac{T_s}{L}\,\sv{V}_n,
 \label{eq:c5-predn}
 \end{equation}
@@ -637,7 +621,7 @@ where $\hat{\sv{i}}^{\,0}[k+2]$ is the prediction for the zero vector. Equation~
 
 The two-level rectifier provides six active vectors and two zero vectors. With \eqref{eq:m2pc-valphabeta}, the active vectors in the stationary frame are
 \begin{equation}
-\sv{V}_n=\frac23\,V_{dc}\,e^{\jj(n-1)\pi/3},\qquad n=1,\dots,6,\qquad \sv{V}_0=\sv{V}_7=0.
+\sv{V}_n=\frac23\,V_{\mathrm{dc}}\,e^{\jj(n-1)\pi/3},\qquad n=1,\dots,6,\qquad \sv{V}_0=\sv{V}_7=0.
 \label{eq:c5-vectors}
 \end{equation}
 Unlike the switching functions of Chapter~3, which had to be rotated into the $dq$ frame by the angle $\theta[k]$ at every sample, these vectors are fixed. They are scaled only by the measured DC-link voltage.
@@ -646,21 +630,21 @@ Unlike the switching functions of Chapter~3, which had to be rotated into the $d
 
 The average voltage that brings the current exactly to the predicted reference at $k+2$ follows from \eqref{eq:c5-predn} with $\sv{V}_n$ replaced by the unknown average voltage:
 \begin{equation}
-\sv{v}^{\ast}[k+1]=\frac{L}{T_s}\left(\hat{\sv{i}}^{\,0}[k+2]-\sv{i}^{\ast}[k+2]\right).
+\sv{v}_{\mathrm{conv}}^{\ast}[k+1]=\frac{L}{T_s}\left(\hat{\sv{i}}^{\,0}[k+2]-\sv{i}^{\ast}[k+2]\right).
 \label{eq:c5-vref}
 \end{equation}
-This is the stationary-frame form of \eqref{eq:FirstrefVd}--\eqref{eq:FirstrefVq}. For the pair of adjacent active vectors $(\sv{V}_i,\sv{V}_j)$ with $j=i+1$ ($\sv{V}_7\equiv\sv{V}_1$ for the last pair), the duty cycles satisfy $\sv{v}^{\ast}=d_1\sv{V}_i+d_2\sv{V}_j$. Applying the cross product \eqref{eq:c5-dotcross} with $\sv{V}_j$ and with $\sv{V}_i$ isolates each duty cycle:
+This is the stationary-frame form of \eqref{eq:FirstrefVd}--\eqref{eq:FirstrefVq}. For the pair of adjacent active vectors $(\sv{V}_i,\sv{V}_j)$ with $j=i+1$ ($\sv{V}_7\equiv\sv{V}_1$ for the last pair), the duty cycles satisfy $\sv{v}_{\mathrm{conv}}^{\ast}=d_1\sv{V}_i+d_2\sv{V}_j$. Applying the cross product \eqref{eq:c5-dotcross} with $\sv{V}_j$ and with $\sv{V}_i$ isolates each duty cycle:
 \begin{equation}
-d_1=\frac{\sv{v}^{\ast}\crs\sv{V}_j}{\sv{V}_i\crs\sv{V}_j}
-=\frac{v^{\ast}_\alpha V_{j\beta}-v^{\ast}_\beta V_{j\alpha}}{V_{i\alpha}V_{j\beta}-V_{i\beta}V_{j\alpha}},\qquad
-d_2=\frac{\sv{V}_i\crs\sv{v}^{\ast}}{\sv{V}_i\crs\sv{V}_j}
-=\frac{V_{i\alpha}v^{\ast}_\beta-V_{i\beta}v^{\ast}_\alpha}{V_{i\alpha}V_{j\beta}-V_{i\beta}V_{j\alpha}},\qquad
+d_1=\frac{\sv{v}_{\mathrm{conv}}^{\ast}\crs\sv{V}_j}{\sv{V}_i\crs\sv{V}_j}
+=\frac{v^{\ast}_{\mathrm{conv}\alpha} V_{j\beta}-v^{\ast}_{\mathrm{conv}\beta} V_{j\alpha}}{V_{i\alpha}V_{j\beta}-V_{i\beta}V_{j\alpha}},\qquad
+d_2=\frac{\sv{V}_i\crs\sv{v}_{\mathrm{conv}}^{\ast}}{\sv{V}_i\crs\sv{V}_j}
+=\frac{V_{i\alpha}v^{\ast}_{\mathrm{conv}\beta}-V_{i\beta}v^{\ast}_{\mathrm{conv}\alpha}}{V_{i\alpha}V_{j\beta}-V_{i\beta}V_{j\alpha}},\qquad
 d_0=1-d_1-d_2 .
 \label{eq:c5-duty}
 \end{equation}
-For adjacent vectors, the denominator is the same for every pair, $\sv{V}_i\crs\sv{V}_j=\tfrac49V_{dc}^{2}\sin(\pi/3)=\tfrac{2\sqrt3}{9}V_{dc}^{2}$. It is computed once per sample. Equation~\eqref{eq:c5-duty} replaces \eqref{eq:dutyd1}--\eqref{eq:dutyd0} of Chapter~3.
+For adjacent vectors, the denominator is the same for every pair, $\sv{V}_i\crs\sv{V}_j=\tfrac49V_{\mathrm{dc}}^{2}\sin(\pi/3)=\tfrac{2\sqrt3}{9}V_{\mathrm{dc}}^{2}$. It is computed once per sample. Equation~\eqref{eq:c5-duty} replaces \eqref{eq:dutyd1}--\eqref{eq:dutyd0} of Chapter~3.
 
-Both duty cycles are non-negative only for the pair whose sector contains $\sv{v}^{\ast}$. Consistent with Chapter~3, the absolute values of $d_1$ and $d_2$ are used in the cost function for the other pairs, so that they are penalized rather than excluded. If $d_1+d_2>1$, the reference lies outside the hexagon. Both duty cycles are then scaled by $1/(d_1+d_2)$ and $d_0=0$, which keeps the direction of $\sv{v}^{\ast}$ and saturates its magnitude at the hexagon boundary.
+Both duty cycles are non-negative only for the pair whose sector contains $\sv{v}_{\mathrm{conv}}^{\ast}$. Consistent with Chapter~3, the absolute values of $d_1$ and $d_2$ are used in the cost function for the other pairs, so that they are penalized rather than excluded. If $d_1+d_2>1$, the reference lies outside the hexagon. Both duty cycles are then scaled by $1/(d_1+d_2)$ and $d_0=0$, which keeps the direction of $\sv{v}_{\mathrm{conv}}^{\ast}$ and saturates its magnitude at the hexagon boundary.
 
 \subsection{Cost function and vector selection}
 
@@ -680,16 +664,16 @@ The pair with the smallest $J_{ij}$ among the six adjacent pairs is selected:
 \label{eq:c5-argmin}
 \end{equation}
 
-The cost functions \eqref{eq:CostFunctioni}--\eqref{eq:CostFunctionj} of Chapter~3 also contain the terms $|i_{d,q}[k]-\hat i_{d,q}[k+2]|$. These penalize changes of the current between $k$ and $k+2$, which is meaningful when the current is a dc quantity in the synchronous frame. In the stationary frame the current varies sinusoidally, so the same terms would oppose the required change and bias the selection toward a phase lag. They are therefore not carried over. Smoothness of the control action is ensured by the modulation itself. If an additional penalty is desired, the change in average voltage, $\lambda_v\,\|\sv{v}^{\ast}[k+1]-\sv{v}[k]\|_1$, can be added to $J_{ij}$ with a small weight $\lambda_v$.
+The cost functions \eqref{eq:CostFunctioni}--\eqref{eq:CostFunctionj} of Chapter~3 also contain the terms $|i_{d,q}[k]-\hat i_{d,q}[k+2]|$. These penalize changes of the current between $k$ and $k+2$, which is meaningful when the current is a dc quantity in the synchronous frame. In the stationary frame the current varies sinusoidally, so the same terms would oppose the required change and bias the selection toward a phase lag. They are therefore not carried over. Smoothness of the control action is ensured by the modulation itself. If an additional penalty is desired, the change in average voltage, $\lambda_v\,\|\sv{v}_{\mathrm{conv}}^{\ast}[k+1]-\sv{v}_{\mathrm{conv}}[k]\|_1$, can be added to $J_{ij}$ with a small weight $\lambda_v$.
 
 \subsection{Modulation and update}
 
 The selected vectors and duty cycles are applied by symmetric space-vector modulation with the seven-segment sequence $V_0$--$V_{i^\star}$--$V_{j^\star}$--$V_7$--$V_{j^\star}$--$V_{i^\star}$--$V_0$. The zero-vector time $d_0T_s$ is shared equally between $V_0$ and $V_7$. The switching frequency is therefore fixed and set by the sampling period, as in Chapter~3. The average voltage actually applied,
 \begin{equation}
-\sv{v}[k+1]=d_1^{\star}\sv{V}_{i^\star}+d_2^{\star}\sv{V}_{j^\star},
+\sv{v}_{\mathrm{conv}}[k+1]=d_1^{\star}\sv{V}_{i^\star}+d_2^{\star}\sv{V}_{j^\star},
 \label{eq:c5-vapplied}
 \end{equation}
-is stored by the unit delay. In the next period it is used both in the first prediction step \eqref{eq:c5-pred1} and as the pole voltage $\sv{v}$ in the IOPC reference \eqref{eq:c5-ab}--\eqref{eq:c5-iopc-ref}.
+is stored by the unit delay. In the next period it is used both in the first prediction step \eqref{eq:c5-pred1} and as the converter voltage $\sv{v}_{\mathrm{conv}}$ in the IOPC reference \eqref{eq:c5-ab}--\eqref{eq:c5-iopc-ref}.
 
 \subsection{Relation to the controller of Chapter~3}
 
@@ -710,7 +694,7 @@ Grid angle $\theta$ & Required (PLL) & Not required; only $\omega$\\
 Grid-voltage prediction & Held constant & Quadrature rotation \eqref{eq:c5-epred}\\
 Reference prediction & Held constant & Quadrature rotation \eqref{eq:c5-refpred}\\
 Voltage vectors & Rotated by $\theta[k]$ each sample & Fixed \eqref{eq:c5-vectors}\\
-Behavior under unbalance & Balanced currents, $2\omega$ ripple in $V_{dc}$ & Ripple-free $V_{dc}$, unity average power factor\\
+Behavior under unbalance & Balanced currents, $2\omega$ ripple in $V_{\mathrm{dc}}$ & Ripple-free $V_{\mathrm{dc}}$, unity average power factor\\
 Modulation & SVM, fixed $f_{sw}$ & SVM, fixed $f_{sw}$ (unchanged)\\
 Cost function & Duty-weighted, $dq$ & Duty-weighted, $\alpha\beta$ \eqref{eq:c5-J}\\
 \bottomrule
@@ -725,12 +709,12 @@ Cost function & Duty-weighted, $dq$ & Duty-weighted, $\alpha\beta$ \eqref{eq:c5-
 
 With perfect tracking of the IOPC reference, $\tilde p_{\mathrm{out}}=0$, and by \eqref{eq:dc_energy} the DC-link voltage contains no $2\omega$ component. This should be compared with the ripple amplitudes of the alternatives, obtained from \eqref{eq:dcripple}:
 \begin{equation}
-\Delta V_{\mathrm{BPSC}}\approx\frac{u\,\Pref}{2\omega CV_0},\qquad
-\Delta V_{\mathrm{IPC}}\approx\frac{3L\,|\sv{I}^{+}||\sv{I}^{-}|}{2CV_0},\qquad
+\Delta V_{\mathrm{BPSC}}\approx\frac{u\,\Pref}{2\omega C\,V_{\mathrm{dc}}},\qquad
+\Delta V_{\mathrm{IPC}}\approx\frac{3L\,|\sv{I}^{+}||\sv{I}^{-}|}{2C\,V_{\mathrm{dc}}},\qquad
 \Delta V_{\mathrm{IOPC}}\approx0 .
 \label{eq:c5-ripplecomp}
 \end{equation}
-In practice, a small residual ripple remains for three reasons. First, the filter resistance was neglected in \eqref{eq:c5-vprime}; including it, the bridge-side ripple caused by this approximation is of the order of the resistive ripple $3r|\sv{I}^{+}||\sv{I}^{-}|$, which is smaller than $\tilde p_L$ by the factor $r/\omega L$ (Section~\ref{sec:dclink}). Second, errors in the inductance used in \eqref{eq:c5-vprime} and in the prediction model shift the computed $\sv{v}'$. Third, the current tracking error of the predictive controller and the dead time of the converter add small deviations. Since the reference is free of $2\omega$ components, none of these residuals is amplified through the voltage loop.
+In practice, a small residual ripple remains for three reasons. First, the filter resistance was neglected in \eqref{eq:c5-vprime}; including it, the bridge-side ripple caused by this approximation is of the order of the resistive ripple $3R|\sv{I}^{+}||\sv{I}^{-}|$, which is smaller than $\tilde p_L$ by the factor $R/\omega L$ (Section~\ref{sec:dclink}). Second, errors in the inductance used in \eqref{eq:c5-vprime} and in the prediction model shift the computed $\sv{v}_{\mathrm{conv}}'$. Third, the current tracking error of the predictive controller and the dead time of the converter add small deviations. Since the reference is free of $2\omega$ components, none of these residuals is amplified through the voltage loop.
 
 \subsection{Grid-side power and current quality}
 
@@ -738,13 +722,13 @@ IOPC uses its four degrees of freedom for (O1), (O2), and (O5). The remaining qu
 \begin{itemize}
   \item The grid active power oscillates with the filter power, $\tilde p_{\mathrm{in}}=\tilde p_L$, of amplitude $3\omega L|\sv{I}^{+}||\sv{I}^{-}|$. Relative to the apparent power, this is approximately $2x_Lu$ \eqref{eq:pL_rel}, a few percent for typical filters.
   \item The grid reactive power $q_{\mathrm{in}}$ oscillates at $2\omega$, although its average is zero.
-  \item The grid currents are unbalanced, with $|\sv{I}^{-}|/|\sv{I}^{+}|=|\sv{V}^{-}|/|\sv{V}^{+}|$ \eqref{eq:c5-iopc-ratio}. They remain sinusoidal, because the reference contains only fundamental-frequency components.
+  \item The grid currents are unbalanced, with $|\sv{I}^{-}|/|\sv{I}^{+}|=|\sv{V}_{\mathrm{conv}}^{-}|/|\sv{V}_{\mathrm{conv}}^{+}|$ \eqref{eq:c5-iopc-ratio}. They remain sinusoidal, because the reference contains only fundamental-frequency components.
 \end{itemize}
 These properties follow from the choice of strategy, not from the current controller, and they are shared by every IOPC implementation \cite{li2010tpel}. The contribution of the predictive controller is to track the reference at a fixed switching frequency with low ripple and fast response.
 
 \subsection{Sensitivity to parameters}
 
-The filter inductance enters the controller in three places: the prediction model \eqref{eq:c5-pred1}--\eqref{eq:c5-predn}, the reference voltage \eqref{eq:c5-vref}, and the delayed pole voltage \eqref{eq:c5-vprime}. Chapter~3 showed that the M2PC is insensitive to moderate errors in $L$ and $R$ within the prediction model. The new dependence is through \eqref{eq:c5-vprime}. An inductance error $\Delta L$ produces an error $\omega\,\Delta L\,\sv{i}$ in $\sv{v}'$. This error affects only the ripple condition and is proportional to the reactance error, so it leaves a small residual DC-link ripple rather than causing instability. The frequency $\omega$ appears in the quadrature-signal generator, in \eqref{eq:c5-vprime}, and in the predictors \eqref{eq:c5-refpred} and \eqref{eq:c5-epred}. It must therefore be tracked by the PLL or FLL during frequency deviations.
+The filter inductance enters the controller in three places: the prediction model \eqref{eq:c5-pred1}--\eqref{eq:c5-predn}, the reference voltage \eqref{eq:c5-vref}, and the delayed converter voltage \eqref{eq:c5-vprime}. Chapter~3 showed that the M2PC is insensitive to moderate errors in $L$ and $R$ within the prediction model. The new dependence is through \eqref{eq:c5-vprime}. An inductance error $\Delta L$ produces an error $\omega\,\Delta L\,\sv{i}$ in $\sv{v}_{\mathrm{conv}}'$. This error affects only the ripple condition and is proportional to the reactance error, so it leaves a small residual DC-link ripple rather than causing instability. The frequency $\omega$ appears in the quadrature-signal generator, in \eqref{eq:c5-vprime}, and in the predictors \eqref{eq:c5-refpred} and \eqref{eq:c5-epred}. It must therefore be tracked by the PLL or FLL during frequency deviations.
 
 \subsection{Computational burden}
 
@@ -763,21 +747,21 @@ No trigonometric function of the grid angle is evaluated at each sample. Compare
 
 The proposed IOPC-based M2PC is summarized by the following steps, executed every sampling period $T_s$:
 \begin{enumerate}
-  \item Acquire the grid currents $i_{abc}[k]$, grid voltages $e_{abc}[k]$, and DC-link voltage $V_{dc}[k]$, and transform them to $\sv{i}[k]$ and $\sv{e}[k]$ by \eqref{eq:clarke}.
-  \item Update the quadrature-signal generator \eqref{eq:c5-sogi} to obtain $\hat{\sv{e}}[k]$ and $\sv{e}'[k]$, and update $\omega$ from the PLL/FLL.
+  \item Acquire the grid currents $i_{abc}[k]$, grid voltages $v_{\mathrm{s}abc}[k]$, and DC-link voltage $V_{\mathrm{dc}}[k]$, and transform them to $\sv{i}[k]$ and $\sv{v}_{\mathrm{s}}[k]$ by \eqref{eq:clarke}.
+  \item Update the quadrature-signal generator \eqref{eq:c5-sogi} to obtain $\hat{\sv{v}}_{\mathrm{s}}[k]$ and $\sv{v}_{\mathrm{s}}'[k]$, and update $\omega$ from the PLL/FLL.
   \item Compute $\Pref[k]$ from the DC-link voltage loop \eqref{eq:c5-outer}.
-  \item Compute the delayed pole voltage $\sv{v}'[k]=\sv{e}'[k]-\omega L\,\sv{i}[k]$ \eqref{eq:c5-vprime}, using the applied average voltage $\sv{v}[k]$ stored in the previous period.
+  \item Compute the delayed converter voltage $\sv{v}_{\mathrm{conv}}'[k]=\sv{v}_{\mathrm{s}}'[k]-\omega L\,\sv{i}[k]$ \eqref{eq:c5-vprime}, using the applied average voltage $\sv{v}_{\mathrm{conv}}[k]$ stored in the previous period.
   \item Compute $a$, $b$, and $G$ by \eqref{eq:c5-ab}, applying the singularity limit, and obtain $\sv{i}^{\ast}[k]$ and $\sv{i}^{\ast\prime}[k]$ by \eqref{eq:c5-iopc-ref}.
   \item Check the peak current \eqref{eq:c5-ipeak}. If necessary, scale $\Pref$ by \eqref{eq:c5-plim}, rescale the references, and freeze the PI integrator.
-  \item Predict the reference $\sv{i}^{\ast}[k+2]$ by \eqref{eq:c5-refpred} and the grid voltage $\hat{\sv{e}}[k+1]$ by \eqref{eq:c5-epred}.
-  \item Predict $\hat{\sv{i}}[k+1]$ with the applied voltage $\sv{v}[k]$ by \eqref{eq:c5-pred1}, then compute the zero-vector prediction $\hat{\sv{i}}^{\,0}[k+2]$ by \eqref{eq:c5-predn}.
-  \item Compute the reference voltage $\sv{v}^{\ast}[k+1]$ by \eqref{eq:c5-vref}.
+  \item Predict the reference $\sv{i}^{\ast}[k+2]$ by \eqref{eq:c5-refpred} and the grid voltage $\hat{\sv{v}}_{\mathrm{s}}[k+1]$ by \eqref{eq:c5-epred}.
+  \item Predict $\hat{\sv{i}}[k+1]$ with the applied voltage $\sv{v}_{\mathrm{conv}}[k]$ by \eqref{eq:c5-pred1}, then compute the zero-vector prediction $\hat{\sv{i}}^{\,0}[k+2]$ by \eqref{eq:c5-predn}.
+  \item Compute the reference voltage $\sv{v}_{\mathrm{conv}}^{\ast}[k+1]$ by \eqref{eq:c5-vref}.
   \item Set the candidate vector indices to $i=1$ and $j=2$.
   \item Calculate $d_1$, $d_2$, and $d_0$ for the pair $(\sv{V}_i,\sv{V}_j)$ by \eqref{eq:c5-duty}, with overmodulation scaling if $d_1+d_2>1$.
   \item Calculate $\hat{\sv{i}}^{\,i}[k+2]$ and $\hat{\sv{i}}^{\,j}[k+2]$ by \eqref{eq:c5-predn}, the local costs $g_i$ and $g_j$ by \eqref{eq:c5-gn}, and the global cost $J_{ij}$ by \eqref{eq:c5-J}.
   \item Increment $i\to i+1$ and $j\to j+1$ (with $j=1$ after $j=6$), and repeat steps 11--12 until $i>6$.
   \item Select the pair $(i^{\star},j^{\star})$ with the smallest $J_{ij}$ \eqref{eq:c5-argmin}.
-  \item Apply $d_1^{\star}$, $d_2^{\star}$, and $d_0^{\star}$ through symmetric SVM, and store $\sv{v}[k+1]$ \eqref{eq:c5-vapplied} through the unit delay $z^{-1}$ for the next period.
+  \item Apply $d_1^{\star}$, $d_2^{\star}$, and $d_0^{\star}$ through symmetric SVM, and store $\sv{v}_{\mathrm{conv}}[k+1]$ \eqref{eq:c5-vapplied} through the unit delay $z^{-1}$ for the next period.
 \end{enumerate}
 
 \par\noindent\makebox[\linewidth][c]{%
@@ -801,20 +785,20 @@ The proposed IOPC-based M2PC is summarized by the following steps, executed ever
     feedback/.style={flow, densely dashed, draw=cFiveAccent},
     branch/.style={font=\footnotesize, inner sep=1.5pt}
 ]
-    \path (-7.4,0) (7.4,0);
+    \path (-7.95,0) (7.95,0);
     \node[highlighted] (measure) at (0,0)
-        {Measure \(i_{abc}(k)\), \(e_{abc}(k)\), and \(V_{\mathrm{dc}}(k)\);\\ Clarke transformation};
+        {Measure \(i_{abc}(k)\), \(v_{\mathrm{s}abc}(k)\), and \(V_{\mathrm{dc}}(k)\);\\ Clarke transformation};
     \node[process] (qsg) at (0,-1.30)
-        {Quadrature signals \(\hat{\sv{e}}(k)\), \(\sv{e}'(k)\); frequency \(\omega\)};
+        {Quadrature signals \(\hat{\sv{v}}_{\mathrm{s}}(k)\), \(\sv{v}_{\mathrm{s}}'(k)\); frequency \(\omega\)};
     \node[process] (outer) at (0,-2.60)
         {DC-link PI: \(P_{\mathrm{ref}}(k)\)};
     \node[highlighted] (iopc) at (0,-3.95)
-        {IOPC: \(\sv{v}'(k)=\sv{e}'(k)-\omega L\,\sv{i}(k)\)\\
+        {IOPC: \(\sv{v}_{\mathrm{conv}}'(k)=\sv{v}_{\mathrm{s}}'(k)-\omega L\,\sv{i}(k)\)\\
          \(a\), \(b\), \(G\) \(\Rightarrow\) \(\sv{i}^{\ast}(k)\), \(\sv{i}^{\ast\prime}(k)\); current limit};
     \node[highlighted] (refpred) at (0,-5.35)
-        {Quadrature rotation:\\ predict \(\sv{i}^{\ast}(k{+}2)\) and \(\hat{\sv{e}}(k{+}1)\)};
+        {Quadrature rotation:\\ predict \(\sv{i}^{\ast}(k{+}2)\) and \(\hat{\sv{v}}_{\mathrm{s}}(k{+}1)\)};
     \node[process] (pred) at (0,-6.70)
-        {Calculate \(\hat{\sv{i}}(k{+}1)\), \(\hat{\sv{i}}^{\,0}(k{+}2)\), and \(\sv{v}^{\ast}(k{+}1)\)};
+        {Calculate \(\hat{\sv{i}}(k{+}1)\), \(\hat{\sv{i}}^{\,0}(k{+}2)\), and \(\sv{v}_{\mathrm{conv}}^{\ast}(k{+}1)\)};
     \node[process] (initialize) at (0,-8.00)
         {Initialize vector indices \(i \to 1\) and \(j \to 2\)};
     \node[process] (duties) at (0,-9.30)
@@ -829,8 +813,8 @@ The proposed IOPC-based M2PC is summarized by the following steps, executed ever
         {Select the pair with minimum \(J_{ij}\)};
     \node[highlighted] (apply) at (0,-16.10)
         {Apply \(d_1^{\star}\), \(d_2^{\star}\), and \(d_0^{\star}\) by SVM;\\
-         store \(\sv{v}(k{+}1)\)};
-    \node[delay] (unit-delay) at (5.75,-16.10)
+         store \(\sv{v}_{\mathrm{conv}}(k{+}1)\)};
+    \node[delay] (unit-delay) at (6.45,-16.10)
         {\mbox{Unit delay}\\\(z^{-1}\)};
 
     \draw[flow] (measure) -- (qsg);
@@ -850,7 +834,7 @@ The proposed IOPC-based M2PC is summarized by the following steps, executed ever
     \draw[flow, rounded corners=3pt]
         (test.east) -- node[branch,above] {No}
         (retry-lane |- test.east) |- (duties.east);
-    \coordinate (feedback-lane) at (7.35,0);
+    \coordinate (feedback-lane) at (7.95,0);
     \draw[feedback] (apply.east) -- (unit-delay.west);
     \draw[feedback, rounded corners=3pt]
         (unit-delay.north) |- (pred.east);
@@ -907,7 +891,7 @@ This section validates the proposed IOPC-based M2PC and compares it with the M2P
 %     RMS / THD of $i_a$ & & & & \\
 %     RMS / THD of $i_b$ & & & & \\
 %     RMS / THD of $i_c$ & & & & \\
-%     $\Delta V_{dc}$ (V) & & & & \\
+%     $\Delta V_{\mathrm{dc}}$ (V) & & & & \\
 %     $\bar q_{\mathrm{in}}$ (var) & & & & \\
 %     \bottomrule
 %   \end{tabular}
@@ -919,4 +903,4 @@ This section validates the proposed IOPC-based M2PC and compares it with the M2P
 
 This chapter proposed a controller for the AFE rectifier under unbalanced grid voltage that combines input--output power control with the modulated model predictive current control of Chapter~3. The power control objectives were first organized by the available degrees of freedom. After the average active and reactive powers have been fixed, a three-wire rectifier can cancel only one further double-frequency quantity, so balanced currents, constant grid power, and a ripple-free DC link cannot all be achieved together. The existing strategies (BPSC, IPC, OPC, and IOPC) and their current-control structures were reviewed and compared, both qualitatively and through an analytical steady-state evaluation. IOPC was selected because it is the only strategy that delivers a ripple-free DC-link voltage at unity average power factor, with a moderate current unbalance and, in the evaluated case, the lowest peak current among the strategies that inject negative-sequence current.
 
-Following Li et~al.\ \cite{li2010tpel}, the IOPC conditions were written with quadrature signals in a single stationary frame and solved in closed form. A compact form of the reference was derived, $\sv{i}^{\ast}=G\,\jj(a\sv{v}'-b\sv{v})$, which also supplies the quadrature reference. The delayed pole voltage is eliminated by the inductor equation, and the pole voltage is taken from the unit delay already present in the M2PC. The reference and the grid voltage are predicted two samples ahead by an exact quadrature rotation, which allows the predictive controller to track the sinusoidal IOPC references without resonant regulators. The prediction model, duty-cycle calculation, and cost function of Chapter~3 were reformulated in the stationary frame. As a result, the grid angle, rotating transformations, and sequence extraction are no longer required. Current limiting, singularity protection, and the minimum DC-link voltage under unbalance were addressed, and the complete algorithm was summarized. The proposed controller reduces to the controller of Chapter~3 when the grid is balanced. Under unbalance, it keeps the advantages of M2PC, namely fixed switching frequency and low current ripple, while removing the double-frequency DC-link ripple.
+Following Li et~al.\ \cite{li2010tpel}, the IOPC conditions were written with quadrature signals in a single stationary frame and solved in closed form. A compact form of the reference was derived, $\sv{i}^{\ast}=G\,\jj(a\sv{v}_{\mathrm{conv}}'-b\sv{v}_{\mathrm{conv}})$, which also supplies the quadrature reference. The delayed converter voltage is eliminated by the inductor equation, and the converter voltage is taken from the unit delay already present in the M2PC. The reference and the grid voltage are predicted two samples ahead by an exact quadrature rotation, which allows the predictive controller to track the sinusoidal IOPC references without resonant regulators. The prediction model, duty-cycle calculation, and cost function of Chapter~3 were reformulated in the stationary frame. As a result, the grid angle, rotating transformations, and sequence extraction are no longer required. Current limiting, singularity protection, and the minimum DC-link voltage under unbalance were addressed, and the complete algorithm was summarized. The proposed controller reduces to the controller of Chapter~3 when the grid is balanced. Under unbalance, it keeps the advantages of M2PC, namely fixed switching frequency and low current ripple, while removing the double-frequency DC-link ripple.
