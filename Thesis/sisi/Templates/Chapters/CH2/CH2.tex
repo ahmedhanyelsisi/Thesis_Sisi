@@ -20,7 +20,7 @@ The electrical grid under study in this subsection is assumed to be a balanced t
 
     \resizebox{\textwidth}{!}{%
 
-    \begin{circuitikz}[american, thick]
+    \begin{circuitikz}[american, thick, font=\Large]
 
         % --- Define Grid Coordinates ---
 
@@ -84,11 +84,11 @@ The electrical grid under study in this subsection is assumed to be a balanced t
 
         \draw (\xNeu,\yA) -- (\xSrc,\yA)
 
-              to[sV, l=$V_a$] (\xR,\yA)
+              to[sV, l={\Large $v_a$}] (\xR,\yA)
 
-              to[R, l=$R_s$] (\xL,\yA)
+              to[R, l={\Large $R$}] (\xL,\yA)
 
-              to[L, l=$L_s$] (\xEndL,\yA)
+              to[L, l={\Large $L$}] (\xEndL,\yA)
 
               -- (\xLegA,\yA) node[circ]{}; % Intersection dot at Leg 1
 
@@ -98,11 +98,11 @@ The electrical grid under study in this subsection is assumed to be a balanced t
 
         \draw (\xNeu,\yB) -- (\xSrc,\yB)
 
-              to[sV, l=$V_b$] (\xR,\yB)
+              to[sV, l={\Large $v_b$}] (\xR,\yB)
 
-              to[R, l=$R_s$] (\xL,\yB)
+              to[R, l={\Large $R$}] (\xL,\yB)
 
-              to[L, l=$L_s$] (\xEndL,\yB)
+              to[L, l={\Large $L$}] (\xEndL,\yB)
 
               -- (\xLegB,\yB) node[circ]{}; % Intersection dot at Leg 2
 
@@ -112,11 +112,11 @@ The electrical grid under study in this subsection is assumed to be a balanced t
 
         \draw (\xNeu,\yC) -- (\xSrc,\yC)
 
-              to[sV, l=$V_c$] (\xR,\yC)
+              to[sV, l={\Large $v_c$}] (\xR,\yC)
 
-              to[R, l=$R_s$] (\xL,\yC)
+              to[R, l={\Large $R$}] (\xL,\yC)
 
-              to[L, l=$L_s$] (\xEndL,\yC)
+              to[L, l={\Large $L$}] (\xEndL,\yC)
 
               -- (\xLegC,\yC) node[circ]{}; % Intersection dot at Leg 3
 
@@ -124,11 +124,11 @@ The electrical grid under study in this subsection is assumed to be a balanced t
 
         % Current flow arrows (i_a, i_b, i_c)
 
-        \draw[-latex, line width=1.2pt] (\xEndL+0.3, \yA+0.3) -- (\xEndL+1.3, \yA+0.3) node[midway, above] {$i_a$};
+        \draw[-latex, line width=1.2pt] (\xEndL+0.05, \yA+0.25) -- (\xEndL+0.85, \yA+0.25) node[midway, above] {\Large $i_a$};
 
-        \draw[-latex, line width=1.2pt] (\xEndL+0.3, \yB+0.3) -- (\xEndL+1.3, \yB+0.3) node[midway, above] {$i_b$};
+        \draw[-latex, line width=1.2pt] (\xEndL+0.05, \yB+0.25) -- (\xEndL+0.85, \yB+0.25) node[midway, above] {\Large $i_b$};
 
-        \draw[-latex, line width=1.2pt] (\xEndL+0.3, \yC+0.3) -- (\xEndL+1.3, \yC+0.3) node[midway, above] {$i_c$};
+        \draw[-latex, line width=1.2pt] (\xEndL+0.05, \yC+0.25) -- (\xEndL+0.85, \yC+0.25) node[midway, above] {\Large $i_c$};
 
     
 
@@ -228,13 +228,13 @@ The electrical grid under study in this subsection is assumed to be a balanced t
 
         % DC Link Capacitor
 
-        \draw (\xCap,\yTop) to[C, l_=$C$] (\xCap,\yBot);
+        \draw (\xCap,\yTop) to[C, l_={\Large $C$}] (\xCap,\yBot);
 
     
 
         % Standard Resistor Load (Label moved to the left using l_)
 
-        \draw (\xLoad, \yTop) to[R, l_=$R_{load}$] (\xLoad, \yBot);
+        \draw (\xLoad, \yTop) to[R, l_={\Large $R_l$}] (\xLoad, \yBot);
 
     
 
@@ -248,7 +248,7 @@ The electrical grid under study in this subsection is assumed to be a balanced t
 
         % V_dc Voltage Arrow (Moved to the right of the resistor)
 
-        \draw[-latex, line width=1.2pt] (\xLoad+1.2, \yBot+1.5) -- (\xLoad+1.2, \yTop-1.5) node[midway, right] {$V_{dc}$};
+        \draw[-latex, line width=1.2pt] (\xLoad+1.2, \yBot+1.5) -- (\xLoad+1.2, \yTop-1.5) node[midway, right] {\Large $v_{dc}$};
 
     
 
@@ -410,7 +410,7 @@ The Park transform rotates the stationary axes so that one axis is aligned with 
 
 \begin{equation}
 \label{eq:narr-park-v}
-\begin{bmatrix} v_d \\ v_q \end{bmatrix}
+\begin{bmatrix} v_{sd} \\ v_{sq} \end{bmatrix}
 = \begin{bmatrix} \cos \theta & \sin \theta \\ -\sin \theta & \cos \theta \end{bmatrix}
 \begin{bmatrix} v_\alpha \\ v_\beta \end{bmatrix} .
 \end{equation}
@@ -556,15 +556,17 @@ This subsection summarizes the parameters used throughout the modeling, control,
 
 		\midrule
 
-		DC Bus Voltage (V)                    & $V_{\mathrm{dc}}$    &600\\
+    Grid Voltage per phase (V)                 & $V_{\mathrm{grid}}$  & 110 \\
+
+		DC Bus Voltage (V)                    & $V_{\mathrm{dc}}$    &300\\
 
 		Switching Frequency (kHz)             & $f$                  &10  \\
 
-		Dead Time ($\mu$s)                    & $T_{\mathrm{dead}}$  &2.5  \\
+		Dead Time ($\mu$s)                    & $T_{\mathrm{dead}}$  &0.5  \\
 
-		Turn-on Time ($\mu$s)                 & $T_{\mathrm{ON}}$    &0.3  \\
+		%Turn-on Time ($\mu$s)                 & $T_{\mathrm{ON}}$    &0.3  \\
 
-		Turn-off Time ($\mu$s)                & $T_{\mathrm{OFF}}$   &0.3  \\
+		%Turn-off Time ($\mu$s)                & $T_{\mathrm{OFF}}$   &0.3  \\
 
 		Switch Threshold Voltage (V)          & $V_{\mathrm{ce0}}$   &0.4  \\
 
@@ -576,15 +578,19 @@ This subsection summarizes the parameters used throughout the modeling, control,
 
 		\addlinespace[2pt]
 
-		Inductor Resistance ($\Omega$)          & $R$                &0.55  \\
+		Inductor Resistance ($\Omega$)          & $R$                &0.34  \\
 
-		Boost Inductor Inductance (H)               & $L$                &0.0185  \\
+		Boost Inductor Inductance (H)               & $L$                &0.0095  \\
+
+    DC-Link Capacitor Capacitance (F)               & $C$                &0.00022  \\
+
+    Nominal Load Resistance ($\Omega$)               & $R_l$                &150  \\
 
 		Rated Supply Current per phase (A)                     & $I_{\mathrm{max}}$ &10 \\
 
-		Rated Output Power (W)                   & $Pout_{\mathrm{rated}}$ &1200  \\
+		Rated Output Power (W)                   & $Pout_{\mathrm{rated}}$ &1000  \\
 
-		Rated Load Current (A)                   & $I_{\mathrm{dcrated}}$ &2  \\
+		Rated Load Current (A)                   & $I_{\mathrm{dcrated}}$ &3  \\
 
 		\bottomrule
 
@@ -685,7 +691,7 @@ where \(q\) represents the \(90^\circ\) phase-shift operator inherently provided
 Because the negative sequence has been entirely mathematically cancelled out, these clean \(\alpha\beta\) positive-sequence signals can now be safely transformed into the rotating \(dq\) frame via the Park transformation:
 \begin{equation}
 	\label{eq:sogi-park-transform}
-	\begin{bmatrix} v_d \\ v_q \end{bmatrix}
+	\begin{bmatrix} v_{sd} \\ v_{sq} \end{bmatrix}
 	= \begin{bmatrix} 
 		\cos\hat{\theta} & \sin\hat{\theta} \\ 
 		-\sin\hat{\theta} & \cos\hat{\theta} 
@@ -693,16 +699,16 @@ Because the negative sequence has been entirely mathematically cancelled out, th
 	\begin{bmatrix} v_\alpha^+ \\ v_\beta^+ \end{bmatrix}.
 \end{equation}
 
-Finally, the SRF-PLL loop is closed. A PI controller drives the quadrature voltage \(v_q\) to zero to track the grid frequency. The estimated grid frequency \(\hat{\omega}\) and phase angle \(\hat{\theta}\) are computed as:
+Finally, the SRF-PLL loop is closed. A PI controller drives the quadrature-axis grid voltage \(v_{sq}\) to zero to track the grid frequency. The estimated grid frequency \(\hat{\omega}\) and phase angle \(\hat{\theta}\) are computed as:
 \begin{equation}
 	\label{eq:pll-pi-control}
-	\hat{\omega} = \omega_{ff} + K_p v_q + K_i \int v_q \, \mathrm{d}t,
+	\hat{\omega} = \omega_{ff} + k_{p,\mathrm{PLL}}\, v_{sq} + k_{i,\mathrm{PLL}} \int v_{sq} \, \mathrm{d}t,
 \end{equation}
 \begin{equation}
 	\label{eq:pll-theta}
 	\hat{\theta} = \int \hat{\omega} \, \mathrm{d}t,
 \end{equation}
-where \(\omega_{ff}\) is the feedforward nominal grid frequency (e.g., \(2\pi \times 50\text{ rad/s}\)), and \(K_p\) and \(K_i\) are the proportional and integral gains of the PLL controller. The estimated frequency \(\hat{\omega}\) is also fed back to the SOGI blocks to dynamically center their resonance frequency \(\omega'\), ensuring robust tracking even during severe grid frequency drifts.
+where \(\omega_{ff}\) is the feedforward nominal grid frequency (e.g., \(2\pi \times 50\text{ rad/s}\)), and \(k_{p,\mathrm{PLL}}\) and \(k_{i,\mathrm{PLL}}\) are the proportional and integral gains of the PLL controller. The estimated frequency \(\hat{\omega}\) is also fed back to the SOGI blocks to dynamically center their resonance frequency \(\omega'\), ensuring robust tracking even during severe grid frequency drifts.
 
 \vspace{1em}
 
@@ -727,14 +733,14 @@ The complete control architecture for a generic SOGI-based SRF-PLL is illustrate
     \node[block, minimum width=1.8cm] (park) at (3.5,0)
         {Park\\transform};
     \node[block, minimum width=2cm] (pi) at (7,0)
-        {PI controller\\$K_p+\dfrac{K_i}{s}$};
+        {PI controller\\$k_{p,\mathrm{PLL}}+\dfrac{k_{i,\mathrm{PLL}}}{s}$};
     \node[draw=black!75, circle, line width=0.7pt, minimum size=6mm,
         inner sep=0pt] (sumw) at (9.5,0) {$+$};
     \node[block, minimum width=1.2cm] (int) at (11.8,0) {$\dfrac{1}{s}$};
 
     \draw[signal] (-2.5,0) -- node[label,above] {$v_{\alpha\beta}$} (sogi.west);
     \draw[signal] (sogi.east) -- node[label,above] {$v_{\alpha\beta}^{+}$} (park.west);
-    \draw[signal] (park.east) -- node[label,above] {$v_q$} (pi.west);
+    \draw[signal] (park.east) -- node[label,above] {$v_{sq}$} (pi.west);
     \draw[signal] (pi.east) -- node[label,above] {$\Delta\omega$} (sumw.west);
     \draw[signal] (sumw.east) -- node[label,below] {$\hat{\omega}$} (int.west);
     \draw[signal] (int.east) -- ++(1.4,0) node[label,above left] {$\hat{\theta}$};
@@ -752,7 +758,7 @@ The complete control architecture for a generic SOGI-based SRF-PLL is illustrate
 
     % The direct-axis voltage is a separate output of the Park transform.
     \draw[signal] ($(park.north)+(0.45,0)$) -- ++(0,0.85)
-        node[label,above] {$v_d$};
+        node[label,above] {$v_{sd}$};
     
     \end{tikzpicture}%
     }
@@ -864,12 +870,12 @@ Recover the commanded dq voltages for the PWM modulator:
 
 \begin{equation}
 	\label{eq:cur-vdcmd}
-	v_d^{\ast} \;=\; u_d \;-\; \omega_e\, L_s\, i_q ,
+	v_d^{\ast} \;=\; u_d \;-\; \hat{\omega}\, L\, i_q ,
 \end{equation}
 
 \begin{equation}
 	\label{eq:cur-vqcmd}
-	v_q^{\ast} \;=\; u_q \;+\; \omega_e\, L_s\, i_d .
+	v_q^{\ast} \;=\; u_q \;+\; \hat{\omega}\, L\, i_d .
 \end{equation}
 
 
@@ -897,11 +903,7 @@ Apply back-calculation anti-windup on each axis using the voltage deficit:
 	\dot{x}_{I,q} \;=\; k_i\, e_q \;+\; \frac{K_{aw}}{k_p}\,\big( v_q^{\ast\,\mathrm{sat}} - v_q^{\ast} \big) .
 \end{equation}
 
-
-
-
-
-The $d$- and $q$-axis series PI controllers are tuned by pole cancellation, placing the controller zero at the plant pole and using the proportional gain to set a first-order closed-loop pole. With $L=0.018585~\mathrm{H}$ and $R = 0.55~\Omega$, and choosing a closed-loop bandwidth of $f_{ci}=100~\mathrm{Hz}$ as shown in \ref{fig:CurrentControllerBodePlot},
+The $d$- and $q$-axis series PI controllers are tuned by pole cancellation, placing the controller zero at the plant pole and using the proportional gain to set a first-order closed-loop pole. With $L=0.0095~\mathrm{H}$ and $R = 0.34~\Omega$, and choosing a closed-loop bandwidth of $f_{ci}=100~\mathrm{Hz}$ as shown in Figure~\ref{fig:CurrentControllerBodePlot},
 
 \begin{equation}
 	\label{eq:cur-wci-num}
@@ -910,12 +912,12 @@ The $d$- and $q$-axis series PI controllers are tuned by pole cancellation, plac
 
 \begin{equation}
 	\label{eq:cur-ki-num}
-	k_{i,d}=k_{i,q}=\frac{R_s}{L}=\frac{0.55}{0.018585}=29.594~\text{rad/s},
+	k_{i,d}=k_{i,q}=R\,\omega_{ci}=0.34\times 628.31853=  213.6283~\Omega/\text{s}.
 \end{equation}
 
 \begin{equation}
 	\label{eq:cur-kp-num}
-	k_{p,d}=k_{p,q}=L\,\omega_{ci}=0.018585\times 628.31853=11.677~.
+	k_{p,d}=k_{p,q}=L\,\omega_{ci}=0.0095\times 628.31853=5.9690~\Omega.
 \end{equation}
 
 This yields identical first-order closed-loop dynamics on both axes with time constant $\tau_i\approx1.5915$\,ms and zero steady-state error to step current commands. (If a different $f_{ci}$ is adopted, recompute only $k_{p,\{\!d,q\!\}}=L\,\omega_{ci}$ while keeping $k_{i,\{\!d,q\!\}}=R/L$.)
@@ -940,116 +942,134 @@ This yields identical first-order closed-loop dynamics on both axes with time co
 
 \label{subsec:pi-vdc-series-pc}
 
+The outer DC-link voltage loop generates the direct-axis current reference \(i_d^{\ast}\) so that the DC-link voltage \(v_{dc}\) tracks its reference \(v_{dc}^{\ast}\) under load variations. Since the $d$-axis of the synchronous frame is aligned with the grid voltage vector by the PLL, \(v_{sq}=0\) and the active power drawn from the grid is controlled through \(i_d\) only, while \(i_q^{\ast}=0\) keeps the power factor at unity. The inner current loops are designed to be much faster than the voltage loop, so that \(i_d\) is assumed to follow \(i_d^{\ast}\) with negligible dynamics. A series PI controller is therefore adopted for the voltage loop and tuned for a bandwidth one decade below that of the current loops.
 
-
-
-
-The outer DC-Link Voltage loop commands the direct–current reference so that the DC-Link Voltage requested by the load tracks its reference. The inner current loops are assumed fast, therefore the direct current tracks its command with negligible dynamics. A series PI is adopted and tuned to have narrower bandwidth (or slower time constant) than the current loop.
-
-
-
-By using the balance for the active power given in \eqref{eq:narr-pe}: 
-
+Starting from the active power in \eqref{eq:narr-pe}, the power delivered to the converter terminals equals the grid power minus the losses in the boost inductor resistance \(R\) and the rate of change of the magnetic energy stored in \(L\). Neglecting the switching and conduction losses of the converter, this power is transferred to the DC link, where it charges the capacitor \(C\) and supplies the load \(R_l\):
 \begin{equation}
 	\label{eq:pc-dc}
-	\hat{P} = V_{sd}\hat{I_{d}} + V_{sq}\hat{I_{q}} +\tfrac{L}{2}\,\tfrac{d(\hat{I_{d}^2}+\hat{I_{q}^2})}{dt}\ = \tfrac{C}{2}\,\tfrac{d(\hat{V_{dc}^2})}{dt}\ + \hat{V_{dc}}I_{dc} 
+	\tfrac{3}{2}\big(v_{sd}\, i_d + v_{sq}\, i_q\big)
+	- \tfrac{3}{2} R \big(i_d^{2}+i_q^{2}\big)
+	- \tfrac{3}{4} L\, \frac{\mathrm d\big(i_d^{2}+i_q^{2}\big)}{\mathrm d t}
+	= \frac{C}{2}\, \frac{\mathrm d v_{dc}^{2}}{\mathrm d t} + \frac{v_{dc}^{2}}{R_l} .
 \end{equation}
 
-
-
-The transfer function between the DC-Link voltage and the grid current in D-axis can be derived from \eqref{eq:pc-dc} as follows:
-
+According to the small-signal plant model with \(v_{sq}=0\) and \(i_q=0\), Equation~\eqref{eq:pc-dc} is linearised around the operating point \((V_{sd}, I_d, V_{dc})\), where small-signal deviations are denoted by a hat, e.g. \(v_{dc}=V_{dc}+\hat{v}_{dc}\). The transfer function from the $d$-axis current to the DC-link voltage is
 \begin{equation}
 	\label{eq:pc-Gvdc}
-	G_{d}(s) = \tfrac{\hat{Vdc}}{\hat{Id}} = \tfrac{-sLId+V_{sd}}{sCV_{dc}+I_{dc}}.
+	G_{v}(s) = \frac{\hat{v}_{dc}(s)}{\hat{i}_d(s)}
+	= \frac{\tfrac{3}{2}\big(V_{sd} - 2R\, I_d - s\, L\, I_d\big)}{s\, C\, V_{dc} + \dfrac{2 V_{dc}}{R_l}} .
+\end{equation}
+The plant has one real pole, set by the capacitor and the load, and one right-half-plane (RHP) zero caused by the energy stored in the boost inductor:
+\begin{equation}
+	\label{eq:pc-pole-zero}
+	p_v = -\frac{2}{R_l\, C} , \qquad z_v = \frac{V_{sd} - 2R\, I_d}{L\, I_d} .
+\end{equation}
+Because the RHP zero lies far above the intended voltage-loop bandwidth (this is verified numerically below), it is neglected for tuning together with the small resistive drop \(2R\,I_d \ll V_{sd}\). The plant then reduces to a first-order lag
+\begin{equation}
+	\label{eq:pc-Gv-simple}
+	G_{v}(s) \approx \frac{K_v}{\tau_v\, s + 1} , \qquad
+	K_v = \frac{3\, V_{sd}\, R_l}{4\, V_{dc}} , \qquad
+	\tau_v = \frac{R_l\, C}{2} .
 \end{equation}
 
-
-
-The series PI is written as
-
+For series PI tuning by pole cancellation, The voltage controller uses the same series PI structure as the current loops:
 \begin{equation}
 	\label{eq:pc-controller}
-	C(s) = k_p\!\left(1 + \frac{k_i}{s}\right) = k_p\,\frac{s + k_i}{s} .
+	C_v(s) = k_{p,v}\left(1 + \frac{k_{i,v}}{s}\right) = k_{p,v}\,\frac{s + k_{i,v}}{s} .
 \end{equation}
-
-%The controller zero is placed to cancel the plant pole by setting
-
-%\begin{equation}
-%	\label{eq:pc-cancel}
-%	k_i = \frac{B}{J} .
-%\end{equation}
-
-With \eqref{eq:pc-Gvdc}, the loop gain with voltage transfer function has 2 poles and a RHP zero. 
-
-
-
-The closed loop from DC-Link Voltage reference reduces to first order by the assumption of fast inner current loop.
-
-
-
-The speed loop bandwidth and time constant are chosen explicitly as
-
+The controller zero is placed on the plant pole,
+\begin{equation}
+	\label{eq:pc-cancel}
+	k_{i,v} = \frac{1}{\tau_v} = \frac{2}{R_l\, C} ,
+\end{equation}
+so that the open-loop transfer function becomes a pure integrator,
+\begin{equation}
+	\label{eq:pc-loop}
+	L_v(s) = C_v(s)\, G_v(s) = \frac{k_{p,v}\, K_v}{\tau_v}\, \frac{1}{s} ,
+\end{equation}
+and the closed loop from \(v_{dc}^{\ast}\) to \(v_{dc}\) is first order with bandwidth \(\omega_{cv}\) and time constant \(\tau_{cv}\):
 \begin{equation}
 	\label{eq:pc-wc}
-	\omega_c > 0 , \qquad \tau = \frac{1}{\omega_c} .
+	\frac{v_{dc}(s)}{v_{dc}^{\ast}(s)} = \frac{\omega_{cv}}{s + \omega_{cv}} , \qquad
+	\omega_{cv} = \frac{k_{p,v}\, K_v}{\tau_v} , \qquad
+	\tau_{cv} = \frac{1}{\omega_{cv}} .
 \end{equation}
+Solving \eqref{eq:pc-wc} for the proportional gain and substituting \(K_v\) and \(\tau_v\) from \eqref{eq:pc-Gv-simple} gives
+\begin{equation}
+	\label{eq:pc-kp}
+	k_{p,v} = \frac{\omega_{cv}\, \tau_v}{K_v} = \frac{2\, \omega_{cv}\, C\, V_{dc}}{3\, V_{sd}} .
+\end{equation}
+The proportional gain is independent of the load resistance. A change of \(R_l\) only moves the plant pole away from the controller zero, so the crossover frequency stays at \(\omega_{cv}\) and the load mainly affects the slow settling of the residual pole-zero pair.
 
-
-
-Define the speed error and the PI internal state and torque command as
-
+Considering the current limit of the controller, The voltage error, the integrator state and the direct-axis current command are
 \begin{equation}
 	\label{eq:pc-realize}
-	e_{V_{dc}} = V_{dcref}^{*} - V_{dc}.
+	e_{v} = v_{dc}^{\ast} - v_{dc} , \qquad
+	\dot{x}_{I,v} = k_{i,v}\, e_{v} , \qquad
+	i_d^{\ast} = k_{p,v}\,\big(e_{v} + x_{I,v}\big) .
 \end{equation}
-
-The direct–current command follows from the control action of the outer DC-Link Voltage. The commanded current is limited to the available range:
-
-
-
+The commanded current is limited to the rated supply current of the converter,
 \begin{equation}
 	\label{eq:pc-sat}
-	i_d^{\ast\,\mathrm{sat}} = \operatorname{sat}\!\big(i_d^{\ast};\, -i_{d,\max},\, i_{d,\max}\big).
+	i_d^{\ast\,\mathrm{sat}} = \operatorname{sat}\!\big(i_d^{\ast};\, -I_{\max},\, I_{\max}\big) ,
+\end{equation}
+and, as in the current loops, back-calculation anti-windup is applied to the integrator whenever the limit is active:
+\begin{equation}
+	\label{eq:pc-aw}
+	\dot{x}_{I,v} = k_{i,v}\, e_{v} + \frac{K_{aw}}{k_{p,v}}\,\big(i_d^{\ast\,\mathrm{sat}} - i_d^{\ast}\big) .
 \end{equation}
 
-
-
-In this work, the series PI speed controller is tuned for a closed-loop bandwidth of 10\,Hz as shown in Figure\ref{fig:SpeedControllerBodePlot}, ensuring clear separation from the inner current loops while preserving ripple free DC-Link Voltage. Using the pole-cancellation design, the controller zero is placed at the mechanical pole and the proportional gain sets the first-order closed-loop pole. The design values are:
-
+The gains are computed for the rated operating point of Table~\ref{tab:drive-motor-params}: \(V_{\mathrm{grid}}=110\)~V (phase voltage amplitude), \(V_{dc}=300\)~V, \(R=0.34~\Omega\), \(L=0.0095\)~H, \(C=220~\mu\)F and \(R_l=150~\Omega\). With the amplitude-invariant Park transformation, the $d$-axis grid voltage equals the amplitude of the phase voltage, and the operating point follows from \eqref{eq:pc-dc} in steady state:
+\begin{equation}
+	\label{eq:pc-op-num}
+	V_{sd} = V_{\mathrm{grid}} = 110~\text{V}, \qquad
+	P = \frac{V_{dc}^{2}}{R_l} = 600~\text{W}, \qquad
+	I_d \approx \frac{2P}{3V_{sd}} = 3.64~\text{A}.
+\end{equation}
+The DC-link voltage exceeds the minimum value required for linear SVPWM operation, \(\sqrt{3}\,V_{sd}=190.5\)~V, so the converter has sufficient voltage margin at this operating point. The plant parameters of \eqref{eq:pc-Gv-simple} and the pole and zero of \eqref{eq:pc-pole-zero} are
+\begin{equation}
+	\label{eq:pc-plant-num}
+	K_v = \frac{3 \times 110 \times 150}{4 \times 300} = 41.25~\text{V/A},
+\end{equation}
+\begin{equation}
+	\label{eq:pc-tau-num}
+	\tau_v = \frac{150 \times 220\times 10^{-6}}{2} = 0.0165~\text{s},
+\end{equation}
+\begin{equation}
+	\label{eq:pc-pole-num}
+	|p_v| = \frac{1}{\tau_v} = 60.61~\text{rad/s} \quad (9.65~\text{Hz}),
+\end{equation}
+\begin{equation}
+	\label{eq:pc-zero-num}
+	z_v = \frac{110 - 2\times 0.34 \times 3.64}{0.0095 \times 3.64} \approx 3.11\times 10^{3}~\text{rad/s} \quad (495~\text{Hz}).
+\end{equation}
+The voltage-loop bandwidth is chosen as \(f_{cv}=10\)~Hz, one decade below the current-loop bandwidth \(f_{ci}=100\)~Hz, which justifies the assumption of an ideal inner loop. The resulting closed-loop frequency response is shown in Figure~\ref{fig:VdcControllerBodePlot}:
 \begin{equation}
 	\label{eq:speed-wc-num}
-	\omega_c = 2\pi\cdot 10 = 62.832~\text{rad/s}, \qquad \tau=\frac{1}{\omega_c}=0.01592~\text{s},
+	\omega_{cv} = 2\pi\cdot 10 = 62.832~\text{rad/s}, \qquad \tau_{cv}=\frac{1}{\omega_{cv}}=0.01592~\text{s}.
 \end{equation}
-
-%\begin{equation}
-%	\label{eq:kt-num}
-%	K_t = \tfrac{3}{2}\,p\,\lambda_f = \tfrac{3}{2}\cdot 4 \cdot 0.1227 = 0.7362~\text{N\,m/A},
-%\end{equation}
-
+From \eqref{eq:pc-cancel} and \eqref{eq:pc-kp}, the controller gains are
 \begin{equation}
 	\label{eq:ki-num}
-	k_i = 1.5~\text{rad/s},
+	k_{i,v} = \frac{2}{150 \times 220\times 10^{-6}} = 60.61~\text{s}^{-1},
 \end{equation}
-
 \begin{equation}
 	\label{eq:kp-num}
-	k_p = 0.25.
+	k_{p,v} = \frac{2 \times 62.832 \times 220\times 10^{-6} \times 300}{3 \times 110} = 0.02513~\text{A/V},
 \end{equation}
+which corresponds to an equivalent parallel integral gain of \(k_{p,v}\,k_{i,v} = 1.523~\text{A/(V\,s)}\).
 
-With \(k_i\) and \(k_p\) as above, the closed-loop speed response is first-order with time constant \(\tau\approx 0.0159\) s and zero steady-state error to step commands with proper dynamics with a suitable bandwidth from the bandwidth of the current controllers.
-
-
+At the crossover frequency \(\omega_{cv}\), the neglected RHP zero adds a phase lag of only \(\arctan(\omega_{cv}/z_v) = 1.16^{\circ}\), and the first-order current loop adds \(\arctan(\omega_{cv}/\omega_{ci}) = 5.71^{\circ}\). The resulting phase margin is therefore approximately \(90^{\circ} - 1.16^{\circ} - 5.71^{\circ} \approx 83.1^{\circ}\). This confirms that both simplifications are valid. With these gains, the DC-link voltage follows step changes of its reference with a first-order response of time constant \(\tau_{cv}\approx 15.9\)~ms and zero steady-state error, while load steps are rejected by the integral action without disturbing the faster current loops.
 
 \begin{figure}[h]
 
 	\centering
 
-	\includegraphics[width=\textwidth]{./SpeedControllerBodePlot}
+	\includegraphics[width=\textwidth]{./VdcControllerBodePlot}
 
-	\caption{Speed Controller Design Bode Plot}
+	\caption{DC-Link Voltage Controller Design Bode Plot (design model with ideal current loop and full model including the current loop and the RHP zero)}
 
-	\label{fig:SpeedControllerBodePlot}
+	\label{fig:VdcControllerBodePlot}
 
 \end{figure}
 
