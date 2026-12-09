@@ -1,0 +1,174 @@
+% =====================================================================
+% Vector-oriented control (VOC) of a three-phase grid-connected
+% Active Front End (AFE) rectifier.
+% Requires: tikz (arrows.meta, backgrounds, calc), circuitikz
+% Symbols follow Table "Symbols used in the AFE model" and the
+% parameter table; decoupling signs follow Eqs. (cur-vdcmd)/(cur-vqcmd):
+%   v_convd^* = u_d - w L i_q ,   v_convq^* = u_q + w L i_d
+% =====================================================================
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    font=\small,
+    >={Latex[length=2.1mm, width=1.5mm]},
+    line cap=round,
+    line join=round,
+    sig/.style={->, line width=0.7pt},
+    wire/.style={line width=0.9pt},
+    blk/.style={draw, line width=0.8pt, fill=white, minimum width=1.2cm, minimum height=0.75cm, align=center, inner sep=2pt},
+    tf/.style={draw, line width=0.8pt, fill=white, minimum width=1.05cm, minimum height=1.05cm, inner sep=0pt},
+    sum/.style={circle, draw, line width=0.8pt, fill=white, minimum size=0.48cm, inner sep=0pt},
+    jdot/.style={circle, fill, inner sep=1.2pt},
+    sgn/.style={font=\footnotesize, inner sep=0.5pt},
+    lbl/.style={font=\small, inner sep=1.5pt},
+    region/.style={draw=#1!55!black, dashed, line width=0.6pt, rounded corners=4pt, fill=#1!35},
+    regtitle/.style={font=\footnotesize\itshape, text=black!70, inner sep=3pt},
+]
+
+\ctikzset{bipoles/length=0.8cm}
+
+\colorlet{regV}{violet!25}
+\colorlet{regI}{cyan!25}
+\colorlet{regS}{green!25}
+
+% Transformation block: diagonal from SW to NE, frame names in the corners
+\def\tfmark#1#2#3{%
+    \draw[line width=0.6pt] (#1.south west) -- (#1.north east);
+    \node[font=\footnotesize, anchor=north west, inner sep=2pt] at (#1.north west) {#2};
+    \node[font=\footnotesize, anchor=south east, inner sep=2pt] at (#1.south east) {#3};
+}
+
+% =====================================================================
+% Power stage (single-line representation of the three-phase circuit)
+% =====================================================================
+% grid
+\node[circle, draw, line width=0.8pt, minimum size=0.95cm] (grid) at (0.5,6.6) {};
+\draw[line width=0.7pt] ($(grid.center)+(-0.26,0)$)
+    sin ++(0.13,0.17) cos ++(0.13,-0.17) sin ++(0.13,-0.17) cos ++(0.13,0.17);
+\node[font=\footnotesize, align=center, above=2pt of grid] {Three-phase\\grid};
+
+% AFE rectifier (AC/DC converter symbol)
+\node[draw, line width=0.8pt, fill=white, minimum width=1.6cm, minimum height=1.6cm] (afe) at (7.0,6.6) {};
+\draw[line width=0.6pt] (afe.south west) -- (afe.north east);
+\draw[line width=0.7pt] ($(afe.north west)+(0.18,-0.40)$)
+    sin ++(0.1,0.12) cos ++(0.1,-0.12) sin ++(0.1,-0.12) cos ++(0.1,0.12);
+\draw[line width=0.7pt] ($(afe.south east)+(-0.60,0.42)$) -- ++(0.40,0);
+\draw[line width=0.7pt] ($(afe.south east)+(-0.60,0.30)$) -- ++(0.40,0);
+\node[font=\footnotesize, above=2pt of afe] {AFE rectifier};
+
+% AC side: grid -- current sensor -- PCC voltage tap -- R -- L -- AFE
+\draw[wire] (grid.east) -- (3.45,6.6)
+    to[R, l=$R$] (4.45,6.6) -- (4.8,6.6)
+    to[cute inductor, l=$L$] (5.8,6.6) -- (afe.west);
+\draw[line width=0.7pt] (2.95,6.43) -- (3.13,6.77);
+\node[font=\footnotesize] at (3.04,6.98) {3};
+\draw[line width=0.8pt, fill=white] (1.6,6.6) circle (0.17);
+\draw[wire] (1.43,6.6) -- (1.77,6.6);
+\node[jdot] at (2.6,6.6) {};
+
+% DC side: dc-link capacitor and load
+\draw[wire] ($(afe.east)+(0,0.6)$) -- (13.6,7.2);
+\draw[wire] ($(afe.east)+(0,-0.6)$) -- (13.6,6.0);
+\draw[wire] (9.4,7.2) to[C, l=$C$] (9.4,6.0);
+\node[jdot] at (9.4,7.2) {};
+\node[jdot] at (9.4,6.0) {};
+\draw (11.3,7.2) to[open, v^>=$v_{dc}$] (11.3,6.0);
+\draw[wire] (13.6,7.2) to[R, l=$R_l$] (13.6,6.0);
+\node[jdot] at (12.6,7.2) {};
+
+% =====================================================================
+% Control layout
+% =====================================================================
+% outer dc-link voltage loop
+\node[sum] (sv)  at (16.85,4.85) {};
+\node[blk] (pv)  at (15.45,4.85) {PI};
+
+% inner current loops
+\node[sum] (sid) at (15.45,3.2) {};
+\node[blk] (pid) at (13.6,3.2) {PI};
+\node[sum] (sd)  at (11.9,3.2) {};
+\node[sum] (siq) at (14.9,1.2) {};
+\node[blk] (piq) at (13.6,1.2) {PI};
+\node[sum] (sq)  at (11.9,1.2) {};
+
+% modulation
+\node[tf, minimum width=1.2cm, minimum height=2.6cm] (dqab) at (9.6,2.2) {};
+\tfmark{dqab}{$dq$}{$\alpha\beta$}
+\node[blk, minimum width=1.5cm, minimum height=1.3cm] (svm) at (7.0,2.2) {SVPWM};
+
+% synchronisation and feedback transformations
+\node[tf]  (abv)  at (2.6,-0.6) {};
+\tfmark{abv}{$abc$}{$\alpha\beta$}
+\node[blk, minimum height=0.9cm] (pll) at (4.9,-0.6) {PLL};
+\node[tf]  (abi)  at (1.6,-2.5) {};
+\tfmark{abi}{$abc$}{$\alpha\beta$}
+\node[tf]  (abdq) at (8.3,-2.5) {};
+\tfmark{abdq}{$\alpha\beta$}{$dq$}
+
+% =====================================================================
+% Signals
+% =====================================================================
+% dc-link voltage loop
+\draw[sig] (17.9,4.85) node[right, lbl] {$v_{dc}^{\ast}$} -- (sv.east);
+\draw[sig] (12.6,7.2) -- (12.6,7.75) -| node[pos=0.8, right, lbl] {$v_{dc}$} (sv.north);
+\node[sgn] at ($(sv)+(-45:0.42)$) {$+$};
+\node[sgn] at ($(sv)+(135:0.42)$) {$-$};
+\draw[sig] (sv.west) -- (pv.east);
+\draw[sig] (pv.south) -- node[right, lbl] {$i_d^{\ast}$} (sid.north);
+
+% d-axis current loop
+\node[sgn] at ($(sid)+(135:0.42)$) {$+$};
+\draw[sig] (sid.west) -- (pid.east);
+\draw[sig] (pid.west) -- node[pos=0.3, above, lbl] {$u_d$} (sd.east);
+\draw[sig] (11.9,4.05) -- node[pos=0, left, lbl] {$\omega L\, i_q$} (sd.north);
+\node[sgn] at ($(sd)+(45:0.42)$) {$-$};
+\node[sgn] at ($(sd)+(-45:0.42)$) {$+$};
+\draw[sig] (sd.west) -- node[above, lbl] {$v_{convd}^{\ast}$} (sd.west -| dqab.east);
+
+% q-axis current loop
+\draw[sig] (14.9,2.35) node[left, lbl] {$i_q^{\ast}=0$} -- (siq.north);
+\node[sgn] at ($(siq)+(45:0.42)$) {$+$};
+\draw[sig] (siq.west) -- (piq.east);
+\draw[sig] (piq.west) -- node[pos=0.3, above, lbl] {$u_q$} (sq.east);
+\draw[sig] (11.9,0.35) -- node[pos=0, left, lbl] {$\omega L\, i_d$} (sq.south);
+\node[sgn] at ($(sq)+(-45:0.42)$) {$+$};
+\node[sgn] at ($(sq)+(45:0.42)$) {$+$};
+\draw[sig] (sq.west) -- node[above, lbl] {$v_{convq}^{\ast}$} (sq.west -| dqab.east);
+
+% modulation and gating
+\draw[sig] ($(dqab.west)+(0,0.35)$) -- node[above, lbl] {$v_{conv\alpha}^{\ast}$} ($(svm.east)+(0,0.35)$);
+\draw[sig] ($(dqab.west)+(0,-0.35)$) -- node[below, lbl] {$v_{conv\beta}^{\ast}$} ($(svm.east)+(0,-0.35)$);
+\draw[sig] (svm.north) -- node[right, lbl] {$S_1,\dots,S_6$} (afe.south);
+
+% measurements
+\draw[sig] (2.6,6.6) -- node[pos=0.17, right, lbl] {$v_a, v_b, v_c$} (abv.north);
+\draw[sig] (1.6,6.43) -- node[pos=0.17, left, lbl] {$i_a, i_b, i_c$} (abi.north);
+
+% grid synchronisation
+\draw[sig] ($(abv.east)+(0,0.2)$) -- node[above, lbl] {$v_\alpha$} ($(pll.west)+(0,0.2)$);
+\draw[sig] ($(abv.east)+(0,-0.2)$) -- node[below, lbl] {$v_\beta$} ($(pll.west)+(0,-0.2)$);
+\draw[sig] (pll.east) -- node[above, lbl, pos=0.3] {$\theta$} (9.6,-0.6) -- (dqab.south);
+\node[jdot] at (8.3,-0.6) {};
+\draw[sig] (8.3,-0.6) -- (abdq.north);
+\draw[sig] (pll.south) -- ++(0,-0.45) node[below, lbl, inner sep=1pt] {$\omega$};
+
+% current feedback
+\draw[sig] ($(abi.east)+(0,0.2)$) -- node[above, lbl, pos=0.3] {$i_\alpha$} ($(abdq.west)+(0,0.2)$);
+\draw[sig] ($(abi.east)+(0,-0.2)$) -- node[below, lbl, pos=0.3] {$i_\beta$} ($(abdq.west)+(0,-0.2)$);
+\draw[sig] ($(abdq.east)+(0,0.2)$) -| node[pos=0.3, above, lbl] {$i_q$} (siq.south);
+\draw[sig] ($(abdq.east)+(0,-0.2)$) -| node[pos=0.3, below, lbl] {$i_d$} (sid.south);
+\node[sgn] at ($(siq)+(-135:0.42)$) {$-$};
+\node[sgn] at ($(sid)+(-135:0.42)$) {$-$};
+
+% =====================================================================
+% Functional regions
+% =====================================================================
+\begin{scope}[on background layer]
+    \path[region=regV] (14.3,4.35) rectangle (17.8,5.75);
+    \path[region=regI] (10.75,-0.15) rectangle (16.1,4.25);
+    \path[region=regS] (1.95,-1.45) rectangle (5.85,0.6);
+\end{scope}
+\node[regtitle, anchor=north west] at (14.3,5.75) {Voltage control};
+\node[regtitle, anchor=south west] at (12.4,-0.15) {Current control};
+\node[regtitle, anchor=north east] at (5.85,0.6)  {Grid synchronisation};
+
+\end{tikzpicture}
