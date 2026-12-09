@@ -1,0 +1,20 @@
+\documentclass[border=3pt]{standalone}
+\input{bodestyle}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[xmode=log, mlbode, name=mag,
+    title={Closed-loop DC-Link Voltage f\textsubscript{cv} = 10.0 Hz},
+    xmin=0.1, xmax=1e3, ymin=-40, ymax=2, ytick={-40,-20,0},
+    ylabel={Magnitude (dB)}]
+  \addplot[mlline, no marks]  table[x=f, y=magdes]  {vdc_cl.dat};
+  \addplot[mlline2, no marks] table[x=f, y=magfull] {vdc_cl.dat};
+  \legend{Design model, Full model}
+\end{axis}
+\begin{axis}[xmode=log, mlbode, at={(mag.south west)}, anchor=north west, yshift=-1.25cm,
+    xmin=0.1, xmax=1e3, ymin=-270, ymax=0, ytick={-270,-180,-90,0},
+    ylabel={Phase (deg)}, xlabel={Frequency (Hz)}]
+  \addplot[mlline, no marks]  table[x=f, y=phdes]  {vdc_cl.dat};
+  \addplot[mlline2, no marks] table[x=f, y=phfull] {vdc_cl.dat};
+\end{axis}
+\end{tikzpicture}
+\end{document}

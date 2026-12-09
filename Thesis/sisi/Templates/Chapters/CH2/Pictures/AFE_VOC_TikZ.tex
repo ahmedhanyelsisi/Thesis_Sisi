@@ -4,7 +4,7 @@
 % Requires: tikz (arrows.meta, backgrounds, calc), circuitikz
 % Symbols follow Table "Symbols used in the AFE model" and the
 % parameter table; decoupling signs follow Eqs. (cur-vdcmd)/(cur-vqcmd):
-%   v_convd^* = u_d - w L i_q ,   v_convq^* = u_q + w L i_d
+%   v_convd^* = u_d - w^ L i_q ,   v_convq^* = u_q + w^ L i_d  (w^, theta^ from the PLL)
 % =====================================================================
 \begin{tikzpicture}[
     x=1cm, y=1cm,
@@ -119,7 +119,7 @@
 \node[sgn] at ($(sid)+(135:0.42)$) {$+$};
 \draw[sig] (sid.west) -- (pid.east);
 \draw[sig] (pid.west) -- node[pos=0.3, above, lbl] {$u_d$} (sd.east);
-\draw[sig] (11.9,4.05) -- node[pos=0, left, lbl] {$\omega L\, i_q$} (sd.north);
+\draw[sig] (11.9,4.05) -- node[pos=0, left, lbl] {$\hat{\omega} L\, i_q$} (sd.north);
 \node[sgn] at ($(sd)+(45:0.42)$) {$-$};
 \node[sgn] at ($(sd)+(-45:0.42)$) {$+$};
 \draw[sig] (sd.west) -- node[above, lbl] {$v_{convd}^{\ast}$} (sd.west -| dqab.east);
@@ -129,7 +129,7 @@
 \node[sgn] at ($(siq)+(45:0.42)$) {$+$};
 \draw[sig] (siq.west) -- (piq.east);
 \draw[sig] (piq.west) -- node[pos=0.3, above, lbl] {$u_q$} (sq.east);
-\draw[sig] (11.9,0.35) -- node[pos=0, left, lbl] {$\omega L\, i_d$} (sq.south);
+\draw[sig] (11.9,0.35) -- node[pos=0, left, lbl] {$\hat{\omega} L\, i_d$} (sq.south);
 \node[sgn] at ($(sq)+(-45:0.42)$) {$+$};
 \node[sgn] at ($(sq)+(45:0.42)$) {$+$};
 \draw[sig] (sq.west) -- node[above, lbl] {$v_{convq}^{\ast}$} (sq.west -| dqab.east);
@@ -146,10 +146,10 @@
 % grid synchronisation
 \draw[sig] ($(abv.east)+(0,0.2)$) -- node[above, lbl] {$v_\alpha$} ($(pll.west)+(0,0.2)$);
 \draw[sig] ($(abv.east)+(0,-0.2)$) -- node[below, lbl] {$v_\beta$} ($(pll.west)+(0,-0.2)$);
-\draw[sig] (pll.east) -- node[above, lbl, pos=0.3] {$\theta$} (9.6,-0.6) -- (dqab.south);
+\draw[sig] (pll.east) -- node[above, lbl, pos=0.3] {$\hat{\theta}$} (9.6,-0.6) -- (dqab.south);
 \node[jdot] at (8.3,-0.6) {};
 \draw[sig] (8.3,-0.6) -- (abdq.north);
-\draw[sig] (pll.south) -- ++(0,-0.45) node[below, lbl, inner sep=1pt] {$\omega$};
+\draw[sig] (pll.south) -- ++(0,-0.45) node[below, lbl, inner sep=1pt] {$\hat{\omega}$};
 
 % current feedback
 \draw[sig] ($(abi.east)+(0,0.2)$) -- node[above, lbl, pos=0.3] {$i_\alpha$} ($(abdq.west)+(0,0.2)$);

@@ -1,0 +1,30 @@
+% Shared MATLAB-like style for the closed-loop Bode plots
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\sansmath
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\definecolor{mlblue}{rgb}{0,0.4470,0.7410}
+\definecolor{mlorange}{rgb}{0.8500,0.3250,0.0980}
+\pgfplotsset{
+  mlbode/.style={
+    width=12.4cm, height=4.6cm, scale only axis=false,
+    axis line style={line width=0.5pt, black!75},
+    tick style={black!75, line width=0.5pt},
+    tick align=inside, major tick length=3pt, minor tick length=1.5pt,
+    xtick pos=both, ytick pos=both,
+    grid=both,
+    major grid style={line width=0.35pt, draw=black!18},
+    minor grid style={line width=0.3pt, dotted, draw=black!25},
+    ticklabel style={font=\large, black!80},
+    label style={font=\Large, black!85},
+    every axis title/.style={font=\Large\bfseries, at={(0.5,1)}, above, yshift=1pt},
+    enlargelimits=false, clip=true,
+    legend style={font=\normalsize, draw=black!40, fill=white, at={(0.02,0.04)}, anchor=south west, cells={anchor=west}},
+  },
+}
+\tikzset{
+  mlline/.style={line width=1.6pt, mlblue},
+  mlline2/.style={line width=1.6pt, mlorange, dash pattern=on 5pt off 3pt},
+}

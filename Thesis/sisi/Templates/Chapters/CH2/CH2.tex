@@ -1091,65 +1091,60 @@ At the crossover frequency \(\omega_{cv}\), the neglected RHP zero adds a phase 
 
 \section{Modeling and Simulations}
 
-This section validates the complete drive model and controllers through a focused suite of studies: (i) steady-state operation to verify ripple, losses, and harmonic content; (ii) low-speed operation to probe back-EMF limits and non-idealities; (iii)  dynamic performance under speed/current steps; (iv) parameter variation to gauge robustness against model mismatch; and (v) load variation to assess torque disturbance rejection.
+This section validates the AFE rectifier model and its VOC scheme, comprising the DSOGI-PLL, the inner \(dq\) current loop, and the outer DC-link voltage loop tuned by pole cancellation, through a set of simulation studies: (i) steady-state operation to verify DC-link voltage ripple, unity-power-factor operation, and the harmonic content (THD) of the grid currents; (ii) load variation to assess the rejection of DC-side load-current disturbances by the DC-link voltage controller; and (iii) parameter variation to gauge robustness against mismatch in the boost inductance \(L\) and its resistance \(R\).
 
 
 
 \subsection{Steady State Operation}
+\raggedbottom % avoid stretched vertical gaps around the [H] figures of this section
 
-Under an ideal plant/inverter (no non-linearities or disturbances), the sensorless PI drive holds 1000 rpm (50\% of rated) with clean steady-state behavior at both load points: at low load (10\% rated torque, \(0.3~\mathrm{N\,m}\)) the phase-current THD is \(\mathbf{0.8\%}\) (see Fig.~\ref{fig:PIIdeal_1000rpm_low}), and at medium load (50\% rated torque, \(1.75~\mathrm{N\,m}\)) it remains \(\mathbf{0.8\%}\) (see Fig.~\ref{fig:PIIdeal_1000rpm_med}). The identical THD across torques indicates that—absent inverter distortions—the harmonic floor is set by discretization/modulation rather than load, while speed regulation stays tight and ripple minimal.
-
-
-
-% Requires in preamble:
-
-% \usepackage{graphicx}
-
-% \usepackage{subcaption}
-
-
+The AFE rectifier was simulated at the nominal operating point of Table~\ref{tab:drive-motor-params}: balanced grid voltages of \(110\)~V amplitude per phase, \(V_{dc}^{\ast}=300\)~V and \(R_l=150~\Omega\). The results are taken over the last five grid cycles (\(100\)~ms), after all transients have settled. As shown in Fig.~\ref{fig:PI_VIabc}, the grid currents are sinusoidal, balanced, with a peak of \(3.69\)~A, and in phase with the grid voltages. The power factor is \(\mathbf{0.9997}\) and the displacement factor is \(\cos\varphi_1=0.99998\) (\(\varphi_1=-0.34^\circ\)), confirming that the converter draws almost purely active power, as intended by \(i_q^{\ast}=0\). The spectrum in Fig.~\ref{fig:PI_Iabc_FFT} gives a current THD of \(\mathbf{0.21\%}\), \(\mathbf{0.34\%}\) and \(\mathbf{0.30\%}\) for phases \(a\), \(b\) and \(c\), well below the \(5\%\) limit of IEEE~519, with no harmonic above \(0.1\%\) of the fundamental.
 
 \begin{figure}[H]
-
   \centering
-
-  \begin{subfigure}{0.485\textwidth}
-
-    \centering
-
-    % Replace with your exported plot/image
-
-    \includegraphics[width=\linewidth]{./MidSpeedLowLoadSteadyState}
-
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\), \\THD \(=0.8\%\).}
-
-    \label{fig:PIIdeal_1000rpm_low}
-
-  \end{subfigure}\hfill
-
-  \begin{subfigure}{0.485\textwidth}
-
-    \centering
-
-    % Replace with your exported plot/image
-
-    \includegraphics[width=\linewidth]{./MidSpeedMidLoadSteadyState}
-
-    \caption{Medium load: \(T=1.75~\mathrm{N\,m}\),\\ THD \(=0.8\%\).}
-
-    \label{fig:PIIdeal_1000rpm_med}
-
-  \end{subfigure}
-
-  \caption{PI controller steady state at 50\% rated speed (1000 rpm, ideal model). Each panel shows phase current, \(i_{dq}\), and THD.}
-
-  \label{fig:PIIdeal_1000rpm}
-
+  \includegraphics[width=\linewidth]{PI_VIabc}
+  \caption{Steady-state grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) with the PI-based VOC at the nominal operating point (\(V_{dc}^{\ast}=300\)~V, \(R_l=150~\Omega\)).}
+  \label{fig:PI_VIabc}
 \end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_Iabc_FFT}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) at steady state (\(f_1=50\)~Hz).}
+  \label{fig:PI_Iabc_FFT}
+\end{figure}
 
+On the DC side, the DC-link voltage in Fig.~\ref{fig:PI_Vdc} averages \(299.7\)~V, i.e. within \(0.1\%\) of its reference, with a peak-to-peak ripple of only \(0.45\)~V (\(0.15\%\)). Its spectrum in Fig.~\ref{fig:PI_Vdc_FFT} gives a THD of \(0.052\%\) relative to the DC value; the largest component (\(0.07\%\)) lies below \(50\)~Hz and corresponds to slow residual settling of the outer voltage loop, while the ripple at the grid harmonics is below \(0.01\%\).
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_Vdc}
+  \caption{Steady-state DC-link voltage \(V_{dc}\) with the PI-based VOC.}
+  \label{fig:PI_Vdc}
+\end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_Vdc_FFT}
+  \caption{Spectrum of the DC-link voltage \(V_{dc}\) relative to its DC value.}
+  \label{fig:PI_Vdc_FFT}
+\end{figure}
+
+The DC current in Fig.~\ref{fig:PI_Idc} settles at \(2.0\)~A, as expected for \(300~\text{V}/150~\Omega\). The \(dq\) currents in Fig.~\ref{fig:PI_Idq} are constant: \(i_d\) averages \(3.68\)~A, in agreement with the value of \(3.64\)~A predicted by \eqref{eq:pc-op-num}, where the small difference is the power dissipated in the boost inductor resistance and the converter, and \(i_q\) remains at zero with a standard deviation of only \(0.016\)~A. The grid delivers \(P=608.9\)~W for \(598.9\)~W supplied to the load, giving an efficiency of about \(98.4\%\). Overall, the steady-state results show that the PI-based VOC achieves unity power factor, low current distortion and a well-regulated DC link at the nominal operating point.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_Idc}
+  \caption{Steady-state DC current \(I_{dc}\) with the PI-based VOC.}
+  \label{fig:PI_Idc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_Idq}
+  \caption{Steady-state \(d\)- and \(q\)-axis grid currents with the PI-based VOC (\(i_q^{\ast}=0\)).}
+  \label{fig:PI_Idq}
+\end{figure}
 
 \subsection{Unbalanced Grid Operation}
 
