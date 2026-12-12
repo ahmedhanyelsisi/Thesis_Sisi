@@ -1,0 +1,178 @@
+% =====================================================================
+% DSOGI-based synchronous reference frame PLL
+%   (a) complete structure: Clarke -> DSOGI-QSG -> positive-sequence
+%       calculation (ISC) -> Park -> PI -> integrator
+%   (b) internal structure of one SOGI-QSG, Eqs. (sogi-d-s)/(sogi-q-s)
+% Requires: tikz (arrows.meta, backgrounds, calc).
+% Styles follow AFE_VOC_TikZ.tex so both figures read as one set.
+% =====================================================================
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    font=\small,
+    >={Latex[length=2.1mm, width=1.5mm]},
+    line cap=round,
+    line join=round,
+    sig/.style={->, line width=0.7pt},
+    blk/.style={draw, line width=0.8pt, fill=white, minimum width=1.2cm, minimum height=0.75cm, align=center, inner sep=3pt},
+    tf/.style={draw, line width=0.8pt, fill=white, minimum width=1.05cm, minimum height=1.05cm, inner sep=0pt},
+    sum/.style={circle, draw, line width=0.8pt, fill=white, minimum size=0.48cm, inner sep=0pt},
+    jdot/.style={circle, fill, inner sep=1.2pt},
+    sgn/.style={font=\footnotesize, inner sep=0.5pt},
+    lbl/.style={font=\small, inner sep=1.5pt},
+    note/.style={font=\footnotesize\itshape, text=black!65, inner sep=1.5pt, align=left},
+    region/.style={draw=#1!55!black, dashed, line width=0.6pt, rounded corners=4pt, fill=#1!35},
+    regtitle/.style={font=\footnotesize\itshape, text=black!70, inner sep=3pt, align=center},
+    part/.style={font=\small\bfseries, inner sep=2pt, anchor=west},
+]
+
+\colorlet{regQ}{cyan!25}
+\colorlet{regP}{violet!25}
+\colorlet{regS}{green!25}
+
+% Transformation block: diagonal from SW to NE, frame names in the corners
+\def\tfmark#1#2#3{%
+    \draw[line width=0.6pt] (#1.south west) -- (#1.north east);
+    \node[font=\footnotesize, anchor=north west, inner sep=2pt] at (#1.north west) {#2};
+    \node[font=\footnotesize, anchor=south east, inner sep=2pt] at (#1.south east) {#3};
+}
+
+% =====================================================================
+% (a) DSOGI-PLL
+% =====================================================================
+\node[part] at (-2.3,3.3) {(a) DSOGI-PLL};
+
+% --- blocks -----------------------------------------------------------
+\node[tf, minimum width=1.2cm, minimum height=3.0cm] (clk) at (0,0) {};
+\tfmark{clk}{$abc$}{$\alpha\beta$}
+
+\node[blk, minimum width=1.8cm, minimum height=1.1cm] (sga) at (3.0, 1.1)
+    {SOGI-QSG\\[-1pt]{\footnotesize $\alpha$-axis}};
+\node[blk, minimum width=1.8cm, minimum height=1.1cm] (sgb) at (3.0,-1.1)
+    {SOGI-QSG\\[-1pt]{\footnotesize $\beta$-axis}};
+
+\node[blk, minimum width=3.3cm, minimum height=3.0cm] (psc) at (6.8,0)
+    {$\begin{aligned}
+        v_\alpha^{+} &= \tfrac{1}{2}\bigl(v_\alpha' - qv_\beta'\bigr)\\[4pt]
+        v_\beta^{+}  &= \tfrac{1}{2}\bigl(qv_\alpha' + v_\beta'\bigr)
+     \end{aligned}$};
+
+\node[tf, minimum width=1.1cm, minimum height=1.6cm] (prk) at (10.0,0) {};
+\tfmark{prk}{$\alpha\beta$}{$dq$}
+
+\node[blk, minimum width=2.6cm, minimum height=1.1cm] (pi) at (12.6,-0.4)
+    {PI\\[-1pt]$k_{p,\mathrm{PLL}}+\dfrac{k_{i,\mathrm{PLL}}}{s}$};
+\node[sum] (sw) at (14.8,-0.4) {};
+\node[blk, minimum width=1.0cm, minimum height=1.0cm] (int) at (16.4,-0.4) {$\dfrac{1}{s}$};
+
+% --- forward path -----------------------------------------------------
+\draw[sig] (-2.1,0) -- node[above, lbl] {$v_a, v_b, v_c$} (clk.west);
+
+% Clarke outputs (v_alpha line is crossed by the omega' feed with a hop)
+\draw[sig] (0.6,1.1) -- node[pos=0.2, above, lbl] {$v_\alpha$} (sga.west);
+\draw[sig] (0.6,-1.1) -- node[pos=0.2, below, lbl] {$v_\beta$} (sgb.west);
+
+% SOGI outputs to the positive-sequence calculation
+\draw[sig] ($(sga.east)+(0, 0.25)$) -- node[above, lbl] {$v_\alpha'$}  ($(sga.east -| psc.west)+(0, 0.25)$);
+\draw[sig] ($(sga.east)+(0,-0.25)$) -- node[below, lbl] {$qv_\alpha'$} ($(sga.east -| psc.west)+(0,-0.25)$);
+\draw[sig] ($(sgb.east)+(0, 0.25)$) -- node[above, lbl] {$v_\beta'$}   ($(sgb.east -| psc.west)+(0, 0.25)$);
+\draw[sig] ($(sgb.east)+(0,-0.25)$) -- node[below, lbl] {$qv_\beta'$}  ($(sgb.east -| psc.west)+(0,-0.25)$);
+
+% positive sequence to Park
+\draw[sig] ($(psc.east |- 0, 0.4)$) -- node[above, lbl] {$v_\alpha^{+}$} ($(prk.west |- 0, 0.4)$);
+\draw[sig] ($(psc.east |- 0,-0.4)$) -- node[below, lbl] {$v_\beta^{+}$}  ($(prk.west |- 0,-0.4)$);
+
+% Park outputs: v_sd (amplitude) and v_sq (phase error)
+\draw[sig] ($(prk.east |- 0,0.4)$) -- (11.0,0.4) -- (11.0,1.45) node[above, lbl] {$v_{sd}$};
+\draw[sig] ($(prk.east |- 0,-0.4)$) -- node[above, lbl] {$v_{sq}$} (pi.west);
+
+% PI, feedforward and integrator
+\draw[sig] (pi.east) -- node[pos=0.4, above, lbl] {$\Delta\omega$} (sw.west);
+\draw[sig] (14.8,0.9) node[above, lbl] {$\omega_{ff}$} -- (sw.north);
+\node[sgn] at ($(sw)+(-135:0.42)$) {$+$};
+\node[sgn] at ($(sw)+(45:0.42)$)  {$+$};
+\draw[sig] (sw.east) -- (int.west);
+\node[lbl, below] at (15.45,-0.4) {$\hat{\omega}$};
+\draw[sig] (int.east) -- (18.4,-0.4) node[right, lbl] {$\hat{\theta}$};
+
+% --- frequency feedback: omega' = omega-hat retunes both SOGIs ----------
+\node[jdot] (wtap) at (15.45,-0.4) {};
+\node[jdot] at (15.45,2.6) {};
+\draw[line width=0.7pt] (wtap.center) -- (15.45,2.6);
+\draw[sig] (15.45,2.6) -- (18.4,2.6) node[right, lbl] {$\hat{\omega}$};
+\draw[line width=0.7pt] (15.45,2.6) -- node[pos=0.5, above, lbl] {$\omega' = \hat{\omega}$} (1.45,2.6);
+\node[jdot] at (3.0,2.6) {};
+\draw[sig] (3.0,2.6) -- node[right, lbl] {$\omega'$} (sga.north);
+\draw[line width=0.7pt] (1.45,2.6) -- (1.45,1.25)
+    arc[start angle=90, end angle=-90, radius=0.15] -- (1.45,0) -- (3.0,0);
+\draw[sig] (3.0,0) -- node[right, lbl] {$\omega'$} (sgb.north);
+
+% --- angle feedback to the Park transform -----------------------------
+\node[jdot] at (17.5,-0.4) {};
+\draw[sig] (17.5,-0.4) -- (17.5,-2.05) -| node[pos=0.8, right, lbl] {$\hat{\theta}$} (prk.south);
+
+% --- functional regions ------------------------------------------------
+\begin{scope}[on background layer]
+    \path[region=regQ] (1.95,-2.45) rectangle (4.05,2.2);
+    \path[region=regP] (5.0,-2.45) rectangle (8.6,2.2);
+    \path[region=regS] (9.25,-2.45) rectangle (17.8,2.2);
+\end{scope}
+\node[regtitle, anchor=south] at (3.0,-2.45) {DSOGI-QSG};
+\node[regtitle, anchor=south] at (6.8,-2.45) {Positive-sequence\\[-2pt]calculation (ISC)};
+\node[regtitle, anchor=north east] at (17.8,2.2) {SRF-PLL};
+
+% =====================================================================
+% (b) SOGI quadrature signal generator
+% =====================================================================
+\def\yb{-5.6}
+
+% zoom lines from the DSOGI block to the detailed view
+\draw[black!45, densely dotted, line width=0.6pt] (1.95,-2.45) -- (0.8,{\yb+1.75});
+\draw[black!45, densely dotted, line width=0.6pt] (4.05,-2.45) -- (18.4,{\yb+1.75});
+
+\node[part] at (-2.3,{\yb+1.45}) {(b) SOGI-QSG};
+
+% --- blocks ------------------------------------------------------------
+\node[sum] (s1) at (3.0,\yb) {};
+\node[blk, minimum width=0.9cm] (kg) at (4.7,\yb) {$k$};
+\node[sum] (s2) at (6.4,\yb) {};
+\node[sum] (m1) at (7.9,\yb) {$\times$};
+\node[blk, minimum width=1.0cm, minimum height=1.0cm] (i1) at (9.5,\yb) {$\dfrac{1}{s}$};
+\node[blk, minimum width=1.0cm, minimum height=1.0cm] (i2) at (12.9,{\yb-1.8}) {$\dfrac{1}{s}$};
+\node[sum] (m2) at (14.5,{\yb-1.8}) {$\times$};
+
+% --- forward path --------------------------------------------------------
+\draw[sig] (1.2,\yb) node[left, lbl] {$v$} -- (s1.west);
+\node[sgn] at ($(s1)+(-135:0.42)$) {$+$};
+\draw[sig] (s1.east) -- (kg.west);
+\draw[sig] (kg.east) -- (s2.west);
+\node[sgn] at ($(s2)+(135:0.42)$) {$+$};
+\draw[sig] (s2.east) -- (m1.west);
+\draw[sig] (m1.east) -- (i1.west);
+\draw[sig] (i1.east) -- (15.7,\yb) node[right, lbl] {$v'$};
+\node[note, anchor=north west] at (15.75,{\yb-0.2}) {in-phase,\\$D(s)$, band-pass};
+
+% quadrature branch
+\node[jdot] (nb) at (11.7,\yb) {};
+\draw[sig] (nb.center) |- (i2.west);
+\draw[sig] (i2.east) -- (m2.west);
+\draw[sig] (m2.east) -- (15.7,{\yb-1.8}) node[right, lbl] {$qv'$};
+\node[note, anchor=north west] at (15.75,{\yb-2.0}) {quadrature,\\$Q(s)$, low-pass};
+
+% adaptive frequency inputs
+\draw[sig] (7.9,{\yb-1.0}) node[below, lbl] {$\omega'$} -- (m1.south);
+\draw[sig] (14.5,{\yb-1.05}) node[above, lbl] {$\omega'$} -- (m2.north);
+
+% --- feedback paths -------------------------------------------------------
+\node[jdot] (na) at (10.7,\yb) {};
+\draw[sig] (na.center) -- (10.7,{\yb+1.0}) -| (s1.north);
+\node[sgn] at ($(s1)+(45:0.42)$) {$-$};
+
+\node[jdot] (nc) at (15.4,{\yb-1.8}) {};
+\draw[sig] (nc.center) -- (15.4,{\yb-2.8}) -| (s2.south);
+\node[sgn] at ($(s2)+(-45:0.42)$) {$-$};
+
+\begin{scope}[on background layer]
+    \path[region=regQ] (0.8,{\yb-3.3}) rectangle (18.4,{\yb+1.75});
+\end{scope}
+
+\end{tikzpicture}

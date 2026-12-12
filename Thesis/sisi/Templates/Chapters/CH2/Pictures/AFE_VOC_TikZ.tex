@@ -95,7 +95,7 @@
 \tfmark{dqab}{$dq$}{$\alpha\beta$}
 \node[blk, minimum width=1.5cm, minimum height=1.3cm] (svm) at (7.0,2.2) {SVPWM};
 
-% synchronisation and feedback transformations
+% synchronization and feedback transformations
 \node[tf]  (abv)  at (2.6,-0.6) {};
 \tfmark{abv}{$abc$}{$\alpha\beta$}
 \node[blk, minimum height=0.9cm] (pll) at (4.9,-0.6) {PLL};
@@ -143,7 +143,7 @@
 \draw[sig] (2.6,6.6) -- node[pos=0.17, right, lbl] {$v_a, v_b, v_c$} (abv.north);
 \draw[sig] (1.6,6.43) -- node[pos=0.17, left, lbl] {$i_a, i_b, i_c$} (abi.north);
 
-% grid synchronisation
+% grid synchronization
 \draw[sig] ($(abv.east)+(0,0.2)$) -- node[above, lbl] {$v_\alpha$} ($(pll.west)+(0,0.2)$);
 \draw[sig] ($(abv.east)+(0,-0.2)$) -- node[below, lbl] {$v_\beta$} ($(pll.west)+(0,-0.2)$);
 \draw[sig] (pll.east) -- node[above, lbl, pos=0.3] {$\hat{\theta}$} (9.6,-0.6) -- (dqab.south);
@@ -169,6 +169,6 @@
 \end{scope}
 \node[regtitle, anchor=north west] at (14.3,5.75) {Voltage control};
 \node[regtitle, anchor=south west] at (12.4,-0.15) {Current control};
-\node[regtitle, anchor=north east] at (5.85,0.6)  {Grid synchronisation};
+\node[regtitle, anchor=north east] at (5.85,0.6)  {Grid synchronization};
 
 \end{tikzpicture}

@@ -9,7 +9,7 @@
 %   PI_Idq.pdf        dq currents
 %   PI_Iabc_FFT.pdf   harmonic spectrum and THD of i_abc (fundamental = 50 Hz)
 %   PI_Vdc_FFT.pdf    spectrum and THD of V_dc       (fundamental = DC, 0 Hz)
-%   PI_Eff.pdf        efficiency eta = P_dc/P
+%   PI_Eff.pdf        efficiency eta = P_dc/P (trailing window of effCyc cycles)
 %   PI_PF.pdf         power factor PF = P/S and displacement factor cos(phi_1)
 %                     (both: each point computed over the last grid cycle,
 %                     one-cycle trailing window, values box below the plot)
@@ -28,6 +28,12 @@ N  = 5;                  % number of cycles
 t1 = 1;                  % end of window (s), equal to the stop time
 t0 = t1 - N/f0;          % start of window (s)
 tStartup = 0.2;          % start-up transient (s): no analysis window may start before it
+effCyc = 10;             % efficiency curve only (PI_Eff): each point is the mean over the
+                         % last effCyc grid cycles. A longer window averages out the slow
+                         % energy exchange of the DC-link capacitor, which makes the
+                         % one-cycle efficiency wander by a few tenths of a percent.
+                         % 1 = one cycle, as the power factor. The mean efficiency
+                         % (EFF, box) is always over the N analysis cycles.
 
 % Harmonic analysis settings
 % i_abc : fundamental f0 = 50 Hz, harmonics at h*50 Hz, FFT window N/f0
@@ -52,6 +58,12 @@ specY  = [];             % y-limit of the spectra in %, [] = automatic
 if t0 < tStartup
     error('The %d-cycle window starts at %.3f s, inside the start-up (tStartup = %.3f s). Increase t1.', ...
         N, t0, tStartup);
+end
+if t0 - effCyc/f0 < tStartup
+    effOld = effCyc;
+    effCyc = max(1, floor((t0 - tStartup)*f0));
+    warning('Efficiency window shortened from %d to %d cycles to exclude the start-up (t < %.3f s).', ...
+        effOld, effCyc, tStartup);
 end
 if t1 - Tdc < tStartup
     TdcOld = Tdc;
@@ -84,7 +96,7 @@ for k = 1:numel(names)
     i  = ts.Time > t0 & ts.Time <= t1;
     R.(n).t = (ts.Time(i) - t0)*1e3;     % ms
     R.(n).y = double(d(i));
-    i  = ts.Time >= t0 - 2/f0 & ts.Time <= t1;   % + one cycle for the sliding window
+    i  = ts.Time >= t0 - (max(effCyc, 1) + 1)/f0 & ts.Time <= t1;   % + the trailing windows
     [Raw.(n).t, iu] = unique(ts.Time(i));        % s
     y = double(d(i));  Raw.(n).y = y(iu);
     if strcmp(n, 'Vdc')                  % long record for the V_dc FFT
@@ -160,7 +172,7 @@ fprintf('Efficiency: eta = %.3f %%  (P_dc = %.2f W, P = %.2f W, losses = %.2f W)
     EFF.eta, EFF.Pdc, EFF.P, EFF.P - EFF.Pdc);
 
 % Sliding one-cycle efficiency and power factor (curves of PI_Eff, PI_PF)
-E = powerCurves(Raw, t0, t1, t0, f0);
+E = powerCurves(Raw, t0, t1, t0, f0, effCyc);
 
 save('PI_SteadyState.mat', 'R', 'Rdc', 'H', 'PF', 'EFF', 'E', 'f0', 'N', 't0', 't1', 'Tdc');
 
@@ -240,7 +252,8 @@ exportFig(fig, 'PI_Vdc_FFT');
 % 5) Efficiency and 6) power factor, separate figures (one-cycle trailing window)
 powerFigure(E, 'eta', [0 10*tDiv], tDiv, 'PI_Eff', { ...
     sprintf('Mean over %d cycles:  \\eta = %.2f %%', N, EFF.eta), ...
-    sprintf('P_{dc} = %.1f W,    P = %.1f W,    losses = %.1f W', EFF.Pdc, EFF.P, EFF.P - EFF.Pdc)});
+    sprintf('P_{dc} = %.1f W,    P = %.1f W,    losses = %.1f W', EFF.Pdc, EFF.P, EFF.P - EFF.Pdc), ...
+    sprintf('Curve: %d-cycle (%g ms) trailing window', effCyc, effCyc*1e3/f0)});
 powerFigure(E, 'pf', [0 10*tDiv], tDiv, 'PI_PF', { ...
     sprintf('Mean over %d cycles:  PF = %.4f (%s)', N, PF.pf, PF.type), ...
     sprintf('cos\\phi_1 = %.4f,    \\phi_1 = %.3f\\circ', dpf4, rad2deg(PF.phi1))});
@@ -492,28 +505,36 @@ function pointTo(fig, ax, xt, yt, up, tag, colour)
         'HeadLength',6, 'HeadWidth',6, 'FontName','Times New Roman', 'FontSize',12);
 end
 
-function E = powerCurves(Raw, ta, tb, tref, f0)
-    % Efficiency and power factor on [ta, tb] (s), every point computed over
-    % the last grid cycle (trailing window). Time E.t in ms from tref.
+function E = powerCurves(Raw, ta, tb, tref, f0, effCyc)
+    % Efficiency and power factor on [ta, tb] (s). The power factor is
+    % computed over the last grid cycle, the efficiency over the last effCyc
+    % cycles (trailing windows). Time E.t in ms from tref.
+    if nargin < 6, effCyc = 1; end
     Tg = 1/f0;  Ng = 2000;
-    tu = (ta - Tg : Tg/Ng : tb)';
+    nE = max(round(effCyc), 1)*Ng;              % samples in the efficiency window
+    tu = (ta - max(effCyc, 1)*Tg : Tg/Ng : tb)';
     gi = @(n) interp1(Raw.(n).t, Raw.(n).y, tu, 'linear', 'extrap');
     mm = @(x) movmean(x, [Ng-1 0]);
     e1 = exp(-1j*2*pi*f0*tu);
-    P = 0;  S = 0;  z = 0;
+    P = 0;  S = 0;  z = 0;  pin = 0;
     for p = 'abc'
         v = gi(['V' p]);  i = gi(['I' p]);
+        pin = pin + v.*i;                       % instantaneous grid power
         P = P + mm(v.*i);
         S = S + sqrt(mm(v.^2).*mm(i.^2));
         z = z + exp(1j*angle(mm(v.*e1)./mm(i.*e1)));   % phi_1 of each phase
     end
-    Pdc = mm(gi('Vdc').*gi('Idc'));
-    k = tu >= ta - 1e-12;                       % full trailing cycle available
+    pdc = gi('Vdc').*gi('Idc');
+    Pdc = mm(pdc);
+    mE  = @(x) movmean(x, [nE-1 0]);            % efficiency window
+    PE  = mE(pin);  PdcE = mE(pdc);
+    k = tu >= ta - 1e-12;                       % full trailing windows available
     E.t   = (tu(k) - tref)*1e3;
     E.P   = P(k);  E.S = S(k);  E.Pdc = Pdc(k);
     E.pf  = P(k)./S(k);
     E.dpf = cos(angle(z(k)));
-    E.eta = 100*Pdc(k)./P(k);
+    E.eta = 100*PdcE(k)./PE(k);
+    E.effCyc = effCyc;
 end
 
 function powerFigure(E, what, xl, tDiv, file, txt)
