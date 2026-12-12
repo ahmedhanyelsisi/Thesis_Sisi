@@ -21,7 +21,7 @@ V_dc   = 300.0      # DC-link voltage [V]
 R      = 0.34       # boost inductor resistance [Ohm]
 L      = 0.0095     # boost inductor inductance [H]
 C      = 220e-6     # DC-link capacitance [F]
-R_l    = 150.0      # nominal load resistance [Ohm]
+R_l    = 140.0      # nominal load resistance [Ohm]
 
 # --- Current controllers (series PI, pole cancellation) --------------------
 f_ci  = 100.0

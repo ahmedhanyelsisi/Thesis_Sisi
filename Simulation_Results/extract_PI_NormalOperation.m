@@ -2,13 +2,22 @@
 % Requires these signals to be logged in the model (exact names):
 %   Vdc Idc Id Iq Va Vb Vc Ia Ib Ic
 %
-% Figures exported:
+% Figures exported (each as .pdf and .eps, vector):
 %   PI_VIabc.pdf      three-phase voltages and currents
 %   PI_Vdc.pdf        DC-link voltage
 %   PI_Idc.pdf        DC current
 %   PI_Idq.pdf        dq currents
 %   PI_Iabc_FFT.pdf   harmonic spectrum and THD of i_abc (fundamental = 50 Hz)
 %   PI_Vdc_FFT.pdf    spectrum and THD of V_dc       (fundamental = DC, 0 Hz)
+%   PI_Eff.pdf        efficiency eta = P_dc/P
+%   PI_PF.pdf         power factor PF = P/S and displacement factor cos(phi_1)
+%                     (both: each point computed over the last grid cycle,
+%                     one-cycle trailing window, values box below the plot)
+%
+% Efficiency: P = mean(v_a i_a + v_b i_b + v_c i_c) is the active power taken
+% from the grid (at the measured grid voltages), P_dc = mean(V_dc I_dc) the
+% power delivered to the load, eta = P_dc/P. It includes the losses of the
+% boost inductors and of the converter.
 
 mdl = 'PI_Lab';
 load_system(mdl);
@@ -16,26 +25,40 @@ load_system(mdl);
 names = {'Vdc','Idc','Id','Iq','Va','Vb','Vc','Ia','Ib','Ic'};
 f0 = 50;                 % grid frequency (Hz)
 N  = 5;                  % number of cycles
-t1 = 5;                  % end of window (s), equal to the stop time
+t1 = 1;                  % end of window (s), equal to the stop time
 t0 = t1 - N/f0;          % start of window (s)
+tStartup = 0.2;          % start-up transient (s): no analysis window may start before it
 
 % Harmonic analysis settings
 % i_abc : fundamental f0 = 50 Hz, harmonics at h*50 Hz, FFT window N/f0
-% V_dc  : fundamental is DC (0 Hz). The FFT window is Tdc = 1 s, so the
-%         frequency resolution is 1/Tdc = 1 Hz and every component of the
+% V_dc  : fundamental is DC (0 Hz). The FFT window is Tdc = 0.5 s, so the
+%         frequency resolution is 1/Tdc = 2 Hz and every component of the
 %         ripple is read at its own frequency (not forced onto 50 Hz).
 hTHD   = 50;             % i_abc: highest harmonic order in the THD (50*50 Hz)
 hShow  = 19;             % i_abc: harmonic orders shown (1..hShow)
-Tdc    = 1;              % V_dc : FFT window (s) -> resolution 1/Tdc Hz
+Tdc    = 0.5;            % V_dc : FFT window (s) -> resolution 1/Tdc Hz (must be < t1 minus start-up)
 fTHDdc = hTHD*f0;        % V_dc : highest frequency in the THD (Hz), same band as i_abc
 fShowDc = 1000;          % V_dc : frequency range shown (0..fShowDc Hz)
 fBarDc  = 50;            % V_dc : width of one bar (Hz). Each bar at k*fBarDc is the
-                         %        root-sum-square of all 1 Hz bins within +/- fBarDc/2
+                         %        root-sum-square of all 1/Tdc Hz bins within +/- fBarDc/2
                          %        (the first bar also holds 1..fBarDc/2 Hz), so no
                          %        ripple is lost; the bar at 0 Hz is the DC value.
 nMark  = 2;              % number of dominant components marked with arrows
 specY  = [];             % y-limit of the spectra in %, [] = automatic
                          % (set e.g. 30 to match Figure 2.6 exactly)
+
+% The V_dc FFT window must not contain the start-up transient (with a 1 s
+% window and a 1 s run it would start at t = 0 and include the pre-charge)
+if t0 < tStartup
+    error('The %d-cycle window starts at %.3f s, inside the start-up (tStartup = %.3f s). Increase t1.', ...
+        N, t0, tStartup);
+end
+if t1 - Tdc < tStartup
+    TdcOld = Tdc;
+    Tdc = max(N/f0, floor((t1 - tStartup)*f0)/f0);
+    warning('V_dc FFT window shortened from %.3f s to %.3f s to exclude the start-up (t < %.3f s).', ...
+        TdcOld, Tdc, tStartup);
+end
 
 out = sim(mdl, 'StopTime', num2str(t1), 'ReturnWorkspaceOutputs', 'on');
 
@@ -47,7 +70,7 @@ if any(count ~= 1)
         strjoin(names(count == 0), ' '), strjoin(names(count > 1), ' '));
 end
 
-R = struct();
+R = struct();  Raw = struct();
 for k = 1:numel(names)
     n  = names{k};
     ts = out.logsout.get(n).Values;
@@ -61,6 +84,9 @@ for k = 1:numel(names)
     i  = ts.Time > t0 & ts.Time <= t1;
     R.(n).t = (ts.Time(i) - t0)*1e3;     % ms
     R.(n).y = double(d(i));
+    i  = ts.Time >= t0 - 2/f0 & ts.Time <= t1;   % + one cycle for the sliding window
+    [Raw.(n).t, iu] = unique(ts.Time(i));        % s
+    y = double(d(i));  Raw.(n).y = y(iu);
     if strcmp(n, 'Vdc')                  % long record for the V_dc FFT
         i = ts.Time > t1 - Tdc & ts.Time <= t1;
         Rdc.t = ts.Time(i) - (t1 - Tdc); % s
@@ -125,7 +151,18 @@ fprintf(['PF = %.15g (%s), cos(phi_1) = %.15g (%s), phi_1 = %.15g deg, ' ...
     'P = %.15g W, S = %.15g VA\n'], PF.pf, PF.type, PF.dpf, PF.type, ...
     rad2deg(PF.phi1), PF.P, PF.S);
 
-save('PI_SteadyState.mat', 'R', 'Rdc', 'H', 'PF', 'f0', 'N', 't0', 't1', 'Tdc');
+% Efficiency over the same window: DC load power / grid active power
+vdc = resampleOn(R.Vdc, tu);  idc = resampleOn(R.Idc, tu);
+EFF.Pdc = mean(vdc.*idc);
+EFF.P   = PF.P;
+EFF.eta = 100*EFF.Pdc/EFF.P;
+fprintf('Efficiency: eta = %.3f %%  (P_dc = %.2f W, P = %.2f W, losses = %.2f W)\n', ...
+    EFF.eta, EFF.Pdc, EFF.P, EFF.P - EFF.Pdc);
+
+% Sliding one-cycle efficiency and power factor (curves of PI_Eff, PI_PF)
+E = powerCurves(Raw, t0, t1, t0, f0);
+
+save('PI_SteadyState.mat', 'R', 'Rdc', 'H', 'PF', 'EFF', 'E', 'f0', 'N', 't0', 't1', 'Tdc');
 
 %% Figures in oscilloscope style (10 time divisions, 8 vertical divisions)
 tDiv = N/f0*1e3/10;                          % ms per division
@@ -157,7 +194,7 @@ text(ax, 0.5, -0.16, { ...
     'HorizontalAlignment','center', 'VerticalAlignment','top', ...
     'BackgroundColor','w', 'Margin',6, 'EdgeColor',[0.2 0.2 0.2], 'LineWidth',1, ...
     'FontName','Times New Roman', 'FontSize',15);
-exportgraphics(fig, 'PI_VIabc.pdf', 'ContentType','vector');
+exportFig(fig, 'PI_VIabc');
 
 % 2) DC-link voltage, DC current and dq currents
 groups = {{'Vdc'}, {'Idc'}, {'Id','Iq'}};
@@ -168,19 +205,19 @@ file   = {'PI_Vdc', 'PI_Idc', 'PI_Idq'};
 for k = 1:numel(groups)
     [fig, ax] = scopeAxes(6.5, tDiv, false);
     drawGroup(fig, ax, R, groups{k}, tags{k}, ylab{k}, unit{k}, col, tDiv);
-    exportgraphics(fig, [file{k} '.pdf'], 'ContentType','vector');
+    exportFig(fig, file{k});
 end
 
 % 3) Harmonic spectrum of i_abc (style of Figure 2.6), fundamental = 50 Hz
 [fig, ax] = spectrumAxes(6.5);
 hs = 1:min(hShow, numel(H.Ia.h));
 P  = [H.Ia.pct(hs), H.Ib.pct(hs), H.Ic.pct(hs)];
-txt = sprintf('THD (a/b/c): %.2f / %.2f / %.2f %%', H.Ia.thd, H.Ib.thd, H.Ic.thd);
+thd = [H.Ia.thd, H.Ib.thd, H.Ic.thd];           % shown as a small table
 drawSpectrum(fig, ax, hs', P, [col.Ia; col.Ib; col.Ic], {'i_a','i_b','i_c'}, ...
     {'Magnitude', '(% of fundamental)'}, ...
-    sprintf('Harmonic order (f_1 = %g Hz)', f0), 1:2:hs(end), txt, ...
+    sprintf('Harmonic order (f_1 = %g Hz)', f0), 1:2:hs(end), thd, ...
     @(x, v) sprintf('%.2f(%s)', v, ordinal(x)), nMark, specY);
-exportgraphics(fig, 'PI_Iabc_FFT.pdf', 'ContentType','vector');
+exportFig(fig, 'PI_Iabc_FFT');
 
 % 4) Spectrum of V_dc, fundamental = DC (0 Hz), shown as bars every fBarDc Hz
 fb = (0:fBarDc:fShowDc)';                    % bar centres (Hz)
@@ -198,9 +235,23 @@ txt = {sprintf('THD: %.3f%%', H.Vdc.thd), sprintf('V_{dc} (0 Hz): %.1f V', H.Vdc
 drawSpectrum(fig, ax, fb, Pb, col.Vdc, {}, ...
     {'Magnitude', '(% of V_{dc})'}, 'Frequency (Hz)', 0:2*fBarDc:fShowDc, txt, ...
     @(x, v) sprintf('%.2f(%g Hz)', v, x), nMark, specY);
-exportgraphics(fig, 'PI_Vdc_FFT.pdf', 'ContentType','vector');
+exportFig(fig, 'PI_Vdc_FFT');
+
+% 5) Efficiency and 6) power factor, separate figures (one-cycle trailing window)
+powerFigure(E, 'eta', [0 10*tDiv], tDiv, 'PI_Eff', { ...
+    sprintf('Mean over %d cycles:  \\eta = %.2f %%', N, EFF.eta), ...
+    sprintf('P_{dc} = %.1f W,    P = %.1f W,    losses = %.1f W', EFF.Pdc, EFF.P, EFF.P - EFF.Pdc)});
+powerFigure(E, 'pf', [0 10*tDiv], tDiv, 'PI_PF', { ...
+    sprintf('Mean over %d cycles:  PF = %.4f (%s)', N, PF.pf, PF.type), ...
+    sprintf('cos\\phi_1 = %.4f,    \\phi_1 = %.3f\\circ', dpf4, rad2deg(PF.phi1))});
 
 %% Local functions
+function exportFig(fig, base)
+    % Vector export of one figure as PDF (pdfLaTeX) and EPS (latex/journals)
+    exportgraphics(fig, [base '.pdf'], 'ContentType','vector');
+    exportgraphics(fig, [base '.eps'], 'ContentType','vector');
+end
+
 function S = spectrumOf(t, y, T, fMax)
     % One-sided amplitude spectrum of a record of length T (s), bins every
     % 1/T Hz from 0 to fMax. A(1) = |mean|, A(k>1) = peak amplitude at f(k).
@@ -307,9 +358,13 @@ function drawSpectrum(fig, ax, x, P, colours, names, ylab, xlab, xt, txt, fmt, n
         pos = ax.Position;
         lg.Position(1:2) = [pos(1) + 0.12*pos(3), pos(2) + pos(4) - lg.Position(4) - 0.01];
     end
-    text(ax, 0.985, 0.94, txt, 'Units','normalized', 'HorizontalAlignment','right', ...
-        'VerticalAlignment','top', 'BackgroundColor','w', 'Margin',2, ...
-        'FontName','Times New Roman', 'FontSize',12);
+    if isnumeric(txt)                            % THD values -> small table
+        thdTable(fig, ax, txt, names, colours);
+    else
+        text(ax, 0.985, 0.94, txt, 'Units','normalized', 'HorizontalAlignment','right', ...
+            'VerticalAlignment','top', 'BackgroundColor','w', 'Margin',2, ...
+            'FontName','Times New Roman', 'FontSize',12);
+    end
 
     % Red arrows with "value(order or frequency)" on the dominant peaks
     % (local maxima only, so the neighbouring bins of one peak are skipped)
@@ -320,8 +375,36 @@ function drawSpectrum(fig, ax, x, P, colours, names, ylab, xlab, xt, txt, fmt, n
         lbl = fmt(x(hk), harm(hk));
         yt  = min(harm(hk), yTop);
         ly  = min(yt + 0.35*yTop, 0.80*yTop);
+        xr  = (x(hk) - ax.XLim(1))/diff(ax.XLim);    % right part: under the box/table
+        if xr > 0.55, ly = min(ly, max(0.50*yTop, yt)); end
         if ly - yt < 0.12*yTop, ly = yt; end     % no room above: label only
         arrowDown(fig, ax, x(hk), ly, yt, lbl);
+    end
+end
+
+function thdTable(fig, ax, thd, names, colours)
+    % THD of every phase as a small two-row table in the upper-right corner
+    % of the spectrum axes (an inset axes, so it has real cell lines)
+    pos = ax.Position;
+    n = numel(thd);
+    w = (0.17 + 0.075*n)*pos(3);  h = 0.30*pos(4);
+    ia = axes(fig, 'Units','normalized', 'Position', ...
+        [pos(1) + pos(3) - w - 0.012*pos(3), pos(2) + pos(4) - h - 0.035*pos(4), w, h], ...
+        'XLim',[0 1], 'YLim',[0 1], 'XTick',[], 'YTick',[], 'Box','on', 'Color','w', ...
+        'LineWidth',0.8, 'XColor',[0.2 0.2 0.2], 'YColor',[0.2 0.2 0.2]);
+    ia.Toolbar.Visible = 'off';
+    hold(ia, 'on');
+    x0 = 0.17/(0.17 + 0.075*n);                % width of the first column
+    xc = x0 + ((1:n) - 0.5)*(1 - x0)/n;        % centres of the phase columns
+    plot(ia, [0 1], [0.5 0.5], '-', 'Color',[0.2 0.2 0.2], 'LineWidth',0.6);
+    plot(ia, [x0 x0], [0 1], '-', 'Color',[0.2 0.2 0.2], 'LineWidth',0.6);
+    t = @(x, y, s, varargin) text(ia, x, y, s, 'HorizontalAlignment','center', ...
+        'VerticalAlignment','middle', 'FontName','Times New Roman', 'FontSize',11, varargin{:});
+    t(x0/2, 0.75, 'Phase');
+    t(x0/2, 0.25, 'THD (%)');
+    for k = 1:n
+        t(xc(k), 0.75, names{k}, 'Color',colours(k,:), 'FontWeight','bold');
+        t(xc(k), 0.25, sprintf('%.2f', thd(k)));
     end
 end
 
@@ -389,7 +472,8 @@ end
 
 function divLabel(ax, d, unit, side)
     if strcmp(side, 'left'), x = 0.012; ha = 'left'; else, x = 0.988; ha = 'right'; end
-    text(ax, x, 0.035, sprintf('[%g %s/div]', d, unit), 'Units','normalized', ...
+    if isempty(unit), s = sprintf('[%g/div]', d); else, s = sprintf('[%g %s/div]', d, unit); end
+    text(ax, x, 0.035, s, 'Units','normalized', ...
         'HorizontalAlignment',ha, 'VerticalAlignment','bottom', ...
         'BackgroundColor','w', 'Margin',1, 'EdgeColor',[0.6 0.6 0.6], ...
         'FontName','Times New Roman', 'FontSize',9);
@@ -406,4 +490,99 @@ function pointTo(fig, ax, xt, yt, up, tag, colour)
     annotation(fig, 'textarrow', fx([lx xt]), fy([ly yt]), 'String',tag, ...
         'Color',colour, 'LineWidth',0.9, 'HeadStyle','vback2', ...
         'HeadLength',6, 'HeadWidth',6, 'FontName','Times New Roman', 'FontSize',12);
+end
+
+function E = powerCurves(Raw, ta, tb, tref, f0)
+    % Efficiency and power factor on [ta, tb] (s), every point computed over
+    % the last grid cycle (trailing window). Time E.t in ms from tref.
+    Tg = 1/f0;  Ng = 2000;
+    tu = (ta - Tg : Tg/Ng : tb)';
+    gi = @(n) interp1(Raw.(n).t, Raw.(n).y, tu, 'linear', 'extrap');
+    mm = @(x) movmean(x, [Ng-1 0]);
+    e1 = exp(-1j*2*pi*f0*tu);
+    P = 0;  S = 0;  z = 0;
+    for p = 'abc'
+        v = gi(['V' p]);  i = gi(['I' p]);
+        P = P + mm(v.*i);
+        S = S + sqrt(mm(v.^2).*mm(i.^2));
+        z = z + exp(1j*angle(mm(v.*e1)./mm(i.*e1)));   % phi_1 of each phase
+    end
+    Pdc = mm(gi('Vdc').*gi('Idc'));
+    k = tu >= ta - 1e-12;                       % full trailing cycle available
+    E.t   = (tu(k) - tref)*1e3;
+    E.P   = P(k);  E.S = S(k);  E.Pdc = Pdc(k);
+    E.pf  = P(k)./S(k);
+    E.dpf = cos(angle(z(k)));
+    E.eta = 100*Pdc(k)./P(k);
+end
+
+function powerFigure(E, what, xl, tDiv, file, txt)
+    % Efficiency (what = 'eta') or power factor (what = 'pf') as its own
+    % figure: legend above, values box below, larger fonts
+    fs  = [12 13 12 13];                       % ticks, axis labels, legend, box
+    fig = figure('Units','centimeters', 'Position',[2 2 16 11.5], 'Color','w');
+    pos = [0.14 0.36 0.77 0.46];          % room left for the y-label
+    ax  = scopeAxAt(fig, pos, xl, tDiv, true);
+    ax.FontSize = fs(1);  ax.XLabel.FontSize = fs(2);
+    show = E.t >= xl(1) & E.t <= xl(2);
+    sig  = @(y) struct('t',E.t(show), 'y',y(show));
+    if strcmp(what, 'eta')
+        fitScale(ax, E.eta(show), 1, [], '\eta (%)');
+        plotTrace(ax, sig(E.eta), [0.00 0.30 0.60], '-', '\eta = P_{dc} / P', 1.5);
+        divLabel(ax, ax.YTick(2) - ax.YTick(1), '%', 'left');
+    else
+        fitScale(ax, [E.pf(show); E.dpf(show)], 1e-3, 1, 'PF');
+        plotTrace(ax, sig(E.pf),  [0.49 0.18 0.56], '-',  'PF = P / S', 1.5);
+        plotTrace(ax, sig(E.dpf), [0.20 0.62 0.20], '--', 'cos\phi_1', 1.5);
+        divLabel(ax, ax.YTick(2) - ax.YTick(1), '', 'left');
+    end
+    ax.YLabel.FontSize = fs(2);
+    legendAbove(ax, 2, pos, fs(3));
+
+    % values box below the time-axis label (style of the PF box)
+    drawnow;
+    hCm = ax.Position(4)*fig.Position(4);
+    text(ax, 0.5, -1.25/hCm, txt, 'Units','normalized', ...
+        'HorizontalAlignment','center', 'VerticalAlignment','top', ...
+        'BackgroundColor','w', 'Margin',4, 'EdgeColor',[0.2 0.2 0.2], 'LineWidth',1, ...
+        'FontName','Times New Roman', 'FontSize',fs(4));
+    exportFig(fig, file);
+end
+
+function ax = scopeAxAt(fig, pos, xl, tDiv, xLabel)
+    % Oscilloscope-style axes at pos, 10 time divisions
+    ax = axes(fig, 'Units','normalized', 'Position',pos);
+    hold(ax, 'on');
+    set(ax, 'XLim',xl, 'XTick',xl(1) + (0:10)*tDiv, 'XTickLabel',[], ...
+        'Box','on', 'XGrid','on', 'YGrid','on', 'GridColor',[0.15 0.15 0.15], ...
+        'GridAlpha',0.25, 'LineWidth',0.6, 'TickLength',[0.008 0.008], ...
+        'FontName','Times New Roman', 'FontSize',10, 'Layer','top');
+    if xLabel, xlabel(ax, sprintf('Time (%g ms/div)', tDiv), 'FontSize',11); end
+end
+
+function legendAbove(ax, nCol, pos, fs)
+    % Legend just above axes that keep the position pos
+    if nargin < 4, fs = 10; end
+    lg = legend(ax, 'Location','northoutside', 'NumColumns',nCol, 'Box','off', ...
+        'FontSize',fs, 'AutoUpdate','off', 'Orientation','horizontal');
+    drawnow;
+    lg.Location = 'none';
+    ax.Position = pos;
+    lg.Position(1:2) = [pos(1) + (pos(3) - lg.Position(3))/2, pos(2) + pos(4) + 0.003];
+end
+
+function fitScale(ax, Y, minSpan, yMax, label)
+    % 8 divisions of a 1-2-5 step that hold all of Y (at least minSpan
+    % tall, so a flat steady-state trace is not magnified). yMax: upper
+    % limit kept when the data stay below it (1 for the power factor).
+    y = Y(isfinite(Y));
+    lo = min(y);  hi = max(y);
+    d = niceDiv(max(hi - lo, minSpan)/6);
+    while true
+        c0 = round((hi + lo)/2/d)*d;
+        if ~isempty(yMax) && hi <= yMax && c0 + 4*d > yMax, c0 = yMax - 4*d; end
+        if c0 - 4*d <= lo + 1e-12 && c0 + 4*d >= hi - 1e-12, break, end
+        d = niceDiv(d*1.0001);
+    end
+    setScale(ax, c0, d, label);
 end

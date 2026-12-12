@@ -584,7 +584,7 @@ This subsection summarizes the parameters used throughout the modeling, control,
 
     DC-Link Capacitor Capacitance (F)               & $C$                &0.00022  \\
 
-    Nominal Load Resistance ($\Omega$)               & $R_l$                &150  \\
+    Nominal Load Resistance ($\Omega$)               & $R_l$                &140  \\
 
 		Rated Supply Current per phase (A)                     & $I_{\mathrm{max}}$ &10 \\
 
@@ -1019,29 +1019,29 @@ and, as in the current loops, back-calculation anti-windup is applied to the int
 	\dot{x}_{I,v} = k_{i,v}\, e_{v} + \frac{K_{aw}}{k_{p,v}}\,\big(i_d^{\ast\,\mathrm{sat}} - i_d^{\ast}\big) .
 \end{equation}
 
-The gains are computed for the rated operating point of Table~\ref{tab:drive-motor-params}: \(V_{\mathrm{grid}}=110\)~V (phase voltage amplitude), \(V_{dc}=300\)~V, \(R=0.34~\Omega\), \(L=0.0095\)~H, \(C=220~\mu\)F and \(R_l=150~\Omega\). With the amplitude-invariant Park transformation, the $d$-axis grid voltage equals the amplitude of the phase voltage, and the operating point follows from \eqref{eq:pc-dc} in steady state:
+The gains are computed for the nominal operating point of Table~\ref{tab:drive-motor-params}: \(V_{\mathrm{grid}}=110\)~V (phase voltage amplitude), \(V_{dc}=300\)~V, \(R=0.34~\Omega\), \(L=0.0095\)~H, \(C=220~\mu\)F and \(R_l=140~\Omega\). With the amplitude-invariant Park transformation, the $d$-axis grid voltage equals the amplitude of the phase voltage, and the operating point follows from \eqref{eq:pc-dc} in steady state:
 \begin{equation}
 	\label{eq:pc-op-num}
 	V_{sd} = V_{\mathrm{grid}} = 110~\text{V}, \qquad
-	P = \frac{V_{dc}^{2}}{R_l} = 600~\text{W}, \qquad
-	I_d \approx \frac{2P}{3V_{sd}} = 3.64~\text{A}.
+	P = \frac{V_{dc}^{2}}{R_l} = 642.9~\text{W}, \qquad
+	I_d \approx \frac{2P}{3V_{sd}} = 3.90~\text{A}.
 \end{equation}
 The DC-link voltage exceeds the minimum value required for linear SVPWM operation, \(\sqrt{3}\,V_{sd}=190.5\)~V, so the converter has sufficient voltage margin at this operating point. The plant parameters of \eqref{eq:pc-Gv-simple} and the pole and zero of \eqref{eq:pc-pole-zero} are
 \begin{equation}
 	\label{eq:pc-plant-num}
-	K_v = \frac{3 \times 110 \times 150}{4 \times 300} = 41.25~\text{V/A},
+	K_v = \frac{3 \times 110 \times 140}{4 \times 300} = 38.5~\text{V/A},
 \end{equation}
 \begin{equation}
 	\label{eq:pc-tau-num}
-	\tau_v = \frac{150 \times 220\times 10^{-6}}{2} = 0.0165~\text{s},
+	\tau_v = \frac{140 \times 220\times 10^{-6}}{2} = 0.0154~\text{s},
 \end{equation}
 \begin{equation}
 	\label{eq:pc-pole-num}
-	|p_v| = \frac{1}{\tau_v} = 60.61~\text{rad/s} \quad (9.65~\text{Hz}),
+	|p_v| = \frac{1}{\tau_v} = 64.94~\text{rad/s} \quad (10.34~\text{Hz}),
 \end{equation}
 \begin{equation}
 	\label{eq:pc-zero-num}
-	z_v = \frac{110 - 2\times 0.34 \times 3.64}{0.0095 \times 3.64} \approx 3.11\times 10^{3}~\text{rad/s} \quad (495~\text{Hz}).
+	z_v = \frac{110 - 2\times 0.34 \times 3.90}{0.0095 \times 3.90} \approx 2.90\times 10^{3}~\text{rad/s} \quad (462~\text{Hz}).
 \end{equation}
 The voltage-loop bandwidth is chosen as \(f_{cv}=10\)~Hz, one decade below the current-loop bandwidth \(f_{ci}=100\)~Hz, which justifies the assumption of an ideal inner loop. The resulting closed-loop frequency response is shown in Figure~\ref{fig:VdcControllerBodePlot}:
 \begin{equation}
@@ -1051,15 +1051,15 @@ The voltage-loop bandwidth is chosen as \(f_{cv}=10\)~Hz, one decade below the c
 From \eqref{eq:pc-cancel} and \eqref{eq:pc-kp}, the controller gains are
 \begin{equation}
 	\label{eq:ki-num}
-	k_{i,v} = \frac{2}{150 \times 220\times 10^{-6}} = 60.61~\text{s}^{-1},
+	k_{i,v} = \frac{2}{140 \times 220\times 10^{-6}} = 64.94~\text{s}^{-1},
 \end{equation}
 \begin{equation}
 	\label{eq:kp-num}
 	k_{p,v} = \frac{2 \times 62.832 \times 220\times 10^{-6} \times 300}{3 \times 110} = 0.02513~\text{A/V},
 \end{equation}
-which corresponds to an equivalent parallel integral gain of \(k_{p,v}\,k_{i,v} = 1.523~\text{A/(V\,s)}\).
+which corresponds to an equivalent parallel integral gain of \(k_{p,v}\,k_{i,v} = 1.632~\text{A/(V\,s)}\).
 
-At the crossover frequency \(\omega_{cv}\), the neglected RHP zero adds a phase lag of only \(\arctan(\omega_{cv}/z_v) = 1.16^{\circ}\), and the first-order current loop adds \(\arctan(\omega_{cv}/\omega_{ci}) = 5.71^{\circ}\). The resulting phase margin is therefore approximately \(90^{\circ} - 1.16^{\circ} - 5.71^{\circ} \approx 83.1^{\circ}\). This confirms that both simplifications are valid. With these gains, the DC-link voltage follows step changes of its reference with a first-order response of time constant \(\tau_{cv}\approx 15.9\)~ms and zero steady-state error, while load steps are rejected by the integral action without disturbing the faster current loops.
+At the crossover frequency \(\omega_{cv}\), the neglected RHP zero adds a phase lag of only \(\arctan(\omega_{cv}/z_v) = 1.24^{\circ}\), and the first-order current loop adds \(\arctan(\omega_{cv}/\omega_{ci}) = 5.71^{\circ}\). The resulting phase margin is therefore approximately \(90^{\circ} - 1.24^{\circ} - 5.71^{\circ} \approx 83.0^{\circ}\). This confirms that both simplifications are valid. With these gains, the DC-link voltage follows step changes of its reference with a first-order response of time constant \(\tau_{cv}\approx 15.9\)~ms and zero steady-state error, while load steps are rejected by the integral action without disturbing the faster current loops.
 
 \begin{figure}[h]
 
@@ -1098,14 +1098,16 @@ This section validates the AFE rectifier model and its VOC scheme, comprising th
 \subsection{Steady State Operation}
 \raggedbottom % avoid stretched vertical gaps around the [H] figures of this section
 
-The AFE rectifier was simulated at the nominal operating point of Table~\ref{tab:drive-motor-params}: balanced grid voltages of \(110\)~V amplitude per phase, \(V_{dc}^{\ast}=300\)~V and \(R_l=150~\Omega\). The results are taken over the last five grid cycles (\(100\)~ms), after all transients have settled. As shown in Fig.~\ref{fig:PI_VIabc}, the grid currents are sinusoidal, balanced, with a peak of \(3.69\)~A, and in phase with the grid voltages. The power factor is \(\mathbf{0.9997}\) and the displacement factor is \(\cos\varphi_1=0.99998\) (\(\varphi_1=-0.34^\circ\)), confirming that the converter draws almost purely active power, as intended by \(i_q^{\ast}=0\). The spectrum in Fig.~\ref{fig:PI_Iabc_FFT} gives a current THD of \(\mathbf{0.21\%}\), \(\mathbf{0.34\%}\) and \(\mathbf{0.30\%}\) for phases \(a\), \(b\) and \(c\), well below the \(5\%\) limit of IEEE~519, with no harmonic above \(0.1\%\) of the fundamental.
+The AFE rectifier was simulated with balanced grid voltages of \(110\)~V amplitude per phase, a DC-link voltage reference of \(V_{dc}^{\ast}=300\)~V and the nominal load of Table~\ref{tab:drive-motor-params}, \(R_l=140~\Omega\), which corresponds to about two thirds of the rated output power. The current and voltage controllers use the gains designed in Sections~\ref{subsec:pi-current-series-pc} and~\ref{subsec:pi-vdc-series-pc}, which give bandwidths of \(100\)~Hz and \(10\)~Hz, respectively. The results are taken over the last five grid cycles (\(100\)~ms), after all start-up transients have settled. As shown in Fig.~\ref{fig:PI_VIabc}, the grid currents are sinusoidal and balanced, with a fundamental amplitude of \(3.96\)~A, and they are in phase with the grid voltages. The power factor is \(\mathbf{0.9996}\) and the displacement factor is \(\cos\varphi_1=0.99998\) (\(\varphi_1=-0.34^\circ\)). The converter therefore draws almost purely active power, as intended by \(i_q^{\ast}=0\).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_VIabc}
-  \caption{Steady-state grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) with the PI-based VOC at the nominal operating point (\(V_{dc}^{\ast}=300\)~V, \(R_l=150~\Omega\)).}
+  \caption{Steady-state grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) with the PI-based VOC (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
   \label{fig:PI_VIabc}
 \end{figure}
+
+The spectrum in Fig.~\ref{fig:PI_Iabc_FFT} gives a current THD of \(\mathbf{1.50\%}\), \(\mathbf{1.49\%}\) and \(\mathbf{1.43\%}\) for phases \(a\), \(b\) and \(c\), well below the \(5\%\) limit of IEEE~519. The distortion is dominated by the fifth and seventh harmonics, at \(0.88\)--\(0.96\%\) and \(0.66\)--\(0.89\%\) of the fundamental, followed by the eleventh at about \(0.45\%\). All other orders stay below \(0.6\%\). These \(6k\pm1\) harmonics are typical of a three-phase converter. With a bandwidth of \(100\)~Hz, the current loop has little gain left at \(250\) and \(350\)~Hz, so it attenuates these components only partly. In the rotating \(dq\) frame, the fifth and seventh harmonics both appear at six times the grid frequency, and this \(300\)~Hz component is visible again in the \(dq\) currents and in the DC-link voltage below.
 
 \begin{figure}[H]
   \centering
@@ -1114,7 +1116,7 @@ The AFE rectifier was simulated at the nominal operating point of Table~\ref{tab
   \label{fig:PI_Iabc_FFT}
 \end{figure}
 
-On the DC side, the DC-link voltage in Fig.~\ref{fig:PI_Vdc} averages \(299.7\)~V, i.e. within \(0.1\%\) of its reference, with a peak-to-peak ripple of only \(0.45\)~V (\(0.15\%\)). Its spectrum in Fig.~\ref{fig:PI_Vdc_FFT} gives a THD of \(0.052\%\) relative to the DC value; the largest component (\(0.07\%\)) lies below \(50\)~Hz and corresponds to slow residual settling of the outer voltage loop, while the ripple at the grid harmonics is below \(0.01\%\).
+On the DC side, the DC-link voltage in Fig.~\ref{fig:PI_Vdc} averages \(299.96\)~V, within \(0.02\%\) of its reference, with a peak-to-peak ripple of \(1.08\)~V (\(0.36\%\)). Its spectrum in Fig.~\ref{fig:PI_Vdc_FFT}, taken over the last \(0.5\)~s of the run, gives a THD of only \(0.055\%\) relative to the DC value. The largest bar, \(0.06\%\) at \(50\)~Hz, collects slow components between about \(8\) and \(20\)~Hz. These lie around the \(10\)~Hz bandwidth of the voltage loop and correspond to slow fluctuations of less than \(0.1\)~V. The only distinct ripple frequency is \(300\)~Hz, with \(0.03\%\) (about \(0.1\)~V), produced by the fifth and seventh current harmonics described above.
 
 \begin{figure}[H]
   \centering
@@ -1130,7 +1132,7 @@ On the DC side, the DC-link voltage in Fig.~\ref{fig:PI_Vdc} averages \(299.7\)~
   \label{fig:PI_Vdc_FFT}
 \end{figure}
 
-The DC current in Fig.~\ref{fig:PI_Idc} settles at \(2.0\)~A, as expected for \(300~\text{V}/150~\Omega\). The \(dq\) currents in Fig.~\ref{fig:PI_Idq} are constant: \(i_d\) averages \(3.68\)~A, in agreement with the value of \(3.64\)~A predicted by \eqref{eq:pc-op-num}, where the small difference is the power dissipated in the boost inductor resistance and the converter, and \(i_q\) remains at zero with a standard deviation of only \(0.016\)~A. The grid delivers \(P=608.9\)~W for \(598.9\)~W supplied to the load, giving an efficiency of about \(98.4\%\). Overall, the steady-state results show that the PI-based VOC achieves unity power factor, low current distortion and a well-regulated DC link at the nominal operating point.
+The DC current in Fig.~\ref{fig:PI_Idc} is \(2.143\)~A, as expected for \(300~\text{V}/140~\Omega\), and varies by less than \(\pm0.004\)~A. The \(dq\) currents in Fig.~\ref{fig:PI_Idq} are constant apart from a small \(300\)~Hz ripple. The \(d\)-axis current averages \(3.95\)~A, close to the \(3.90\)~A predicted by \eqref{eq:pc-op-num}; the small difference supplies the losses discussed below. Its standard deviation is \(0.056\)~A. The \(q\)-axis current stays at zero, with a mean below \(0.001\)~A and a standard deviation of \(0.037\)~A.
 
 \begin{figure}[H]
   \centering
@@ -1146,160 +1148,216 @@ The DC current in Fig.~\ref{fig:PI_Idc} settles at \(2.0\)~A, as expected for \(
   \label{fig:PI_Idq}
 \end{figure}
 
-\subsection{Unbalanced Grid Operation}
+To assess the power conversion itself, the efficiency \(\eta=P_{dc}/P\) and the power factor \(\mathrm{PF}=P/S\) were also evaluated. Here, \(P\) is the active power drawn from the grid, \(P_{dc}=V_{dc}I_{dc}\) is the power delivered to the load (the output power \(P_{\mathrm{out}}\) in Table~\ref{tab:PI_SS}), and \(S=\sum_k V_{\mathrm{rms},k}I_{\mathrm{rms},k}\) is the apparent power of the three phases. Both quantities are computed over a sliding window of one grid cycle, so every point in Figs.~\ref{fig:PI_Eff} and~\ref{fig:PI_PF} is the average over the preceding \(20\)~ms.
 
-With an ideal plant/inverter model (no non-linearities or disturbances), the sensorless PI drive maintains accurate low-speed control across load extremes. At 5\% of rated speed (100~rpm), the phase-current THD is \(\mathbf{1.3\%}\) at low load (10\% rated torque, \(0.3~\mathrm{N\!\cdot\!m}\)) and \(\mathbf{0.3\%}\) at high load (100\% rated torque, \(3.5~\mathrm{N\!\cdot\!m}\)); see Fig.~\ref{fig:PIIdeal_100rpm}. At 10\% of rated speed (200~rpm), the THD is \(\mathbf{1.6\%}\) at \(0.3~\mathrm{N\!\cdot\!m}\) and again \(\mathbf{0.3\%}\) at \(3.5~\mathrm{N\!\cdot\!m}\); see Fig.~\ref{fig:PIIdeal_200rpm}. In both tests the tracking is tight and ripple modest; the lower THD at higher load reflects stronger EMF/current improving the sensorless angle estimation and reducing relative harmonic content. Overall, these ideal-simulation results evidence robust PI performance at low speeds under all tested loads.
-
-
-
-% Requires in preamble:
-
-% \usepackage{graphicx}
-
-% \usepackage{subcaption}
-
-% (Optional) \usepackage{siunitx}
-
-
-
-% ---------- Fig: PI at 5% rated (100 rpm) ----------
+Over the five cycles, the mean efficiency is \(\mathbf{98.39\%}\). Of the \(653.2\)~W taken from the grid, \(642.7\)~W reach the load and \(10.5\)~W are lost. The one-cycle values move between \(98.05\%\) and \(98.58\%\). This does not reflect a change in the losses. It comes from the slow fluctuations of \(V_{dc}\) mentioned above: a change of only \(0.5\)~V within one cycle moves about \(C\,V_{dc}\,\Delta V\approx33\)~mJ into or out of the capacitor, which is roughly \(1.7\)~W, or \(0.25\%\) of the input power, over \(20\)~ms. About \(8.0\)~W of the losses are dissipated in the \(0.34~\Omega\) resistance of the boost inductors (\(\tfrac{3}{2}R\hat{I}_1^2\) with \(\hat{I}_1=3.96\)~A), so the converter itself accounts for only about \(2.5\)~W. The switches in the model are idealised, with an on-state resistance of \(1~\mu\Omega\), no forward voltage drop and no switching transients. The converter loss therefore comes almost entirely from the \(100~\mathrm{k}\Omega\) resistive snubbers across the six switches, which dissipate about \(6\times\tfrac{1}{2}\times300^2/10^5\approx2.7\)~W regardless of the load. On real hardware, the semiconductor conduction and switching losses would add to this, and the efficiency would be somewhat lower.
 
 \begin{figure}[H]
-
   \centering
-
-  \begin{subfigure}{0.485\textwidth}
-
-    \centering
-
-    % Replace with your exported plot/image
-
-    \includegraphics[width=\linewidth]{./PISteadyStateLowLoad100Rpm}
-
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\), THD \(=1.3\%\).}
-
-    \label{fig:PIIdeal_100rpm_low}
-
-  \end{subfigure}\hfill
-
-  \begin{subfigure}{0.485\textwidth}
-
-    \centering
-
-    % Replace with your exported plot/image
-
-    \includegraphics[width=\linewidth]{./PISteadyStateHighLoad100Rpm}
-
-    \caption{High load: \(T=3.5~\mathrm{N\,m}\), THD \(=0.3\%\).}
-
-    \label{fig:PIIdeal_100rpm_high}
-
-  \end{subfigure}
-
-  \caption{PI controller at 5\% rated speed (100 rpm, ideal model). Each panel shows phase current, \(i_{dq}\), and THD.}
-
-  \label{fig:PIIdeal_100rpm}
-
+  \includegraphics[width=\linewidth]{PI_Eff}
+  \caption{Steady-state efficiency \(\eta=P_{dc}/P\) with the PI-based VOC, computed over a one-cycle sliding window.}
+  \label{fig:PI_Eff}
 \end{figure}
 
-
-
-% ---------- Fig: PI at 10% rated (200 rpm) ----------
+The power factor in Fig.~\ref{fig:PI_PF} stays between \(0.99957\) and \(0.99961\), while the displacement factor \(\cos\varphi_1\) remains above \(0.99997\). The gap between the two comes from the non-sinusoidal part of the currents, which adds to the RMS current, and therefore to \(S\), without carrying active power. Two parts contribute: the low-order harmonics, with a THD of about \(1.5\%\), and the switching ripple, whose sidebands around the switching frequency of \(10\)~kHz and its second multiple amount to about \(2.3\%\) of the fundamental. The ripple lies above the \(2.5\)~kHz band used for the THD, but it is included in the RMS currents. With a total relative distortion of \(d\approx\sqrt{0.015^2+0.023^2}\approx0.027\), \(\mathrm{PF}\approx\cos\varphi_1/\sqrt{1+d^2}\approx0.9996\), which matches the simulated value. The efficiency and the power factor curves are used from now on as additional performance indices in all the following tests.
 
 \begin{figure}[H]
-
   \centering
-
-  \begin{subfigure}{0.485\textwidth}
-
-    \centering
-
-    % Replace with your exported plot/image
-
-    \includegraphics[width=\linewidth]{./PISteadyStateLowLoad200Rpm}
-
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\), THD \(=1.6\%\).}
-
-    \label{fig:PIIdeal_200rpm_low}
-
-  \end{subfigure}\hfill
-
-  \begin{subfigure}{0.485\textwidth}
-
-    \centering
-
-    % Replace with your exported plot/image
-
-    \includegraphics[width=\linewidth]{./PISteadyStateHighLoad200Rpm}
-
-    \caption{High load: \(T=3.5~\mathrm{N\,m}\), THD \(=0.3\%\).}
-
-    \label{fig:PIIdeal_200rpm_high}
-
-  \end{subfigure}
-
-  \caption{PI controller at 10\% rated speed (200 rpm, ideal model). As in the 100 rpm case, speed and currents remain well behaved; higher load yields lower relative harmonic content.}
-
-  \label{fig:PIIdeal_200rpm}
-
+  \includegraphics[width=\linewidth]{PI_PF}
+  \caption{Steady-state power factor \(\mathrm{PF}=P/S\) and displacement factor \(\cos\varphi_1\) with the PI-based VOC, computed over a one-cycle sliding window.}
+  \label{fig:PI_PF}
 \end{figure}
 
+Table~\ref{tab:PI_SS} summarises the steady-state quantities at the nominal operating point. Overall, the PI-based VOC with the designed gains achieves practically unity power factor, a current THD of about \(1.5\%\), a well-regulated DC link and an efficiency above \(98\%\).
 
+\begin{table}[H]
+  \centering
+  \caption{Steady-state performance of the PI-based VOC at the nominal operating point (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
+  \label{tab:PI_SS}
+  \begin{tabular}{l c r}
+    \toprule
+    \textbf{Parameter} & \textbf{Symbol} & \textbf{Value} \\
+    \midrule
+    Output Power (W) & $P_{\mathrm{out}}$ & 642.7 \\
+    Three-Phase Grid Active Power (W) & $P$ & 653.2 \\
+    Efficiency (\%) & $\eta$ & 98.39 \\
+    DC Bus Voltage (V) & $V_{\mathrm{dc}}$ & 299.96 \\
+    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{\mathrm{dc}}$ & 0.360 \\
+    DC Bus Voltage THD (\%) & $\mathrm{THD}_{v_{dc}}$ & 0.055 \\
+    Load Current (A) & $I_{\mathrm{dc}}$ & 2.143 \\
+    Synchronous $d$-Axis Grid Current (A) & $I_d$ & 3.948 \\
+    Synchronous $q$-Axis Grid Current (A) & $I_q$ & 0.000 \\
+    Peak Grid Current per Phase (A) & $\hat{I}$ & 4.154 \\
+    Grid Current THD, Phase $a$ (\%) & $\mathrm{THD}_{i_a}$ & 1.50 \\
+    Grid Current THD, Phase $b$ (\%) & $\mathrm{THD}_{i_b}$ & 1.49 \\
+    Grid Current THD, Phase $c$ (\%) & $\mathrm{THD}_{i_c}$ & 1.43 \\
+    Power Factor & $\mathrm{PF}$ & 0.9996 \\
+    Displacement Power Factor & $\cos\varphi_1$ & 0.99998 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
-\subsection{Dynamic Performance}
+\subsection{Load Variation}
 
-Under an ideal plant/inverter (no non-linearities or disturbances), the PI speed loop tracks set-point changes within the 10–50\% band (100~rpm \(\rightarrow\) 1000~rpm) cleanly at both load extremes. At \emph{low load} (10\% rated torque, \(0.3~\mathrm{N\,m}\)), the measured speed follows the command with overshoot \(\mathbf{<10\%}\) and negligible steady-state error (see Fig.~\ref{fig:PIDyn_100to1000_low}). At \emph{rated load} (\(3.5~\mathrm{N\,m}\)), the response is slightly slower but remains well damped with overshoot \(\mathbf{<10\%}\) and zero steady-state error (see Fig.~\ref{fig:PIDyn_100to1000_rated}). These results confirm robust and smooth dynamic behavior across the tested range.
+In practice, the load connected to the DC link of an AFE rectifier rarely stays constant, and every change in the load appears as a disturbance that the DC-link voltage controller has to reject. Two cases are considered here. In the first, the load is suddenly reduced (underloading), so the converter has to cut the power drawn from the grid. In the second, the load is suddenly increased (overloading). Both tests start from the nominal steady state described in the previous subsection.
 
+\subsubsection{Load Decrease (Underloading)}
 
+At \(t=1.0\)~s, the load resistance was stepped from \(140~\Omega\) to \(280~\Omega\), halving the output power from \(642.5\)~W to \(321.3\)~W with \(V_{dc}^{\ast}=300\)~V. Table~\ref{tab:PI_LS1} summarises the steady state before and after the step and the transient indices.
 
-% Requires in preamble:
-
-% \usepackage{graphicx}
-
-% \usepackage{subcaption}
-
-
+The grid currents in Fig.~\ref{fig:PI_LS1_Step_VIabc} stay sinusoidal and balanced, and their amplitude falls from \(3.96\)~A to \(1.98\)~A within about four cycles, with a brief undershoot. The peak current during the transient (\(4.04\)~A) stays below its pre-step value (\(4.15\)~A), so the converter is not stressed.
 
 \begin{figure}[H]
-
   \centering
-
-  \begin{subfigure}{0.485\textwidth}
-
-    \centering
-
-    % Replace with your exported plot/image
-
-    \includegraphics[width=\linewidth]{./DynamicResponsePILowLoad}
-
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\). Overshoot \(<10\%\); zero steady-state error.}
-
-    \label{fig:PIDyn_100to1000_low}
-
-  \end{subfigure}\hfill
-
-  \begin{subfigure}{0.485\textwidth}
-
-    \centering
-
-    % Replace with your exported plot/image
-
-    \includegraphics[width=\linewidth]{./DynamicResponsePIHighLoad}
-
-    \caption{Rated load: \(T=3.5~\mathrm{N\,m}\). Slightly slower, well-damped; overshoot \(<10\%\).}
-
-    \label{fig:PIDyn_100to1000_rated}
-
-  \end{subfigure}
-
-  \caption{PI controller dynamic response (ideal model) for speed changes within the \(10\%\!\to\!50\%\) rated band (100~rpm to 1000~rpm). Each panel shows command vs.\ speed, \(i_q\), and phase currents.}
-
-  \label{fig:PIDyn_100to1000}
-
+  \includegraphics[width=\linewidth]{PI_LS1_Step_VIabc}
+  \caption{Grid side during the load decrease, two grid cycles before and ten cycles after the step: grid voltages, grid currents with their amplitude, and the RMS current of each phase per cycle.}
+  \label{fig:PI_LS1_Step_VIabc}
 \end{figure}
 
+The surplus power charges the DC-link capacitor, so \(V_{dc}\) rises by \(37.5\)~V (\(+12.5\%\)) and peaks \(17.1\)~ms after the step (Fig.~\ref{fig:PI_LS1_Full_Vdc}). After a small undershoot, it settles within \(\pm0.1\%\) in \(192\)~ms. The load current halves at once to \(1.071\)~A (Fig.~\ref{fig:PI_LS1_Full_Idc}).
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS1_Full_Vdc}
+  \caption{DC-link voltage \(v_{dc}\) during the load decrease, with the \(\pm0.1\%\) settling band.}
+  \label{fig:PI_LS1_Full_Vdc}
+\end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS1_Full_Idc}
+  \caption{Load current \(I_{dc}\) during the load decrease.}
+  \label{fig:PI_LS1_Full_Idc}
+\end{figure}
+
+In Fig.~\ref{fig:PI_LS1_Full_Idq}, \(i_d\) falls from \(3.948\)~A to \(1.964\)~A with a rise time of \(24.5\)~ms, in line with the \(10\)~Hz voltage-loop bandwidth. Because of the integral action, it undershoots by \(13.9\%\) and then settles within \(\pm1\%\) in \(120\)~ms. During the fast change of \(i_d\), \(i_q\) temporarily reaches \(0.55\)~A, then returns to zero.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS1_Full_Idq}
+  \caption{\(d\)- and \(q\)-axis grid currents during the load decrease.}
+  \label{fig:PI_LS1_Full_Idq}
+\end{figure}
+
+During the transient, the efficiency in Fig.~\ref{fig:PI_LS1_Full_Eff} includes the energy exchanged with the capacitor and the inductors. It stays between \(98.00\%\) and \(98.58\%\); the short spikes are caused by the one-cycle averaging window. The power factor in Fig.~\ref{fig:PI_LS1_Full_PF} dips to \(0.958\) and the displacement factor to \(0.962\), because of the temporary \(q\)-axis current. Both recover within about \(100\)~ms.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS1_Full_Eff}
+  \caption{Overall efficiency during the load decrease, including the energy stored in the DC-link capacitor and the inductors, computed over a one-cycle trailing window.}
+  \label{fig:PI_LS1_Full_Eff}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS1_Full_PF}
+  \caption{Power factor and displacement factor \(\cos\varphi_1\) during the load decrease, computed over a one-cycle trailing window.}
+  \label{fig:PI_LS1_Full_PF}
+\end{figure}
+
+At the lighter load, the efficiency rises from \(98.37\%\) to \(98.58\%\), whereas the power factor falls from \(0.9996\) to \(0.9983\). The efficiency rises because most of the losses are copper losses in the inductor resistance, which fall with the square of the current. The remaining part, about \(2.7\)~W, is load-independent and comes mainly from the switch snubbers, since the switches in the model are idealised. Total losses therefore drop from \(10.7\)~W to \(4.7\)~W. On real hardware, semiconductor losses would lower the light-load efficiency. The power factor falls because the harmonic currents and the switching ripple keep roughly the same amplitude while the fundamental halves. The displacement factor stays at \(0.9999\).
+
+\begin{table}[H]
+  \centering
+  \caption{Load decrease from \(140~\Omega\) to \(280~\Omega\): steady-state quantities before and after the step, and transient indices.}
+  \label{tab:PI_LS1}
+  \input{./Chapters/CH2/Pictures/PI_LS1_Table.tex}
+\end{table}
+
+For the same reason, the current THD rises from \(1.50/1.49/1.43\%\) to \(3.61/3.41/3.10\%\) (Fig.~\ref{fig:PI_LS1_Post_Iabc_FFT}), still below the \(5\%\) IEEE~519 limit. The fifth and seventh harmonics remain the largest. The DC-link voltage settles at \(299.96\)~V with a THD of \(0.060\%\) (Fig.~\ref{fig:PI_LS1_Post_Vdc_FFT}). Overall, the controller absorbs a \(50\%\) load decrease with a \(12.5\%\) overshoot and restores \(V_{dc}\) within \(0.2\)~s.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS1_Post_Iabc_FFT}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) at the new steady state after the load decrease (\(f_1=50\)~Hz).}
+  \label{fig:PI_LS1_Post_Iabc_FFT}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS1_Post_Vdc_FFT}
+  \caption{Spectrum of the DC-link voltage \(v_{dc}\) at the new steady state after the load decrease, relative to its DC value.}
+  \label{fig:PI_LS1_Post_Vdc_FFT}
+\end{figure}
+
+\subsubsection{Load Increase (Overloading)}
+
+At \(t=1.0\)~s, the load resistance was stepped from \(140~\Omega\) to \(122.5~\Omega\), raising the output power from \(642.7\)~W to \(734.9\)~W (\(+14\%\)) with \(V_{dc}^{\ast}=300\)~V. Table~\ref{tab:PI_LS2} summarises the steady state before and after the step and the transient indices.
+
+The grid currents in Fig.~\ref{fig:PI_LS2_Step_VIabc} stay sinusoidal and balanced, and their amplitude rises smoothly from \(3.96\)~A to \(4.53\)~A (\(+14.5\%\)) within about two cycles. The highest current during the transient (\(4.76\)~A) equals the peak of the new steady state, so no current overshoot occurs.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS2_Step_VIabc}
+  \caption{Grid side during the load increase, two grid cycles before and ten cycles after the step: grid voltages, grid currents with their amplitude, and the RMS current of each phase per cycle.}
+  \label{fig:PI_LS2_Step_VIabc}
+\end{figure}
+
+The extra power is first taken from the DC-link capacitor, so \(V_{dc}\) sags by \(10.3\)~V (\(-3.4\%\)) to \(289.7\)~V, \(18.0\)~ms after the step (Fig.~\ref{fig:PI_LS2_Full_Vdc}). It recovers without noticeable overshoot and settles within \(\pm0.1\%\) in \(121\)~ms. The load current jumps to about \(2.45\)~A, dips to \(2.37\)~A with the voltage, and settles at \(2.449\)~A (Fig.~\ref{fig:PI_LS2_Full_Idc}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS2_Full_Vdc}
+  \caption{DC-link voltage \(v_{dc}\) during the load increase, with the \(\pm0.1\%\) settling band.}
+  \label{fig:PI_LS2_Full_Vdc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS2_Full_Idc}
+  \caption{Load current \(I_{dc}\) during the load increase.}
+  \label{fig:PI_LS2_Full_Idc}
+\end{figure}
+
+In Fig.~\ref{fig:PI_LS2_Full_Idq}, \(i_d\) rises from \(3.948\)~A to \(4.519\)~A with a rise time of \(30.4\)~ms and an overshoot of \(5.6\%\). It settles within \(\pm5\%\) of the step in \(57\)~ms. A tighter band is not meaningful here, because the step is small compared with the residual ripple of \(i_d\). The \(q\)-axis current deviates only briefly, by \(-0.17\)~A, and returns to zero. Compared with the load decrease, the smaller power change gives a proportionally smaller disturbance on both axes.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS2_Full_Idq}
+  \caption{\(d\)- and \(q\)-axis grid currents during the load increase.}
+  \label{fig:PI_LS2_Full_Idq}
+\end{figure}
+
+The efficiency in Fig.~\ref{fig:PI_LS2_Full_Eff} moves smoothly from \(98.39\%\) to \(98.22\%\) and stays between \(98.21\%\) and \(98.41\%\) during the transient. The power factor in Fig.~\ref{fig:PI_LS2_Full_PF} dips only to \(0.9991\) and the displacement factor to \(0.9995\), so the converter stays at practically unity power factor throughout.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS2_Full_Eff}
+  \caption{Overall efficiency during the load increase, including the energy stored in the DC-link capacitor and the inductors, computed over a one-cycle trailing window.}
+  \label{fig:PI_LS2_Full_Eff}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS2_Full_PF}
+  \caption{Power factor and displacement factor \(\cos\varphi_1\) during the load increase, computed over a one-cycle trailing window.}
+  \label{fig:PI_LS2_Full_PF}
+\end{figure}
+
+The steady-state trends are the mirror image of the load decrease. The efficiency falls slightly, because the copper losses in the inductors grow with the square of the current. Total losses rise from \(10.5\)~W to \(13.2\)~W, while the load-independent part stays at about \(2.7\)~W. The power factor improves marginally, from \(0.9996\) to \(0.9997\), because the nearly constant harmonic and ripple currents become relatively smaller next to the larger fundamental.
+
+\begin{table}[H]
+  \centering
+  \caption{Load increase from \(140~\Omega\) to \(122.5~\Omega\): steady-state quantities before and after the step, and transient indices. \(^{\dagger}\)Band of \(\pm5\%\) of the \(i_d\) step; a \(\pm1\%\) band (\(\pm5.7\)~mA) is narrower than the residual ripple of \(i_d\).}
+  \label{tab:PI_LS2}
+  \input{./Chapters/CH2/Pictures/PI_LS2_Table.tex}
+\end{table}
+
+For the same reason, the current THD decreases from \(1.50/1.49/1.43\%\) to \(1.20/1.23/1.30\%\) (Fig.~\ref{fig:PI_LS2_Post_Iabc_FFT}), with the fifth and seventh harmonics still the largest. The DC-link voltage settles at \(300.03\)~V with a THD of \(0.075\%\) (Fig.~\ref{fig:PI_LS2_Post_Vdc_FFT}). Overall, the controller handles a \(14\%\) load increase with a \(3.4\%\) voltage dip, restores \(V_{dc}\) in \(121\)~ms, and keeps unity power factor.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS2_Post_Iabc_FFT}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) at the new steady state after the load increase (\(f_1=50\)~Hz).}
+  \label{fig:PI_LS2_Post_Iabc_FFT}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{PI_LS2_Post_Vdc_FFT}
+  \caption{Spectrum of the DC-link voltage \(v_{dc}\) at the new steady state after the load increase, relative to its DC value.}
+  \label{fig:PI_LS2_Post_Vdc_FFT}
+\end{figure}
 
 
 \subsection{Parameter Variation}
@@ -1332,51 +1390,6 @@ In the ideal (noise-/nonlinearity-free) simulation, the PI controller was exerci
 
 
 
-\subsection{Load Variation}
-
-At 1000 rpm, the torque load was swept from 10\% to 100\% of rated in 20\% increments, each plateau held to steady state. As shown in Fig.~\ref{fig:PILoadVariation}, the PI loop maintains the commanded speed with small, well-damped transients at each step; \(i_q\) increases in clean steps to furnish torque and the phase currents scale proportionally without oscillation. Figure~\ref{fig:PILoadVariation} thus evidences robust disturbance rejection and steady regulation across the entire load range under ideal conditions.
-
-
-
-% Requires in preamble:
-
-% \usepackage{graphicx}
-
-% \usepackage{subcaption}
-
-
-
-\begin{figure}[H]
-
-  \centering
-
-  \includegraphics[width=0.6\linewidth]{./LoadVariation}
-
-  \caption{PI controller under load variation at 50\% rated speed (1000 rpm, ideal model). The load torque steps from 10\% to 100\% in 20\% increments.}
-
-  \label{fig:PILoadVariation}
-
-\end{figure}
-
-
-
-% =====================================================================
-
-% Subsection: Motor and Drive Parameters (Comprehensive Table)
-
-% Requires in preamble: \usepackage{longtable,booktabs}
-
-% Optional: \usepackage{siunitx} for neat units
-
-% =====================================================================
-
-
-
-
-
-
-
-% End of subsection
 
 
 
