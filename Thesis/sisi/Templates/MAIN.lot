@@ -1,10 +1,20 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {2.1}{\ignorespaces Symbols used in the SPMSM model}}{6}{table.caption.2}%
-\contentsline {table}{\numberline {2.2}{\ignorespaces Load and Active Front-End Rectifier parameters used in the experiments.}}{8}{table.caption.3}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces Symbols used in the AFE rectifier model.}}{6}{table.caption.2}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Grid, active front-end rectifier and load parameters used in the simulations.}}{8}{table.caption.3}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Steady-state performance of the PI-based VOC at the nominal operating point (\(V_{dc}^{\ast }=300\)~V, \(R_l=140~\Omega \)).}}{21}{table.caption.16}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Load decrease from \(140~\Omega \) to \(280~\Omega \): steady-state quantities before and after the step, and transient indices.}}{27}{table.caption.23}%
+\contentsline {table}{\numberline {2.5}{\ignorespaces Load increase from \(140~\Omega \) to \(122.5~\Omega \): steady-state quantities before and after the step, and transient indices. \(^{\dagger }\)Band of \(\pm 5\%\) of the \(i_d\) step; a \(\pm 1\%\) band (\(\pm 5.7\)~mA) is narrower than the residual ripple of \(i_d\).}}{33}{table.caption.32}%
+\contentsline {table}{\numberline {2.6}{\ignorespaces Steady-state performance with the nominal boost inductance and with the inductance halved, using the design controller gains (\(V_{dc}^{\ast }=300\)~V, \(R_l=140~\Omega \)).}}{35}{table.caption.35}%
+\contentsline {table}{\numberline {2.7}{\ignorespaces Steady-state performance with the nominal boost inductance and with the inductance doubled, using the design controller gains (\(V_{dc}^{\ast }=300\)~V, \(R_l=140~\Omega \)).}}{39}{table.caption.44}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Switching states and converter voltage vectors in the \(\alpha \beta \) frame.}}{47}{table.caption.55}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Qualitative comparison of power control strategies under unbalanced grid voltage.}}{82}{table.caption.74}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Analytical steady-state comparison for a sag of phase~$a$ to $h=0.6$ ($u=0.154$), $P_{\mathrm {ref}}=9$\,kW, and the rectifier parameters of \blx@tocontentsinit {0}\cite {li2010tpel}, with $R=0$ and ideal current tracking. Here $\bar q_{\mathrm {in}}$ follows the quadrature-voltage definition of \blx@tocontentsinit {0}\cite {li2010tpel} and $Q_0$ the cross-product definition \eqref {eq:q_def}.}}{82}{table.caption.75}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Comparison between the M2PC of Chapter~3 and the proposed IOPC-based M2PC.}}{91}{table.caption.78}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces Steady-State THD Comparison at Low Load}}{71}{table.caption.54}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces CPU Load Consumption Comparison}}{75}{table.caption.61}%
+\contentsline {table}{\numberline {6.1}{\ignorespaces Steady-State THD Comparison at Low Load}}{109}{table.caption.85}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces CPU Load Consumption Comparison}}{114}{table.caption.92}%
 \addvspace {10\p@ }

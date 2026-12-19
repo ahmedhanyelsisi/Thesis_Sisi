@@ -63,120 +63,142 @@ The choice between FCS-MPC and CCS-MPC depends on the requirements of the AFE re
 \label{sec:fcsmpc}
 
 \subsection{Methodology}
-Every sampling period, the rectifier shall provide the optimal switching state from all the possible switching states. FCS–MPC can be summarized as follows: All the allowable switching states are considered, the grid currents corresponding to every switching state are calculated and predicted.The switching state corresponding to the lowest cost function is selected and directly applied to the system.The chosen switching state is applied to the system without any duty cycles calulated or any PWM signals applied as shown in Figure~\ref{fig:fcs-diagram}.
+In every sampling period, the controller picks the best switching state of the rectifier from all the states it can apply. FCS--MPC works in three steps. Every allowable switching state is considered, and the grid currents it would produce are predicted. A cost function then rates each prediction, and the state with the lowest cost is applied directly to the rectifier for the whole sampling period, with no duty cycles and no PWM stage. The controller is formulated entirely in the stationary \(\alpha\beta\) frame, following~\cite{Nguyen2017}. In this frame the current dynamics of the two axes are decoupled, the candidate voltage vectors of the rectifier are fixed and need no rotation, and the grid angle is only needed to build the current references \(i_\alpha^{\ast}\) and \(i_\beta^{\ast}\). The control scheme is shown in Fig.~\ref{fig:fcs-diagram}.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{FCS}
-  \caption{Control schematic for the FCS–MPC controlled AFE rectifier.}
+  \includegraphics[width=\linewidth]{FCS_ab}
+  \caption{Control schematic for the FCS--MPC controlled AFE rectifier in the stationary \(\alpha\beta\) frame.}
   \label{fig:fcs-diagram}
 \end{figure}
 
-In every control loop, the Grid voltages, the Grid currents and the DC-Link voltage are measured via current and voltage sensors. The grid electrical angle and the grid angular frequency are estimated via PLL. And the previous switching state is currently applied from previous control action to track the grid current references required.
-
+In every control loop, the grid voltages, the grid currents and the DC-link voltage are measured. The grid voltages and currents are transformed to the \(\alpha\beta\) frame with the Clarke transform of Equation~\eqref{eq:narr-clarke}. The DSOGI-PLL of Chapter~2 estimates the grid angle \(\theta\) and angular frequency \(\omega\), and the switching state chosen in the previous period is still being applied while the new one is computed. At instant \(k\), the controller therefore knows
 \begin{equation}
 \label{eq:fcs-known}
-\mathbf i[k]=\begin{bmatrix}i_d[k]\\ i_q[k]\end{bmatrix},\quad
-\theta[k],\ \omega[k],\ V_{\mathrm{dc}}[k],\ \mathbf S[k{-}1], \mathbf i^{\ast}[k{+}2]
+\mathbf i[k]=\begin{bmatrix}i_\alpha[k]\\ i_\beta[k]\end{bmatrix},\quad
+\mathbf v[k]=\begin{bmatrix}v_\alpha[k]\\ v_\beta[k]\end{bmatrix},\quad
+\theta[k],\ \omega[k],\ V_{\mathrm{dc}}[k],\ \mathbf S[k{-}1],\ \mathbf i^{\ast}[k{+}2],
 \end{equation}
-
+where \(\mathbf v\) is the grid voltage vector, as in Table~\ref{tab:afe-notation}.
 
 Each rectifier leg is either low ($0$) or high ($1$):
 \begin{equation}
 \label{eq:fcs-S}
 \mathbf S=\begin{bmatrix}S_a\\ S_b\\ S_c\end{bmatrix}\in\{0,1\}^3 .
 \end{equation}
-There are six active states and two zero states as shown in Figure \ref{fig:InverterStates}. We usually test the six active states and optionally the two zero voltage vectors as well.
+This gives six active states and two zero states, as shown in Figure~\ref{fig:InverterStates}. The six active states are always tested, and the zero vectors can be included as well.
 
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=\textwidth]{./InverterStates}
-	\caption{Two Level Rectifier Switching States}
+	\caption{Two-level rectifier switching states and voltage vectors in the \(\alpha\beta\) plane.}
 	\label{fig:InverterStates}
 \end{figure}
 
-Given a candidate $\mathbf S_{i}$, we compute its stationary-frame voltages with two short formulas. First remove common mode and apply the Clarke map (written here in closed form):
+For a candidate $\mathbf S_{i}$, the converter voltage in the stationary frame follows from the Clarke transform of the leg voltages, with the common-mode part removed:
 \begin{equation}
 \label{eq:fcs-valpha}
-v_\alpha(\mathbf S_{i}) \;=\; V_{\mathrm{dc}}\!\left(\tfrac{2}{3}S^{i}_a-\tfrac{1}{3}S^{i}_b-\tfrac{1}{3}S^{i}_c\right),
+v_{\mathrm{conv}\alpha}(\mathbf S_{i}) \;=\; V_{\mathrm{dc}}\!\left(\tfrac{2}{3}S^{i}_a-\tfrac{1}{3}S^{i}_b-\tfrac{1}{3}S^{i}_c\right),
 \end{equation}
 \begin{equation}
 \label{eq:fcs-vbeta}
-v_\beta(\mathbf S_{i}) \;=\; \frac{V_{\mathrm{dc}}}{\sqrt{3}}\,(S^{i}_b-S^{i}_c).
+v_{\mathrm{conv}\beta}(\mathbf S_{i}) \;=\; \frac{V_{\mathrm{dc}}}{\sqrt{3}}\,(S^{i}_b-S^{i}_c).
 \end{equation}
-We then rotate to the synchronous frame at the current electrical angle:
-\begin{equation}
-\label{eq:fcs-vdq}
-\begin{bmatrix} v_d(\mathbf S_{i}) \\[2pt] v_q(\mathbf S_{i}) \end{bmatrix}
-=
-\begin{bmatrix}
-\cos\theta[k] & \sin\theta[k]\\[2pt]
--\sin\theta[k] & \cos\theta[k]
-\end{bmatrix}
-\begin{bmatrix} v_\alpha(\mathbf S_{i}) \\[2pt] v_\beta(\mathbf S_{i}) \end{bmatrix}.
-\end{equation}
+Table~\ref{tab:fcs-vectors} lists the eight resulting vectors. Their positions in the \(\alpha\beta\) plane are fixed and only scale with \(V_{\mathrm{dc}}\), so they can be stored once and do not have to be rotated with the grid angle in every sample, as a \(dq\) formulation would require.
 
-The AFE rectifier model discussed in the previous chapter in $dq$ frame is used by applying forward–Euler. The continuous-time model is
+\begin{table}[H]
+  \centering
+  \caption{Switching states and converter voltage vectors in the \(\alpha\beta\) frame.}
+  \label{tab:fcs-vectors}
+  \begin{tabular}{cccccc}
+    \toprule
+    Vector & \(S_a\) & \(S_b\) & \(S_c\) & \(v_{\mathrm{conv}\alpha}\) & \(v_{\mathrm{conv}\beta}\) \\
+    \midrule
+    \(\mathbf v_0\) & 0 & 0 & 0 & \(0\) & \(0\) \\
+    \(\mathbf v_1\) & 1 & 0 & 0 & \(\tfrac{2}{3}V_{\mathrm{dc}}\) & \(0\) \\
+    \(\mathbf v_2\) & 1 & 1 & 0 & \(\tfrac{1}{3}V_{\mathrm{dc}}\) & \(\tfrac{1}{\sqrt3}V_{\mathrm{dc}}\) \\
+    \(\mathbf v_3\) & 0 & 1 & 0 & \(-\tfrac{1}{3}V_{\mathrm{dc}}\) & \(\tfrac{1}{\sqrt3}V_{\mathrm{dc}}\) \\
+    \(\mathbf v_4\) & 0 & 1 & 1 & \(-\tfrac{2}{3}V_{\mathrm{dc}}\) & \(0\) \\
+    \(\mathbf v_5\) & 0 & 0 & 1 & \(-\tfrac{1}{3}V_{\mathrm{dc}}\) & \(-\tfrac{1}{\sqrt3}V_{\mathrm{dc}}\) \\
+    \(\mathbf v_6\) & 1 & 0 & 1 & \(\tfrac{1}{3}V_{\mathrm{dc}}\) & \(-\tfrac{1}{\sqrt3}V_{\mathrm{dc}}\) \\
+    \(\mathbf v_7\) & 1 & 1 & 1 & \(0\) & \(0\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The prediction model is the stationary-frame model of the AFE rectifier from Equations~\eqref{eq:add-ab-volt-a} and~\eqref{eq:add-ab-volt-b}. Solved for the current derivatives, it reads
 \begin{equation}
 \label{eq:fcs-ct}
-\begin{bmatrix}\dot i_d\\[2pt]\dot i_q\end{bmatrix}
+\frac{\mathrm d}{\mathrm d t}\begin{bmatrix} i_\alpha\\[2pt] i_\beta\end{bmatrix}
 =
-\frac{1}{L}
-\begin{bmatrix}
-- R & \ \ \ \omega L\\[2pt]
-- \omega L & - R
-\end{bmatrix}
-\begin{bmatrix} i_d\\[2pt] i_q\end{bmatrix}
+-\frac{R}{L}
+\begin{bmatrix} i_\alpha\\[2pt] i_\beta\end{bmatrix}
 +
-\frac{1}{L}\begin{bmatrix} v_{\mathrm{s}d}\\[2pt] v_{\mathrm{s}q}\end{bmatrix}
+\frac{1}{L}\begin{bmatrix} v_{\alpha}\\[2pt] v_{\beta}\end{bmatrix}
 -
-\frac{1}{L}\begin{bmatrix} v_{\mathrm{conv}d}\\[2pt] v_{\mathrm{conv}q}\end{bmatrix}.
+\frac{1}{L}\begin{bmatrix} v_{\mathrm{conv}\alpha}\\[2pt] v_{\mathrm{conv}\beta}\end{bmatrix}.
 \end{equation}
-Freezing the quantities at time $k$, the one-step prediction using the applied switching state $\mathbf S[k{-}1]$ is
+Unlike the \(dq\) model, Equation~\eqref{eq:fcs-ct} has no cross-coupling terms \(\pm\omega L\), so each axis is a simple first-order \(R\)--\(L\) circuit. The price is that the grid voltages and currents are sinusoids at the grid frequency rather than constants. For a balanced grid, the grid voltage vector rotates at \(\omega\),
+\begin{equation}
+\label{eq:fcs-grid-ct}
+\frac{\mathrm d}{\mathrm d t}\begin{bmatrix} v_\alpha\\[2pt] v_\beta\end{bmatrix}
+=\omega\begin{bmatrix} 0 & -1\\[2pt] 1 & 0\end{bmatrix}\begin{bmatrix} v_\alpha\\[2pt] v_\beta\end{bmatrix},
+\end{equation}
+which is the grid part of the state-space model in~\cite{Nguyen2017}. Over one sampling period, it is advanced by the rotation
+\begin{equation}
+\label{eq:fcs-grid-pred}
+\mathbf v[k{+}1]=\mathbf R(\omega T_s)\,\mathbf v[k],\qquad
+\mathbf R(\varphi)=\begin{bmatrix}\cos\varphi & -\sin\varphi\\[2pt] \sin\varphi & \cos\varphi\end{bmatrix}.
+\end{equation}
+
+Equation~\eqref{eq:fcs-ct} is discretized with the forward-Euler method. Holding the inputs constant over one period and using the switching state \(\mathbf S[k{-}1]\) that is being applied, the one-step prediction is
 \begin{equation}
 \label{eq:fcs-euler}
 \hat{\mathbf i}[k{+}1]
-= \mathbf i[k]
-+\frac{T_s}{L}\!\left(
-\begin{bmatrix}
-- R & \ \ \ \omega[k] L\\[2pt]
-- \omega[k] L & - R
-\end{bmatrix}\!\mathbf i[k]
-+\begin{bmatrix} v_{\mathrm{s}d}[k]\\[2pt] v_{\mathrm{s}q}[k]\end{bmatrix}
--\begin{bmatrix} v_{\mathrm{conv}d}(\mathbf S[k{-}1])\\[2pt] v_{\mathrm{conv}q}(\mathbf S[k{-}1])\end{bmatrix}
-\right)\!.
+= \Big(1-\frac{R T_s}{L}\Big)\mathbf i[k]
++\frac{T_s}{L}\Big(\mathbf v[k]-\mathbf v_{\mathrm{conv}}(\mathbf S[k{-}1])\Big),
 \end{equation}
-We first advance one step using the \emph{previous} state, then advance a second step with the \emph{candidate} state:
+or, per axis,
+\begin{align}
+\label{eq:fcs-euler-a}
+\hat i_\alpha[k{+}1] &= \Big(1-\frac{R T_s}{L}\Big) i_\alpha[k] + \frac{T_s}{L}\Big(v_\alpha[k]-v_{\mathrm{conv}\alpha}(\mathbf S[k{-}1])\Big),\\
+\label{eq:fcs-euler-b}
+\hat i_\beta[k{+}1] &= \Big(1-\frac{R T_s}{L}\Big) i_\beta[k] + \frac{T_s}{L}\Big(v_\beta[k]-v_{\mathrm{conv}\beta}(\mathbf S[k{-}1])\Big).
+\end{align}
+In a digital controller, the state chosen at instant \(k\) can only be applied at \(k{+}1\). To compensate for this delay, the prediction is first advanced one step with the \emph{previous} state and then a second step with each \emph{candidate} state~\cite{Nguyen2017}:
 \begin{equation}
 \label{eq:fcs-delay-1}
 \hat{\mathbf i}[k{+}1]=\text{\eqref{eq:fcs-euler} evaluated with }\mathbf S[k{-}1],
 \end{equation}
 \begin{equation}
 \label{eq:fcs-delay-2}
-\hat{\mathbf i}^{i}[k{+}2]=\hat{\mathbf i}[k{+}1]
-+\frac{T_s}{L}\!\left(
-\begin{bmatrix}
-- R & \ \ \ \omega[k] L\\[2pt]
-- \omega[k] L & - R
-\end{bmatrix}\!\hat{\mathbf i}[k{+}1]
-+\begin{bmatrix} v_{\mathrm{s}d}[k]\\[2pt] v_{\mathrm{s}q}[k]\end{bmatrix}
--\begin{bmatrix} v_{\mathrm{conv}d}(\mathbf S_{i})\\[2pt] v_{\mathrm{conv}q}(\mathbf S_{i})\end{bmatrix}
-\right)\!.
+\hat{\mathbf i}^{i}[k{+}2]=\Big(1-\frac{R T_s}{L}\Big)\hat{\mathbf i}[k{+}1]
++\frac{T_s}{L}\Big(\mathbf v[k{+}1]-\mathbf v_{\mathrm{conv}}(\mathbf S_{i})\Big),
 \end{equation}
-We compare \eqref{eq:fcs-euler} to a $k{+}1$ reference when there is no delay, and \eqref{eq:fcs-delay-2} to a $k{+}2$ reference when there is a one-sample delay.
+where \(\mathbf v[k{+}1]\) comes from Equation~\eqref{eq:fcs-grid-pred}. Without a computation delay, Equation~\eqref{eq:fcs-euler} would be compared with a reference at \(k{+}1\). With the one-sample delay, Equation~\eqref{eq:fcs-delay-2} is compared with a reference at \(k{+}2\).
 
+The current references come from the outer loops, which still work with \(dq\) quantities: the DC-link PI controller gives \(i_d^{\ast}\), and \(i_q^{\ast}=0\) gives unity power factor. In the \(\alpha\beta\) frame, the reference is a sinusoid, so it cannot be held constant over the horizon. It is therefore rotated forward to the instant at which it is compared with the prediction, using the angle from the PLL:
+\begin{equation}
+\label{eq:fcs-iref}
+\mathbf i^{\ast}[k{+}2]=
+\begin{bmatrix} i_\alpha^{\ast}[k{+}2]\\[2pt] i_\beta^{\ast}[k{+}2]\end{bmatrix}
+=\mathbf R\big(\theta[k]+2\omega[k]T_s\big)
+\begin{bmatrix} i_d^{\ast}\\[2pt] i_q^{\ast}\end{bmatrix}.
+\end{equation}
+\(\mathbf R(\cdot)\) here is the inverse of the Park transform of Equation~\eqref{eq:narr-park-i}. Because the reference is built from the PLL angle and not from the measured voltages, it remains a clean sinusoid even when the grid voltage is distorted. This is the condition~\cite{Nguyen2017} identifies for a stationary-frame predictive controller to draw low-distortion currents.
 
-The cost has a tracking term (normalized so tuning is consistent) and, optionally, a switching penalty to limit toggles. The tracking term is
+The cost function has a tracking term, normalized so that the tuning stays consistent, and an optional switching penalty that limits the number of transitions. The tracking term is
 \begin{equation}
 \label{eq:fcs-Ji}
-J_i(\mathbf S_{i}) \;=\; \big\| \mathbf W_i \big(\mathbf i^{\ast}[k{+}2]-\hat{\mathbf i^{i}}[k{+}2 ]\big) \big\|_2^2,
+J_i(\mathbf S_{i}) \;=\; \big\| \mathbf W_i \big(\mathbf i^{\ast}[k{+}2]-\hat{\mathbf i}^{i}[k{+}2 ]\big) \big\|_2^2
+=\frac{\big(i_\alpha^{\ast}[k{+}2]-\hat i_\alpha^{i}[k{+}2]\big)^2+\big(i_\beta^{\ast}[k{+}2]-\hat i_\beta^{i}[k{+}2]\big)^2}{\big(I^{\mathrm n}\big)^2},
 \end{equation}
-with a simple diagonal normalizer
+with the normalizer
 \begin{equation}
 \label{eq:fcs-Wi}
-\mathbf W_i=\mathrm{diag}\!\Big(\frac{1}{I_d^{\mathrm n}},\,\frac{1}{I_q^{\mathrm n}}\Big).
+\mathbf W_i=\mathrm{diag}\!\Big(\frac{1}{I^{\mathrm n}},\,\frac{1}{I^{\mathrm n}}\Big),
 \end{equation}
-The switching effort is penalized by counting how many legs would change:
+where \(I^{\mathrm n}\) is the rated peak current. The same normalizer is used for both axes, because \(i_\alpha\) and \(i_\beta\) have the same amplitude in a balanced system. The switching effort is penalized by counting the number of legs that would change state:
 \begin{equation}
 \label{eq:fcs-Jdu}
 J_{\Delta u}(\mathbf S_{i})=\lambda_{\Delta u}\,\big\|\mathbf S_{i}[k]-\mathbf S[k-1]\big\|_1,
@@ -187,390 +209,229 @@ and the total cost is
 J_{i}=J_i(\mathbf S_{i})+J_{\Delta u}(\mathbf S_{i}).
 \end{equation}
 
-We choose the state with the smallest cost and hand it to the gate driver:
+The state with the smallest cost is passed to the gate driver:
 \begin{equation}
 \label{eq:fcs-argmin}
-\mathbf S^\star[k] \;=\; \arg\min_{\mathbf S\in\{0,1\}^3} J_{i}.
+\mathbf S^\star[k] \;=\; \arg\min_{\mathbf S_i\in\{0,1\}^3} J_{i}.
 \end{equation}
 
 
 \subsection{Algorithm Summary}
-% FCS-MPCC in dq-frame — Summarized Steps (paste-ready)
 \begin{enumerate}
-  \item Define controller data: \(T_s\), AFE rectifier parameters, limits and cost function weights.
-  \item Acquire signals each \(T_s\): \(i_d,i_q,v_{\mathrm{s}d},v_{\mathrm{s}q}\), \(\theta,\omega\), \(V_{dc}\).
-  \item Set grid current references from outer loops: \(i_d^\star, i_q^\star\); apply saturation and rate limits.
-  \item Enumerate feasible rectifier switching states (e.g., 8 for a 2-level AFE rectifier).
-  \item For each candidate state: compute its possible switching state voltage vector and transform to the \(dq\) frame using \(\theta(k)\).
-  \item Predict next-step \(i_d,i_q\) for each candidate using the discrete AFE rectifier model (compensate for one-step delay; two-step horizon can be used).
-  \item Calculate the cost function for each candidate:
-        primary term = current-tracking error w.r.t. \(i_d^\star,i_q^\star\), and the switching effort;.
-  \item Apply voltage vector limits and ignore unfeasiable candidates (current and voltage vectors).
-  \item Select the candidate with the lowest cost function from all the feasible candidates.
-  \item Apply the optimal switching state for the next control period.
-  \item Update any electrical angle compensation; refresh \(\theta\); repeat each \(T_s\).
+  \item Define the controller data: \(T_s\), the AFE rectifier parameters, the limits and the cost function weights.
+  \item Acquire the signals every \(T_s\): \(i_{abc}\), \(v_{abc}\) and \(V_{dc}\). Transform them to \(i_\alpha,i_\beta,v_\alpha,v_\beta\) with the Clarke transform, and obtain \(\theta,\omega\) from the PLL.
+  \item Take the references \(i_d^\ast, i_q^\ast\) from the outer loops, apply saturation and rate limits, and rotate them to \(i_\alpha^\ast[k{+}2], i_\beta^\ast[k{+}2]\) with the angle \(\theta[k]+2\omega T_s\).
+  \item Predict \(\hat i_\alpha[k{+}1], \hat i_\beta[k{+}1]\) with the applied state \(\mathbf S[k{-}1]\), and advance the grid voltage to \(v_\alpha[k{+}1], v_\beta[k{+}1]\).
+  \item List the feasible rectifier switching states (8 for a two-level AFE rectifier) and take their \(\alpha\beta\) voltage vectors from Table~\ref{tab:fcs-vectors}, scaled by \(V_{dc}\).
+  \item For each candidate, predict \(\hat i_\alpha^{i}[k{+}2], \hat i_\beta^{i}[k{+}2]\) with the discrete model.
+  \item Evaluate the cost function of each candidate: the current-tracking error with respect to \(i_\alpha^\ast,i_\beta^\ast\) plus the switching effort.
+  \item Apply the current and voltage limits, and discard the infeasible candidates.
+  \item Select the feasible candidate with the lowest cost.
+  \item Apply the optimal switching state in the next control period.
+  \item Store \(\mathbf S^\star[k]\) as \(\mathbf S[k{-}1]\) for the next sample, refresh \(\theta\), and repeat every \(T_s\).
 \end{enumerate}
 
 
-\subsection{Modeling and Simulations}
-This section validates the complete drive model and controllers through a focused suite of studies: (i) steady-state operation to verify ripple, losses, and harmonic content; (ii) low-speed operation to probe back-EMF limits and non-idealities; (iii)  dynamic performance under speed/current steps; (iv) parameter variation to gauge robustness against model mismatch; and (v) load variation to assess torque disturbance rejection.
-\subsubsection{Steady State Operation}
-At 1000 rpm (50\% rated) and 50\% rated load (\(1.75~\mathrm{N\,m}\)), the finite–control–set MPC produces the correct average torque but exhibits a phase–current THD of 8\% (see Fig.~\ref{fig:FCSIdeal_1000rpm_med}). This is characteristic of FCS applying a single vector per sample and frequently toggling between adjacent active vectors, which creates a staircase voltage, larger current ripple, and visible torque pulsations—even in the absence of non-idealities—yielding only moderate steady-state quality.
+\subsection{Simulation Assessment}
+\label{subsec:fcs-assessment}
+The FCS–MPC described above, with the two-step prediction of \eqref{eq:fcs-delay-1}--\eqref{eq:fcs-delay-2}, was implemented in Simulink and tested on the AFE rectifier in an earlier study by the author~\cite{11240060}. Its results are not repeated in this thesis, because the controller does not meet the first requirement of a grid-connected rectifier: drawing grid currents with low harmonic distortion.
 
-% Requires in preamble:
-% \usepackage{graphicx}
-% \usepackage{subcaption}
+The cause lies in how the controller actuates the converter. Only one switching state is applied during each sampling period, so the converter voltage jumps between the vertices of the hexagon and the origin instead of following the average voltage the current loop actually needs. Because the switching instants depend on the operating point, the switching frequency is not fixed, and the harmonics of the grid current spread over a wide band instead of gathering around a known carrier frequency. The boost inductor is sized for a fixed switching frequency and cannot attenuate this broadband ripple, and no passive filter can be tuned for it. In the simulations of~\cite{11240060}, this kept the grid current THD above the \(5\%\) limit of IEEE~519 and outside the IEC~61000 harmonic limits, so FCS–MPC was judged unsuitable for grid-connected operation. A switching-effort term in the cost function \eqref{eq:fcs-J} can lower the average switching frequency, but it adds a weighting factor that must be tuned by trial and error and leaves the spectrum spread.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.7\linewidth]{./FCSMidSpeedMidLoadSteadyState}
-  \caption{FCS–MPC steady state at 50\% rated speed (1000 rpm) and 50\% rated load (\(1.75~\mathrm{N\,m}\), ideal model). Panels show (a) phase current, (b) \(dq\) currents, and (c) THD (\(8\%\)).}
-  \label{fig:FCSIdeal_1000rpm_med}
-\end{figure}
-
-\subsubsection{Low Speed Operation}
-At 100 rpm (5\% rated) with an ideal inverter, the FCS controller applies a single active vector per sample; at \emph{low load} (10\% rated, \(0.3~\mathrm{N\,m}\)) the commanded stator voltage is tiny relative to the nearest active vector, so hexagon quantization is coarse and the staircase phase voltage yields 32\% THD (see Fig.~\ref{fig:FCSIdeal_100rpm_low}). At \emph{rated load} (\(3.5~\mathrm{N\,m}\)), the average voltage grows, the relative vector mismatch shrinks, and THD drops to 4\% (see Fig.~\ref{fig:FCSIdeal_100rpm_high}). Even under ideal conditions this remains above the PI baseline at 100 rpm (\(\mathbf{1.3\%}\) THD; Fig.~\ref{fig:PIIdeal_100rpm}), highlighting FCS’s intrinsic steady-state penalty at low-voltage operating points despite correct average torque.
-
-\begin{figure}[H]
-  \centering
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./FCSSteadyStateLowLoad100Rpm}
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\), THD \(=32\%\).}
-    \label{fig:FCSIdeal_100rpm_low}
-  \end{subfigure}\hfill
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./FCSSteadyStateHighLoad100Rpm}
-    \caption{Rated load: \(T=3.5~\mathrm{N\,m}\), THD \(=4\%\).}
-    \label{fig:FCSIdeal_100rpm_high}
-  \end{subfigure}
-  \caption{FCS–MPC at low speed (100 rpm, ideal model). Each panel reports phase current, \(i_{dq}\), and THD; the low–load case shows coarse vector quantization and high ripple, while the rated–load case exhibits reduced mismatch and lower THD.}
-  \label{fig:FCSIdeal_100rpm}
-\end{figure}
-
-\subsubsection{Dynamic Performance}
-With an ideal plant/inverter (no non-linearities or disturbances), the FCS controller tracks speed commands within the 10–50\% band (100~rpm \(\rightarrow\) 1000~rpm) at both load extremes without failure or steady-state deviation. At low load (\(0.3~\mathrm{N\,m}\)), Fig.~\ref{fig:FCSDyn_100to1000_low} shows correct tracking but overshoot \emph{exceeds} \(10\%\) and \(i_q\)/phase currents carry pronounced ripple; at rated load (\(3.5~\mathrm{N\,m}\)), Fig.~\ref{fig:FCSDyn_100to1000_rated} exhibits similar behavior with slightly slower damping. This stems from FCS’s single-vector actuation: during transients it toggles between adjacent vectors, producing a staircase voltage that amplifies current ripple and torque pulsations compared to the PI benchmark.
-% Requires in preamble:
-% \usepackage{graphicx}
-% \usepackage{subcaption}
-
-\begin{figure}[H]
-  \centering
-  % --- (a) Low load ---
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./FCSDynamicResponseLowLoad}
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\). Overshoot \(>10\%\); pronounced \(i_q\)/phase-current ripple.}
-    \label{fig:FCSDyn_100to1000_low}
-  \end{subfigure}\hfill
-  % --- (b) Rated load ---
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./FCSDynamicResponseHighLoad}
-    \caption{Rated load: \(T=3.5~\mathrm{N\,m}\). Correct tracking, overshoot \(>10\%\); slightly slower damping.}
-    \label{fig:FCSDyn_100to1000_rated}
-  \end{subfigure}
-
-  \caption{FCS–MPC dynamic response (ideal model) for speed changes within the \(10\%\!\to\!50\%\) rated band (100~rpm to 1000~rpm). Panels report command vs.\ speed, \(i_q\), and phase currents for (a) low load and (b) rated load.}
-  \label{fig:FCSDyn_100to1000}
-\end{figure}
-
-
-\subsubsection{Parameter Variation}
-To stress the prediction stage, the FCS controller was run with a deliberately biased internal model—stator resistance increased by \(+25\%\) and inductances decreased by \(25\%\)—while the plant and inverter remained ideal and the operating point was the worst case of 100 rpm (5\% rated). Under this mismatch the phase-current THD rose from \(\mathbf{32\%}\) (nominal model) to \(\mathbf{41\%}\). The degradation is expected: FCS ranks a single inverter vector per sample using one-step current predictions; errors in \(R_s\) and \(L\) bias those predictions, leading to suboptimal vector choices and coarser effective quantization on the hexagon. The result is amplified current harmonics and torque ripple—even without any non-idealities or disturbances—highlighting the sensitivity of FCS to prediction-model fidelity at low-voltage operating points.
-% Requires in preamble:
-% \usepackage{graphicx}
-
-\begin{figure}[H]
-  \centering
-  % Replace with your exported composite plot (phase currents, dq currents, and THD)
-  \includegraphics[width=0.7\linewidth]{./FCSParameterVariation}
-  \caption{FCS–MPC parameter variation at low speed (100 rpm, ideal model). The prediction model uses \(R_s{+}25\%\) and \(L_{d,q}{-}25\%\). The composite plot shows (left) phase currents with enhanced ripple, (middle) \(d\)- and \(q\)-axis currents, and (right) THD comparison—rising from \(\mathbf{32\%}\) (nominal model) to \(\mathbf{41\%}\) (biased model) due to suboptimal vector selection from prediction errors.}
-  \label{fig:FCSParamVariation}
-\end{figure}
-
-\subsubsection{Load Variation}
-At 1000 rpm, the load torque was stepped from 10\% to 100\% of rated in 20\% increments, each plateau held to steady state. As shown in Fig.~\ref{fig:FCSLoadVariation}, the commanded speed is maintained without droop; Fig.~\ref{fig:FCSLoadVariation} shows \(i_q\) rising in clean steps to furnish the added torque; and Fig.~\ref{fig:FCSLoadVariation} reports the phase currents with the characteristic FCS staircase ripple—transients remain well damped, confirming robust regulation under load changes.
-
-\begin{figure}[H]
-  \centering
-  % Replace with your exported composite plot that contains
-  % (left) speed response, (middle) dq-currents, (right) phase currents
-  \includegraphics[width=0.6\linewidth]{./FCSLoadVariation}
-  \caption{FCS–MPC under load variation at 50\% rated speed (1000 rpm, ideal model).
-  The composite figure shows the speed response (measured), \(q\)-axis currents, and the phase currents during torque steps from 10\% to 100\% of rated in 20\% increments.}
-  \label{fig:FCSLoadVariation}
-\end{figure}
-
-% ==========================================================
-% Section: Continuous-Control-Set MPC (CCS-MPC) with Modulation
-% Requires: \usepackage{amsmath,booktabs}
-% ==========================================================
-
-% ==========================================================
-% Section: Modulated Model Predictive Control (MMPC) with SVM
-% Requires: \usepackage{amsmath,graphicx}
-% ==========================================================
-
-% ==========================================================
-% Section: Modulated Model Predictive Control (M2PC) with SVM
-% (Forward–Euler discretization; detailed derivation)
-% Requires: \usepackage{amsmath,graphicx}
-% ==========================================================
-
-% ==========================================================
-% Modulated Model Predictive Control (Forward–Euler, story form)
-% Requires: \usepackage{amsmath,graphicx}
-% ==========================================================
+The same study showed that the problem disappears once a modulator is added. With the duty cycles of two active vectors and a zero vector realized through SVM, the modulated controller kept the grid current THD at \(3.92\%\) under a balanced grid and at \(4\%\) under a \(10\%\) amplitude unbalance, while PI-based voltage-oriented control reached \(7.77\%\) under the same unbalance~\cite{11240060}. For this reason, FCS–MPC is used here only as the basis of the modulated controller, which shares its prediction model and cost function, and the simulation studies of this thesis compare the PI-based benchmark of Chapter~2 with the modulated predictive controller of Sec.~\ref{sec:mmpc}.
 
 \section{Modulated Model Predictive Control}
 \label{sec:mmpc}
 
 \subsection{Methodology}
-The rationale for moving beyond FCS–MPC (Sec.~\ref{sec:fcsmpc}) is straightforward. Using one active voltage vector in each control period makes the switching frequency depend on the operating state and drives the applied voltage toward the boundaries of the rectifier hexagon. This can increase grid current ripples and THD, broaden the harmonic spectrum, and require heuristic adjustment of switching-penalty terms. The modulated predictive controller used in this work retains the same one-step, model-based prediction principle, but optimizes a continuous average voltage that is implemented through space-vector modulation (SVM). At every sampling instant, the controller predicts the effect of applying each voltage vector during the following period, identifies the two neighboring active vectors that most effectively reduce the current error, and calculates their dwell times together with that of a zero vector. The resulting average action drives the period-averaged current error toward zero. This approach inherently provides a fixed switching frequency, lowers current ripple and acoustic noise, verifies voltage feasibility explicitly. For a simple and deterministic real-time implementation, the electrical grid and AFE model in this work is discretized using the Forward–Euler method.
+The reason for moving beyond FCS--MPC (Sec.~\ref{sec:fcsmpc}) is simple. When only one voltage vector is applied in each control period, the switching frequency depends on the operating point and the applied voltage is pushed to the vertices of the rectifier hexagon. This raises the grid current ripple and THD, spreads the harmonic spectrum, and forces a heuristic tuning of the switching penalty. The modulated predictive controller (M\textsuperscript{2}PC) used in this work keeps the same model-based prediction, but it optimizes a continuous average voltage that is realized with space-vector modulation (SVM). At every sampling instant, the controller predicts the effect of each voltage vector over the next period, finds the two adjacent active vectors that best reduce the current error, and computes their duty cycles together with that of a zero vector. The resulting average voltage drives the period-averaged current error toward zero. The switching frequency is fixed by construction, the current ripple and acoustic noise are lower, and the feasibility of the voltage is checked explicitly. As for FCS--MPC, the controller is formulated in the stationary \(\alpha\beta\) frame following~\cite{Nguyen2017}, and the model is discretized with the forward-Euler method so that the real-time computation is simple and deterministic. The complete scheme is shown in Fig.~\ref{fig:m2pc-diagram}.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{M2PC_GRID_IEEE}
-  \caption{Control schematic for the Modulated Model Predictive Controller for AFE Rectifier.}
+  \includegraphics[width=\linewidth]{M2PC_GRID_IEEE_ab}
+  \caption{Control schematic for the modulated model predictive controller of the AFE rectifier in the stationary \(\alpha\beta\) frame.}
   \label{fig:m2pc-diagram}
 \end{figure}
 
-The possible switching states are mapped into stationary voltage vectors. For a two-level AFE rectifier with state $\mathbf S=[S_a\ S_b\ S_c]^T\in\{0,1\}^3$ and dc bus $V_{\mathrm{dc}}$, the stationary voltage vectors follow
+The switching states are mapped to stationary voltage vectors. For a two-level AFE rectifier with state $\mathbf S=[S_a\ S_b\ S_c]^T\in\{0,1\}^3$ and DC-link voltage $V_{\mathrm{dc}}$, the vectors are
 \begin{equation}
 \label{eq:m2pc-valphabeta}
-v_\alpha(\mathbf S)\;=\;V_{\mathrm{dc}}\!\left(\tfrac{2}{3}S_a-\tfrac{1}{3}S_b-\tfrac{1}{3}S_c\right),\qquad
-v_\beta(\mathbf S)\;=\;\tfrac{V_{\mathrm{dc}}}{\sqrt{3}}\,(S_b-S_c).
+v_{\mathrm{conv}\alpha}(\mathbf S)\;=\;V_{\mathrm{dc}}\!\left(\tfrac{2}{3}S_a-\tfrac{1}{3}S_b-\tfrac{1}{3}S_c\right),\qquad
+v_{\mathrm{conv}\beta}(\mathbf S)\;=\;\tfrac{V_{\mathrm{dc}}}{\sqrt{3}}\,(S_b-S_c),
 \end{equation}
-These are rotated into the synchronous frame using the estimated electrical angle from the PLL:
+as listed in Table~\ref{tab:fcs-vectors}. They are used directly in the \(\alpha\beta\) frame, so no rotation with the grid angle is needed inside the predictive loop.
+
+The applied converter voltage is no longer a single vector but the average of two active vectors and a zero vector over the period. For a pair of adjacent active vectors \((i,j)\) with duty cycles \(d_1\) and \(d_2\), and with \(\mathbf v_0=\mathbf v_7=\mathbf 0\), the average voltage is~\cite{Nguyen2017}
+\begin{align}
+\label{eq:m2pc-avg-a}
+v_{\mathrm{conv}\alpha}[k{+}1] &= d_1\, v^{i}_{\mathrm{conv}\alpha} + d_2\, v^{j}_{\mathrm{conv}\alpha},\\
+\label{eq:m2pc-avg-b}
+v_{\mathrm{conv}\beta}[k{+}1] &= d_1\, v^{i}_{\mathrm{conv}\beta} + d_2\, v^{j}_{\mathrm{conv}\beta},
+\end{align}
+where \((i,j)\) is one of the six sectors of the hexagon:
 \begin{equation}
-\label{eq:m2pc-vdq}
-\begin{bmatrix} v_d \\[2pt] v_q \end{bmatrix}
-=
-\begin{bmatrix}
-\cos\theta[k] & \sin\theta[k]\\[2pt]
--\sin\theta[k] & \cos\theta[k]
-\end{bmatrix}
-\begin{bmatrix} v_\alpha \\[2pt] v_\beta \end{bmatrix}.
+\label{eq:m2pc-pairs}
+(i,j)\in\{(1,2),\,(2,3),\,(3,4),\,(4,5),\,(5,6),\,(6,1)\}.
 \end{equation}
-The grid currents are predicted one sample ahead for each candidate switching state $\mathbf S_i$ applied for the full period. Using the AFE rectifier model and freezing the quantities at time $k$, the Forward–Euler prediction is
+
+The grid currents are first predicted one sample ahead with the average voltage \(\mathbf v_{\mathrm{conv}}[k]\) chosen in the previous period, which is still being applied. Using the stationary-frame model of Equation~\eqref{eq:fcs-ct} and holding the inputs constant over the period, the forward-Euler prediction is
 \begin{equation}
 \label{eq:m2pc-fe-vector}
-\hat{\mathbf i}^{i}[k{+}1]
+\hat{\mathbf i}[k{+}1]
 =
-\mathbf i[k]
-+\frac{T_s}{L}\left(
-\begin{bmatrix}
-- R & \ \ \omega[k] L\\[2pt]
-- \omega[k] L & - R
-\end{bmatrix}\mathbf i[k]
-+
-\begin{bmatrix} v_{\mathrm{s}d}[k] \\[2pt] v_{\mathrm{s}q}[k] \end{bmatrix}
--
-\begin{bmatrix} v_{\mathrm{conv}d}(\mathbf S_i) \\[2pt] v_{\mathrm{conv}q}(\mathbf S_i) \end{bmatrix}
-\right),
+\Big(1-\frac{R T_s}{L}\Big)\mathbf i[k]
++\frac{T_s}{L}\Big(\mathbf v[k]-\mathbf v_{\mathrm{conv}}[k]\Big),
 \end{equation}
-that is, componentwise,
+that is, per axis,
 \begin{align}
-\label{eq:m2pc-fe-id}
-\hat i_d^{i}[k{+}1] &= i_d[k] + \frac{T_s}{L}\left(-R i_d[k] + \omega[k]L i_q[k] + v_{\mathrm{s}d}[k] - v_{\mathrm{conv}d}(\mathbf S_i)\right),\\
-\label{eq:m2pc-fe-iq}
-\hat i_q^{i}[k{+}1] &= i_q[k] + \frac{T_s}{L}\left(-\omega[k]L i_d[k] - R i_q[k] + v_{\mathrm{s}q}[k] - v_{\mathrm{conv}q}(\mathbf S_i)\right).
+\label{eq:m2pc-fe-ia}
+\hat i_\alpha[k{+}1] &= \Big(1-\frac{R T_s}{L}\Big) i_\alpha[k] + \frac{T_s}{L}\Big(v_\alpha[k] - v_{\mathrm{conv}\alpha}[k]\Big),\\
+\label{eq:m2pc-fe-ib}
+\hat i_\beta[k{+}1] &= \Big(1-\frac{R T_s}{L}\Big) i_\beta[k] + \frac{T_s}{L}\Big(v_\beta[k] - v_{\mathrm{conv}\beta}[k]\Big).
 \end{align}
-After calculations of one step prediction for every possible voltage vector, first current prediction is computed then extended to the second step based on equation \eqref{eq:fcs-delay-2} to compute the local cost function. 
+In contrast with the \(dq\) model, the two axes are fully decoupled, and the angular frequency enters only through the grid voltage, which is advanced to \(\mathbf v[k{+}1]\) with Equation~\eqref{eq:fcs-grid-pred}.
 
-A two-step prediction horizon can be used to compensate for
-computational delay. The second-step grid current predictions in the
-synchronous \(d\)-\(q\) reference frame are given by equations
-(\ref{eq:SecondID}) and (\ref{eq:SecondIQ}):
-
-\begin{equation}
-    i_d(k+2) = \frac{T_s}{L}[V_{sd}(k) - v_{\mathrm{conv}d}(k+1)]
-    + \frac{1 - R T_s}{L}i_d(k+1) + \omega T_s i_q(k+1)
-    \label{eq:SecondID}
-\end{equation}
-
-\begin{equation}
-    i_q(k+2) = \frac{T_s}{L}[V_{sq}(k) - v_{\mathrm{conv}q}(k+1)]
-    + \frac{1 - R T_s}{L}i_q(k+1) - \omega T_s i_d(k+1)
-    \label{eq:SecondIQ}
-\end{equation}
+A two-step horizon then compensates for the computation delay. The prediction is extended to \(k{+}2\) first for a zero vector applied over the whole period~\cite{Nguyen2017}:
+\begin{align}
+\label{eq:m2pc-zero-a}
+\hat i^{0}_\alpha[k{+}2] &= \Big(1-\frac{R T_s}{L}\Big)\hat i_\alpha[k{+}1] + \frac{T_s}{L}\,v_\alpha[k{+}1],\\
+\label{eq:m2pc-zero-b}
+\hat i^{0}_\beta[k{+}2] &= \Big(1-\frac{R T_s}{L}\Big)\hat i_\beta[k{+}1] + \frac{T_s}{L}\,v_\beta[k{+}1].
+\end{align}
+Since the converter voltage enters the model linearly, the prediction for any other vector is the zero-vector prediction plus the effect of that vector. For the two active vectors of a pair, this gives
+\begin{align}
+\label{eq:SecondIA}
+\hat i^{i}_\alpha[k{+}2] &= \hat i^{0}_\alpha[k{+}2] - \frac{T_s}{L}\,v^{i}_{\mathrm{conv}\alpha}, &
+\hat i^{i}_\beta[k{+}2] &= \hat i^{0}_\beta[k{+}2] - \frac{T_s}{L}\,v^{i}_{\mathrm{conv}\beta},\\
+\label{eq:SecondIB}
+\hat i^{j}_\alpha[k{+}2] &= \hat i^{0}_\alpha[k{+}2] - \frac{T_s}{L}\,v^{j}_{\mathrm{conv}\alpha}, &
+\hat i^{j}_\beta[k{+}2] &= \hat i^{0}_\beta[k{+}2] - \frac{T_s}{L}\,v^{j}_{\mathrm{conv}\beta}.
+\end{align}
 
 \noindent Where:
 \begin{itemize}
-  \item $v_{\mathrm{conv}d}(k+1)$ and $v_{\mathrm{conv}q}(k+1)$: One Step Predicted converter terminal voltages in the $d$ and $q$ axes.
-	\item $i_d(k+2)$: Two Step Predicted Grid current in the $d$ axis.
-	\item $i_q(k+2)$: Two Step Predicted Grid current in the  $q$ axis.
+  \item $\hat i^{0}_\alpha[k{+}2]$ and $\hat i^{0}_\beta[k{+}2]$: two-step predicted grid currents in the $\alpha$ and $\beta$ axes when a zero vector is applied.
+  \item $\hat i^{i}_\alpha[k{+}2]$, $\hat i^{i}_\beta[k{+}2]$ and $\hat i^{j}_\alpha[k{+}2]$, $\hat i^{j}_\beta[k{+}2]$: two-step predicted grid currents when the active vector $i$ or $j$ is applied over the whole period.
+  \item $v^{i}_{\mathrm{conv}\alpha}$, $v^{i}_{\mathrm{conv}\beta}$ and $v^{j}_{\mathrm{conv}\alpha}$, $v^{j}_{\mathrm{conv}\beta}$: $\alpha\beta$ components of the active vectors $i$ and $j$ from Table~\ref{tab:fcs-vectors}.
 \end{itemize}
 
-% Start SISI
-Unlike FCS-MPC, which selects one switching state from a finite set and
-typically operates at a variable switching frequency, M2PC selects two
-active voltage vectors, \(V_1\) and \(V_2\), from the available pairs.
-The cost function is modified to account for their application times
-within the sampling period \(T_s\). These times are expressed as duty
-cycles: \(d_0\) for the zero voltage vector and \(d_1\) and \(d_2\)
-for the two active vectors selected from the six available active vectors.
+Unlike FCS--MPC, which selects one switching state from a finite set and usually operates at a variable switching frequency, M\textsuperscript{2}PC selects two adjacent active vectors \(\mathbf v_i\) and \(\mathbf v_j\) from the six pairs of Equation~\eqref{eq:m2pc-pairs}. The first and second vectors follow the sequences \([\mathbf v_1,\mathbf v_2,\mathbf v_3,\mathbf v_4,\mathbf v_5,\mathbf v_6]\) and \([\mathbf v_2,\mathbf v_3,\mathbf v_4,\mathbf v_5,\mathbf v_6,\mathbf v_1]\), respectively. The cost function accounts for how long each vector is applied within \(T_s\), expressed as the duty cycles \(d_1\) and \(d_2\) of the active vectors and \(d_0\) of the zero vector.
 
-The two-step-ahead predicted grid currents in the \(d\) and \(q\) axes,
-\(i^{i}_{d}(k+2)\), \(i^{i}_{q}(k+2)\), \(i^{j}_{d}(k+2)\), and
-\(i^{j}_{q}(k+2)\), are calculated for each possible pair of adjacent
-voltage vectors. The first and second vectors in these pairs follow the
-sequences \([V_1,V_2,V_3,V_4,V_5,V_6]\) and
-\([V_2,V_3,V_4,V_5,V_6,V_1]\), respectively. The corresponding currents
-are obtained using equations (\ref{eq:SecondID}) and
-(\ref{eq:SecondIQ}).
-
-The grid reference currents at the prediction instant can be specified as
+The grid current reference at the prediction instant is the stationary-frame reference of Equation~\eqref{eq:fcs-iref}:
 \begin{equation}
 \label{eq:m2pc-target}
-\mathbf i^{\ast}[k{+}1]=\begin{bmatrix} i_d^{\ast}[k{+}1]\\[2pt] i_q^{\ast}[k{+}1]\end{bmatrix}.
+\mathbf i^{\ast}[k{+}2]=\begin{bmatrix} i_\alpha^{\ast}[k{+}2]\\[2pt] i_\beta^{\ast}[k{+}2]\end{bmatrix}
+=\mathbf R\big(\theta[k]+2\omega[k]T_s\big)\begin{bmatrix} i_d^{\ast}\\[2pt] i_q^{\ast}\end{bmatrix}.
 \end{equation}
+Since the reference is generated from the PLL angle, it is a pure sinusoid even when the grid voltage contains harmonics. Building the reference this way is what allows a stationary-frame predictive controller to reject grid harmonics~\cite{Nguyen2017}.
 
-The one-step-ahead predicted grid currents \(i^{0}_{d}(k+1)\) and
-\(i^{0}_{q}(k+1)\) are calculated for the application of a zero vector.
-When space vector modulation (SVM) is used with M2PC, the voltage
-references in the synchronous \(d\)-\(q\) reference frame are given by
-equations (\ref{eq:FirstVd}) and (\ref{eq:FirstVq}):
-
+The reference voltage is the average converter voltage that brings the predicted current exactly onto its reference at \(k{+}2\). Writing the prediction for an arbitrary average voltage as \(\hat{\mathbf i}[k{+}2]=\hat{\mathbf i}^{0}[k{+}2]-\tfrac{T_s}{L}\mathbf v_{\mathrm{conv}}[k{+}1]\) and setting \(\hat{\mathbf i}[k{+}2]=\mathbf i^{\ast}[k{+}2]\) gives
 \begin{equation}
-    v^{*}_{\mathrm{conv}d}(k+1)
-    = V_{\mathrm{dc}}(k)
-    \left[d_1 S^{i}_d(k) + d_2 S^{j}_d(k)\right]
-    \label{eq:FirstVd}
+	v^{*}_{\mathrm{conv}\alpha}[k{+}1] =  \frac{L}{T_s}\Big(\hat i^{0}_\alpha[k{+}2]-i^{\ast}_\alpha[k{+}2]\Big),
+	\label{eq:FirstrefVa}
 \end{equation}
-
 \begin{equation}
-    v^{*}_{\mathrm{conv}q}(k+1)
-    = V_{\mathrm{dc}}(k)
-    \left[d_1 S^{j}_q(k) + d_2 S^{j}_q(k)\right]
-    \label{eq:FirstVq}
+	v^{*}_{\mathrm{conv}\beta}[k{+}1] =  \frac{L}{T_s}\Big(\hat i^{0}_\beta[k{+}2]-i^{\ast}_\beta[k{+}2]\Big).
+	\label{eq:FirstrefVb}
 \end{equation}
 
 \noindent Where:
 \begin{itemize}
-	\item $S^{i}_d(k)$ and $S^{i}_q(k)$: Switching function in the $d$ and $q$ axes due to first active voltage vector i.
-  \item $S^{j}_d(k)$ and $S^{j}_q(k)$: Switching function in the $d$ and $q$ axes due to second active voltage vector j.
-  \item $v^{*}_{\mathrm{conv}d}(k+1)$ and $v^{*}_{\mathrm{conv}q}(k+1)$: One Step Predicted converter terminal reference voltages in the $d$ and $q$ axes
+	\item $v^{*}_{\mathrm{conv}\alpha}[k{+}1]$ and $v^{*}_{\mathrm{conv}\beta}[k{+}1]$: reference converter voltages in the $\alpha$ and $\beta$ axes for the next period.
+	\item $i^{\ast}_\alpha[k{+}2]$ and $i^{\ast}_\beta[k{+}2]$: grid current references in the $\alpha$ and $\beta$ axes.
 \end{itemize}
 
-Equations (\ref{eq:FirstVd}) and (\ref{eq:FirstVq}) can be grouped and solved simultaneously to derive the expressions of the duty cycles $d_1$ and $d_2$ for the two active voltage vectors according to equations (\ref{eq:dutyd1}) and (\ref{eq:dutyd2}):
-
+To synthesize this reference with the pair \((i,j)\), it is equated with the average voltage of Equations~\eqref{eq:m2pc-avg-a} and~\eqref{eq:m2pc-avg-b}:
 \begin{equation}
-	d_1 = \left| \frac{v^{*}_{\mathrm{conv}q}(k+1)S^{j}_d(k) - v^{*}_{\mathrm{conv}d}(k+1)S^{j}_q(k) }{V_{\mathrm{dc}}(k)[S^{j}_d(k)S^{i}_q(k) - S^{i}_d(k)S^{j}_q(k)]}  \\ \right|
+    v^{*}_{\mathrm{conv}\alpha}[k{+}1]
+    = d_1\, v^{i}_{\mathrm{conv}\alpha} + d_2\, v^{j}_{\mathrm{conv}\alpha},
+    \label{eq:FirstVa}
+\end{equation}
+\begin{equation}
+    v^{*}_{\mathrm{conv}\beta}[k{+}1]
+    = d_1\, v^{i}_{\mathrm{conv}\beta} + d_2\, v^{j}_{\mathrm{conv}\beta}.
+    \label{eq:FirstVb}
+\end{equation}
+Equations~\eqref{eq:FirstVa} and~\eqref{eq:FirstVb} are two linear equations in \(d_1\) and \(d_2\). Solving them simultaneously gives the duty cycles of the two active vectors~\cite{Nguyen2017}:
+\begin{equation}
+	d_1 = \frac{v^{*}_{\mathrm{conv}\beta}[k{+}1]\,v^{j}_{\mathrm{conv}\alpha} - v^{*}_{\mathrm{conv}\alpha}[k{+}1]\,v^{j}_{\mathrm{conv}\beta}}{v^{j}_{\mathrm{conv}\alpha}\,v^{i}_{\mathrm{conv}\beta} - v^{i}_{\mathrm{conv}\alpha}\,v^{j}_{\mathrm{conv}\beta}},
 	\label{eq:dutyd1}
 \end{equation}
 \begin{equation}
-	d_2 = \left| \frac{v^{*}_{\mathrm{conv}q}(k+1)S^{i}_d(k) - v^{*}_{\mathrm{conv}d}(k+1)S^{i}_q(k) }{V_{\mathrm{dc}}(k)[S^{j}_q(k) - S^{j}_d(k)S^{i}_q(k)]}  \\ \right|
+	d_2 = \frac{v^{*}_{\mathrm{conv}\beta}[k{+}1]\,v^{i}_{\mathrm{conv}\alpha} - v^{*}_{\mathrm{conv}\alpha}[k{+}1]\,v^{i}_{\mathrm{conv}\beta}}{v^{i}_{\mathrm{conv}\alpha}\,v^{j}_{\mathrm{conv}\beta} - v^{j}_{\mathrm{conv}\alpha}\,v^{i}_{\mathrm{conv}\beta}}.
 	\label{eq:dutyd2}
 \end{equation}
-
-To solve for the duty cycle $d_0$ of the zero voltage vector, the obtained duty cycles $d_1$ and $d_2$ can be used according to equation (\ref{eq:dutyd0}):
-
+The zero vector fills the rest of the period:
 \begin{equation}
-	d_0 = 1 - d_1 - d_2
+	d_0 = 1 - d_1 - d_2 .
 	\label{eq:dutyd0}
 \end{equation}
+In the \(\alpha\beta\) frame, the denominators of Equations~\eqref{eq:dutyd1} and~\eqref{eq:dutyd2} are constant for each pair and equal to \(\pm\tfrac{2}{3\sqrt3}V_{\mathrm{dc}}^2\), because the active vectors do not move. The duty cycles are calculated for all six pairs, just as the current predictions are. Both duty cycles are non-negative only for the pair whose sector contains the reference voltage. A pair that returns a negative duty cycle cannot produce the reference, so it is treated as infeasible and given an infinite cost.
 
-The switching function can be found in the synchronous reference frame ($d$-$q$ frame) based on the sector number for the two corresponding active voltage vectors i,j according to\cite{Mohamed2012}
-
-The voltage reference equations in the synchronous reference frame ($d$-$q$ frame) can be obtained according to equations (\ref{eq:FirstrefVd}) and (\ref{eq:FirstrefVq}):
-
-\begin{equation}
-	v^{*}_{\mathrm{conv}d}(k+1) =  \frac{[i_d{}_{ref} - i^{0}_d(k+1)]*L}{Ts}  \\
-	\label{eq:FirstrefVd}
-\end{equation}
-\begin{equation}
-	v^{*}_{\mathrm{conv}q}(k+1) =  \frac{[i_q{}_{ref} - i^{0}_q(k+1)]*L}{Ts}  \\
-	\label{eq:FirstrefVq}
-\end{equation}
-
-\noindent Where:
-\begin{itemize}
-	\item $i^{0}_{d}(k+1)$ : One step predicted grid current in $d$ axis due to zero voltage vector.
-	\item $i^{0}_{q}(k+1)$ : One step predicted grid current in $q$ axis due to zero voltage vector.
-\end{itemize}
-
-$i^{0}_{d}(k+1)$ and $i^{0}_{q}(k+1)$ are the one step predicted grid currents in the synchronous reference frame ($d$-$q$ frame) due to application of zero voltage vectors which can be calculated from equation (\ref{eq:m2pc-fe-vector}).
-
-The two step predicted grid currents in the $d$ and $q$ axes $i^{i}_{d}(k+2)$, $i^{i}_{q}(k+2)$, $i^{j}_{d}(k+2)$ and $i^{j}_{q}(k+2)$ are the grid currents that will be due to the application of any of two possible adjacent voltage vectors. 
-
-The duty cycles shall reduce the ripples due to the predicted currents used. Those predicted currents are compared with the reference currents in the synchronous reference frame ($d$-$q$ frame) through two local cost functions which are calculated 
-due to the application of the two active voltage vectors according to equations (\ref{eq:CostFunctioni}) and (\ref{eq:CostFunctionj}):
-
+Each predicted current is compared with the reference through a local cost function, one for each active vector of the pair:
 \begin{equation}
 	\begin{split}
-		g_i &= \left| i_d{}_{ref} - i^{i}_{d}(k+2) \right| + \left| i_q{}_{ref} - i^{i}_{q}(k+2) 
-	    \right| \\ 	    	
-	    &+ \left| i_d(k) - i^{i}_{d}(k+2) \right|
-	    + \left| i_d(k) - i^{i}_{d}(k+2) \right|
+		g_i &= \left| i^{\ast}_\alpha[k{+}2] - \hat i^{i}_{\alpha}[k{+}2] \right| + \left| i^{\ast}_\beta[k{+}2] - \hat i^{i}_{\beta}[k{+}2] \right| \\
+	    &+ \left| i_\alpha[k] - \hat i^{i}_{\alpha}[k{+}2] \right|
+	    + \left| i_\beta[k] - \hat i^{i}_{\beta}[k{+}2] \right|
     \end{split}
     \label{eq:CostFunctioni}
 \end{equation}
 \begin{equation}
 	\begin{split}
-		g_j &= \left| i_d{}_{ref} - i^{j}_{d}(k+2) \right| + \left| i_q{}_{ref} - i^{j}_{q}(k+2) 
-		\right| \\ 	    	
-		&+ \left| i_d(k) - i^{j}_{d}(k+2) \right|
-		+ \left| i_q(k) - i^{j}_{q}(k+2) \right|
+		g_j &= \left| i^{\ast}_\alpha[k{+}2] - \hat i^{j}_{\alpha}[k{+}2] \right| + \left| i^{\ast}_\beta[k{+}2] - \hat i^{j}_{\beta}[k{+}2] \right| \\
+		&+ \left| i_\alpha[k] - \hat i^{j}_{\alpha}[k{+}2] \right|
+		+ \left| i_\beta[k] - \hat i^{j}_{\beta}[k{+}2] \right|
 	\end{split}
 	\label{eq:CostFunctionj}
 \end{equation}
 
 \noindent Where:
 \begin{itemize}
-	\item $g_i$ and $g_j$: Local Cost Function due to active voltage vector i and j respectively.
-	\item $i$ and $j$: First Active and Second Active voltage vector respectively.
+	\item $g_i$ and $g_j$: local cost functions of the active vectors $i$ and $j$, respectively.
+	\item $i$ and $j$: first and second active vectors of the pair.
 \end{itemize}
+The first two terms of each local cost are the tracking errors of the predicted current in the \(\alpha\) and \(\beta\) axes. The last two terms compare the prediction with the measured current \(i_\alpha[k]\), \(i_\beta[k]\), and penalize vectors that would change the current sharply over the horizon, which limits the current ripple.
 
-The two local cost functions $g_i$ and $g_j$ will be used to formulate the global cost function $J$ in order to include the effect of the weighted minimization due to the duty cycles $d_1$ and $d_2$ of the two active voltage vectors according to equation (\ref{eq:GlobalCostFunction}):
-
+The two local costs are combined into the global cost function \(J\), weighted by the duty cycles of the two active vectors, because each vector acts only for its own share of the period~\cite{Nguyen2017}:
 \begin{equation}
-	J = \left| d_1 g_i \right| + \left| d_2 g_j \right|   \\
+	J = d_1\, g_i + d_2\, g_j .
 	\label{eq:GlobalCostFunction}
 \end{equation}
+The pair with the smallest \(J\) is selected. Its duty cycles are applied in the next period through SVM: \(\mathbf v_i\) for \(d_1T_s\), \(\mathbf v_j\) for \(d_2T_s\), and the zero vector for \(d_0T_s\), split equally between \(\mathbf v_0\) and \(\mathbf v_7\) in a symmetric sequence. The weighted cost thus gives the smallest current tracking error with the two most suitable active vectors, combining fast response with low ripple~\cite{Nguyen2017}.
 
-The Global cost function provides the smallest tracking error for the grid currents using the two most suitable active voltage vectors with their duty cycles to provide the best current tracking with fast response in a weighted manner to minimize any current ripples according to [15].
-
-%end SISI
- Feasibility in linear modulation corresponds to $\tau_j\in[0,T_s]$ and $\tau_0+\tau_1+\tau_2=T_s$, equivalently to the stationary average satisfying
+Feasibility in linear modulation corresponds to $\tau_n=d_nT_s\in[0,T_s]$ and $\tau_0+\tau_1+\tau_2=T_s$. This is equivalent to requiring that the reference voltage lies inside the circle inscribed in the hexagon:
 \begin{equation}
 \label{eq:m2pc-vlimit}
-\sqrt{\big(\bar v_\alpha^\ast\big)^2+\big(\bar v_\beta^\ast\big)^2}\ \le\ \tfrac{1}{2}\,V_{\mathrm{dc}}.
+\sqrt{\big(v_{\mathrm{conv}\alpha}^\ast[k{+}1]\big)^2+\big(v_{\mathrm{conv}\beta}^\ast[k{+}1]\big)^2}\ \le\ \frac{V_{\mathrm{dc}}}{\sqrt3}.
 \end{equation}
+If \(d_1+d_2>1\), both duty cycles are scaled by \(1/(d_1+d_2)\) and \(d_0=0\), which keeps the direction of the reference voltage and limits its magnitude to the hexagon boundary.
 
 \noindent Where:
 \begin{itemize}
-	\item $\tau_0$: Dwell time of the zero voltage vector.
-  \item $\tau_1$: Dwell time of the first active voltage vector.
-  \item $\tau_2$: Dwell time of the second active voltage vector. 
+	\item $\tau_0$: dwell time of the zero voltage vector.
+  \item $\tau_1$: dwell time of the first active voltage vector.
+  \item $\tau_2$: dwell time of the second active voltage vector.
 \end{itemize}
 
-In summary, the modulated model predictive control calculates the tracking error due to all possible voltae vectors through the Forward–Euler discretization \eqref{eq:m2pc-fe-vector}–\eqref{eq:CostFunctionj}. The weighted nature of applying the most two optimal voltage vectors leads to a fixed switching frequency, smooth control action, low ripples for inner current loop with the outer DC-Link voltage loop to show a competitive performance for compared to the basic controller structure of PI–VOC used in the control of AFE rectifiers.
+In summary, the modulated model predictive controller evaluates the tracking error of all six vector pairs with the forward-Euler model of Equations~\eqref{eq:m2pc-fe-vector}--\eqref{eq:CostFunctionj}, entirely in the stationary \(\alpha\beta\) frame. Applying the two best vectors with weighted duty cycles gives a fixed switching frequency, a smooth control action and low ripple in the inner current loop. Together with the outer DC-link voltage loop, the controller is expected to perform competitively against the PI--VOC structure commonly used for AFE rectifiers.
 
 \newpage
 \subsection{Algorithm Summary}
-% M2PC in dq-frame — Summarized Steps (paste-ready)
 \begin{enumerate}
-  \item Acquire the three-phase grid currents $I_{abc}(k)$, grid voltages $V_{sabc}(k)$, and DC-link voltage $V_{\mathrm{dc}}(k)$.
-  \item Calculate $i^{0}_{d}(k+1)$, $i^{0}_{q}(k+1)$ and the electrical angle $\theta(k+1)$.
-  \item Determine $v^{*}_{\mathrm{conv}d}(k+1)$ and $v^{*}_{\mathrm{conv}q}(k+1)$.
-  \item Calculate $I_d(k+1)$ and $I_q(k+1)$.
+  \item Acquire the three-phase grid currents $i_{abc}(k)$, grid voltages $v_{abc}(k)$ and DC-link voltage $V_{\mathrm{dc}}(k)$, and transform the currents and voltages to the $\alpha\beta$ frame.
+  \item Obtain $\theta(k)$ and $\omega(k)$ from the PLL, and calculate $\hat i_\alpha(k{+}1)$, $\hat i_\beta(k{+}1)$ with the applied voltage $\mathbf v_{\mathrm{conv}}(k)$, together with $v_\alpha(k{+}1)$, $v_\beta(k{+}1)$.
+  \item Calculate the references $i^{\ast}_\alpha(k{+}2)$ and $i^{\ast}_\beta(k{+}2)$ from $i_d^{\ast}$ and $i_q^{\ast}$.
+  \item Calculate $\hat i^{0}_{\alpha}(k{+}2)$, $\hat i^{0}_{\beta}(k{+}2)$ and the reference voltages $v^{*}_{\mathrm{conv}\alpha}(k{+}1)$, $v^{*}_{\mathrm{conv}\beta}(k{+}1)$.
   \item Set the candidate vector indices to $i=1$ and $j=2$.
-  \item Determine $d_i(k)$, $d_j(k)$, and $d_0(k)$ for the selected voltage vectors.
-  \item Calculate $i^{i}_{d}(k+2)$, $i^{i}_{q}(k+2)$, $i^{j}_{d}(k+2)$ and $i^{j}_{q}(k+2)$
-  \item Compute $g_i$ and $g_j$ for the candidate voltage vectors.
-  \item Increment $i=i+1$ and $j=j+1$, repeating the evaluation until $i>6$.
-  \item Calculate the overall cost function $J$ and identify the vector combination that minimizes $J$.
-  \item Use the optimal duty cycles $d_i$ and $d_j$ to update $v_{\mathrm{conv}d}(k+1)$ and $v_{\mathrm{conv}d}(k+1)$.
-  \item Apply the selected $d_i$, $d_j$, and $d_0$, and update $v^{*}_{\mathrm{conv}d}(k+1)$ and $v^{*}_{\mathrm{conv}q}(k+1)$ through the unit-delay block $Z^{-1}$ for the subsequent control cycle.
+  \item Determine $d_1(k)$, $d_2(k)$ and $d_0(k)$ for the selected pair, and mark the pair infeasible if a duty cycle is negative.
+  \item Calculate $\hat i^{i}_{\alpha}(k{+}2)$, $\hat i^{i}_{\beta}(k{+}2)$, $\hat i^{j}_{\alpha}(k{+}2)$ and $\hat i^{j}_{\beta}(k{+}2)$.
+  \item Compute $g_i$, $g_j$ and $J$ for the pair.
+  \item Increment $i=i+1$ and $j=j+1$ (with $j=1$ after $j=6$), and repeat until $i>6$.
+  \item Identify the vector pair that minimizes $J$.
+  \item Use the optimal duty cycles to update $v_{\mathrm{conv}\alpha}(k{+}1)$ and $v_{\mathrm{conv}\beta}(k{+}1)$.
+  \item Apply the selected $d_1$, $d_2$ and $d_0$ through SVM, and pass $v_{\mathrm{conv}\alpha}(k{+}1)$ and $v_{\mathrm{conv}\beta}(k{+}1)$ through the unit delay $z^{-1}$ to the prediction of the next control cycle.
 \end{enumerate}
-
 %
 
 \par\noindent\makebox[\linewidth][c]{%
@@ -599,37 +460,39 @@ In summary, the modulated model predictive control calculates the tracking error
 
     % Measurement and one-step calculations
     \node[highlighted] (measure) at (0,0)
-        {Measure \(I_{abc}(k)\), \(V_{sabc}(k)\), and \(V_{\mathrm{dc}}(k)\)};
+        {Measure \(i_{abc}(k)\), \(v_{abc}(k)\), and \(V_{\mathrm{dc}}(k)\);\\
+         transform to the \(\alpha\beta\) frame};
     \node[process] (initial) at (0,-1.34)
-        {Calculate \(I_{d0}(k+1)\), \(I_{q0}(k+1)\),\\
-         and \(\theta(k+1)\)};
+        {Calculate \(\hat i_\alpha(k+1)\), \(\hat i_\beta(k+1)\),\\
+         \(\theta(k)\), and \(\omega(k)\)};
     \node[process] (reference) at (0,-2.68)
-        {Calculate \(V_d^*(k+1)\) and \(V_q^*(k+1)\)};
+        {Calculate \(i_\alpha^*(k+2)\) and \(i_\beta^*(k+2)\)};
     \node[process] (current) at (0,-4.02)
-        {Calculate \(I_d(k+1)\) and \(I_q(k+1)\)};
+        {Calculate \(\hat i_{\alpha 0}(k+2)\), \(\hat i_{\beta 0}(k+2)\),\\
+         \(v_{\mathrm{conv}\alpha}^*(k+1)\), and \(v_{\mathrm{conv}\beta}^*(k+1)\)};
 
     % Candidate-vector loop
     \node[process] (initialize) at (0,-5.36)
         {Initialize vector indices \(i \to 1\) and \(j \to 2\)};
     \node[process] (duties) at (0,-6.70)
-        {Calculate \(d_i(k)\), \(d_j(k)\), and \(d_0(k)\)};
+        {Calculate \(d_1(k)\), \(d_2(k)\), and \(d_0(k)\)};
     \node[process] (predict) at (0,-8.10)
-        {Calculate \(I_{di}(k+2)\), \(I_{qi}(k+2)\),\\
-         \(I_{dj}(k+2)\), and \(I_{qj}(k+2)\)};
+        {Calculate \(\hat i_{\alpha i}(k+2)\), \(\hat i_{\beta i}(k+2)\),\\
+         \(\hat i_{\alpha j}(k+2)\), and \(\hat i_{\beta j}(k+2)\)};
     \node[process] (costs) at (0,-9.50)
-        {Calculate \(g_i\) and \(g_j\)};
+        {Calculate \(g_i\), \(g_j\), and \(J\)};
     \node[process] (increment) at (0,-10.84)
         {Increment \(i \to i+1\) and \(j \to j+1\)};
     \node[decision] (test) at (0,-12.22) {\(i>6\)?};
 
     % Cost minimization, voltage update, and actuation
     \node[process] (minimize) at (0,-13.68)
-        {Calculate \(J\) and select its minimum};
+        {Select the vector pair with minimum \(J\)};
     \node[process] (update) at (0,-15.08)
-        {Use the selected \(d_i\) and \(d_j\) to update\\
-         \(V_d(k+1)\) and \(V_q(k+1)\)};
+        {Use the selected \(d_1\) and \(d_2\) to update\\
+         \(v_{\mathrm{conv}\alpha}(k+1)\) and \(v_{\mathrm{conv}\beta}(k+1)\)};
     \node[highlighted] (apply) at (0,-16.48)
-        {Apply the selected \(d_i\), \(d_j\), and \(d_0\)};
+        {Apply \(d_1\), \(d_2\), and \(d_0\) through SVM};
     \node[delay] (unit-delay) at (5.13,-16.48)
         {\mbox{Unit delay}\\\(z^{-1}\)};
 
@@ -652,7 +515,7 @@ In summary, the modulated model predictive control calculates the tracking error
         (test.east) -- node[branch,above] {No}
         (retry-lane |- test.east) |- (duties.east);
     \coordinate (feedback-lane) at (6.60,0);
-    \coordinate (feedback-input) at ([yshift=2.8mm]duties.east);
+    \coordinate (feedback-input) at (initial.east);
     \draw[feedback, rounded corners=3pt] (update.east) -| (unit-delay.north);
     \draw[feedback, rounded corners=3pt]
         (unit-delay.east) -- (feedback-lane |- unit-delay.east)
@@ -661,17 +524,17 @@ In summary, the modulated model predictive control calculates the tracking error
 \endgroup
 }%
 \par
-\captionof{figure}{Flowchart of the Modulated MPC Algorithm.}
+\captionof{figure}{Flowchart of the modulated MPC algorithm in the stationary \(\alpha\beta\) frame.}
 \label{fig:m2pc-flowchart}
 %
 
 \par\vspace{20pt}
 
-In Fig.~\ref{fig:m2pc-flowchart}, the flowchart summarizes the modulated MPC algorithm. The main loop iterates through all candidate voltage vector pairs, calculating their predicted currents, duty cycles, and associated costs. 
+In Fig.~\ref{fig:m2pc-flowchart}, the flowchart summarizes the modulated MPC algorithm. All quantities in the loop are \(\alpha\beta\) quantities, and the grid angle is used only to build the current reference. The main loop iterates through all candidate voltage vector pairs, calculating their duty cycles, predicted currents and associated costs.
 
 \par\vspace{10pt}
 
-Once all pairs are evaluated, the algorithm selects the pair that minimizes the global cost function \(J\) and applies the corresponding duty cycles to generate the desired average voltage for the next control period. The unit delay block ensures that the updated voltages are used in the subsequent iteration, maintaining a consistent control cycle.
+Once all pairs are evaluated, the algorithm selects the pair that minimizes the global cost function \(J\) and applies the corresponding duty cycles to generate the desired average voltage for the next control period. The unit delay block stores the applied average voltage, which is used in the next cycle to predict \(\hat i_\alpha(k+1)\) and \(\hat i_\beta(k+1)\) and so compensates for the computation delay.
 
 \newpage
 \subsection{Modeling and Simulations}

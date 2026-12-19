@@ -1,10 +1,9 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.4.4)  3 SEP 2026 03:43
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.4.4)  19 DEC 2026 02:04
 entering extended mode
  restricted \write18 enabled.
- file:line:error style messages enabled.
  %&-line parsing enabled.
-**d:/Masters/Thesis_Repo/Thesis_Sisi/Thesis/sisi/Templates/MAIN.tex
-(d:/Masters/Thesis_Repo/Thesis_Sisi/Thesis/sisi/Templates/MAIN.tex
+**./MAIN.tex
+(MAIN.tex
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
 (C:\Program Files\MiKTeX\tex/latex/base\report.cls
@@ -24,16 +23,22 @@ File: size12.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
 \abovecaptionskip=\skip48
 \belowcaptionskip=\skip49
 \bibindent=\dimen140
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/emptypage\emptypage.sty
-Package: emptypage 2010/05/30 v1.2 Suppress page numbers and headings on empty pages
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/geometry\geometry.sty
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/emptypage\emptypage.sty
+Package: emptypage 2010/05/30 v1.2 Suppress page numbers and headings on empty 
+pages
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/geometry\geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
- (C:\Program Files\MiKTeX\tex/latex/graphics\keyval.sty
+
+(C:\Program Files\MiKTeX\tex/latex/graphics\keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
-) (C:\Program Files\MiKTeX\tex/generic/iftex\ifvtex.sty
+)
+(C:\Program Files\MiKTeX\tex/generic/iftex\ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
- (C:\Program Files\MiKTeX\tex/generic/iftex\iftex.sty
+
+(C:\Program Files\MiKTeX\tex/generic/iftex\iftex.sty
 Package: iftex 2022/02/03 v1.0f TeX engine tests
 ))
 \Gm@cnth=\count196
@@ -48,23 +53,29 @@ Package: iftex 2022/02/03 v1.0f TeX engine tests
 \Gm@layouthoffset=\dimen147
 \Gm@layoutvoffset=\dimen148
 \Gm@dimlist=\toks18
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/geometry\geometry.cfg)) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/psnfss\times.sty
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/psnfss\times.sty
 Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
-) (C:\Program Files\MiKTeX\tex/latex/amsmath\amsmath.sty
+)
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amsmath.sty
 Package: amsmath 2023/05/13 v2.17o AMS math features
 \@mathmargin=\skip50
 
 For additional information on amsmath, use the `?' option.
 (C:\Program Files\MiKTeX\tex/latex/amsmath\amstext.sty
 Package: amstext 2021/08/26 v2.01 AMS text
- (C:\Program Files\MiKTeX\tex/latex/amsmath\amsgen.sty
+
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks19
 \ex@=\dimen149
-)) (C:\Program Files\MiKTeX\tex/latex/amsmath\amsbsy.sty
+))
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen150
-) (C:\Program Files\MiKTeX\tex/latex/amsmath\amsopn.sty
+)
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count199
@@ -114,7 +125,8 @@ LaTeX Info: Redefining \Relbar on input line 971.
 \mathdisplay@stack=\toks23
 LaTeX Info: Redefining \[ on input line 2953.
 LaTeX Info: Redefining \] on input line 2954.
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/amscls\amsthm.sty
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/amscls\amsthm.sty
 Package: amsthm 2020/05/29 v2.20.6
 \thm@style=\toks24
 \thm@bodyfont=\toks25
@@ -125,21 +137,38 @@ Package: amsthm 2020/05/29 v2.20.6
 \thm@postskip=\skip54
 \thm@headsep=\skip55
 \dth@everypar=\toks29
-) (C:\Program Files\MiKTeX\tex/latex/amsfonts\amssymb.sty
+)
+(C:\Program Files\MiKTeX\tex/latex/amsfonts\amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
- (C:\Program Files\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+
+(C:\Program Files\MiKTeX\tex/latex/amsfonts\amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-)) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/jknappen\mathrsfs.sty
+))
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/jknappen\mathrsfs.sty
 Package: mathrsfs 1996/01/01 Math RSFS package v1.0 (jk)
 \symrsfs=\mathgroup6
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/comment\comment.sty
+)
+(C:\Program Files\MiKTeX\tex/latex/tools\bm.sty
+Package: bm 2023/07/08 v1.2f Bold Symbol Support (DPC/FMi)
+\symboldoperators=\mathgroup7
+\symboldletters=\mathgroup8
+\symboldsymbols=\mathgroup9
+Package bm Info: No bold for \OMX/cmex/m/n, using \pmb.
+Package bm Info: No bold for \U/msa/m/n, using \pmb.
+Package bm Info: No bold for \U/msb/m/n, using \pmb.
+Package bm Info: No bold for \U/rsfs/m/n, using \pmb.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/comment\comment.sty
 \CommentStream=\write3
- Excluding comment 'comment') (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/booktabs\booktabs.sty
+
+Excluding comment 'comment')
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen158
 \lightrulewidth=\dimen159
@@ -158,7 +187,8 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count279
 \@lastruleclass=\count280
 \@thisrulewidth=\dimen170
-) (C:\Program Files\MiKTeX\tex/latex/tools\longtable.sty
+)
+(C:\Program Files\MiKTeX\tex/latex/tools\longtable.sty
 Package: longtable 2023-11-01 v4.19 Multi-page Table package (DPC)
 \LTleft=\skip56
 \LTright=\skip57
@@ -176,7 +206,8 @@ Package: longtable 2023-11-01 v4.19 Multi-page Table package (DPC)
 \c@LT@tables=\count284
 \c@LT@chunks=\count285
 \LT@p@ftn=\toks30
-) (C:\Program Files\MiKTeX\tex/latex/ragged2e\ragged2e.sty
+)
+(C:\Program Files\MiKTeX\tex/latex/ragged2e\ragged2e.sty
 Package: ragged2e 2023/06/22 v3.6 ragged2e Package
 \CenteringLeftskip=\skip60
 \RaggedLeftLeftskip=\skip61
@@ -192,11 +223,13 @@ Package: ragged2e 2023/06/22 v3.6 ragged2e Package
 \RaggedLeftParindent=\skip71
 \RaggedRightParindent=\skip72
 \JustifyingParindent=\skip73
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/changepage\changepage.sty
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/changepage\changepage.sty
 Package: changepage 2009/10/20 v1.0c check page and change page layout
 \c@cp@cntr=\count286
 \cp@tempcnt=\count287
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/siunitx\siunitx.sty
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/siunitx\siunitx.sty
 Package: siunitx 2025-07-09 v3.4.14 A comprehensive (SI) units package
 \l__siunitx_number_uncert_offset_int=\count288
 \l__siunitx_number_exponent_fixed_int=\count289
@@ -212,16 +245,23 @@ Package: siunitx 2025-07-09 v3.4.14 A comprehensive (SI) units package
 \l__siunitx_angle_marker_box=\box58
 \l__siunitx_angle_unit_box=\box59
 \l__siunitx_compound_count_int=\count298
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/translations\translations.sty
-Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages (CN)
- (C:\Program Files\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/translations\translations.sty
+Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
+ (CN)
+
+(C:\Program Files\MiKTeX\tex/latex/etoolbox\etoolbox.sty
 Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count299
-) (C:\Program Files\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.sty
-Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/infwarerr\infwarerr.sty
+)
+(C:\Program Files\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/infwarerr\infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
@@ -241,7 +281,8 @@ Package pdftexcmds Info: \pdfdraftmode found.
 \l__siunitx_unit_tmp_int=\count300
 \l__siunitx_unit_position_int=\count301
 \l__siunitx_unit_total_int=\count302
- (C:\Program Files\MiKTeX\tex/latex/tools\array.sty
+
+(C:\Program Files\MiKTeX\tex/latex/tools\array.sty
 Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
 \col@sep=\dimen177
 \ar@mcellbox=\box66
@@ -250,37 +291,55 @@ Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
 \extratabsurround=\skip74
 \backup@length=\skip75
 \ar@cellbox=\box67
-)) (C:\Program Files\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty (C:\Program Files\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty (C:\Program Files\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty (C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfutil-common.tex
-\pgfutil@everybye=\toks32
-\pgfutil@tempdima=\dimen179
-\pgfutil@tempdimb=\dimen180
-) (C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfutil-latex.def
-\pgfutil@abb=\box68
-) (C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfrcs.code.tex (C:\Program Files\MiKTeX\tex/generic/pgf\pgf.revision.tex)
-Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
 ))
-Package: pgf 2023-01-15 v3.1.10 (3.1.10)
- (C:\Program Files\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty (C:\Program Files\MiKTeX\tex/latex/graphics\graphicx.sty
+(C:\Program Files\MiKTeX\tex/latex/graphics\graphicx.sty
 Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
- (C:\Program Files\MiKTeX\tex/latex/graphics\graphics.sty
+
+(C:\Program Files\MiKTeX\tex/latex/graphics\graphics.sty
 Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
- (C:\Program Files\MiKTeX\tex/latex/graphics\trig.sty
+
+(C:\Program Files\MiKTeX\tex/latex/graphics\trig.sty
 Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
-) (C:\Program Files\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
+)
+(C:\Program Files\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 107.
- (C:\Program Files\MiKTeX\tex/latex/graphics-def\pdftex.def
+
+(C:\Program Files\MiKTeX\tex/latex/graphics-def\pdftex.def
 File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
 ))
-\Gin@req@height=\dimen181
-\Gin@req@width=\dimen182
-) (C:\Program Files\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty (C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
+\Gin@req@height=\dimen179
+\Gin@req@width=\dimen180
+)
+(C:\Program Files\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty
+(C:\Program Files\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Program Files\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfutil-common.tex
+\pgfutil@everybye=\toks32
+\pgfutil@tempdima=\dimen181
+\pgfutil@tempdimb=\dimen182
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfutil-latex.def
+\pgfutil@abb=\box68
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfrcs.code.tex
+(C:\Program Files\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
+))
+Package: pgf 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Program Files\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty
+(C:\Program Files\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty
+(C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
 Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
- (C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
 \pgfkeys@pathtoks=\toks33
 \pgfkeys@temptoks=\toks34
- (C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.tex
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.
+tex
 \pgfkeys@tmptoks=\toks35
 ))
 \pgf@x=\dimen183
@@ -307,23 +366,30 @@ Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
 File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
 )
 Driver file for pgf: pgfsys-pdftex.def
- (C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-pdftex.def
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-pdftex.def
 File: pgfsys-pdftex.def 2023-01-15 v3.1.10 (3.1.10)
- (C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
 File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
-))) (C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
+)))
+(C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfsyssoftpath@smallbuffer@items=\count308
 \pgfsyssoftpath@bigbuffer@items=\count309
-) (C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)) (C:\Program Files\MiKTeX\tex/latex/xcolor\xcolor.sty
+))
+(C:\Program Files\MiKTeX\tex/latex/xcolor\xcolor.sty
 Package: xcolor 2023/11/15 v3.01 LaTeX color extensions (UK)
- (C:\Program Files\MiKTeX\tex/latex/graphics-cfg\color.cfg
+
+(C:\Program Files\MiKTeX\tex/latex/graphics-cfg\color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
- (C:\Program Files\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+
+(C:\Program Files\MiKTeX\tex/latex/graphics\mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1350.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1354.
 Package xcolor Info: Model `RGB' extended on input line 1366.
@@ -333,18 +399,38 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1371.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1372.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
-) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
 Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
- (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathutil.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathparser.code.tex
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathutil.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathparser.code.tex
 \pgfmath@dimen=\dimen193
 \pgfmath@count=\count310
 \pgfmath@box=\box69
 \pgfmath@toks=\toks39
 \pgfmath@stack@operand=\toks40
 \pgfmath@stack@operation=\toks41
-) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetics.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathcalc.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.co
+de.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex)
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.
+tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmeti
+cs.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathcalc.code.tex
+) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
 \c@pgfmathroundto@lastzeros=\count311
-)) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfint.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
+))
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfint.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
 File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@picminx=\dimen194
 \pgf@picmaxx=\dimen195
@@ -360,24 +446,32 @@ File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@yy=\dimen261
 \pgf@zx=\dimen262
 \pgf@zy=\dimen263
-) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.t
+ex
 File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@path@lastx=\dimen264
 \pgf@path@lasty=\dimen265
-) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
 File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@shorten@end@additional=\dimen266
 \pgf@shorten@start@additional=\dimen267
-) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
 File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfpic=\box70
 \pgf@hbox=\box71
 \pgf@layerbox@main=\box72
 \pgf@picture@serial@count=\count312
-) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.te
+x
 File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgflinewidth=\dimen268
-) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code
+.tex
 File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@pt@x=\dimen269
 \pgf@pt@y=\dimen270
@@ -386,7 +480,9 @@ File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
 File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
 File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.
+tex
 File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
 File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
@@ -396,39 +492,56 @@ File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@max=\dimen273
 \pgf@sys@shading@range@num=\count313
 \pgf@shadingcount=\count314
-) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
 File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
 File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfexternal@startupbox=\box73
-) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
 File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.te
+x
 File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepatterns.code.tex
 File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex
 File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
-))) (C:\Program Files\MiKTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
+)))
+(C:\Program Files\MiKTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
 File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfnodeparttextbox=\box74
-) (C:\Program Files\MiKTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
 File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Program Files\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
+)
+(C:\Program Files\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
 Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
 \pgf@nodesepstart=\dimen274
 \pgf@nodesepend=\dimen275
-) (C:\Program Files\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
+)
+(C:\Program Files\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
 Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
-)) (C:\Program Files\MiKTeX\tex/latex/pgf/utilities\pgffor.sty (C:\Program Files\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty (C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex)) (C:\Program Files\MiKTeX\tex/latex/pgf/math\pgfmath.sty (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex)) (C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgffor.code.tex
+)) (C:\Program Files\MiKTeX\tex/latex/pgf/utilities\pgffor.sty
+(C:\Program Files\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex))
+(C:\Program Files\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex))
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgffor.code.tex
 Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
 \pgffor@iter=\dimen276
 \pgffor@skip=\dimen277
 \pgffor@stack=\toks42
 \pgffor@toks=\toks43
-)) (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
+))
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
 Package: tikz 2023-01-15 v3.1.10 (3.1.10)
- (C:\Program Files\MiKTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.tex
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.
+tex
 File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@plot@mark@count=\count315
 \pgfplotmarksize=\dimen278
@@ -456,26 +569,59 @@ File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@matrix@numberofcolumns=\count322
 )
 \tikz@expandcount=\count323
- (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+rytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
-))) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/circuitikz\circuitikz.sty
-Package: circuitikz 2026/05/24{} The CircuiTikz circuit drawing package version 1.8.6
- (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarycalc.code.tex
-File: tikzlibrarycalc.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Program Files\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.tex
+)))
+(C:\Program Files\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.t
+ex
 File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfarrowinset=\dimen287
 \pgfarrowlength=\dimen288
 \pgfarrowwidth=\dimen289
 \pgfarrowlinewidth=\dimen290
-) (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarybending.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+rybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@layerbox@background=\box79
+\pgf@layerboxsaved@background=\box80
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+rycalc.code.tex
+File: tikzlibrarycalc.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+rypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+ryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geom
+etric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/circuitikz\circuitikz.sty
+Package: circuitikz 2026/05/24{} The CircuiTikz circuit drawing package version
+ 1.8.6
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+rybending.code.tex
 File: tikzlibrarybending.code.tex 2023-01-15 v3.1.10 (3.1.10)
- (C:\Program Files\MiKTeX\tex/generic/pgf/modules\pgfmodulebending.code.tex
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/modules\pgfmodulebending.code.tex
 File: pgfmodulebending.code.tex 2023-01-15 v3.1.10 (3.1.10)
- (C:\Program Files\MiKTeX\tex/generic/pgf/modules\pgfmodulenonlineartransformations.code.tex
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/modules\pgfmodulenonlineartransformati
+ons.code.tex
 File: pgfmodulenonlineartransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgftransformnonlinearflatness=\dimen291
-) (C:\Program Files\MiKTeX\tex/generic/pgf/libraries\pgflibrarycurvilinear.code.tex
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/libraries\pgflibrarycurvilinear.code.t
+ex
 File: pgflibrarycurvilinear.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@curvilinear@time@a=\dimen292
 \pgf@curvilinear@length@a=\dimen293
@@ -484,7 +630,12 @@ File: pgflibrarycurvilinear.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@curvilinear@length@d=\dimen296
 )
 \pgf@arrows@the@rigidity=\dimen297
-)) (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryfpu.code.tex (C:\Program Files\MiKTeX\tex/generic/pgf/libraries\pgflibraryfpu.code.tex)) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcirc.defines.tex
+))
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+ryfpu.code.tex
+(C:\Program Files\MiKTeX\tex/generic/pgf/libraries\pgflibraryfpu.code.tex))
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcirc.defines.te
+x
 \pgf@circ@count@a=\count324
 \pgf@circ@count@b=\count325
 \pgf@circ@count@c=\count326
@@ -499,150 +650,260 @@ File: pgflibrarycurvilinear.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@circ@Rlen=\dimen306
 \pgf@circ@scaled@Rlen=\dimen307
 \pgfstartlinewidth=\dimen308
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircutils.tex
-\ctikz@scratchbox=\box79
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircpath.tex
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircutils.tex
+\ctikz@scratchbox=\box81
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircpath.tex
 \ctikz@vif@count=\count327
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircshapes.tex) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircmonopoles.tex) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircbipoles.tex) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcirctripoles.tex
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircshapes.tex)
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircmonopoles.t
+ex)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircbipoles.tex
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcirctripoles.te
+x
 \pgf@circ@res@count=\count328
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircquadpoles.tex) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircmultipoles.tex) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcirclabel.tex) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircvoltage.tex
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircquadpoles.t
+ex)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircmultipoles.
+tex)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcirclabel.tex)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircvoltage.tex
 \pgfcirc@labelshift=\dimen309
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcirccurrent.tex) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircflow.tex)) (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.code.tex
-File: tikzlibraryshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
- (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.geometric.code.tex
-File: tikzlibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
- (C:\Program Files\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geometric.code.tex
-File: pgflibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)) (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.misc.code.tex
-File: tikzlibraryshapes.misc.code.tex 2023-01-15 v3.1.10 (3.1.10)
- (C:\Program Files\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.misc.code.tex
-File: pgflibraryshapes.misc.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)) (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.symbols.code.tex
-File: tikzlibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
- (C:\Program Files\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.symbols.code.tex
-File: pgflibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)) (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.arrows.code.tex
-File: tikzlibraryshapes.arrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
- (C:\Program Files\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.arrows.code.tex
-File: pgflibraryshapes.arrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)) (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.callouts.code.tex (C:\Program Files\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.callouts.code.tex)) (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.multipart.code.tex
-File: tikzlibraryshapes.multipart.code.tex 2023-01-15 v3.1.10 (3.1.10)
- (C:\Program Files\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.multipart.code.tex
-File: pgflibraryshapes.multipart.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfnodepartlowerbox=\box80
-\pgfnodeparttwobox=\box81
-\pgfnodepartthreebox=\box82
-\pgfnodepartfourbox=\box83
-\pgfnodeparttwentybox=\box84
-\pgfnodepartnineteenbox=\box85
-\pgfnodeparteighteenbox=\box86
-\pgfnodepartseventeenbox=\box87
-\pgfnodepartsixteenbox=\box88
-\pgfnodepartfifteenbox=\box89
-\pgfnodepartfourteenbox=\box90
-\pgfnodepartthirteenbox=\box91
-\pgfnodeparttwelvebox=\box92
-\pgfnodepartelevenbox=\box93
-\pgfnodeparttenbox=\box94
-\pgfnodepartninebox=\box95
-\pgfnodeparteightbox=\box96
-\pgfnodepartsevenbox=\box97
-\pgfnodepartsixbox=\box98
-\pgfnodepartfivebox=\box99
-))) (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarypositioning.code.tex
-File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarybackgrounds.code.tex
-File: tikzlibrarybackgrounds.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@layerbox@background=\box100
-\pgf@layerboxsaved@background=\box101
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/caption\caption.sty
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcirccurrent.tex
+) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/circuitikz\pgfcircflow.tex)
+) (C:\Program Files\MiKTeX\tex/latex/pgfplots\pgfplots.sty
+(C:\Program Files\MiKTeX\tex/generic/pgfplots\pgfplots.revision.tex)
+Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
+
+(C:\Program Files\MiKTeX\tex/generic/pgfplots\pgfplots.code.tex
+(C:\Program Files\MiKTeX\tex/generic/pgfplots\pgfplotscore.code.tex
+\t@pgfplots@toka=\toks44
+\t@pgfplots@tokb=\toks45
+\t@pgfplots@tokc=\toks46
+\pgfplots@tmpa=\dimen310
+\c@pgfplots@coordindex=\count329
+\c@pgfplots@scanlineindex=\count330
+
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/sys\pgfplotssysgeneric.code.tex))
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/libs\pgfplotslibrary.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp
+_loader.code.tex
+Package pgfplots: loading complementary utilities for your pgf version...
+\t@pgf@toka=\toks47
+\t@pgf@tokb=\toks48
+\t@pgf@tokc=\toks49
+
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp
+_pgfutil-common-lists.tex))
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/util\pgfplotsutil.code.tex
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructu
+re.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructu
+reext.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsarray.code.
+tex
+\c@pgfplotsarray@tmp=\count331
+)
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsmatrix.code
+.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/numtable\pgfplotstableshared.code
+.tex
+\c@pgfplotstable@counta=\count332
+\t@pgfplotstable@a=\toks50
+)
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsdeque.code.
+tex) (C:\Program Files\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.code.tex
+
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.data.code.tex
+))
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/util\pgfplotsutil.verb.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/libs\pgflibrarypgfplots.surfshadi
+ng.code.tex
+\c@pgfplotslibrarysurf@no=\count333
+
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/sys\pgflibrarypgfplots.surfshadin
+g.pgfsys-pdftex.def)))
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/util\pgfplotscolormap.code.tex
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/util\pgfplotscolor.code.tex))
+(C:\Program Files\MiKTeX\tex/generic/pgfplots\pgfplotsstackedplots.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgfplots\pgfplotsplothandlers.code.tex
+(C:\Program Files\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplothandler.code.tex
+(C:\Program Files\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplotimage.code.tex)))
+(C:\Program Files\MiKTeX\tex/generic/pgfplots\pgfplots.scaling.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgfplots\pgfplotscoordprocessing.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgfplots\pgfplots.errorbars.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgfplots\pgfplots.markers.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgfplots\pgfplotsticks.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgfplots\pgfplots.paths.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+rydecorations.code.tex
+(C:\Program Files\MiKTeX\tex/generic/pgf/modules\pgfmoduledecorations.code.tex
+\pgfdecoratedcompleteddistance=\dimen311
+\pgfdecoratedremainingdistance=\dimen312
+\pgfdecoratedinputsegmentcompleteddistance=\dimen313
+\pgfdecoratedinputsegmentremainingdistance=\dimen314
+\pgf@decorate@distancetomove=\dimen315
+\pgf@decorate@repeatstate=\count334
+\pgfdecorationsegmentamplitude=\dimen316
+\pgfdecorationsegmentlength=\dimen317
+)
+\tikz@lib@dec@box=\box82
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+rydecorations.pathmorphing.code.tex
+(C:\Program Files\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecora
+tions.pathmorphing.code.tex))
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+rydecorations.pathreplacing.code.tex
+(C:\Program Files\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecora
+tions.pathreplacing.code.tex))
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.contourl
+ua.code.tex)
+\pgfplots@numplots=\count335
+\pgfplots@xmin@reg=\dimen318
+\pgfplots@xmax@reg=\dimen319
+\pgfplots@ymin@reg=\dimen320
+\pgfplots@ymax@reg=\dimen321
+\pgfplots@zmin@reg=\dimen322
+\pgfplots@zmax@reg=\dimen323
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+ryplotmarks.code.tex
+File: tikzlibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/libraries\pgflibraryplotmarks.code.tex
+File: pgflibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(C:\Program Files\MiKTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.groupplo
+ts.code.tex
+\pgfplots@group@current@plot=\count336
+\pgfplots@group@current@row=\count337
+\pgfplots@group@current@column=\count338
+) (C:\Program Files\MiKTeX\tex/latex/graphics\rotating.sty
+Package: rotating 2016/08/11 v2.16d rotated objects in LaTeX
+
+(C:\Program Files\MiKTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
+)
+\c@r@tfl@t=\count339
+\rotFPtop=\skip76
+\rotFPbot=\skip77
+\rot@float@box=\box83
+\rot@mess@toks=\toks51
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/caption\caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/caption\caption3.sty
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/caption\caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
-\caption@tempdima=\dimen310
-\captionmargin=\dimen311
-\caption@leftmargin=\dimen312
-\caption@rightmargin=\dimen313
-\caption@width=\dimen314
-\caption@indent=\dimen315
-\caption@parindent=\dimen316
-\caption@hangindent=\dimen317
+\caption@tempdima=\dimen324
+\captionmargin=\dimen325
+\caption@leftmargin=\dimen326
+\caption@rightmargin=\dimen327
+\caption@width=\dimen328
+\caption@indent=\dimen329
+\caption@parindent=\dimen330
+\caption@hangindent=\dimen331
 Package caption Info: Standard document class detected.
 )
-\c@caption@flags=\count329
-\c@continuedfloat=\count330
+\c@caption@flags=\count340
+\c@continuedfloat=\count341
 Package caption Info: changepage package is loaded.
-\caption@adjustwidth@hsize=\dimen318
-\caption@adjustwidth@linewidth=\dimen319
+\caption@adjustwidth@hsize=\dimen332
+\caption@adjustwidth@linewidth=\dimen333
 Package caption Info: longtable package is loaded.
 
 (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/caption\ltcaption.sty
 Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
-)) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/caption\subcaption.sty
+)
+Package caption Info: rotating package is loaded.
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/caption\subcaption.sty
 Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
 Package caption Info: New subtype `subfigure' on input line 238.
-\c@subfigure=\count331
+\c@subfigure=\count342
 Package caption Info: New subtype `subtable' on input line 238.
-\c@subtable=\count332
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/float\float.sty
+\c@subtable=\count343
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/float\float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count333
-\float@exts=\toks44
-\float@box=\box102
-\@float@everytoks=\toks45
-\@floatcapt=\box103
-) (C:\Program Files\MiKTeX\tex/latex/tools\tabularx.sty
+\c@float@type=\count344
+\float@exts=\toks52
+\float@box=\box84
+\@float@everytoks=\toks53
+\@floatcapt=\box85
+)
+(C:\Program Files\MiKTeX\tex/latex/tools\tabularx.sty
 Package: tabularx 2023/07/08 v2.11c `tabularx' package (DPC)
-\TX@col@width=\dimen320
-\TX@old@table=\dimen321
-\TX@old@col=\dimen322
-\TX@target=\dimen323
-\TX@delta=\dimen324
-\TX@cols=\count334
-\TX@ftn=\toks46
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/multirow\multirow.sty
+\TX@col@width=\dimen334
+\TX@old@table=\dimen335
+\TX@old@col=\dimen336
+\TX@target=\dimen337
+\TX@delta=\dimen338
+\TX@cols=\count345
+\TX@ftn=\toks54
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/multirow\multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
-\multirow@colwidth=\skip76
-\multirow@cntb=\count335
-\multirow@dima=\skip77
-\bigstrutjot=\dimen325
-) (C:\Program Files\MiKTeX\tex/latex/hyperref\hyperref.sty
+\multirow@colwidth=\skip78
+\multirow@cntb=\count346
+\multirow@dima=\skip79
+\bigstrutjot=\dimen339
+)
+(C:\Program Files\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2023-11-26 v7.01g Hypertext links for LaTeX
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/kvdefinekeys\kvdefinekeys.sty
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/kvdefinekeys\kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
 ) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/pdfescape\pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/hycolor\hycolor.sty
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/hycolor\hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/letltxmacro\letltxmacro.sty
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/letltxmacro\letltxmacro.sty
 Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/auxhook\auxhook.sty
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/auxhook\auxhook.sty
 Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
-) (C:\Program Files\MiKTeX\tex/latex/hyperref\nameref.sty
+)
+(C:\Program Files\MiKTeX\tex/latex/hyperref\nameref.sty
 Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/refcount\refcount.sty
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/refcount\refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/gettitlestring\gettitlestring.sty
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/gettitlestring\gettitlestring
+.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
  (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count336
+\c@section@level=\count347
 )
-\@linkdim=\dimen326
-\Hy@linkcounter=\count337
-\Hy@pagecounter=\count338
- (C:\Program Files\MiKTeX\tex/latex/hyperref\pd1enc.def
+\@linkdim=\dimen340
+\Hy@linkcounter=\count348
+\Hy@pagecounter=\count349
+(C:\Program Files\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2023-11-26 v7.01g Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/intcalc\intcalc.sty
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/intcalc\intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count339
- (C:\Program Files\MiKTeX\tex/latex/hyperref\puenc.def
+\Hy@SavedSpaceFactor=\count350
+
+(C:\Program Files\MiKTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2023-11-26 v7.01g Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
@@ -654,21 +915,25 @@ Package hyperref Info: Plain pages OFF on input line 4196.
 Package hyperref Info: Backreferencing OFF on input line 4201.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4448.
-\c@Hy@tempcnt=\count340
- (C:\Program Files\MiKTeX\tex/latex/url\url.sty
+\c@Hy@tempcnt=\count351
+
+(C:\Program Files\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4786.
-\XeTeXLinkMargin=\dimen327
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/bitset\bitset.sty
+\XeTeXLinkMargin=\dimen341
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/bigintcalc\bigintcalc.sty
-Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/bigintcalc\bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
 ))
-\Fld@menulength=\count341
-\Field@Width=\dimen328
-\Fld@charsize=\dimen329
+\Fld@menulength=\count352
+\Field@Width=\dimen342
+\Fld@charsize=\dimen343
 Package hyperref Info: Hyper figures OFF on input line 6065.
 Package hyperref Info: Link nesting OFF on input line 6070.
 Package hyperref Info: Hyper index ON on input line 6073.
@@ -676,197 +941,209 @@ Package hyperref Info: backreferencing OFF on input line 6080.
 Package hyperref Info: Link coloring OFF on input line 6085.
 Package hyperref Info: Link coloring with OCG OFF on input line 6090.
 Package hyperref Info: PDF/A mode OFF on input line 6095.
- (C:\Program Files\MiKTeX\tex/latex/base\atbegshi-ltx.sty
+
+(C:\Program Files\MiKTeX\tex/latex/base\atbegshi-ltx.sty
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
 )
-\Hy@abspage=\count342
-\c@Item=\count343
-\c@Hfootnote=\count344
+\Hy@abspage=\count353
+\c@Item=\count354
+\c@Hfootnote=\count355
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
- (C:\Program Files\MiKTeX\tex/latex/hyperref\hpdftex.def
+
+(C:\Program Files\MiKTeX\tex/latex/hyperref\hpdftex.def
 File: hpdftex.def 2023-11-26 v7.01g Hyperref driver for pdfTeX
- (C:\Program Files\MiKTeX\tex/latex/base\atveryend-ltx.sty
-Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend package
+
+(C:\Program Files\MiKTeX\tex/latex/base\atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
 with kernel methods
 )
-\Fld@listcount=\count345
-\c@bookmark@seq@number=\count346
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/rerunfilecheck\rerunfilecheck.sty
+\Fld@listcount=\count356
+\c@bookmark@seq@number=\count357
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/rerunfilecheck\rerunfilecheck.s
+ty
 Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/uniquecounter\uniquecounter.sty
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/generic/uniquecounter\uniquecounter.s
+ty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
-Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 285.
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+85.
 )
-\Hy@SectionHShift=\skip78
+\Hy@SectionHShift=\skip80
 ) (C:\Program Files\MiKTeX\tex/latex/biblatex\biblatex.sty
 Package: biblatex 2023/03/05 v3.19 programmable bibliographies (PK/MW)
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/logreq\logreq.sty
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/logreq\logreq.sty
 Package: logreq 2010/08/04 v1.0 xml request logger
-\lrq@indent=\count347
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/logreq\logreq.def
+\lrq@indent=\count358
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/logreq\logreq.def
 File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
-)) (C:\Program Files\MiKTeX\tex/latex/base\ifthen.sty
-Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
-)
-\c@tabx@nest=\count348
-\c@listtotal=\count349
-\c@listcount=\count350
-\c@liststart=\count351
-\c@liststop=\count352
-\c@citecount=\count353
-\c@citetotal=\count354
-\c@multicitecount=\count355
-\c@multicitetotal=\count356
-\c@instcount=\count357
-\c@maxnames=\count358
-\c@minnames=\count359
-\c@maxitems=\count360
-\c@minitems=\count361
-\c@citecounter=\count362
-\c@maxcitecounter=\count363
-\c@savedcitecounter=\count364
-\c@uniquelist=\count365
-\c@uniquename=\count366
-\c@refsection=\count367
-\c@refsegment=\count368
-\c@maxextratitle=\count369
-\c@maxextratitleyear=\count370
-\c@maxextraname=\count371
-\c@maxextradate=\count372
-\c@maxextraalpha=\count373
-\c@abbrvpenalty=\count374
-\c@highnamepenalty=\count375
-\c@lownamepenalty=\count376
-\c@maxparens=\count377
-\c@parenlevel=\count378
-\blx@tempcnta=\count379
-\blx@tempcntb=\count380
-\blx@tempcntc=\count381
-\c@blx@maxsection=\count382
-\blx@maxsegment@0=\count383
-\blx@notetype=\count384
-\blx@parenlevel@text=\count385
-\blx@parenlevel@foot=\count386
-\blx@sectionciteorder@0=\count387
-\blx@sectionciteorderinternal@0=\count388
-\blx@entrysetcounter=\count389
-\blx@biblioinstance=\count390
-\labelnumberwidth=\skip79
-\labelalphawidth=\skip80
-\biblabelsep=\skip81
-\bibitemsep=\skip82
-\bibnamesep=\skip83
-\bibinitsep=\skip84
-\bibparsep=\skip85
-\bibhang=\skip86
+))
+\c@tabx@nest=\count359
+\c@listtotal=\count360
+\c@listcount=\count361
+\c@liststart=\count362
+\c@liststop=\count363
+\c@citecount=\count364
+\c@citetotal=\count365
+\c@multicitecount=\count366
+\c@multicitetotal=\count367
+\c@instcount=\count368
+\c@maxnames=\count369
+\c@minnames=\count370
+\c@maxitems=\count371
+\c@minitems=\count372
+\c@citecounter=\count373
+\c@maxcitecounter=\count374
+\c@savedcitecounter=\count375
+\c@uniquelist=\count376
+\c@uniquename=\count377
+\c@refsection=\count378
+\c@refsegment=\count379
+\c@maxextratitle=\count380
+\c@maxextratitleyear=\count381
+\c@maxextraname=\count382
+\c@maxextradate=\count383
+\c@maxextraalpha=\count384
+\c@abbrvpenalty=\count385
+\c@highnamepenalty=\count386
+\c@lownamepenalty=\count387
+\c@maxparens=\count388
+\c@parenlevel=\count389
+\blx@tempcnta=\count390
+\blx@tempcntb=\count391
+\blx@tempcntc=\count392
+\c@blx@maxsection=\count393
+\blx@maxsegment@0=\count394
+\blx@notetype=\count395
+\blx@parenlevel@text=\count396
+\blx@parenlevel@foot=\count397
+\blx@sectionciteorder@0=\count398
+\blx@sectionciteorderinternal@0=\count399
+\blx@entrysetcounter=\count400
+\blx@biblioinstance=\count401
+\labelnumberwidth=\skip81
+\labelalphawidth=\skip82
+\biblabelsep=\skip83
+\bibitemsep=\skip84
+\bibnamesep=\skip85
+\bibinitsep=\skip86
+\bibparsep=\skip87
+\bibhang=\skip88
 \blx@bcfin=\read3
 \blx@bcfout=\write5
 \blx@langwohyphens=\language79
-\c@mincomprange=\count391
-\c@maxcomprange=\count392
-\c@mincompwidth=\count393
+\c@mincomprange=\count402
+\c@maxcomprange=\count403
+\c@mincompwidth=\count404
 Package biblatex Info: Trying to load biblatex default data model...
 Package biblatex Info: ... file 'blx-dm.def' found.
- (C:\Program Files\MiKTeX\tex/latex/biblatex\blx-dm.def
+
+(C:\Program Files\MiKTeX\tex/latex/biblatex\blx-dm.def
 File: blx-dm.def 2023/03/05 v3.19 biblatex localization (PK/MW)
 )
 Package biblatex Info: Trying to load biblatex style data model...
 Package biblatex Info: ... file 'numeric.dbx' not found.
 Package biblatex Info: Trying to load biblatex custom data model...
 Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
-\c@afterword=\count394
-\c@savedafterword=\count395
-\c@annotator=\count396
-\c@savedannotator=\count397
-\c@author=\count398
-\c@savedauthor=\count399
-\c@bookauthor=\count400
-\c@savedbookauthor=\count401
-\c@commentator=\count402
-\c@savedcommentator=\count403
-\c@editor=\count404
-\c@savededitor=\count405
-\c@editora=\count406
-\c@savededitora=\count407
-\c@editorb=\count408
-\c@savededitorb=\count409
-\c@editorc=\count410
-\c@savededitorc=\count411
-\c@foreword=\count412
-\c@savedforeword=\count413
-\c@holder=\count414
-\c@savedholder=\count415
-\c@introduction=\count416
-\c@savedintroduction=\count417
-\c@namea=\count418
-\c@savednamea=\count419
-\c@nameb=\count420
-\c@savednameb=\count421
-\c@namec=\count422
-\c@savednamec=\count423
-\c@translator=\count424
-\c@savedtranslator=\count425
-\c@shortauthor=\count426
-\c@savedshortauthor=\count427
-\c@shorteditor=\count428
-\c@savedshorteditor=\count429
-\c@labelname=\count430
-\c@savedlabelname=\count431
-\c@institution=\count432
-\c@savedinstitution=\count433
-\c@lista=\count434
-\c@savedlista=\count435
-\c@listb=\count436
-\c@savedlistb=\count437
-\c@listc=\count438
-\c@savedlistc=\count439
-\c@listd=\count440
-\c@savedlistd=\count441
-\c@liste=\count442
-\c@savedliste=\count443
-\c@listf=\count444
-\c@savedlistf=\count445
-\c@location=\count446
-\c@savedlocation=\count447
-\c@organization=\count448
-\c@savedorganization=\count449
-\c@origlocation=\count450
-\c@savedoriglocation=\count451
-\c@origpublisher=\count452
-\c@savedorigpublisher=\count453
-\c@publisher=\count454
-\c@savedpublisher=\count455
-\c@language=\count456
-\c@savedlanguage=\count457
-\c@origlanguage=\count458
-\c@savedoriglanguage=\count459
-\c@pageref=\count460
-\c@savedpageref=\count461
-\shorthandwidth=\skip87
-\shortjournalwidth=\skip88
-\shortserieswidth=\skip89
-\shorttitlewidth=\skip90
-\shortauthorwidth=\skip91
-\shorteditorwidth=\skip92
-\locallabelnumberwidth=\skip93
-\locallabelalphawidth=\skip94
-\localshorthandwidth=\skip95
-\localshortjournalwidth=\skip96
-\localshortserieswidth=\skip97
-\localshorttitlewidth=\skip98
-\localshortauthorwidth=\skip99
-\localshorteditorwidth=\skip100
+\c@afterword=\count405
+\c@savedafterword=\count406
+\c@annotator=\count407
+\c@savedannotator=\count408
+\c@author=\count409
+\c@savedauthor=\count410
+\c@bookauthor=\count411
+\c@savedbookauthor=\count412
+\c@commentator=\count413
+\c@savedcommentator=\count414
+\c@editor=\count415
+\c@savededitor=\count416
+\c@editora=\count417
+\c@savededitora=\count418
+\c@editorb=\count419
+\c@savededitorb=\count420
+\c@editorc=\count421
+\c@savededitorc=\count422
+\c@foreword=\count423
+\c@savedforeword=\count424
+\c@holder=\count425
+\c@savedholder=\count426
+\c@introduction=\count427
+\c@savedintroduction=\count428
+\c@namea=\count429
+\c@savednamea=\count430
+\c@nameb=\count431
+\c@savednameb=\count432
+\c@namec=\count433
+\c@savednamec=\count434
+\c@translator=\count435
+\c@savedtranslator=\count436
+\c@shortauthor=\count437
+\c@savedshortauthor=\count438
+\c@shorteditor=\count439
+\c@savedshorteditor=\count440
+\c@labelname=\count441
+\c@savedlabelname=\count442
+\c@institution=\count443
+\c@savedinstitution=\count444
+\c@lista=\count445
+\c@savedlista=\count446
+\c@listb=\count447
+\c@savedlistb=\count448
+\c@listc=\count449
+\c@savedlistc=\count450
+\c@listd=\count451
+\c@savedlistd=\count452
+\c@liste=\count453
+\c@savedliste=\count454
+\c@listf=\count455
+\c@savedlistf=\count456
+\c@location=\count457
+\c@savedlocation=\count458
+\c@organization=\count459
+\c@savedorganization=\count460
+\c@origlocation=\count461
+\c@savedoriglocation=\count462
+\c@origpublisher=\count463
+\c@savedorigpublisher=\count464
+\c@publisher=\count465
+\c@savedpublisher=\count466
+\c@language=\count467
+\c@savedlanguage=\count468
+\c@origlanguage=\count469
+\c@savedoriglanguage=\count470
+\c@pageref=\count471
+\c@savedpageref=\count472
+\shorthandwidth=\skip89
+\shortjournalwidth=\skip90
+\shortserieswidth=\skip91
+\shorttitlewidth=\skip92
+\shortauthorwidth=\skip93
+\shorteditorwidth=\skip94
+\locallabelnumberwidth=\skip95
+\locallabelalphawidth=\skip96
+\localshorthandwidth=\skip97
+\localshortjournalwidth=\skip98
+\localshortserieswidth=\skip99
+\localshorttitlewidth=\skip100
+\localshortauthorwidth=\skip101
+\localshorteditorwidth=\skip102
 Package biblatex Info: Trying to load compatibility code...
 Package biblatex Info: ... file 'blx-compat.def' found.
- (C:\Program Files\MiKTeX\tex/latex/biblatex\blx-compat.def
+
+(C:\Program Files\MiKTeX\tex/latex/biblatex\blx-compat.def
 File: blx-compat.def 2023/03/05 v3.19 biblatex compatibility (PK/MW)
 )
 Package biblatex Info: Trying to load BibTeX backend compatibility...
 Package biblatex Info: ... file 'blx-bibtex.def' found.
- (C:\Program Files\MiKTeX\tex/latex/biblatex\blx-bibtex.def
+
+(C:\Program Files\MiKTeX\tex/latex/biblatex\blx-bibtex.def
 File: blx-bibtex.def 2023/03/05 v3.19 biblatex compatibility (PK/MW)
 
 
@@ -878,39 +1155,42 @@ Package biblatex Info: Trying to load generic definitions...
 Package biblatex Info: ... file 'biblatex.def' found.
  (C:\Program Files\MiKTeX\tex/latex/biblatex\biblatex.def
 File: biblatex.def 2023/03/05 v3.19 biblatex compatibility (PK/MW)
-\c@textcitecount=\count462
-\c@textcitetotal=\count463
-\c@textcitemaxnames=\count464
-\c@biburlbigbreakpenalty=\count465
-\c@biburlbreakpenalty=\count466
-\c@biburlnumpenalty=\count467
-\c@biburlucpenalty=\count468
-\c@biburllcpenalty=\count469
+\c@textcitecount=\count473
+\c@textcitetotal=\count474
+\c@textcitemaxnames=\count475
+\c@biburlbigbreakpenalty=\count476
+\c@biburlbreakpenalty=\count477
+\c@biburlnumpenalty=\count478
+\c@biburlucpenalty=\count479
+\c@biburllcpenalty=\count480
 \biburlbigskip=\muskip18
 \biburlnumskip=\muskip19
 \biburlucskip=\muskip20
 \biburllcskip=\muskip21
-\c@smartand=\count470
+\c@smartand=\count481
 )
 Package biblatex Info: Trying to load bibliography style 'numeric'...
 Package biblatex Info: ... file 'numeric.bbx' found.
- (C:\Program Files\MiKTeX\tex/latex/biblatex/bbx\numeric.bbx
+
+(C:\Program Files\MiKTeX\tex/latex/biblatex/bbx\numeric.bbx
 File: numeric.bbx 2023/03/05 v3.19 biblatex bibliography style (PK/MW)
 Package biblatex Info: Trying to load bibliography style 'standard'...
 Package biblatex Info: ... file 'standard.bbx' found.
- (C:\Program Files\MiKTeX\tex/latex/biblatex/bbx\standard.bbx
+
+(C:\Program Files\MiKTeX\tex/latex/biblatex/bbx\standard.bbx
 File: standard.bbx 2023/03/05 v3.19 biblatex bibliography style (PK/MW)
-\c@bbx:relatedcount=\count471
-\c@bbx:relatedtotal=\count472
+\c@bbx:relatedcount=\count482
+\c@bbx:relatedtotal=\count483
 ))
 Package biblatex Info: Trying to load citation style 'numeric-comp'...
 Package biblatex Info: ... file 'numeric-comp.cbx' found.
- (C:\Program Files\MiKTeX\tex/latex/biblatex/cbx\numeric-comp.cbx
+
+(C:\Program Files\MiKTeX\tex/latex/biblatex/cbx\numeric-comp.cbx
 File: numeric-comp.cbx 2023/03/05 v3.19 biblatex citation style (PK/MW)
-\c@cbx@tempcnta=\count473
-\c@cbx@tempcntb=\count474
-\c@cbx@tempcntc=\count475
-\c@cbx@tempcntd=\count476
+\c@cbx@tempcnta=\count484
+\c@cbx@tempcntb=\count485
+\c@cbx@tempcntc=\count486
+\c@cbx@tempcntd=\count487
 Package biblatex Info: Redefining '\cite'.
 Package biblatex Info: Redefining '\parencite'.
 Package biblatex Info: Redefining '\footcite'.
@@ -925,159 +1205,251 @@ Package biblatex Info: Redefining '\smartcites'.
 )
 Package biblatex Info: Trying to load configuration file...
 Package biblatex Info: ... file 'biblatex.cfg' found.
- (C:\Program Files\MiKTeX\tex/latex/biblatex\biblatex.cfg
+
+(C:\Program Files\MiKTeX\tex/latex/biblatex\biblatex.cfg
 File: biblatex.cfg 
 )
 Package biblatex Info: Input encoding 'utf8' detected.
 Package biblatex Info: Document encoding is UTF8 ....
- (C:\Program Files\MiKTeX\tex/latex/l3kernel\expl3.sty
+
+(C:\Program Files\MiKTeX\tex/latex/l3kernel\expl3.sty
 Package: expl3 2024-01-04 L3 programming layer (loader) 
- (C:\Program Files\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
+
+(C:\Program Files\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count477
-\l__pdf_internal_box=\box104
+\l__color_backend_stack_int=\count488
+\l__pdf_internal_box=\box86
 ))
 Package biblatex Info: ... and expl3
 (biblatex)             2024-01-04 L3 programming layer (loader) 
 (biblatex)             is new enough (at least 2020/04/06),
 (biblatex)             setting 'casechanger=expl3'.
- (C:\Program Files\MiKTeX\tex/latex/biblatex\blx-case-expl3.sty (C:\Program Files\MiKTeX\tex/latex/l3packages/xparse\xparse.sty
+
+(C:\Program Files\MiKTeX\tex/latex/biblatex\blx-case-expl3.sty
+(C:\Program Files\MiKTeX\tex/latex/l3packages/xparse\xparse.sty
 Package: xparse 2023-10-10 L3 Experimental document command parser
 )
 Package: blx-case-expl3 2023/03/05 v3.19 expl3 case changing code for biblatex
-)) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/appendix\appendix.sty
+))
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/appendix\appendix.sty
 Package: appendix 2020/02/08 v1.2c extra appendix facilities
-\c@@pps=\count478
-\c@@ppsavesec=\count479
-\c@@ppsaveapp=\count480
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/pdfpages\pdfpages.sty
+\c@@pps=\count489
+\c@@ppsavesec=\count490
+\c@@ppsaveapp=\count491
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/pdfpages\pdfpages.sty
 Package: pdfpages 2025/07/23 v0.6g Insert pages of external PDF documents (AM)
- (C:\Program Files\MiKTeX\tex/latex/tools\calc.sty
+
+(C:\Program Files\MiKTeX\tex/latex/tools\calc.sty
 Package: calc 2023/07/08 v4.3 Infix arithmetic (KKT,FJ)
-\calc@Acount=\count481
-\calc@Bcount=\count482
-\calc@Adimen=\dimen330
-\calc@Bdimen=\dimen331
-\calc@Askip=\skip101
-\calc@Bskip=\skip102
+\calc@Acount=\count492
+\calc@Bcount=\count493
+\calc@Adimen=\dimen344
+\calc@Bdimen=\dimen345
+\calc@Askip=\skip103
+\calc@Bskip=\skip104
 LaTeX Info: Redefining \setlength on input line 80.
 LaTeX Info: Redefining \addtolength on input line 81.
-\calc@Ccount=\count483
-\calc@Cskip=\skip103
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/eso-pic\eso-pic.sty
-Package: eso-pic 2023/05/03 v3.0c eso-pic (RN)
-\ESO@tempdima=\dimen332
-\ESO@tempdimb=\dimen333
+\calc@Ccount=\count494
+\calc@Cskip=\skip105
 )
-\AM@pagewidth=\dimen334
-\AM@pageheight=\dimen335
-\AM@fboxrule=\dimen336
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/pdfpages\pppdftex.def
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/eso-pic\eso-pic.sty
+Package: eso-pic 2023/05/03 v3.0c eso-pic (RN)
+\ESO@tempdima=\dimen346
+\ESO@tempdimb=\dimen347
+)
+\AM@pagewidth=\dimen348
+\AM@pageheight=\dimen349
+\AM@fboxrule=\dimen350
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/pdfpages\pppdftex.def
 File: pppdftex.def 2025/07/23 v0.6g Pdfpages driver for pdfTeX (AM)
 )
-\pdfpages@includegraphics@status=\count484
-\AM@pagebox=\box105
-\AM@global@opts=\toks47
-\AM@pagecnt=\count485
-\AM@toc@title=\toks48
-\AM@lof@heading=\toks49
-\c@AM@survey=\count486
-\AM@templatesizebox=\box106
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/eurosym\eurosym.sty
+\pdfpages@includegraphics@status=\count495
+\AM@pagebox=\box87
+\AM@global@opts=\toks55
+\AM@pagecnt=\count496
+\AM@toc@title=\toks56
+\AM@lof@heading=\toks57
+\c@AM@survey=\count497
+\AM@templatesizebox=\box88
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/eurosym\eurosym.sty
 Package: eurosym 1998/08/06 v1.1 European currency symbol ``Euro''
-\@eurobox=\box107
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/titlecaps\titlecaps.sty
-Package: titlecaps 2022/04/12\ 1.3\ Routines for setting rich-text input into Titling Caps
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/ifnextok\ifnextok.sty
+\@eurobox=\box89
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/titlecaps\titlecaps.sty
+Package: titlecaps 2022/04/12\ 1.3\ Routines for setting rich-text input into T
+itling Caps
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/ifnextok\ifnextok.sty
 Package: ifnextok 2011/06/27 v0.3 test next token (UL)
 )
-\c@lcword@index=\count487
-\c@word@count=\count488
-\c@lc@words=\count489
-\c@dia@count=\count490
-\c@arg@@@index=\count491
-) (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/tocloft\tocloft.sty
+\c@lcword@index=\count498
+\c@word@count=\count499
+\c@lc@words=\count500
+\c@dia@count=\count501
+\c@arg@@@index=\count502
+)
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/tocloft\tocloft.sty
 Package: tocloft 2017/08/31 v2.3i parameterised ToC, etc., typesetting
 Package tocloft Info: The document has chapter divisions on input line 51.
-\cftparskip=\skip104
-\cftbeforetoctitleskip=\skip105
-\cftaftertoctitleskip=\skip106
-\cftbeforepartskip=\skip107
-\cftpartnumwidth=\skip108
-\cftpartindent=\skip109
-\cftbeforechapskip=\skip110
-\cftchapindent=\skip111
-\cftchapnumwidth=\skip112
-\cftbeforesecskip=\skip113
-\cftsecindent=\skip114
-\cftsecnumwidth=\skip115
-\cftbeforesubsecskip=\skip116
-\cftsubsecindent=\skip117
-\cftsubsecnumwidth=\skip118
-\cftbeforesubsubsecskip=\skip119
-\cftsubsubsecindent=\skip120
-\cftsubsubsecnumwidth=\skip121
-\cftbeforeparaskip=\skip122
-\cftparaindent=\skip123
-\cftparanumwidth=\skip124
-\cftbeforesubparaskip=\skip125
-\cftsubparaindent=\skip126
-\cftsubparanumwidth=\skip127
-\cftbeforeloftitleskip=\skip128
-\cftafterloftitleskip=\skip129
-\cftbeforefigskip=\skip130
-\cftfigindent=\skip131
-\cftfignumwidth=\skip132
-\c@lofdepth=\count492
-\c@lotdepth=\count493
-\cftbeforelottitleskip=\skip133
-\cftafterlottitleskip=\skip134
-\cftbeforetabskip=\skip135
-\cfttabindent=\skip136
-\cfttabnumwidth=\skip137
+\cftparskip=\skip106
+\cftbeforetoctitleskip=\skip107
+\cftaftertoctitleskip=\skip108
+\cftbeforepartskip=\skip109
+\cftpartnumwidth=\skip110
+\cftpartindent=\skip111
+\cftbeforechapskip=\skip112
+\cftchapindent=\skip113
+\cftchapnumwidth=\skip114
+\cftbeforesecskip=\skip115
+\cftsecindent=\skip116
+\cftsecnumwidth=\skip117
+\cftbeforesubsecskip=\skip118
+\cftsubsecindent=\skip119
+\cftsubsecnumwidth=\skip120
+\cftbeforesubsubsecskip=\skip121
+\cftsubsubsecindent=\skip122
+\cftsubsubsecnumwidth=\skip123
+\cftbeforeparaskip=\skip124
+\cftparaindent=\skip125
+\cftparanumwidth=\skip126
+\cftbeforesubparaskip=\skip127
+\cftsubparaindent=\skip128
+\cftsubparanumwidth=\skip129
+\cftbeforeloftitleskip=\skip130
+\cftafterloftitleskip=\skip131
+\cftbeforefigskip=\skip132
+\cftfigindent=\skip133
+\cftfignumwidth=\skip134
+\c@lofdepth=\count503
+\c@lotdepth=\count504
+\cftbeforelottitleskip=\skip135
+\cftafterlottitleskip=\skip136
+\cftbeforetabskip=\skip137
+\cfttabindent=\skip138
+\cfttabnumwidth=\skip139
 )
-\mylen=\skip138
-\mylenf=\skip139
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/titlesec\titlesec.sty
+\mylen=\skip140
+\mylenf=\skip141
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/titlesec\titlesec.sty
 Package: titlesec 2025/01/04 v2.17 Sectioning titles
-\ttl@box=\box108
-\beforetitleunit=\skip140
-\aftertitleunit=\skip141
-\ttl@plus=\dimen337
-\ttl@minus=\dimen338
-\ttl@toksa=\toks50
-\titlewidth=\dimen339
-\titlewidthlast=\dimen340
-\titlewidthfirst=\dimen341
+\ttl@box=\box90
+\beforetitleunit=\skip142
+\aftertitleunit=\skip143
+\ttl@plus=\dimen351
+\ttl@minus=\dimen352
+\ttl@toksa=\toks58
+\titlewidth=\dimen353
+\titlewidthlast=\dimen354
+\titlewidthfirst=\dimen355
 )
-\c@subsubsubsection=\count494
-Package translations Info: No language package found. I am going to use `english' as default language. on input line 314.
-\@quotelevel=\count495
-\@quotereset=\count496
-LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 314.
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/psnfss\ot1ptm.fd
+\c@subsubsubsection=\count505
+Package translations Info: No language package found. I am going to use `englis
+h' as default language. on input line 180.
+\@quotelevel=\count506
+\@quotereset=\count507
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 1
+80.
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/psnfss\ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
-) (MAIN.aux)
+) (MAIN.aux
+
+LaTeX Warning: Label `fig:M2PCIdeal_1000rpm_low' multiply defined.
+
+
+LaTeX Warning: Label `sub@fig:M2PCIdeal_1000rpm_low' multiply defined.
+
+
+LaTeX Warning: Label `fig:M2PCIdeal_1000rpm_med' multiply defined.
+
+
+LaTeX Warning: Label `sub@fig:M2PCIdeal_1000rpm_med' multiply defined.
+
+
+LaTeX Warning: Label `fig:M2PCIdeal_1000rpm' multiply defined.
+
+
+LaTeX Warning: Label `fig:M2PCIdeal_100rpm_low' multiply defined.
+
+
+LaTeX Warning: Label `sub@fig:M2PCIdeal_100rpm_low' multiply defined.
+
+
+LaTeX Warning: Label `fig:M2PCIdeal_100rpm_high' multiply defined.
+
+
+LaTeX Warning: Label `sub@fig:M2PCIdeal_100rpm_high' multiply defined.
+
+
+LaTeX Warning: Label `fig:M2PCIdeal_100rpm' multiply defined.
+
+
+LaTeX Warning: Label `fig:M2PCIdeal_200rpm_low' multiply defined.
+
+
+LaTeX Warning: Label `sub@fig:M2PCIdeal_200rpm_low' multiply defined.
+
+
+LaTeX Warning: Label `fig:M2PCIdeal_200rpm_high' multiply defined.
+
+
+LaTeX Warning: Label `sub@fig:M2PCIdeal_200rpm_high' multiply defined.
+
+
+LaTeX Warning: Label `fig:M2PCIdeal_200rpm' multiply defined.
+
+
+LaTeX Warning: Label `fig:M2PCDyn_100to1000_low' multiply defined.
+
+
+LaTeX Warning: Label `sub@fig:M2PCDyn_100to1000_low' multiply defined.
+
+
+LaTeX Warning: Label `fig:M2PCDyn_100to1000_rated' multiply defined.
+
+
+LaTeX Warning: Label `sub@fig:M2PCDyn_100to1000_rated' multiply defined.
+
+
+LaTeX Warning: Label `fig:M2PCDyn_100to1000' multiply defined.
+
+
+LaTeX Warning: Label `fig:M2PCParamVariation' multiply defined.
+
+
+LaTeX Warning: Label `fig:M2PCLoadVariation' multiply defined.
+
+
+LaTeX Warning: Label `eq:clarke' multiply defined.
+
+
+LaTeX Warning: Label `eq:id_total' multiply defined.
+
+)
 \openout1 = `MAIN.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 314.
-LaTeX Font Info:    ... okay on input line 314.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 314.
-LaTeX Font Info:    ... okay on input line 314.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 314.
-LaTeX Font Info:    ... okay on input line 314.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 314.
-LaTeX Font Info:    ... okay on input line 314.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 314.
-LaTeX Font Info:    ... okay on input line 314.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 314.
-LaTeX Font Info:    ... okay on input line 314.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 314.
-LaTeX Font Info:    ... okay on input line 314.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 314.
-LaTeX Font Info:    ... okay on input line 314.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 314.
-LaTeX Font Info:    ... okay on input line 314.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 180.
+LaTeX Font Info:    ... okay on input line 180.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 180.
+LaTeX Font Info:    ... okay on input line 180.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 180.
+LaTeX Font Info:    ... okay on input line 180.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 180.
+LaTeX Font Info:    ... okay on input line 180.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 180.
+LaTeX Font Info:    ... okay on input line 180.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 180.
+LaTeX Font Info:    ... okay on input line 180.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 180.
+LaTeX Font Info:    ... okay on input line 180.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 180.
+LaTeX Font Info:    ... okay on input line 180.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 180.
+LaTeX Font Info:    ... okay on input line 180.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1113,41 +1485,52 @@ LaTeX Font Info:    ... okay on input line 314.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/translations/dicts\translations-basic-dictionary-english.trsl
-File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/translations/dicts\translations
+-basic-dictionary-english.trsl
+File: translations-basic-dictionary-english.trsl (english translation file `tra
+nslations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 314.
- (C:\Program Files\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+Package translations Info: loading dictionary `translations-basic-dictionary' f
+or `english'. on input line 180.
+
+(C:\Program Files\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count497
-\scratchdimen=\dimen342
-\scratchbox=\box109
-\nofMPsegments=\count498
-\nofMParguments=\count499
-\everyMPshowfont=\toks51
-\MPscratchCnt=\count500
-\MPscratchDim=\dimen343
-\MPnumerator=\count501
-\makeMPintoPDFobject=\count502
-\everyMPtoPDFconversion=\toks52
+\scratchcounter=\count508
+\scratchdimen=\dimen356
+\scratchbox=\box91
+\nofMPsegments=\count509
+\nofMParguments=\count510
+\everyMPshowfont=\toks59
+\MPscratchCnt=\count511
+\MPscratchDim=\dimen357
+\MPnumerator=\count512
+\makeMPintoPDFobject=\count513
+\everyMPtoPDFconversion=\toks60
 ) (C:\Program Files\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
- (C:\Program Files\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(C:\Program Files\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
+Package pgfplots notification 'compat/show suggested version=true': you might b
+enefit from \pgfplotsset{compat=1.18} (current compat level: 1.16).
+
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 314.
- (MAIN.out) (MAIN.out)
+Package hyperref Info: Link coloring OFF on input line 180.
+(MAIN.out) (MAIN.out)
 \@outlinefile=\write6
 \openout6 = `MAIN.out'.
 
 Package biblatex Info: Trying to load language 'english'...
 Package biblatex Info: ... file 'english.lbx' found.
- (C:\Program Files\MiKTeX\tex/latex/biblatex/lbx\english.lbx
+
+(C:\Program Files\MiKTeX\tex/latex/biblatex/lbx\english.lbx
 File: english.lbx 2023/03/05 v3.19 biblatex localization (PK/MW)
 )
 Package biblatex Info: Input encoding 'utf8' detected.
@@ -1161,813 +1544,1559 @@ Package biblatex Info: Data encoding 'utf8' specified.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'MAIN.bbl' found.
  (MAIN.bbl)
-Package biblatex Info: Reference section=0 on input line 314.
-Package biblatex Info: Reference segment=0 on input line 314.
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/pdflscape\pdflscape.sty
+Package biblatex Info: Reference section=0 on input line 180.
+Package biblatex Info: Reference segment=0 on input line 180.
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/pdflscape\pdflscape.sty
 Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/pdflscape\pdflscape-nometadata.sty
-Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PDF (HO)
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/pdflscape\pdflscape-nometadata.
+sty
+Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PD
+F (HO)
  (C:\Program Files\MiKTeX\tex/latex/graphics\lscape.sty
 Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 )
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 )) (MAIN.toc
 LaTeX Font Info:    Trying to load font information for U+msa on input line 1.
- (C:\Program Files\MiKTeX\tex/latex/amsfonts\umsa.fd
+
+(C:\Program Files\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 1.
- (C:\Program Files\MiKTeX\tex/latex/amsfonts\umsb.fd
+
+(C:\Program Files\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for U+rsfs on input line 1.
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/jknappen\ursfs.fd
+
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/jknappen\ursfs.fd
 File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 ) [1
 
 
-{C:/Users/user/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Program Files/MiKTeX/fonts/enc/dvips/base/8r.enc}]
-Overfull \hbox (0.85883pt too wide) in paragraph at lines 76--76
- [][] [][]\OT1/ptm/m/n/12 Modulated Model Pre-dic-tive Con-troller Sim-u-la-tion Mod-el-ing Un- 
+{C:/Users/user/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Program Fil
+es/MiKTeX/fonts/enc/dvips/base/8r.enc}]
+Overfull \hbox (13.25714pt too wide) in paragraph at lines 76--76
+ [][] [][]\OT1/ptm/b/n/12 Proposed Input--Output Power Con-trol Based Mod-u-lat
+ed Model 
  []
 
 [2]
-Overfull \hbox (0.59096pt too wide) in paragraph at lines 85--85
- [][] [][]\OT1/ptm/m/n/12 Hybrid Mod-u-lated Model Pre-dic-tive Con-troller with Non-Linearities Har- 
+Overfull \hbox (0.59096pt too wide) in paragraph at lines 124--124
+ [][] [][]\OT1/ptm/m/n/12 Hybrid Mod-u-lated Model Pre-dic-tive Con-troller wit
+h Non-Linearities Har- 
  []
 
-)
+[3])
 \tf@toc=\write7
 \openout7 = `MAIN.toc'.
 
- [3] (MAIN.lot)
-\tf@lot=\write8
-\openout8 = `MAIN.lot'.
-
- [4
-
-] (MAIN.lof
-Overfull \hbox (10.45636pt too wide) in paragraph at lines 19--19
- [][] [][]\OT1/ptm/m/n/12 FCS{MPC dy-namic re-sponse (ideal model) for speed changes within 
- []
-
-
-Overfull \hbox (6.28033pt too wide) in paragraph at lines 20--20
- [][] [][]\OT1/ptm/m/n/12 FCS{MPC pa-ram-e-ter vari-a-tion at low speed (100 rpm, ideal model). 
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [5
-
-]
-Overfull \hbox (21.32239pt too wide) in paragraph at lines 27--27
- \OT1/ptm/m/n/12 rpm, ideal model). The pre-dic-tion model uses $\OML/cmm/m/it/12 R[][]\OT1/cmr/m/n/12 25%$ \OT1/ptm/m/n/12 and $\OML/cmm/m/it/12 L[][]\OT1/cmr/m/n/12 25%$\OT1/ptm/m/n/12 . 
- []
-
-
-Overfull \hbox (1.6pt too wide) in paragraph at lines 27--27
- \OT1/ptm/m/n/12 THD com-par-i-son, which re-mains at $[]$|indistinguishable from 
- []
-
-
-Overfull \hbox (15.71301pt too wide) in paragraph at lines 27--27
- \OT1/ptm/m/n/12 the no-variation case|indicating high ro-bust-ness of band-width/cutoff 
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [6]
-Overfull \hbox (2.512pt too wide) in paragraph at lines 38--38
- [][] [][]\OT1/ptm/m/n/12 PI con-troller un-der pa-ram-e-ter vari-a-tion with in-verter non-linearities 
- []
-
-
-Overfull \hbox (0.25606pt too wide) in paragraph at lines 39--39
- \OT1/ptm/m/n/12 pos-ite plot shows mo-tor speed, $\OML/cmm/m/it/12 i[]$\OT1/ptm/m/n/12 , and phase cur-rents dur-ing torque 
- []
-
-
-Overfull \hbox (12.07646pt too wide) in paragraph at lines 41--41
- [][] [][]\OT1/ptm/m/n/12 FCS{MPC at 10% rated speed (200 rpm) with in-verter non-linearities 
- []
-
-
-Overfull \hbox (3.18423pt too wide) in paragraph at lines 48--48
- [][] [][]\OT1/ptm/m/n/12 M2PC un-der pa-ram-e-ter vari-a-tion with in-verter non-linearities (dead 
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [7]
-Overfull \hbox (4.66069pt too wide) in paragraph at lines 51--51
- \OT1/ptm/m/n/12 MMPC ap-proach, and har-monic pre-dic-tion in mul-ti-ple syn-chronous 
- []
-
-
-Overfull \hbox (2.78928pt too wide) in paragraph at lines 52--52
- \OT1/ptm/m/n/12 un-der in-verter non-linearities (dead time, de-vice drops). Each panel 
- []
-
-
-Overfull \hbox (1.86462pt too wide) in paragraph at lines 54--54
- [][] [][]\OT1/ptm/m/n/12 Dynamic per-for-mance of MMPC-HE un-der in-verter non-linearities 
- []
-
-
-Overfull \hbox (5.7531pt too wide) in paragraph at lines 56--56
- [][] [][]\OT1/ptm/m/n/12 Proposed MMPC-HE un-der load vari-a-tion at 50% rated speed (1000 
+ [4] (MAIN.lot
+Overfull \hbox (3.51076pt too wide) in paragraph at lines 8--8
+ \OT1/ptm/m/n/12 with the in-duc-tance halved, us-ing the de-sign con-troller g
+ains ($\OML/cmm/m/it/12 V[] \OT1/cmr/m/n/12 = 
  []
 
 )
+\tf@lot=\write8
+\openout8 = `MAIN.lot'.
+
+ [5
+
+] (MAIN.lof
+Overfull \hbox (1.86461pt too wide) in paragraph at lines 4--4
+ [][] [][]\OT1/ptm/m/n/12 Vector-oriented con-trol of the three-phase grid-conn
+ected AFE rec- 
+ []
+
+
+Underfull \vbox (badness 1502) has occurred while \output is active []
+
+ [6
+
+]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [7]
+Overfull \hbox (21.32239pt too wide) in paragraph at lines 57--57
+ \OT1/ptm/m/n/12 rpm, ideal model). The pre-dic-tion model uses $\OML/cmm/m/it/
+12 R[][]\OT1/cmr/m/n/12 25%$ \OT1/ptm/m/n/12 and $\OML/cmm/m/it/12 L[][]\OT1/cm
+r/m/n/12 25%$\OT1/ptm/m/n/12 . 
+ []
+
+
+Overfull \hbox (1.6pt too wide) in paragraph at lines 57--57
+ \OT1/ptm/m/n/12 THD com-par-i-son, which re-mains at $[]$|indistinguishable fr
+om 
+ []
+
+
+Overfull \hbox (15.71301pt too wide) in paragraph at lines 57--57
+ \OT1/ptm/m/n/12 the no-variation case|indicating high ro-bust-ness of band-wid
+th/cutoff 
+ []
+
+
+Overfull \hbox (4.49332pt too wide) in paragraph at lines 60--60
+ [][] [][]\OT1/ptm/m/n/12 Unbalanced fun-da-men-tal volt-age as the sum of two 
+counter-rotating 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [8]
+Overfull \hbox (21.32239pt too wide) in paragraph at lines 67--67
+ \OT1/ptm/m/n/12 rpm, ideal model). The pre-dic-tion model uses $\OML/cmm/m/it/
+12 R[][]\OT1/cmr/m/n/12 25%$ \OT1/ptm/m/n/12 and $\OML/cmm/m/it/12 L[][]\OT1/cm
+r/m/n/12 25%$\OT1/ptm/m/n/12 . 
+ []
+
+
+Overfull \hbox (1.6pt too wide) in paragraph at lines 67--67
+ \OT1/ptm/m/n/12 THD com-par-i-son, which re-mains at $[]$|indistinguishable fr
+om 
+ []
+
+
+Overfull \hbox (15.71301pt too wide) in paragraph at lines 67--67
+ \OT1/ptm/m/n/12 the no-variation case|indicating high ro-bust-ness of band-wid
+th/cutoff 
+ []
+
+
+Overfull \hbox (1.0615pt too wide) in paragraph at lines 70--70
+ \OT1/ptm/m/n/12 bal-anced grid volt-age. The pro-posed con-troller com-bines t
+he IOPC 
+ []
+
+
+Overfull \hbox (1.55258pt too wide) in paragraph at lines 73--73
+ [][] [][]\OT1/ptm/m/n/12 Flowchart of the pro-posed IOPC-based mod-u-lated MPC
+ al-go-rithm. 
+ []
+
+
+Overfull \hbox (4.66069pt too wide) in paragraph at lines 75--75
+ \OT1/ptm/m/n/12 MMPC ap-proach, and har-monic pre-dic-tion in mul-ti-ple syn-c
+hronous 
+ []
+
+
+Overfull \hbox (2.78928pt too wide) in paragraph at lines 76--76
+ \OT1/ptm/m/n/12 un-der in-verter non-linearities (dead time, de-vice drops). E
+ach panel 
+ []
+
+
+Overfull \hbox (1.86462pt too wide) in paragraph at lines 78--78
+ [][] [][]\OT1/ptm/m/n/12 Dynamic per-for-mance of MMPC-HE un-der in-verter non
+-linearities 
+ []
+
+
+Overfull \hbox (5.7531pt too wide) in paragraph at lines 80--80
+ [][] [][]\OT1/ptm/m/n/12 Proposed MMPC-HE un-der load vari-a-tion at 50% rated
+ speed (1000 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [9])
 \tf@lof=\write9
 \openout9 = `MAIN.lof'.
 
- [8] (Chapters/FrontPages/Abstract.tex
+
+[10] (Chapters/FrontPages/Abstract.tex
 Overfull \hbox (10.52179pt too wide) in paragraph at lines 21--22
-\OT1/ptm/m/n/12 50% rated), load steps (10--100% rated torque), and pa-ram-e-ter vari-a-tion ($\OML/cmm/m/it/12 R[]\OT1/cmr/m/n/12 25%$\OT1/ptm/m/n/12 , $\OML/cmm/m/it/12 L[]\OT1/cmr/m/n/12 25%$\OT1/ptm/m/n/12 ),
+\OT1/ptm/m/n/12 50% rated), load steps (10--100% rated torque), and pa-ram-e-te
+r vari-a-tion ($\OML/cmm/m/it/12 R[]\OT1/cmr/m/n/12 25%$\OT1/ptm/m/n/12 , $\OML
+/cmm/m/it/12 L[]\OT1/cmr/m/n/12 25%$\OT1/ptm/m/n/12 ),
  []
 
-) [9
+) [11
 
 
 ]
 Chapter 1.
 (Chapters/CH1/CH1.tex
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 19.
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/psnfss\ts1ptm.fd
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
+9.
+
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [1
 
 ] [2]
 Overfull \hbox (1.97092pt too wide) in paragraph at lines 54--55
-[]\OT1/ptm/b/n/12 A harmonic-extraction aug-men-ta-tion \OT1/ptm/m/n/12 that se-lec-tively can-cels dom-i-nant low-order
+[]\OT1/ptm/b/n/12 A harmonic-extraction aug-men-ta-tion \OT1/ptm/m/n/12 that se
+-lec-tively can-cels dom-i-nant low-order
  []
 
 [3]
-Overfull \hbox (19.15384pt too wide) in paragraph at lines 63--64
-\OT1/ptm/m/n/12 Chapter []2[] de-vel-ops the PMSM model from phase vari-ables to $\OML/cmm/m/it/12 dq$ \OT1/ptm/m/n/12 form, states the torque/power
- []
+
+LaTeX Warning: Reference `chap:results' on page 4 undefined on input line 63.
+
+
+LaTeX Warning: Reference `chap:results' on page 4 undefined on input line 63.
 
 ) [4]
 Chapter 2.
 (Chapters/CH2/CH2.tex
+Overfull \hbox (4.71014pt too wide) in paragraph at lines 268--269
+[]\OT1/ptm/m/n/12 Applying Kirch-hoff's volt-age law to each phase gives Equa-t
+ion [], and Equa-tion []
+ []
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [5
 
-] [6] [7] [8] (Chapters/CH2/Pictures/SensorlessDriveSystemTikZ.tex) [9] [10]
-<./Chapters/CH2/Pictures/./Filter.pdf, id=910, 374.39874pt x 305.14pt>
-File: ./Chapters/CH2/Pictures/./Filter.pdf Graphic file (type pdf)
-<use ./Chapters/CH2/Pictures/./Filter.pdf>
-Package pdftex.def Info: ./Chapters/CH2/Pictures/./Filter.pdf  used on input line 820.
-(pdftex.def)             Requested size: 424.51515pt x 346.00543pt.
- [11] [12 <./Chapters/CH2/Pictures/./Filter.pdf>] [13] [14] [15]
-<./Chapters/CH2/Pictures/./CurrentControllerBodePlot.pdf, id=986, 388.45125pt x 309.155pt>
-File: ./Chapters/CH2/Pictures/./CurrentControllerBodePlot.pdf Graphic file (type pdf)
+]
+[6]
+Underfull \vbox (badness 1028) has occurred while \output is active []
+
+ [7]
+(Chapters/CH2/Pictures/AFE_VOC_TikZ.tex
+\absvshift=\dimen358
+)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[8] [9] (Chapters/CH2/Pictures/DSOGI_PLL_TikZ.tex) [10] [11]
+<./Chapters/CH2/Pictures/./CurrentControllerBodePlot.pdf, id=1196, 380.12715pt 
+x 269.76283pt>
+File: ./Chapters/CH2/Pictures/./CurrentControllerBodePlot.pdf Graphic file (typ
+e pdf)
 <use ./Chapters/CH2/Pictures/./CurrentControllerBodePlot.pdf>
-Package pdftex.def Info: ./Chapters/CH2/Pictures/./CurrentControllerBodePlot.pdf  used on input line 1232.
-(pdftex.def)             Requested size: 424.51515pt x 337.86383pt.
- [16] [17 <./Chapters/CH2/Pictures/./CurrentControllerBodePlot.pdf>]
-<./Chapters/CH2/Pictures/./SpeedControllerBodePlot.pdf, id=1021, 388.45125pt x 309.155pt>
-File: ./Chapters/CH2/Pictures/./SpeedControllerBodePlot.pdf Graphic file (type pdf)
-<use ./Chapters/CH2/Pictures/./SpeedControllerBodePlot.pdf>
-Package pdftex.def Info: ./Chapters/CH2/Pictures/./SpeedControllerBodePlot.pdf  used on input line 1351.
-(pdftex.def)             Requested size: 424.51515pt x 337.86383pt.
+Package pdftex.def Info: ./Chapters/CH2/Pictures/./CurrentControllerBodePlot.pd
+f  used on input line 663.
+(pdftex.def)             Requested size: 424.51515pt x 301.26378pt.
+ [12]
+Underfull \vbox (badness 3386) has occurred while \output is active []
+
+ [13 <./Chapters/CH2/Pictures/./CurrentControllerBodePlot.pdf>] [14]
+<./Chapters/CH2/Pictures/./VdcControllerBodePlot.pdf, id=1268, 380.12715pt x 26
+9.85216pt>
+File: ./Chapters/CH2/Pictures/./VdcControllerBodePlot.pdf Graphic file (type pd
+f)
+<use ./Chapters/CH2/Pictures/./VdcControllerBodePlot.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/./VdcControllerBodePlot.pdf  u
+sed on input line 800.
+(pdftex.def)             Requested size: 424.51515pt x 301.36353pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[18]
-<./Chapters/CH2/Pictures/./MidSpeedLowLoadSteadyState.pdf, id=1034, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH2/Pictures/./MidSpeedLowLoadSteadyState.pdf Graphic file (type pdf)
-<use ./Chapters/CH2/Pictures/./MidSpeedLowLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH2/Pictures/./MidSpeedLowLoadSteadyState.pdf  used on input line 1405.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH2/Pictures/./MidSpeedMidLoadSteadyState.pdf, id=1035, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH2/Pictures/./MidSpeedMidLoadSteadyState.pdf Graphic file (type pdf)
-<use ./Chapters/CH2/Pictures/./MidSpeedMidLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH2/Pictures/./MidSpeedMidLoadSteadyState.pdf  used on input line 1419.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
+[15]
+<./Chapters/CH2/Pictures/PI_VIabc.pdf, id=1284, 437.635pt x 281.05pt>
+File: ./Chapters/CH2/Pictures/PI_VIabc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_VIabc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_VIabc.pdf  used on input li
+ne 823.
+(pdftex.def)             Requested size: 424.51515pt x 272.62674pt.
+ [16 <./Chapters/CH2/Pictures/./VdcControllerBodePlot.pdf>]
+<./Chapters/CH2/Pictures/PI_Iabc_FFT.pdf, id=1309, 400.49625pt x 174.6525pt>
+File: ./Chapters/CH2/Pictures/PI_Iabc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_Iabc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Iabc_FFT.pdf  used on input
+ line 832.
+(pdftex.def)             Requested size: 424.51515pt x 185.13875pt.
+<./Chapters/CH2/Pictures/PI_Vdc.pdf, id=1312, 403.5075pt x 158.5925pt>
+File: ./Chapters/CH2/Pictures/PI_Vdc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_Vdc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Vdc.pdf  used on input line
+ 841.
+(pdftex.def)             Requested size: 424.51515pt x 166.85127pt.
+ [17 <./Chapters/CH2/Pictures/PI_VIabc.pdf> <./Chapters/CH2/Pictures/PI_Iabc_FF
+T.pdf>]
+<./Chapters/CH2/Pictures/PI_Vdc_FFT.pdf, id=1386, 415.5525pt x 171.64125pt>
+File: ./Chapters/CH2/Pictures/PI_Vdc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_Vdc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Vdc_FFT.pdf  used on input 
+line 852.
+(pdftex.def)             Requested size: 424.51515pt x 175.34935pt.
+<./Chapters/CH2/Pictures/PI_Idc.pdf, id=1387, 400.49625pt x 158.5925pt>
+File: ./Chapters/CH2/Pictures/PI_Idc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_Idc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Idc.pdf  used on input line
+ 861.
+(pdftex.def)             Requested size: 424.51515pt x 168.11447pt.
+ [18 <./Chapters/CH2/Pictures/PI_Vdc.pdf> <./Chapters/CH2/Pictures/PI_Vdc_FFT.p
+df>]
+<./Chapters/CH2/Pictures/PI_Idq.pdf, id=1446, 397.485pt x 158.5925pt>
+File: ./Chapters/CH2/Pictures/PI_Idq.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_Idq.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Idq.pdf  used on input line
+ 868.
+(pdftex.def)             Requested size: 424.51515pt x 169.38252pt.
+<./Chapters/CH2/Pictures/PI_Eff.pdf, id=1447, 392.46625pt x 260.975pt>
+File: ./Chapters/CH2/Pictures/PI_Eff.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_Eff.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Eff.pdf  used on input line
+ 879.
+(pdftex.def)             Requested size: 424.51515pt x 282.30276pt.
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+[19 <./Chapters/CH2/Pictures/PI_Idc.pdf> <./Chapters/CH2/Pictures/PI_Idq.pdf>]
+<./Chapters/CH2/Pictures/PI_PF.pdf, id=1514, 404.51125pt x 247.92625pt>
+File: ./Chapters/CH2/Pictures/PI_PF.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PF.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PF.pdf  used on input line 
+890.
+(pdftex.def)             Requested size: 424.51515pt x 260.19026pt.
 
- [19 <./Chapters/CH2/Pictures/./SpeedControllerBodePlot.pdf>]
-<./Chapters/CH2/Pictures/./PISteadyStateLowLoad100Rpm.pdf, id=1050, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH2/Pictures/./PISteadyStateLowLoad100Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH2/Pictures/./PISteadyStateLowLoad100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH2/Pictures/./PISteadyStateLowLoad100Rpm.pdf  used on input line 1465.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH2/Pictures/./PISteadyStateHighLoad100Rpm.pdf, id=1051, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH2/Pictures/./PISteadyStateHighLoad100Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH2/Pictures/./PISteadyStateHighLoad100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH2/Pictures/./PISteadyStateHighLoad100Rpm.pdf  used on input line 1479.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
+[20 <./Chapters/CH2/Pictures/PI_Eff.pdf>] [21 <./Chapters/CH2/Pictures/PI_PF.pd
+f>]
+<./Chapters/CH2/Pictures/PI_LS1_Step_VIabc.pdf, id=1614, 428.60126pt x 569.1262
+5pt>
+File: ./Chapters/CH2/Pictures/PI_LS1_Step_VIabc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS1_Step_VIabc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Step_VIabc.pdf  used on
+ input line 945.
+(pdftex.def)             Requested size: 424.51515pt x 563.70595pt.
+ [22]
+<./Chapters/CH2/Pictures/PI_LS1_Full_Vdc.pdf, id=1619, 403.5075pt x 204.765pt>
+File: ./Chapters/CH2/Pictures/PI_LS1_Full_Vdc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS1_Full_Vdc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Full_Vdc.pdf  used on i
+nput line 954.
+(pdftex.def)             Requested size: 424.51515pt x 215.42825pt.
+ [23 <./Chapters/CH2/Pictures/PI_LS1_Step_VIabc.pdf>]
+<./Chapters/CH2/Pictures/PI_LS1_Full_Idc.pdf, id=1714, 404.51125pt x 209.78375p
+t>
+File: ./Chapters/CH2/Pictures/PI_LS1_Full_Idc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS1_Full_Idc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Full_Idc.pdf  used on i
+nput line 961.
+(pdftex.def)             Requested size: 424.51515pt x 220.16098pt.
+<./Chapters/CH2/Pictures/PI_LS1_Full_Idq.pdf, id=1715, 397.485pt x 209.78375pt>
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+File: ./Chapters/CH2/Pictures/PI_LS1_Full_Idq.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS1_Full_Idq.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Full_Idq.pdf  used on i
+nput line 970.
+(pdftex.def)             Requested size: 424.51515pt x 224.05664pt.
+ [24 <./Chapters/CH2/Pictures/PI_LS1_Full_Vdc.pdf> <./Chapters/CH2/Pictures/PI_
+LS1_Full_Idc.pdf>]
+<./Chapters/CH2/Pictures/PI_LS1_Full_Eff.pdf, id=1807, 398.48875pt x 281.05pt>
+File: ./Chapters/CH2/Pictures/PI_LS1_Full_Eff.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS1_Full_Eff.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Full_Eff.pdf  used on i
+nput line 979.
+(pdftex.def)             Requested size: 424.51515pt x 299.41682pt.
+<./Chapters/CH2/Pictures/PI_LS1_Full_PF.pdf, id=1808, 392.46625pt x 301.125pt>
+File: ./Chapters/CH2/Pictures/PI_LS1_Full_PF.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS1_Full_PF.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Full_PF.pdf  used on in
+put line 986.
+(pdftex.def)             Requested size: 424.51515pt x 325.73395pt.
+[25 <./Chapters/CH2/Pictures/PI_LS1_Full_Idq.pdf> <./Chapters/CH2/Pictures/PI_L
+S1_Full_Eff.pdf>] (Chapters/CH2/Pictures/PI_LS1_Table.tex)
+<./Chapters/CH2/Pictures/PI_LS1_Post_Iabc_FFT.pdf, id=1918, 406.51875pt x 174.6
+525pt>
+File: ./Chapters/CH2/Pictures/PI_LS1_Post_Iabc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS1_Post_Iabc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Post_Iabc_FFT.pdf  used
+ on input line 1004.
+(pdftex.def)             Requested size: 424.51515pt x 182.39116pt.
+<./Chapters/CH2/Pictures/PI_LS1_Post_Vdc_FFT.pdf, id=1919, 415.5525pt x 171.641
+25pt>
+File: ./Chapters/CH2/Pictures/PI_LS1_Post_Vdc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS1_Post_Vdc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Post_Vdc_FFT.pdf  used 
+on input line 1011.
+(pdftex.def)             Requested size: 424.51515pt x 175.34935pt.
+ [26 <./Chapters/CH2/Pictures/PI_LS1_Full_PF.pdf> <./Chapters/CH2/Pictures/PI_L
+S1_Post_Iabc_FFT.pdf>] [27]
+<./Chapters/CH2/Pictures/PI_LS2_Step_VIabc.pdf, id=2011, 428.60126pt x 569.1262
+5pt>
+File: ./Chapters/CH2/Pictures/PI_LS2_Step_VIabc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS2_Step_VIabc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Step_VIabc.pdf  used on
+ input line 1033.
+(pdftex.def)             Requested size: 424.51515pt x 563.70595pt.
+ [28 <./Chapters/CH2/Pictures/PI_LS1_Post_Vdc_FFT.pdf>]
+<./Chapters/CH2/Pictures/PI_LS2_Full_Vdc.pdf, id=2040, 403.5075pt x 204.765pt>
+File: ./Chapters/CH2/Pictures/PI_LS2_Full_Vdc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS2_Full_Vdc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Full_Vdc.pdf  used on i
+nput line 1042.
+(pdftex.def)             Requested size: 424.51515pt x 215.42825pt.
+ [29 <./Chapters/CH2/Pictures/PI_LS2_Step_VIabc.pdf>]
+<./Chapters/CH2/Pictures/PI_LS2_Full_Idc.pdf, id=2135, 400.49625pt x 209.78375p
+t>
+File: ./Chapters/CH2/Pictures/PI_LS2_Full_Idc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS2_Full_Idc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Full_Idc.pdf  used on i
+nput line 1049.
+(pdftex.def)             Requested size: 424.51515pt x 222.37929pt.
+<./Chapters/CH2/Pictures/PI_LS2_Full_Idq.pdf, id=2136, 397.485pt x 209.78375pt>
 
- [20 <./Chapters/CH2/Pictures/./MidSpeedLowLoadSteadyState.pdf> <./Chapters/CH2/Pictures/./MidSpeedMidLoadSteadyState.pdf>]
-<./Chapters/CH2/Pictures/./PISteadyStateLowLoad200Rpm.pdf, id=1072, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH2/Pictures/./PISteadyStateLowLoad200Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH2/Pictures/./PISteadyStateLowLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH2/Pictures/./PISteadyStateLowLoad200Rpm.pdf  used on input line 1507.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH2/Pictures/./PISteadyStateHighLoad200Rpm.pdf, id=1073, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH2/Pictures/./PISteadyStateHighLoad200Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH2/Pictures/./PISteadyStateHighLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH2/Pictures/./PISteadyStateHighLoad200Rpm.pdf  used on input line 1521.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
+File: ./Chapters/CH2/Pictures/PI_LS2_Full_Idq.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS2_Full_Idq.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Full_Idq.pdf  used on i
+nput line 1058.
+(pdftex.def)             Requested size: 424.51515pt x 224.05664pt.
+ [30 <./Chapters/CH2/Pictures/PI_LS2_Full_Vdc.pdf> <./Chapters/CH2/Pictures/PI_
+LS2_Full_Idc.pdf>]
+<./Chapters/CH2/Pictures/PI_LS2_Full_Eff.pdf, id=2228, 398.48875pt x 260.975pt>
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+File: ./Chapters/CH2/Pictures/PI_LS2_Full_Eff.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS2_Full_Eff.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Full_Eff.pdf  used on i
+nput line 1067.
+(pdftex.def)             Requested size: 424.51515pt x 278.02992pt.
+<./Chapters/CH2/Pictures/PI_LS2_Full_PF.pdf, id=2229, 404.51125pt x 281.05pt>
+File: ./Chapters/CH2/Pictures/PI_LS2_Full_PF.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS2_Full_PF.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Full_PF.pdf  used on in
+put line 1074.
+(pdftex.def)             Requested size: 424.51515pt x 294.95251pt.
+ [31 <./Chapters/CH2/Pictures/PI_LS2_Full_Idq.pdf> <./Chapters/CH2/Pictures/PI_
+LS2_Full_Eff.pdf>]
+(Chapters/CH2/Pictures/PI_LS2_Table.tex)
+<./Chapters/CH2/Pictures/PI_LS2_Post_Iabc_FFT.pdf, id=2339, 400.49625pt x 174.6
+525pt>
+File: ./Chapters/CH2/Pictures/PI_LS2_Post_Iabc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS2_Post_Iabc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Post_Iabc_FFT.pdf  used
+ on input line 1092.
+(pdftex.def)             Requested size: 424.51515pt x 185.13875pt.
+<./Chapters/CH2/Pictures/PI_LS2_Post_Vdc_FFT.pdf, id=2340, 413.545pt x 171.6412
+5pt>
+File: ./Chapters/CH2/Pictures/PI_LS2_Post_Vdc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_LS2_Post_Vdc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Post_Vdc_FFT.pdf  used 
+on input line 1099.
+(pdftex.def)             Requested size: 424.51515pt x 176.19792pt.
+ [32 <./Chapters/CH2/Pictures/PI_LS2_Full_PF.pdf> <./Chapters/CH2/Pictures/PI_L
+S2_Post_Iabc_FFT.pdf>] [33]
+<./Chapters/CH2/Pictures/PI_PV1_VIabc.pdf, id=2427, 437.635pt x 281.05pt>
+File: ./Chapters/CH2/Pictures/PI_PV1_VIabc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV1_VIabc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_VIabc.pdf  used on inpu
+t line 1146.
+(pdftex.def)             Requested size: 424.51515pt x 272.62674pt.
+ [34 <./Chapters/CH2/Pictures/PI_LS2_Post_Vdc_FFT.pdf>]
+<./Chapters/CH2/Pictures/PI_PV1_Iabc_FFT.pdf, id=2457, 400.49625pt x 174.6525pt
+>
+File: ./Chapters/CH2/Pictures/PI_PV1_Iabc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV1_Iabc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_Iabc_FFT.pdf  used on i
+nput line 1153.
+(pdftex.def)             Requested size: 424.51515pt x 185.13875pt.
+ [35 <./Chapters/CH2/Pictures/PI_PV1_VIabc.pdf>]
+<./Chapters/CH2/Pictures/PI_PV1_Vdc.pdf, id=2502, 403.5075pt x 158.5925pt>
+File: ./Chapters/CH2/Pictures/PI_PV1_Vdc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV1_Vdc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_Vdc.pdf  used on input 
+line 1160.
+(pdftex.def)             Requested size: 424.51515pt x 166.85127pt.
+<./Chapters/CH2/Pictures/PI_PV1_Vdc_FFT.pdf, id=2503, 413.545pt x 171.64125pt>
+File: ./Chapters/CH2/Pictures/PI_PV1_Vdc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV1_Vdc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_Vdc_FFT.pdf  used on in
+put line 1167.
+(pdftex.def)             Requested size: 424.51515pt x 176.19792pt.
+<./Chapters/CH2/Pictures/PI_PV1_Idc.pdf, id=2504, 400.49625pt x 158.5925pt>
+File: ./Chapters/CH2/Pictures/PI_PV1_Idc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV1_Idc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_Idc.pdf  used on input 
+line 1174.
+(pdftex.def)             Requested size: 424.51515pt x 168.11447pt.
+ [36 <./Chapters/CH2/Pictures/PI_PV1_Iabc_FFT.pdf> <./Chapters/CH2/Pictures/PI_
+PV1_Vdc.pdf> <./Chapters/CH2/Pictures/PI_PV1_Vdc_FFT.pdf>]
+<./Chapters/CH2/Pictures/PI_PV1_Idq.pdf, id=2589, 397.485pt x 158.5925pt>
+File: ./Chapters/CH2/Pictures/PI_PV1_Idq.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV1_Idq.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_Idq.pdf  used on input 
+line 1181.
+(pdftex.def)             Requested size: 424.51515pt x 169.38252pt.
+<./Chapters/CH2/Pictures/PI_PV1_Eff.pdf, id=2590, 392.46625pt x 260.975pt>
+File: ./Chapters/CH2/Pictures/PI_PV1_Eff.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV1_Eff.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_Eff.pdf  used on input 
+line 1190.
+(pdftex.def)             Requested size: 424.51515pt x 282.30276pt.
+ [37 <./Chapters/CH2/Pictures/PI_PV1_Idc.pdf> <./Chapters/CH2/Pictures/PI_PV1_I
+dq.pdf>]
+<./Chapters/CH2/Pictures/PI_PV1_PF.pdf, id=2655, 398.48875pt x 247.92625pt>
+File: ./Chapters/CH2/Pictures/PI_PV1_PF.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV1_PF.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_PF.pdf  used on input l
+ine 1197.
+(pdftex.def)             Requested size: 424.51515pt x 264.12842pt.
 
- [21 <./Chapters/CH2/Pictures/./PISteadyStateLowLoad100Rpm.pdf> <./Chapters/CH2/Pictures/./PISteadyStateHighLoad100Rpm.pdf>]
-<./Chapters/CH2/Pictures/./DynamicResponsePILowLoad.pdf, id=1096, 416.55624pt x 313.17pt>
-File: ./Chapters/CH2/Pictures/./DynamicResponsePILowLoad.pdf Graphic file (type pdf)
-<use ./Chapters/CH2/Pictures/./DynamicResponsePILowLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH2/Pictures/./DynamicResponsePILowLoad.pdf  used on input line 1561.
-(pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
-<./Chapters/CH2/Pictures/./DynamicResponsePIHighLoad.pdf, id=1097, 416.55624pt x 313.17pt>
-File: ./Chapters/CH2/Pictures/./DynamicResponsePIHighLoad.pdf Graphic file (type pdf)
-<use ./Chapters/CH2/Pictures/./DynamicResponsePIHighLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH2/Pictures/./DynamicResponsePIHighLoad.pdf  used on input line 1575.
-(pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
+[38 <./Chapters/CH2/Pictures/PI_PV1_Eff.pdf> <./Chapters/CH2/Pictures/PI_PV1_PF
+.pdf>]
+<./Chapters/CH2/Pictures/PI_PV2_VIabc.pdf, id=2743, 437.635pt x 281.05pt>
+File: ./Chapters/CH2/Pictures/PI_PV2_VIabc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV2_VIabc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_VIabc.pdf  used on inpu
+t line 1243.
+(pdftex.def)             Requested size: 424.51515pt x 272.62674pt.
+ [39]
+<./Chapters/CH2/Pictures/PI_PV2_Iabc_FFT.pdf, id=2748, 408.52625pt x 174.6525pt
+>
+File: ./Chapters/CH2/Pictures/PI_PV2_Iabc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV2_Iabc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_Iabc_FFT.pdf  used on i
+nput line 1250.
+(pdftex.def)             Requested size: 424.51515pt x 181.4984pt.
+<./Chapters/CH2/Pictures/PI_PV2_Vdc.pdf, id=2749, 403.5075pt x 158.5925pt>
+File: ./Chapters/CH2/Pictures/PI_PV2_Vdc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV2_Vdc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_Vdc.pdf  used on input 
+line 1257.
+(pdftex.def)             Requested size: 424.51515pt x 166.85127pt.
+ [40 <./Chapters/CH2/Pictures/PI_PV2_VIabc.pdf> <./Chapters/CH2/Pictures/PI_PV2
+_Iabc_FFT.pdf>]
+<./Chapters/CH2/Pictures/PI_PV2_Vdc_FFT.pdf, id=2819, 415.5525pt x 171.64125pt>
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [22 <./Chapters/CH2/Pictures/./PISteadyStateLowLoad200Rpm.pdf> <./Chapters/CH2/Pictures/./PISteadyStateHighLoad200Rpm.pdf>]
-<./Chapters/CH2/Pictures/./ParameterVariation.pdf, id=1121, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH2/Pictures/./ParameterVariation.pdf Graphic file (type pdf)
-<use ./Chapters/CH2/Pictures/./ParameterVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH2/Pictures/./ParameterVariation.pdf  used on input line 1609.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [23 <./Chapters/CH2/Pictures/./DynamicResponsePILowLoad.pdf> <./Chapters/CH2/Pictures/./DynamicResponsePIHighLoad.pdf>]
-<./Chapters/CH2/Pictures/./LoadVariation.pdf, id=1138, 416.55624pt x 313.17pt>
-File: ./Chapters/CH2/Pictures/./LoadVariation.pdf Graphic file (type pdf)
-<use ./Chapters/CH2/Pictures/./LoadVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH2/Pictures/./LoadVariation.pdf  used on input line 1641.
-(pdftex.def)             Requested size: 254.71167pt x 191.49693pt.
-) [24 <./Chapters/CH2/Pictures/./ParameterVariation.pdf> <./Chapters/CH2/Pictures/./LoadVariation.pdf>]
+File: ./Chapters/CH2/Pictures/PI_PV2_Vdc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV2_Vdc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_Vdc_FFT.pdf  used on in
+put line 1264.
+(pdftex.def)             Requested size: 424.51515pt x 175.34935pt.
+<./Chapters/CH2/Pictures/PI_PV2_Idc.pdf, id=2820, 400.49625pt x 158.5925pt>
+File: ./Chapters/CH2/Pictures/PI_PV2_Idc.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV2_Idc.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_Idc.pdf  used on input 
+line 1271.
+(pdftex.def)             Requested size: 424.51515pt x 168.11447pt.
+<./Chapters/CH2/Pictures/PI_PV2_Idq.pdf, id=2821, 397.485pt x 158.5925pt>
+File: ./Chapters/CH2/Pictures/PI_PV2_Idq.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV2_Idq.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_Idq.pdf  used on input 
+line 1278.
+(pdftex.def)             Requested size: 424.51515pt x 169.38252pt.
+ [41 <./Chapters/CH2/Pictures/PI_PV2_Vdc.pdf> <./Chapters/CH2/Pictures/PI_PV2_V
+dc_FFT.pdf> <./Chapters/CH2/Pictures/PI_PV2_Idc.pdf>]
+<./Chapters/CH2/Pictures/PI_PV2_Eff.pdf, id=2910, 392.46625pt x 260.975pt>
+File: ./Chapters/CH2/Pictures/PI_PV2_Eff.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV2_Eff.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_Eff.pdf  used on input 
+line 1285.
+(pdftex.def)             Requested size: 424.51515pt x 282.30276pt.
+<./Chapters/CH2/Pictures/PI_PV2_PF.pdf, id=2911, 404.51125pt x 247.92625pt>
+File: ./Chapters/CH2/Pictures/PI_PV2_PF.pdf Graphic file (type pdf)
+<use ./Chapters/CH2/Pictures/PI_PV2_PF.pdf>
+Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_PF.pdf  used on input l
+ine 1292.
+(pdftex.def)             Requested size: 424.51515pt x 260.19026pt.
+[42 <./Chapters/CH2/Pictures/PI_PV2_Idq.pdf> <./Chapters/CH2/Pictures/PI_PV2_Ef
+f.pdf>]) [43 <./Chapters/CH2/Pictures/PI_PV2_PF.pdf>]
 Chapter 3.
-(Chapters/CH3/CH3.tex [25
+(Chapters/CH3/CH3.tex
+Overfull \hbox (6.01395pt too wide) in paragraph at lines 16--17
+\OT1/ptm/m/n/12 vert-ers: finite-control-set MPC (FCS-MPC) and continuous-contr
+ol-set MPC (CCS-MPC).
+ []
+
+[44
 
 ]
-<./Chapters/CH3/Pictures/FCS.pdf, id=1161, 598.235pt x 342.27875pt>
-File: ./Chapters/CH3/Pictures/FCS.pdf Graphic file (type pdf)
-<use ./Chapters/CH3/Pictures/FCS.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/FCS.pdf  used on input line 72.
-(pdftex.def)             Requested size: 424.51515pt x 242.88902pt.
- [26]
-<./Chapters/CH3/Pictures/./InverterStates.png, id=1167, 308.352pt x 223.43475pt>
+Overfull \hbox (4.52832pt too wide) in paragraph at lines 20--21
+\OT1/ptm/m/n/12 from the pre-dic-tion model.A mod-u-la-tion method, such as spa
+ce-vector mod-u-la-tion (SVM),
+ []
+
+[45]
+<./Chapters/CH3/Pictures/FCS_ab.pdf, id=3040, 597.50627pt x 341.4326pt>
+File: ./Chapters/CH3/Pictures/FCS_ab.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/FCS_ab.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/FCS_ab.pdf  used on input line
+ 70.
+(pdftex.def)             Requested size: 424.51515pt x 242.58034pt.
+ [46 <./Chapters/CH3/Pictures/FCS_ab.pdf>]
+<./Chapters/CH3/Pictures/./InverterStates.png, id=3071, 308.352pt x 223.43475pt
+>
 File: ./Chapters/CH3/Pictures/./InverterStates.png Graphic file (type png)
 <use ./Chapters/CH3/Pictures/./InverterStates.png>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./InverterStates.png  used on input line 95.
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./InverterStates.png  used on 
+input line 93.
 (pdftex.def)             Requested size: 424.51515pt x 307.61409pt.
- [27 <./Chapters/CH3/Pictures/FCS.pdf>] [28 <./Chapters/CH3/Pictures/./InverterStates.png>]
-Overfull \hbox (23.60834pt too wide) in paragraph at lines 202--203
-[]\OT1/ptm/m/n/12 Define con-troller data: $\OML/cmm/m/it/12 T[]$\OT1/ptm/m/n/12 , ma-chine/inverter pa-ram-e-ters, lim-its, weights, and delay/dead-
+ [47 <./Chapters/CH3/Pictures/./InverterStates.png>] [48]
+Overfull \hbox (3.69707pt too wide) detected at line 195
+[][][]\OML/cmm/m/it/12 J[]\OT1/cmr/m/n/12 (\OT1/cmr/bx/n/12 S[]\OT1/cmr/m/n/12 
+)  =  []\OT1/cmr/bx/n/12 W[][]i[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k[]\OT1/cmr/
+m/n/12 2] \OMS/cmsy/m/n/12 ^^@ []\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k[]\OT1/cmr/
+m/n/12 2][][][] = []\OML/cmm/m/it/12 ;
+ []
+
+[49] [50]
+<./Chapters/CH3/Pictures/M2PC_GRID_IEEE_ab.pdf, id=3147, 597.50627pt x 341.4326
+pt>
+File: ./Chapters/CH3/Pictures/M2PC_GRID_IEEE_ab.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_GRID_IEEE_ab.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_GRID_IEEE_ab.pdf  used on
+ input line 251.
+(pdftex.def)             Requested size: 424.51515pt x 242.58034pt.
+ [51 <./Chapters/CH3/Pictures/M2PC_GRID_IEEE_ab.pdf>] [52] [53]
+[54]
+Overfull \hbox (11.07886pt too wide) in paragraph at lines 433--434
+[]\OT1/ptm/m/n/12 Apply the se-lected $\OML/cmm/m/it/12 d[]$\OT1/ptm/m/n/12 , $
+\OML/cmm/m/it/12 d[]$ \OT1/ptm/m/n/12 and $\OML/cmm/m/it/12 d[]$ \OT1/ptm/m/n/1
+2 through SVM, and pass $\OML/cmm/m/it/12 v[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 
+k[]\OT1/cmr/m/n/12 1)$ \OT1/ptm/m/n/12 and $\OML/cmm/m/it/12 v[]\OT1/cmr/m/n/12
+ (\OML/cmm/m/it/12 k[]\OT1/cmr/m/n/12 1)$
  []
 
 
-Overfull \hbox (11.85875pt too wide) in paragraph at lines 210--211
-[]\OT1/ptm/m/n/12 Enforce con-straints and dis-card in-fea-si-ble can-di-dates (cur-rent/voltage/thermal/speed). 
- []
-
-[29]
-<./Chapters/CH3/Pictures/./FCSMidSpeedMidLoadSteadyState.pdf, id=1218, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./FCSMidSpeedMidLoadSteadyState.pdf Graphic file (type pdf)
-<use ./Chapters/CH3/Pictures/./FCSMidSpeedMidLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./FCSMidSpeedMidLoadSteadyState.pdf  used on input line 228.
-(pdftex.def)             Requested size: 297.1593pt x 214.06723pt.
-<./Chapters/CH3/Pictures/./FCSSteadyStateLowLoad100Rpm.pdf, id=1222, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./FCSSteadyStateLowLoad100Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH3/Pictures/./FCSSteadyStateLowLoad100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./FCSSteadyStateLowLoad100Rpm.pdf  used on input line 241.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH3/Pictures/./FCSSteadyStateHighLoad100Rpm.pdf, id=1223, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./FCSSteadyStateHighLoad100Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH3/Pictures/./FCSSteadyStateHighLoad100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./FCSSteadyStateHighLoad100Rpm.pdf  used on input line 248.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [30 <./Chapters/CH3/Pictures/./FCSMidSpeedMidLoadSteadyState.pdf>]
-<./Chapters/CH3/Pictures/./FCSDynamicResponseLowLoad.pdf, id=1238, 416.55624pt x 313.17pt>
-File: ./Chapters/CH3/Pictures/./FCSDynamicResponseLowLoad.pdf Graphic file (type pdf)
-<use ./Chapters/CH3/Pictures/./FCSDynamicResponseLowLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./FCSDynamicResponseLowLoad.pdf  used on input line 268.
-(pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
-<./Chapters/CH3/Pictures/./FCSDynamicResponseHighLoad.pdf, id=1239, 416.55624pt x 313.17pt>
-File: ./Chapters/CH3/Pictures/./FCSDynamicResponseHighLoad.pdf Graphic file (type pdf)
-<use ./Chapters/CH3/Pictures/./FCSDynamicResponseHighLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./FCSDynamicResponseHighLoad.pdf  used on input line 276.
-(pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
-
-Overfull \hbox (10.40677pt too wide) in paragraph at lines 287--290
-\OT1/ptm/m/n/12 nal model|stator re-sis-tance in-creased by $\OT1/cmr/m/n/12 +25%$ \OT1/ptm/m/n/12 and in-duc-tances de-creased by $\OT1/cmr/m/n/12 25%$\OT1/ptm/m/n/12 |while
- []
+Package caption Warning: \setcaptiontype
+(caption)                outside box or environment on input line 527.
+See the caption package documentation for explanation.
 
 
-Underfull \vbox (badness 1490) has occurred while \output is active []
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 527.
+See the caption package documentation for explanation.
 
- [31 <./Chapters/CH3/Pictures/./FCSSteadyStateLowLoad100Rpm.pdf> <./Chapters/CH3/Pictures/./FCSSteadyStateHighLoad100Rpm.pdf> <./Chapters/CH3/Pictures/./FCSDynamicResponseLowLoad.pdf> <./Chapters/CH3/Pictures/./FCSDynamicResponseHighLoad.pdf>]
-<./Chapters/CH3/Pictures/./FCSParameterVariation.pdf, id=1270, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./FCSParameterVariation.pdf Graphic file (type pdf)
-<use ./Chapters/CH3/Pictures/./FCSParameterVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./FCSParameterVariation.pdf  used on input line 294.
-(pdftex.def)             Requested size: 297.1593pt x 214.06723pt.
-<./Chapters/CH3/Pictures/./FCSLoadVariation.pdf, id=1274, 416.55624pt x 313.17pt>
-File: ./Chapters/CH3/Pictures/./FCSLoadVariation.pdf Graphic file (type pdf)
-<use ./Chapters/CH3/Pictures/./FCSLoadVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./FCSLoadVariation.pdf  used on input line 306.
-(pdftex.def)             Requested size: 254.71167pt x 191.49693pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [32 <./Chapters/CH3/Pictures/./FCSParameterVariation.pdf>]
-<./Chapters/CH3/Pictures/M2PC.pdf, id=1288, 598.235pt x 342.27875pt>
-File: ./Chapters/CH3/Pictures/M2PC.pdf Graphic file (type pdf)
-<use ./Chapters/CH3/Pictures/M2PC.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC.pdf  used on input line 341.
-(pdftex.def)             Requested size: 424.51515pt x 242.88902pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [33 <./Chapters/CH3/Pictures/./FCSLoadVariation.pdf>]
-Overfull \hbox (68.58832pt too wide) detected at line 398
-[][][]\OML/cmm/m/it/12 E[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k \OT1/cmr/m/n/12 + 1] = \OML/cmm/m/it/12 i[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k[]\OT1/cmr/m/n/12 1] \OMS/cmsy/m/n/12 ^^@ []\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k \OT1/cmr/m/n/12 + 1]\OML/cmm/m/it/12 ;  E[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k \OT1/cmr/m/n/12 + 1] = \OML/cmm/m/it/12 i[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k[]\OT1/cmr/m/n/12 1] \OMS/cmsy/m/n/12 ^^@ []\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k \OT1/cmr/m/n/12 + 1]\OML/cmm/m/it/12 ; [] J[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k \OT1/cmr/m/n/12 + 1] = (\OML/cmm/m/it/12 E[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k \OT1/cmr/m/n/12 + 1])[] + (\OML/cmm/m/it/12 E[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k \OT1/cmr/m/n/12 + 1])[]\OML/cmm/m/it/12 :
- []
-
-[34 <./Chapters/CH3/Pictures/M2PC.pdf>]
-Overfull \hbox (29.26553pt too wide) detected at line 427
-[][][]\OML/cmm/m/it/12 D  \OT1/cmr/m/n/12 =  \OML/cmm/m/it/12 E[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 v[]\OT1/cmr/m/n/12 ) []\OML/cmm/m/it/12 E[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 v[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 E[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 v[]\OT1/cmr/m/n/12 )[] + \OML/cmm/m/it/12 E[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 v[]\OT1/cmr/m/n/12 ) []\OML/cmm/m/it/12 E[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 v[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 E[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 v[]\OT1/cmr/m/n/12 )[] + \OML/cmm/m/it/12 E[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 v[]\OT1/cmr/m/n/12 ) []\OML/cmm/m/it/12 E[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 v[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 E[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 v[]\OT1/cmr/m/n/12 )[]\OML/cmm/m/it/12 :
- []
-
-
-Overfull \hbox (2.83679pt too wide) in paragraph at lines 449--450
-\OT1/ptm/m/n/12 tar-get [], and re-places \ap-ply one vec-tor" with the SVM dwell syn-the-sis []{[].
- []
-
-[35]
-<./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf, id=1331, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf Graphic file (type pdf)
+[55] [56]
+<./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf, id=3246, 448.6762
+5pt x 323.2075pt>
+File: ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf Graphic file 
+(type pdf)
 <use ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf  used on input line 465.
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyStat
+e.pdf  used on input line 551.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf, id=1332, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf Graphic file (type pdf)
+<./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf, id=3247, 448.6762
+5pt x 323.2075pt>
+File: ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf Graphic file 
+(type pdf)
 <use ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf  used on input line 473.
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyStat
+e.pdf  used on input line 559.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
- [36 <./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf> <./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf>]
-<./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf, id=1357, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf Graphic file (type pdf)
+<./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf, id=3252, 448.67625p
+t x 323.2075pt>
+File: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf Graphic file (t
+ype pdf)
 <use ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf  used on input line 495.
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.
+pdf  used on input line 581.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf, id=1358, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf Graphic file (type pdf)
+<./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf, id=3253, 448.67625
+pt x 323.2075pt>
+File: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf Graphic file (
+type pdf)
 <use ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf  used on input line 503.
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm
+.pdf  used on input line 589.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf, id=1359, 448.67625pt x 325.215pt>
-File: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf Graphic file (type pdf)
+<./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf, id=3254, 448.67625p
+t x 325.215pt>
+File: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf Graphic file (t
+ype pdf)
 <use ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf  used on input line 518.
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.
+pdf  used on input line 604.
 (pdftex.def)             Requested size: 205.8901pt x 149.23349pt.
-<./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf, id=1360, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf Graphic file (type pdf)
+<./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf, id=3255, 448.67625
+pt x 323.2075pt>
+File: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf Graphic file (
+type pdf)
 <use ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf  used on input line 526.
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm
+.pdf  used on input line 612.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf, id=1363, 416.55624pt x 313.17pt>
-File: ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf Graphic file (type pdf)
+ [57 <./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf> <./Chapters/
+CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf>]
+<./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf, id=3278, 416.55624pt 
+x 313.17pt>
+File: ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf Graphic file (typ
+e pdf)
 <use ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf  used on input line 546.
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pd
+f  used on input line 632.
 (pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
-<./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf, id=1364, 416.55624pt x 313.17pt>
-File: ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf Graphic file (type pdf)
+<./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf, id=3279, 416.55624pt
+ x 313.17pt>
+File: ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf Graphic file (ty
+pe pdf)
 <use ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf  used on input line 554.
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.p
+df  used on input line 640.
 (pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
- [37 <./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf> <./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf> <./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf> <./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf>]
-<./Chapters/CH3/Pictures/./MPCParameterVariation.pdf, id=1402, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf Graphic file (type pdf)
+<./Chapters/CH3/Pictures/./MPCParameterVariation.pdf, id=3281, 448.67625pt x 32
+3.2075pt>
+File: ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf Graphic file (type pd
+f)
 <use ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf  used on input line 572.
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf  u
+sed on input line 658.
 (pdftex.def)             Requested size: 254.71167pt x 183.48056pt.
- [38 <./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf> <./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf> <./Chapters/CH3/Pictures/./MPCParameterVariation.pdf>]
-<./Chapters/CH3/Pictures/./MPCLoadVariation.pdf, id=1426, 416.55624pt x 313.17pt>
+ [58 <./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf> <./Chapters/CH
+3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf> <./Chapters/CH3/Pictures/./MPCSt
+eadyStateLowLoad200Rpm.pdf> <./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad20
+0Rpm.pdf>]
+<./Chapters/CH3/Pictures/./MPCLoadVariation.pdf, id=3319, 416.55624pt x 313.17p
+t>
 File: ./Chapters/CH3/Pictures/./MPCLoadVariation.pdf Graphic file (type pdf)
 <use ./Chapters/CH3/Pictures/./MPCLoadVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCLoadVariation.pdf  used on input line 587.
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCLoadVariation.pdf  used o
+n input line 673.
 (pdftex.def)             Requested size: 254.71167pt x 191.49693pt.
-) [39 <./Chapters/CH3/Pictures/./MPCLoadVariation.pdf>]
+ [59 <./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf> <./Chapters/CH3/
+Pictures/./MPCDynamicResponseHighLoad.pdf> <./Chapters/CH3/Pictures/./MPCParame
+terVariation.pdf>]) (Chapters/CH4/CH4.tex [60 <./Chapters/CH3/Pictures/./MPCLoa
+dVariation.pdf>]
 Chapter 4.
-(Chapters/CH4/CH4.tex
-Overfull \hbox (0.75583pt too wide) in paragraph at lines 22--23
-[]\OT1/ptm/m/n/12 MEASUREMENT SETUP SHOT FROM THE LAB HAS TO BE IN-CLUDED HERE. 
+
+Underfull \hbox (badness 3942) in paragraph at lines 30--30
+|[]\OT1/ptm/b/n/16 Mathematical Rep-re-sen-ta-tion of Un-bal-anced Three-
  []
 
-<./Chapters/CH4/Pictures/./InductanceMeas.pdf, id=1437, 374.39874pt x 309.155pt>
-File: ./Chapters/CH4/Pictures/./InductanceMeas.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./InductanceMeas.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./InductanceMeas.pdf  used on input line 30.
-(pdftex.def)             Requested size: 424.51515pt x 350.55814pt.
-[40
+[61
 
 ]
-Overfull \hbox (0.75583pt too wide) in paragraph at lines 50--51
-[]\OT1/ptm/m/n/12 MEASUREMENT SETUP SHOT FROM THE LAB HAS TO BE IN-CLUDED HERE. 
- []
+LaTeX Font Info:    Calculating math sizes for size <16> on input line 61.
 
-[41 <./Chapters/CH4/Pictures/./InductanceMeas.pdf>]
-<./Chapters/CH4/Pictures/./FluxLinkageMeas.pdf, id=1458, 384.43625pt x 308.15125pt>
-File: ./Chapters/CH4/Pictures/./FluxLinkageMeas.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./FluxLinkageMeas.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./FluxLinkageMeas.pdf  used on input line 72.
-(pdftex.def)             Requested size: 424.51515pt x 340.30276pt.
- [42 <./Chapters/CH4/Pictures/./FluxLinkageMeas.pdf>]
-<./Chapters/CH4/Pictures/./ViscousFriction.pdf, id=1472, 384.43625pt x 303.1325pt>
-File: ./Chapters/CH4/Pictures/./ViscousFriction.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./ViscousFriction.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./ViscousFriction.pdf  used on input line 91.
-(pdftex.def)             Requested size: 424.51515pt x 334.76039pt.
- [43 <./Chapters/CH4/Pictures/./ViscousFriction.pdf>]
-Overfull \hbox (6.99016pt too wide) in paragraph at lines 105--106
-[]\OT1/ptm/m/n/12 Applying the above to the recorded coast{down data and us-ing $\OML/cmm/m/it/12 B \OT1/cmr/m/n/12 = 0\OML/cmm/m/it/12 :\OT1/cmr/m/n/12 004775 []$
- []
 
-<./Chapters/CH4/Pictures/./InverterNonlinearities.png, id=1488, 385.44pt x 268.6035pt>
-File: ./Chapters/CH4/Pictures/./InverterNonlinearities.png Graphic file (type png)
-<use ./Chapters/CH4/Pictures/./InverterNonlinearities.png>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./InverterNonlinearities.png  used on input line 120.
-(pdftex.def)             Requested size: 424.51515pt x 295.83363pt.
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <16> not available
+(Font)              size <17.28> substituted on input line 61.
 
-Overfull \hbox (38.28868pt too wide) detected at line 140
-[][][]\OML/cmm/m/it/12 v[] \OT1/cmr/m/n/12 = [] []2\OML/cmm/m/it/12 T[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 T[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 T[][] \OMS/cmsy/m/n/12 ^^@ [][]\OT1/cmr/m/n/12 2  [] \OML/cmm/m/it/12 i[] \OMS/cmsy/m/n/12 ^^@ [] \OML/cmm/m/it/12 i[] \OMS/cmsy/m/n/12 ^^@ [] \OML/cmm/m/it/12 i[][] \OMS/cmsy/m/n/12 ^^@ [] \OML/cmm/m/it/12 i[];
- []
 
-[44] [45 <./Chapters/CH4/Pictures/./InverterNonlinearities.png>]
-Overfull \hbox (17.22807pt too wide) in paragraph at lines 201--201
-|[]\OT1/ptm/b/n/14.4 PI Con-troller Sim-u-la-tion Mod-el-ing Un-der Inverter-Nonlinearities
- []
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <16> not available
+(Font)              size <17.28> substituted on input line 61.
 
-<./Chapters/CH4/Pictures/./PIMidSpeedLowLoadSteadyState.pdf, id=1512, 448.67625pt x 327.2225pt>
-File: ./Chapters/CH4/Pictures/./PIMidSpeedLowLoadSteadyState.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./PIMidSpeedLowLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./PIMidSpeedLowLoadSteadyState.pdf  used on input line 212.
-(pdftex.def)             Requested size: 205.8901pt x 150.1547pt.
-<./Chapters/CH4/Pictures/./PIMidSpeedMidLoadSteadyState.pdf, id=1513, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/./PIMidSpeedMidLoadSteadyState.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./PIMidSpeedMidLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./PIMidSpeedMidLoadSteadyState.pdf  used on input line 220.
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <16> not available
+(Font)              size <17.28> substituted on input line 61.
+
+
+LaTeX Font Warning: Font shape `U/rsfs/m/n' in size <16> not available
+(Font)              size <17.28> substituted on input line 61.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <16> not available
+(Font)              size <17.28> substituted on input line 61.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <16> not available
+(Font)              size <17.28> substituted on input line 61.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <16> not available
+(Font)              size <17.28> substituted on input line 61.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 61.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\alpha' on input line 61.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beta' on input line 61.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 61.
+
+
+LaTeX Warning: Reference `eq:abc_time' on page 62 undefined on input line 83.
+
+[62]
+
+LaTeX Warning: Citation 'li2010tpel' on page 63 undefined on input line 135.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 143.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 143.
+
+[63]
+
+LaTeX Warning: Reference `eq:ch4-clarke' on page 64 undefined on input line 413
+.
+
+[64]
+
+LaTeX Warning: Citation 'li2010journal' on page 65 undefined on input line 434.
+
+
+[65]
+
+LaTeX Warning: Citation 'li2010tpel' on page 66 undefined on input line 503.
+
+[66] [67] [68] [69]
+
+Package hyperref Warning: Difference (2) between bookmark levels is greater 
+(hyperref)                than one, level fixed on input line 619.
+
+File: ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf Graphic file 
+(type pdf)
+<use ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyStat
+e.pdf  used on input line 628.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [46]
-<./Chapters/CH4/Pictures/./PISteadyStateLowLoad200Rpm.pdf, id=1523, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/./PISteadyStateLowLoad200Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./PISteadyStateLowLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./PISteadyStateLowLoad200Rpm.pdf  used on input line 243.
+File: ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf Graphic file 
+(type pdf)
+<use ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyStat
+e.pdf  used on input line 636.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH4/Pictures/./PISteadyStateHighLoad200Rpm.pdf, id=1524, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/./PISteadyStateHighLoad200Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./PISteadyStateHighLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./PISteadyStateHighLoad200Rpm.pdf  used on input line 251.
+File: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf Graphic file (t
+ype pdf)
+<use ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.
+pdf  used on input line 658.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH4/Pictures/./PISteadyStateLowLoad100Rpm.pdf, id=1525, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/./PISteadyStateLowLoad100Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./PISteadyStateLowLoad100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./PISteadyStateLowLoad100Rpm.pdf  used on input line 264.
-(pdftex.def)             Requested size: 254.71167pt x 183.48056pt.
-
-Underfull \vbox (badness 2261) has occurred while \output is active []
-
- [47 <./Chapters/CH4/Pictures/./PIMidSpeedLowLoadSteadyState.pdf> <./Chapters/CH4/Pictures/./PIMidSpeedMidLoadSteadyState.pdf> <./Chapters/CH4/Pictures/./PISteadyStateLowLoad200Rpm.pdf> <./Chapters/CH4/Pictures/./PISteadyStateHighLoad200Rpm.pdf>]
-<./Chapters/CH4/Pictures/./DynamicResponsePILowLoad.pdf, id=1564, 416.55624pt x 313.17pt>
-File: ./Chapters/CH4/Pictures/./DynamicResponsePILowLoad.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./DynamicResponsePILowLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./DynamicResponsePILowLoad.pdf  used on input line 278.
+File: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf Graphic file (
+type pdf)
+<use ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm
+.pdf  used on input line 666.
+(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
+File: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf Graphic file (t
+ype pdf)
+<use ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.
+pdf  used on input line 681.
+(pdftex.def)             Requested size: 205.8901pt x 149.23349pt.
+File: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf Graphic file (
+type pdf)
+<use ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm
+.pdf  used on input line 689.
+(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
+[70]
+File: ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf Graphic file (typ
+e pdf)
+<use ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pd
+f  used on input line 709.
 (pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
-<./Chapters/CH4/Pictures/./DynamicResponsePIHighLoad.pdf, id=1565, 416.55624pt x 313.17pt>
-File: ./Chapters/CH4/Pictures/./DynamicResponsePIHighLoad.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./DynamicResponsePIHighLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./DynamicResponsePIHighLoad.pdf  used on input line 286.
+File: ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf Graphic file (ty
+pe pdf)
+<use ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.p
+df  used on input line 717.
 (pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
-<./Chapters/CH4/Pictures/./PIParameterVariation.pdf, id=1567, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/./PIParameterVariation.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./PIParameterVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./PIParameterVariation.pdf  used on input line 300.
-(pdftex.def)             Requested size: 339.6134pt x 244.64897pt.
- [48 <./Chapters/CH4/Pictures/./PISteadyStateLowLoad100Rpm.pdf> <./Chapters/CH4/Pictures/./DynamicResponsePILowLoad.pdf> <./Chapters/CH4/Pictures/./DynamicResponsePIHighLoad.pdf>]
-<./Chapters/CH4/Pictures/./PILoadVariation.pdf, id=1591, 416.55624pt x 313.17pt>
-File: ./Chapters/CH4/Pictures/./PILoadVariation.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./PILoadVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./PILoadVariation.pdf  used on input line 314.
-(pdftex.def)             Requested size: 254.71167pt x 191.49693pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [49 <./Chapters/CH4/Pictures/./PIParameterVariation.pdf>]
-<./Chapters/CH4/Pictures/FCSMidSpeedMidLoadSteadyState.pdf, id=1606, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/FCSMidSpeedMidLoadSteadyState.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/FCSMidSpeedMidLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/FCSMidSpeedMidLoadSteadyState.pdf  used on input line 328.
+File: ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf Graphic file (type pd
+f)
+<use ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf  u
+sed on input line 735.
 (pdftex.def)             Requested size: 254.71167pt x 183.48056pt.
- [50 <./Chapters/CH4/Pictures/./PILoadVariation.pdf> <./Chapters/CH4/Pictures/FCSMidSpeedMidLoadSteadyState.pdf>]
-<./Chapters/CH4/Pictures/FCSSteadyStateLowLoad200Rpm.pdf, id=1626, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/FCSSteadyStateLowLoad200Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/FCSSteadyStateLowLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/FCSSteadyStateLowLoad200Rpm.pdf  used on input line 345.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH4/Pictures/FCSSteadyStateHighLoad200Rpm.pdf, id=1627, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/FCSSteadyStateHighLoad200Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/FCSSteadyStateHighLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/FCSSteadyStateHighLoad200Rpm.pdf  used on input line 353.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH4/Pictures/./FCSDynamicResponseLowLoad.pdf, id=1629, 416.55624pt x 313.17pt>
-File: ./Chapters/CH4/Pictures/./FCSDynamicResponseLowLoad.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./FCSDynamicResponseLowLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./FCSDynamicResponseLowLoad.pdf  used on input line 371.
+ [71]
+File: ./Chapters/CH3/Pictures/./MPCLoadVariation.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/./MPCLoadVariation.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCLoadVariation.pdf  used o
+n input line 750.
 (pdftex.def)             Requested size: 254.71167pt x 191.49693pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [51 <./Chapters/CH4/Pictures/FCSSteadyStateLowLoad200Rpm.pdf> <./Chapters/CH4/Pictures/FCSSteadyStateHighLoad200Rpm.pdf>]
-<./Chapters/CH4/Pictures/FCSParameterVariation.pdf, id=1651, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/FCSParameterVariation.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/FCSParameterVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/FCSParameterVariation.pdf  used on input line 386.
-(pdftex.def)             Requested size: 254.71167pt x 183.48056pt.
-
-Overfull \hbox (0.14604pt too wide) in paragraph at lines 393--396
-\OT1/ptm/m/n/12 FCS{MPC main-tains the com-manded speed with-out fail-ures or steady-state deviation|$\OML/cmm/m/it/12 i[]$
- []
-
-[52 <./Chapters/CH4/Pictures/./FCSDynamicResponseLowLoad.pdf> <./Chapters/CH4/Pictures/FCSParameterVariation.pdf>]
-<./Chapters/CH4/Pictures/FCSLoadVariation.pdf, id=1678, 416.55624pt x 313.17pt>
-File: ./Chapters/CH4/Pictures/FCSLoadVariation.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/FCSLoadVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/FCSLoadVariation.pdf  used on input line 400.
-(pdftex.def)             Requested size: 254.71167pt x 191.49693pt.
-<./Chapters/CH4/Pictures/MPCMidSpeedLowLoadSteadyState.pdf, id=1681, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/MPCMidSpeedLowLoadSteadyState.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/MPCMidSpeedLowLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/MPCMidSpeedLowLoadSteadyState.pdf  used on input line 417.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH4/Pictures/MPCMidSpeedMidLoadSteadyState.pdf, id=1682, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/MPCMidSpeedMidLoadSteadyState.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/MPCMidSpeedMidLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/MPCMidSpeedMidLoadSteadyState.pdf  used on input line 425.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-
-Underfull \vbox (badness 6300) has occurred while \output is active []
-
- [53 <./Chapters/CH4/Pictures/FCSLoadVariation.pdf>] [54 <./Chapters/CH4/Pictures/MPCMidSpeedLowLoadSteadyState.pdf> <./Chapters/CH4/Pictures/MPCMidSpeedMidLoadSteadyState.pdf>]
-<./Chapters/CH4/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf, id=1716, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf  used on input line 447.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH4/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf, id=1717, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf  used on input line 454.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH4/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf, id=1718, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf  used on input line 464.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH4/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf, id=1719, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf  used on input line 471.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
- [55 <./Chapters/CH4/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf> <./Chapters/CH4/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf> <./Chapters/CH4/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf> <./Chapters/CH4/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf>]
-<./Chapters/CH4/Pictures/MPCDynamicResponseLowLoad.pdf, id=1758, 416.55624pt x 313.17pt>
-File: ./Chapters/CH4/Pictures/MPCDynamicResponseLowLoad.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/MPCDynamicResponseLowLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/MPCDynamicResponseLowLoad.pdf  used on input line 492.
-(pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
-<./Chapters/CH4/Pictures/MPCDynamicResponseHighLoad.pdf, id=1759, 416.55624pt x 313.17pt>
-File: ./Chapters/CH4/Pictures/MPCDynamicResponseHighLoad.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/MPCDynamicResponseHighLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/MPCDynamicResponseHighLoad.pdf  used on input line 500.
-(pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
-<./Chapters/CH4/Pictures/MPCParameterVariation.pdf, id=1763, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH4/Pictures/MPCParameterVariation.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/MPCParameterVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/MPCParameterVariation.pdf  used on input line 517.
-(pdftex.def)             Requested size: 254.71167pt x 183.48056pt.
- [56 <./Chapters/CH4/Pictures/MPCDynamicResponseLowLoad.pdf> <./Chapters/CH4/Pictures/MPCDynamicResponseHighLoad.pdf> <./Chapters/CH4/Pictures/MPCParameterVariation.pdf>]
-<./Chapters/CH4/Pictures/MPCLoadVariation.pdf, id=1788, 416.55624pt x 313.17pt>
-File: ./Chapters/CH4/Pictures/MPCLoadVariation.pdf Graphic file (type pdf)
-<use ./Chapters/CH4/Pictures/MPCLoadVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH4/Pictures/MPCLoadVariation.pdf  used on input line 533.
-(pdftex.def)             Requested size: 254.71167pt x 191.49693pt.
-) [57 <./Chapters/CH4/Pictures/MPCLoadVariation.pdf>]
+ [72]) (Chapters/CH5/CH5.tex [73]
 Chapter 5.
-(Chapters/CH5/CH5.tex
-Overfull \hbox (21.52083pt too wide) in paragraph at lines 8--9
-\OT1/ptm/m/n/12 This sec-tion de-vel-ops a con-tin-u-ous nar-ra-tive from stan-dard three-phase mod-el-ing to harmonic-
+
+LaTeX Warning: Citation 'rioual1996' on page 74 undefined on input line 30.
+
+
+LaTeX Warning: Citation 'song1999' on page 74 undefined on input line 30.
+
+
+LaTeX Warning: Citation 'suh2002pesc' on page 74 undefined on input line 30.
+
+
+LaTeX Warning: Citation 'suh2002ias' on page 74 undefined on input line 30.
+
+
+LaTeX Warning: Citation 'suh2006tia' on page 74 undefined on input line 30.
+
+
+LaTeX Warning: Citation 'suh2006tpwrd' on page 74 undefined on input line 30.
+
+
+LaTeX Warning: Citation 'wu2008analysis' on page 74 undefined on input line 30.
+
+
+
+LaTeX Warning: Citation 'wu2008repetitive' on page 74 undefined on input line 3
+0.
+
+
+LaTeX Warning: Citation 'stankovic2001' on page 74 undefined on input line 30.
+
+
+LaTeX Warning: Citation 'yin2008' on page 74 undefined on input line 30.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 74 undefined on input line 30.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 74 undefined on input line 30.
+
+[74
+
+]
+
+LaTeX Warning: Citation 'li2010tpel' on page 75 undefined on input line 34.
+
+[75]
+
+LaTeX Warning: Citation 'li2010tpel' on page 76 undefined on input line 91.
+
+[76]
+Overfull \hbox (15.93175pt too wide) detected at line 97
+[][][]\OML/cmm/m/it/12 i[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k\OT1/cmr/m/n/12 ] 
+= \OML/cmm/m/it/12 K[] "[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k\OT1/cmr/m/n/12 ] 
++ \OML/cmm/m/it/12 K[] T[] [] "[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 m\OT1/cmr/m/
+n/12 ]\OML/cmm/m/it/12 ;  "[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k\OT1/cmr/m/n/12
+ ] = \OML/cmm/m/it/12 V[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 V[]\OT1/cmr/m/n
+/12 [\OML/cmm/m/it/12 k\OT1/cmr/m/n/12 ]\OML/cmm/m/it/12 ;  P[]\OT1/cmr/m/n/12 
+[\OML/cmm/m/it/12 k\OT1/cmr/m/n/12 ] = \OML/cmm/m/it/12 V[]\OT1/cmr/m/n/12 [\OM
+L/cmm/m/it/12 k\OT1/cmr/m/n/12 ] \OML/cmm/m/it/12 i[]\OT1/cmr/m/n/12 [\OML/cmm/
+m/it/12 k\OT1/cmr/m/n/12 ]\OML/cmm/m/it/12 :
  []
 
 
-Overfull \hbox (1.925pt too wide) in paragraph at lines 29--31
-\OT1/ptm/m/n/12 and then the Park trans-for-ma-tion to ro-tate into the fun-da-men-tal syn-chronous frame aligned
+LaTeX Warning: Citation 'li2010tpel' on page 77 undefined on input line 106.
+
+
+LaTeX Warning: Citation 'timbus2006' on page 77 undefined on input line 123.
+
+
+LaTeX Warning: Citation 'rioual1996' on page 77 undefined on input line 124.
+
+
+LaTeX Warning: Citation 'song1999' on page 77 undefined on input line 124.
+
+
+LaTeX Warning: Citation 'yin2008' on page 77 undefined on input line 125.
+
+
+LaTeX Warning: Citation 'suh2002pesc' on page 77 undefined on input line 126.
+
+
+LaTeX Warning: Citation 'suh2002ias' on page 77 undefined on input line 126.
+
+
+LaTeX Warning: Citation 'suh2006tia' on page 77 undefined on input line 126.
+
+
+LaTeX Warning: Citation 'stankovic2001' on page 77 undefined on input line 126.
+
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 77 undefined on input line 126.
+
+
+Underfull \hbox (badness 1394) in paragraph at lines 126--126
+[]\OT1/ptm/m/n/10 , 
  []
 
-[58
 
-] [59] [60]
-Overfull \hbox (2.13744pt too wide) in paragraph at lines 211--211
-|[]\OT1/ptm/b/n/16 Hybrid Mod-u-lated Model Pre-dic-tive Con-troller with Non-
+LaTeX Warning: Citation 'song1999' on page 77 undefined on input line 128.
+
+
+LaTeX Warning: Citation 'xu2008' on page 77 undefined on input line 128.
+
+
+Underfull \hbox (badness 1087) in paragraph at lines 127--128
+[][]$\OMS/cmsy/m/n/10 ^^O$ \OT1/ptm/m/n/10 Dual-frame PI 
  []
+
+
+LaTeX Warning: Citation 'zmood2001' on page 77 undefined on input line 129.
+
+
+LaTeX Warning: Citation 'zmood2003' on page 77 undefined on input line 129.
+
+
+LaTeX Warning: Citation 'roiu2008' on page 77 undefined on input line 129.
+
+
+LaTeX Warning: Citation 'etxeberria2007' on page 77 undefined on input line 129
+.
+
+
+LaTeX Warning: Citation 'hu2009' on page 77 undefined on input line 130.
+
+
+LaTeX Warning: Citation 'bojoi2005' on page 77 undefined on input line 130.
+
+
+LaTeX Warning: Citation 'liserre2006' on page 77 undefined on input line 130.
+
+
+LaTeX Warning: Citation 'wu2008repetitive' on page 77 undefined on input line 1
+31.
+
+
+LaTeX Warning: Citation 'santos2009' on page 77 undefined on input line 132.
+
+
+LaTeX Warning: Citation 'song1999' on page 77 undefined on input line 135.
+
+
+LaTeX Warning: Citation 'timbus2006' on page 77 undefined on input line 135.
+
+
+LaTeX Warning: Citation 'yazdani2009' on page 77 undefined on input line 136.
+
+
+LaTeX Warning: Citation 'stankovic2009' on page 77 undefined on input line 137.
+
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 77 undefined on input line 138.
+
+
+LaTeX Warning: Citation 'timbus2006' on page 77 undefined on input line 182.
+
+[77] [78]
+
+LaTeX Warning: Citation 'rioual1996' on page 79 undefined on input line 194.
+
+
+LaTeX Warning: Citation 'song1999' on page 79 undefined on input line 194.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 79 undefined on input line 205.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 79 undefined on input line 221.
+
+
+LaTeX Warning: Citation 'hwang2007' on page 79 undefined on input line 221.
+
+
+LaTeX Warning: Citation 'yin2008' on page 79 undefined on input line 226.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 79 undefined on input line 226.
+
+[79]
+
+LaTeX Warning: Citation 'yin2008' on page 80 undefined on input line 234.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 80 undefined on input line 244.
+
+
+LaTeX Warning: Citation 'suh2002pesc' on page 80 undefined on input line 253.
+
+
+LaTeX Warning: Citation 'suh2002ias' on page 80 undefined on input line 253.
+
+
+LaTeX Warning: Citation 'suh2006tia' on page 80 undefined on input line 253.
+
+
+LaTeX Warning: Citation 'suh2006tpwrd' on page 80 undefined on input line 253.
+
+
+LaTeX Warning: Citation 'wu2008analysis' on page 80 undefined on input line 253
+.
+
+
+LaTeX Warning: Citation 'wu2008repetitive' on page 80 undefined on input line 2
+53.
+
+
+LaTeX Warning: Citation 'stankovic2001' on page 80 undefined on input line 253.
+
+
+
+LaTeX Warning: Citation 'suh2006tia' on page 80 undefined on input line 253.
+
+
+LaTeX Warning: Citation 'stankovic2009' on page 80 undefined on input line 253.
+
+
+
+LaTeX Warning: Citation 'roiu2008' on page 80 undefined on input line 253.
+
+
+LaTeX Warning: Citation 'etxeberria2007' on page 80 undefined on input line 253
+.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 80 undefined on input line 255.
+
+
+LaTeX Warning: Citation 'timbus2006' on page 80 undefined on input line 255.
+
+
+LaTeX Warning: Citation 'yazdani2009' on page 80 undefined on input line 255.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 80 undefined on input line 255.
+
+[80]
+
+LaTeX Warning: Citation 'song1999' on page 81 undefined on input line 261.
+
+
+LaTeX Warning: Citation 'xu2008' on page 81 undefined on input line 261.
+
+
+LaTeX Warning: Citation 'xu2008' on page 81 undefined on input line 261.
+
+
+LaTeX Warning: Citation 'zmood2001' on page 81 undefined on input line 262.
+
+
+LaTeX Warning: Citation 'zmood2003' on page 81 undefined on input line 262.
+
+
+LaTeX Warning: Citation 'hwang2007' on page 81 undefined on input line 262.
+
+
+LaTeX Warning: Citation 'roiu2008' on page 81 undefined on input line 262.
+
+
+LaTeX Warning: Citation 'etxeberria2007' on page 81 undefined on input line 262
+.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 262.
+
+
+LaTeX Warning: Citation 'hu2009' on page 81 undefined on input line 262.
+
+
+LaTeX Warning: Citation 'bojoi2005' on page 81 undefined on input line 262.
+
+
+LaTeX Warning: Citation 'liserre2006' on page 81 undefined on input line 262.
+
+
+LaTeX Warning: Citation 'hwang2006' on page 81 undefined on input line 262.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 262.
+
+
+LaTeX Warning: Citation 'li2008epe' on page 81 undefined on input line 262.
+
+
+LaTeX Warning: Citation 'li2010tie' on page 81 undefined on input line 262.
+
+
+Underfull \hbox (badness 1009) in paragraph at lines 262--263
+[]\OT1/ptm/m/it/12 Resonant and proportional-resonant (PR) con-trol \OT1/ptm/m/
+n/12 [[], []]
+ []
+
+
+LaTeX Warning: Citation 'wu2008repetitive' on page 81 undefined on input line 2
+63.
+
+
+LaTeX Warning: Citation 'santos2009' on page 81 undefined on input line 264.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 270.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 294.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 294.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 294.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 294.
+
+
+Overfull \hbox (27.11967pt too wide) in paragraph at lines 297--311
+ [][] 
+ []
+
+[81] [82]
+
+LaTeX Warning: Citation 'li2010tpel' on page 83 undefined on input line 315.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 83 undefined on input line 324.
+
+
+Underfull \hbox (badness 1354) in paragraph at lines 329--329
+|[]\OT1/ptm/b/n/16 Instantaneous Power in the Sta-tion-ary Frame Us-ing
+ []
+
+
+Overfull \hbox (17.42178pt too wide) detected at line 338
+[][][][] \OT1/cmr/m/n/12 = [] [] \OML/cmm/m/it/12 ;  [] \OT1/cmr/m/n/12 = [] []
+ \OML/cmm/m/it/12 ;  [][][][] \OT1/cmr/m/n/12 = [] [] \OML/cmm/m/it/12 :
+ []
+
+
+Overfull \hbox (38.53766pt too wide) detected at line 349
+[]
+ []
+
+[83]
+
+LaTeX Warning: Citation 'li2010tpel' on page 84 undefined on input line 350.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 84 undefined on input line 352.
+
+
+LaTeX Warning: Citation 'suh2006tia' on page 84 undefined on input line 366.
+
+
+LaTeX Warning: Citation 'suh2006tpwrd' on page 84 undefined on input line 366.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 84 undefined on input line 374.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 84 undefined on input line 391.
+
+[84]
+Overfull \hbox (47.24652pt too wide) detected at line 404
+[][][][][] \OT1/cmr/m/n/12 = [] []\OML/cmm/m/it/12 ;  [][] \OT1/cmr/m/n/12 = \O
+MS/cmsy/m/n/12 ^^@[] []\OML/cmm/m/it/12 ;  [] \OT1/cmr/m/n/12 = [][][][] \OMS/c
+msy/m/n/12 ^^@ [][][][] \OT1/cmr/m/n/12 = [][][][] \OMS/cmsy/m/n/12 ^^@ [][][][
+]\OML/cmm/m/it/12 :
+ []
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 85 undefined on input line 405.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 85 undefined on input line 434.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 85 undefined on input line 446.
+
+[85]
+
+LaTeX Warning: Citation 'li2010tpel' on page 86 undefined on input line 452.
+
+
+LaTeX Warning: Citation 'suh2006tia' on page 86 undefined on input line 459.
+
+
+LaTeX Warning: Citation 'li2010tpel' on page 86 undefined on input line 464.
+
+
+LaTeX Warning: Citation 'timbus2006' on page 86 undefined on input line 467.
+
+
+Package hyperref Warning: Difference (2) between bookmark levels is greater 
+(hyperref)                than one, level fixed on input line 480.
+
+
+Package hyperref Warning: The anchor of a bookmark and its parent's must not
+(hyperref)                be the same. Added a new anchor on input line 480.
+
+[86] [87] [88]
+
+LaTeX Warning: Reference `eq:SecondID' on page 89 undefined on input line 618.
+
+
+LaTeX Warning: Reference `eq:SecondIQ' on page 89 undefined on input line 618.
+
+[89]
+
+LaTeX Warning: Reference `eq:FirstrefVd' on page 90 undefined on input line 636
+.
+
+
+LaTeX Warning: Reference `eq:FirstrefVq' on page 90 undefined on input line 636
+.
+
+
+Overfull \hbox (116.30196pt too wide) detected at line 644
+[][][]\OML/cmm/m/it/12 d[] \OT1/cmr/m/n/12 = [] = []\OML/cmm/m/it/12 ;  d[] \OT
+1/cmr/m/n/12 = [] = []\OML/cmm/m/it/12 ;  d[] \OT1/cmr/m/n/12 = 1 \OMS/cmsy/m/n
+/12 ^^@ \OML/cmm/m/it/12 d[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 d[]:
+ []
+
+
+Underfull \hbox (badness 1117) in paragraph at lines 644--646
+\OT1/ptm/m/n/12 For ad-ja-cent vec-tors, the de-nom-i-na-tor is the same for ev
+-ery pair, $[][] [] [][] \OT1/cmr/m/n/12 =
+ []
+
+[90] [91]
+
+LaTeX Warning: Citation 'li2010tpel' on page 92 undefined on input line 727.
+
+[92] [93]
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 848.
+See the caption package documentation for explanation.
+
+[94] [95]
+
+LaTeX Warning: Citation 'li2010tpel' on page 96 undefined on input line 906.
+
+) [96]
+Chapter 6.
+(Chapters/CH6/CH6.tex [97
+
+] [98] [99]
+Underfull \hbox (badness 1540) in paragraph at lines 211--211
+|[]\OT1/ptm/b/n/16 Hybrid Mod-u-lated Model Pre-dic-tive Con-troller with
+ []
+
+
+LaTeX Warning: Reference `eq:iq_total' on page 100 undefined on input line 246.
+
 
 
 Overfull \hbox (76.89859pt too wide) detected at line 280
 [][][][][]
  []
 
-[61]
+[100]
 
-LaTeX Warning: Citation 'harmonics_MSRF' on page 62 undefined on input line 313.
+LaTeX Warning: Citation 'harmonics_MSRF' on page 101 undefined on input line 31
+3.
 
 
-LaTeX Warning: Citation 'MSRF_2016' on page 62 undefined on input line 313.
+LaTeX Warning: Citation 'MSRF_2016' on page 101 undefined on input line 313.
 
-[62] [63]
-<./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf, id=1872, 796.9775pt x 541.02126pt>
+[101] [102]
+<./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf, id=3919, 796.9775pt x 541.0212
+6pt>
 File: ./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf  used on input line 585.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf  used o
+n input line 585.
 (pdftex.def)             Requested size: 424.51515pt x 288.17632pt.
- [64 <./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf>]
-Overfull \hbox (62.74841pt too wide) in paragraph at lines 662--668
-[]\OT1/ptm/m/n/12 Form the de-com-posed voltage-drop com-po-nents $[] \OML/cmm/m/it/12 ;  [][] ;  [][] :$ 
+ [103 <./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 662--668
+[]\OT1/ptm/m/n/12 Form the de-com-posed voltage-drop com-po-nents
  []
 
-[65]
+
 Overfull \hbox (18.38185pt too wide) detected at line 680
-[] \OT1/cmr/m/n/12 = [][] [] \OML/cmm/m/it/12 ;  [] \OT1/cmr/m/n/12 = [][] [] \OML/cmm/m/it/12 :
+[] \OT1/cmr/m/n/12 = [][] [] \OML/cmm/m/it/12 ;  [] \OT1/cmr/m/n/12 = [][] [] \
+OML/cmm/m/it/12 :
  []
 
-<./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.pdf, id=1905, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.pdf Graphic file (type pdf)
+[104]
+<./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.pdf, id=3957, 448.67625p
+t x 323.2075pt>
+File: ./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.pdf Graphic file (t
+ype pdf)
 <use ./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.pdf  used on input line 706.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.
+pdf  used on input line 706.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH5/Pictures/MPCMidSpeedMidLoadSteadyState.pdf, id=1906, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH5/Pictures/MPCMidSpeedMidLoadSteadyState.pdf Graphic file (type pdf)
+<./Chapters/CH5/Pictures/MPCMidSpeedMidLoadSteadyState.pdf, id=3958, 448.67625p
+t x 323.2075pt>
+File: ./Chapters/CH5/Pictures/MPCMidSpeedMidLoadSteadyState.pdf Graphic file (t
+ype pdf)
 <use ./Chapters/CH5/Pictures/MPCMidSpeedMidLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCMidSpeedMidLoadSteadyState.pdf  used on input line 714.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCMidSpeedMidLoadSteadyState.
+pdf  used on input line 714.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-[66]
-<./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf, id=1920, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf Graphic file (type pdf)
+<./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf, id=3959, 448.67625p
+t x 323.2075pt>
+File: ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf Graphic file (t
+ype pdf)
 <use ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf  used on input line 733.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad100Rpm.
+pdf  used on input line 733.
 (pdftex.def)             Requested size: 169.80347pt x 122.31708pt.
-<./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf, id=1921, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf Graphic file (type pdf)
+<./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf, id=3960, 448.67625
+pt x 323.2075pt>
+File: ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf Graphic file (
+type pdf)
 <use ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf  used on input line 740.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad100Rpm
+.pdf  used on input line 740.
 (pdftex.def)             Requested size: 169.80347pt x 122.31708pt.
-<./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf, id=1922, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf Graphic file (type pdf)
+<./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf, id=3961, 448.67625p
+t x 323.2075pt>
+File: ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf Graphic file (t
+ype pdf)
 <use ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf  used on input line 751.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.
+pdf  used on input line 751.
 (pdftex.def)             Requested size: 169.80347pt x 122.31708pt.
-<./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf, id=1923, 448.67625pt x 323.2075pt>
-File: ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf Graphic file (type pdf)
+<./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf, id=3962, 448.67625
+pt x 323.2075pt>
+File: ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf Graphic file (
+type pdf)
 <use ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf  used on input line 758.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm
+.pdf  used on input line 758.
 (pdftex.def)             Requested size: 169.80347pt x 122.31708pt.
-
-Underfull \vbox (badness 5345) has occurred while \output is active []
-
- [67 <./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.pdf> <./Chapters/CH5/Pictures/MPCMidSpeedMidLoadSteadyState.pdf> <./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf> <./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf> <./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf> <./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf>]
-<./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf, id=1982, 416.55624pt x 313.17pt>
-File: ./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf Graphic file (type pdf)
+ [105 <./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.pdf> <./Chapters/C
+H5/Pictures/MPCMidSpeedMidLoadSteadyState.pdf>] [106 <./Chapters/CH5/Pictures/.
+/MPCSteadyStateLowLoad100Rpm.pdf> <./Chapters/CH5/Pictures/./MPCSteadyStateHigh
+Load100Rpm.pdf> <./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf> <./
+Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf>]
+<./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf, id=4027, 416.55624pt x 
+313.17pt>
+File: ./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf Graphic file (type 
+pdf)
 <use ./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf  used on input line 780.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf 
+ used on input line 780.
 (pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
-<./Chapters/CH5/Pictures/MPCDynamicResponseHighLoad.pdf, id=1983, 416.55624pt x 313.17pt>
-File: ./Chapters/CH5/Pictures/MPCDynamicResponseHighLoad.pdf Graphic file (type pdf)
+<./Chapters/CH5/Pictures/MPCDynamicResponseHighLoad.pdf, id=4028, 416.55624pt x
+ 313.17pt>
+File: ./Chapters/CH5/Pictures/MPCDynamicResponseHighLoad.pdf Graphic file (type
+ pdf)
 <use ./Chapters/CH5/Pictures/MPCDynamicResponseHighLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCDynamicResponseHighLoad.pdf  used on input line 788.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCDynamicResponseHighLoad.pdf
+  used on input line 788.
 (pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
- [68 <./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf> <./Chapters/CH5/Pictures/MPCDynamicResponseHighLoad.pdf>]
-<./Chapters/CH5/Pictures/MPCParameterVariation.pdf, id=2000, 448.67625pt x 323.2075pt>
+
+
+LaTeX Warning: Reference `fig:M2PCNL_ParamVariation' on page 107 undefined on i
+nput line 800.
+
+<./Chapters/CH5/Pictures/MPCParameterVariation.pdf, id=4030, 448.67625pt x 323.
+2075pt>
 File: ./Chapters/CH5/Pictures/MPCParameterVariation.pdf Graphic file (type pdf)
+
 <use ./Chapters/CH5/Pictures/MPCParameterVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCParameterVariation.pdf  used on input line 808.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCParameterVariation.pdf  use
+d on input line 808.
 (pdftex.def)             Requested size: 297.1593pt x 214.06723pt.
-<./Chapters/CH5/Pictures/MPCLoadVariation.pdf, id=2003, 416.55624pt x 313.17pt>
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: Reference `fig:M2PCNL_LoadVariation' on page 107 undefined on in
+put line 817.
+
+<./Chapters/CH5/Pictures/MPCLoadVariation.pdf, id=4032, 416.55624pt x 313.17pt>
+
 File: ./Chapters/CH5/Pictures/MPCLoadVariation.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/MPCLoadVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCLoadVariation.pdf  used on input line 826.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCLoadVariation.pdf  used on 
+input line 826.
 (pdftex.def)             Requested size: 254.71167pt x 191.49693pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [69 <./Chapters/CH5/Pictures/MPCParameterVariation.pdf>] [70 <./Chapters/CH5/Pictures/MPCLoadVariation.pdf>]
-Overfull \hbox (8.76465pt too wide) in paragraph at lines 844--845
-[]\OT1/ptm/m/n/12 The steady-state re-sults are sum-ma-rized in Ta-ble []5.1[] and il-lus-trated in Fig-ures []5.7[]and []5.8[].
- []
-
-<./Chapters/CH5/Pictures/./SteadyState100Rpm.pdf, id=2029, 448.67625pt x 335.2525pt>
+[107 <./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf> <./Chapters/CH5/Pi
+ctures/MPCDynamicResponseHighLoad.pdf>] [108 <./Chapters/CH5/Pictures/MPCParame
+terVariation.pdf> <./Chapters/CH5/Pictures/MPCLoadVariation.pdf>]
+<./Chapters/CH5/Pictures/./SteadyState100Rpm.pdf, id=4067, 448.67625pt x 335.25
+25pt>
 File: ./Chapters/CH5/Pictures/./SteadyState100Rpm.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/./SteadyState100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/./SteadyState100Rpm.pdf  used on input line 863.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/./SteadyState100Rpm.pdf  used 
+on input line 863.
 (pdftex.def)             Requested size: 339.6134pt x 253.76633pt.
-<./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf, id=2030, 429.605pt x 321.2pt>
+ [109]
+<./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf, id=4072, 429.605pt x 321.2pt>
+
 File: ./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf  used on input line 870.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf  used 
+on input line 870.
 (pdftex.def)             Requested size: 339.6134pt x 253.92166pt.
-<./Chapters/CH5/Pictures/./hardware_setup.pdf, id=2031, 2549.525pt x 2623.8025pt>
+<./Chapters/CH5/Pictures/./hardware_setup.pdf, id=4073, 2549.525pt x 2623.8025p
+t>
 File: ./Chapters/CH5/Pictures/./hardware_setup.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/./hardware_setup.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/./hardware_setup.pdf  used on input line 877.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/./hardware_setup.pdf  used on 
+input line 877.
 (pdftex.def)             Requested size: 227.62204pt x 234.25035pt.
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [71 <./Chapters/CH5/Pictures/./SteadyState100Rpm.pdf>] [72 <./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf> <./Chapters/CH5/Pictures/./hardware_setup.pdf>]
-<./Chapters/CH5/Pictures/./DynamicResponseHE.pdf, id=2062, 416.55624pt x 313.17pt>
+[110 <./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf> <./Chapters/CH5/Pictures
+/./SteadyState100Rpm.pdf>]
+<./Chapters/CH5/Pictures/./DynamicResponseHE.pdf, id=4097, 416.55624pt x 313.17
+pt>
 File: ./Chapters/CH5/Pictures/./DynamicResponseHE.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/./DynamicResponseHE.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/./DynamicResponseHE.pdf  used on input line 889.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/./DynamicResponseHE.pdf  used 
+on input line 889.
 (pdftex.def)             Requested size: 254.71167pt x 191.49693pt.
-<./Chapters/CH5/Pictures/./DynamicResponseAll.pdf, id=2063, 416.55624pt x 318.18875pt>
+ [111 <./Chapters/CH5/Pictures/./hardware_setup.pdf>]
+<./Chapters/CH5/Pictures/./DynamicResponseAll.pdf, id=4106, 416.55624pt x 318.1
+8875pt>
 File: ./Chapters/CH5/Pictures/./DynamicResponseAll.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/./DynamicResponseAll.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/./DynamicResponseAll.pdf  used on input line 896.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/./DynamicResponseAll.pdf  used
+ on input line 896.
 (pdftex.def)             Requested size: 254.71167pt x 194.5658pt.
- [73 <./Chapters/CH5/Pictures/./DynamicResponseHE.pdf> <./Chapters/CH5/Pictures/./DynamicResponseAll.pdf>]
-<./Chapters/CH5/Pictures/./ParameterVariation.pdf, id=2079, 429.605pt x 321.2pt>
+[112 <./Chapters/CH5/Pictures/./DynamicResponseHE.pdf> <./Chapters/CH5/Pictures
+/./DynamicResponseAll.pdf>]
+<./Chapters/CH5/Pictures/./ParameterVariation.pdf, id=4122, 429.605pt x 321.2pt
+>
 File: ./Chapters/CH5/Pictures/./ParameterVariation.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/./ParameterVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/./ParameterVariation.pdf  used on input line 909.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/./ParameterVariation.pdf  used
+ on input line 909.
 (pdftex.def)             Requested size: 254.71167pt x 190.44247pt.
- [74 <./Chapters/CH5/Pictures/./ParameterVariation.pdf>]
-<./Chapters/CH5/Pictures/./CPU_Load_PI.png, id=2093, 1541.76pt x 1027.84pt>
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<./Chapters/CH5/Pictures/./CPU_Load_PI.png, id=4124, 1541.76pt x 1027.84pt>
 File: ./Chapters/CH5/Pictures/./CPU_Load_PI.png Graphic file (type png)
 <use ./Chapters/CH5/Pictures/./CPU_Load_PI.png>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/./CPU_Load_PI.png  used on input line 939.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/./CPU_Load_PI.png  used on inp
+ut line 939.
 (pdftex.def)             Requested size: 127.35583pt x 84.89508pt.
-<./Chapters/CH5/Pictures/./CPU_Load_MPC_NHE.png, id=2094, 1541.76pt x 1027.84pt>
+<./Chapters/CH5/Pictures/./CPU_Load_MPC_NHE.png, id=4125, 1541.76pt x 1027.84pt
+>
 File: ./Chapters/CH5/Pictures/./CPU_Load_MPC_NHE.png Graphic file (type png)
 <use ./Chapters/CH5/Pictures/./CPU_Load_MPC_NHE.png>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/./CPU_Load_MPC_NHE.png  used on input line 943.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/./CPU_Load_MPC_NHE.png  used o
+n input line 943.
 (pdftex.def)             Requested size: 127.35583pt x 84.89508pt.
-<./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png, id=2095, 1541.76pt x 1027.84pt>
+<./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png, id=4126, 1541.76pt x 1027.84pt>
+
 File: ./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png Graphic file (type png)
 <use ./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png>
-Package pdftex.def Info: ./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png  used on input line 947.
+Package pdftex.def Info: ./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png  used on
+ input line 947.
 (pdftex.def)             Requested size: 127.35583pt x 84.89508pt.
-) [75 <./Chapters/CH5/Pictures/./CPU_Load_PI.png (PNG copy)> <./Chapters/CH5/Pictures/./CPU_Load_MPC_NHE.png (PNG copy)> <./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png (PNG copy)>]
-Chapter 6.
-(Chapters/Conclusion/Conclusion.tex
-Overfull \hbox (4.78004pt too wide) in paragraph at lines 8--9
-\OT1/ptm/m/n/12 THD at $\OT1/cmr/m/n/12 1000 []$\OT1/ptm/m/n/12 ) and well-damped dy-nam-ics; FCS{MPC ex-hibits the ex-pected staircase-
- []
-
-[76
+) [113 <./Chapters/CH5/Pictures/./ParameterVariation.pdf>] [114 <./Chapters/CH5
+/Pictures/./CPU_Load_PI.png (PNG copy)> <./Chapters/CH5/Pictures/./CPU_Load_MPC
+_NHE.png (PNG copy)> <./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png (PNG copy)>
+]
+Chapter 7.
+(Chapters/Conclusion/Conclusion.tex [115
 
 ]
-Underfull \vbox (badness 1264) has occurred while \output is active []
-
- [77]
-Overfull \hbox (13.47993pt too wide) in paragraph at lines 30--31
-\OT1/ptm/m/n/12 Overall, the the-sis demon-strates that MMPC|particularly with har-monic ex-trac-tion|offers
+Underfull \hbox (badness 1337) in paragraph at lines 30--31
+\OT1/ptm/m/n/12 Overall, the the-sis demon-strates that MMPC|particularly with 
+har-monic ex-trac-
  []
 
+[116]) [117]
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 2
+42.
+ (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/psnfss\ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
+[118
 
-LaTeX Warning: Empty bibliography on input line 438.
-
-[78] (MAIN.aux)
+] (MAIN.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
 
 
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 1.28pt have occurred.
+
+
 LaTeX Warning: There were undefined references.
 
+
+LaTeX Warning: There were multiply-defined labels.
+
 Package rerunfilecheck Info: File `MAIN.out' has not changed.
-(rerunfilecheck)             Checksum: C15D1891D7469E2497A7557A974B876B;19430.
+(rerunfilecheck)             Checksum: B9FFCA677B8093148C55B4F8FE18CAB7;30608.
 
 Package biblatex Warning: Please (re)run BibTeX on the file(s):
 (biblatex)                MAIN
@@ -1978,17 +3107,40 @@ Package logreq Info: Writing requests to 'MAIN.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 59526 strings out of 474486
- 1433107 string characters out of 5753574
- 2236672 words of memory out of 5000000
- 80667 multiletter control sequences out of 15000+600000
- 597414 words of font info for 140 fonts, out of 8000000 for 9000
+ 69686 strings out of 474486
+ 1756947 string characters out of 5753574
+ 2641160 words of memory out of 5000000
+ 90478 multiletter control sequences out of 15000+600000
+ 604066 words of font info for 150 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 102i,17n,107p,1907b,1157s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on MAIN.pdf (87 pages, 26175217 bytes).
+ 88i,19n,93p,1865b,1960s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Progra
+m Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx8.pfb><C:/Program Files/MiKTe
+X/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Program Files/MiKTeX/fonts/type
+1/public/amsfonts/cmextra/cmex8.pfb><C:/Program Files/MiKTeX/fonts/type1/public
+/amsfonts/cm/cmmi10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm
+/cmmi12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><
+C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Program Fi
+les/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Program Files/MiKTeX/fo
+nts/type1/public/amsfonts/cm/cmmib10.pfb><C:/Program Files/MiKTeX/fonts/type1/p
+ublic/amsfonts/cmextra/cmmib8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/a
+msfonts/cm/cmr10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cm
+r12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/P
+rogram Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Program Files/M
+iKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Program Files/MiKTeX/fonts/ty
+pe1/public/amsfonts/cm/cmr8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/ams
+fonts/cm/cmsy10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cms
+y6.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Pr
+ogram Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Program Files/M
+iKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Program Files/MiKTeX/fonts/type1/u
+rw/helvetic/uhvb8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/helvetic/uhvr8a
+.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/helvetic/uhvro8a.pfb><C:/Program 
+Files/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Program Files/MiKTeX/fonts/ty
+pe1/urw/times/utmr8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmri8a
+.pfb>
+Output written on MAIN.pdf (129 pages, 41191581 bytes).
 PDF statistics:
- 2288 PDF objects out of 2487 (max. 8388607)
- 432 named destinations out of 1000 (max. 500000)
- 1215 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 4408 PDF objects out of 5155 (max. 8388607)
+ 649 named destinations out of 1000 (max. 500000)
+ 1492 words of extra memory for PDF output out of 10000 (max. 10000000)
 
