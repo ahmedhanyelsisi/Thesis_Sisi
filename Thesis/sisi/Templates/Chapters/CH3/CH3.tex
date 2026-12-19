@@ -1,33 +1,34 @@
 \graphicspath{{./Chapters/CH3/Pictures/}}
 \let\cleardoublepage\clearpage
+\setlength{\emergencystretch}{1.5em}
 
 \section{Overview and Categorization}
 \subsection{Overview}
 \label{subsec:mpc-overview}
 
-Model predictive control (MPC) is a control approach well suited to three-phase active front-end (AFE) rectifiers. It uses a mathematical model of the rectifier and grid to predict how the system will respond to different control actions.The controller then selects the action that best meets the desired objectives.These objectives can include tracking the current reference, regulating the DC-link voltage, reducing switching frequency, and keeping voltages and currents within their allowable limits.
+Model predictive control (MPC) uses a mathematical model of the rectifier and the grid to predict how the system will respond to each possible control action, and then applies the action that best meets the control objectives~\cite{Kouro2009,Rodriguez2012}. For a three-phase active front-end (AFE) rectifier, these objectives usually include tracking the current reference, regulating the DC-link voltage, limiting the switching frequency and keeping voltages and currents within their allowable limits.
 
-At each sampling instant, the controller uses measured variables and the prediction model to estimate the system’s response to candidate control actions.A cost function evaluates each prediction according to the control objectives, and the action with the lowest cost is selected. In finite-control-set MPC, the candidates correspond to the available switching states of the rectifier, and the selected state is applied directly to the converter. In continuous-control-set MPC, the controller calculates an optimal voltage or duty-cycle reference, which is then implemented using a modulation technique.
+At every sampling instant, the measured variables are fed into the prediction model, and the predicted response to each candidate action is scored by a cost function that encodes the objectives. The action with the lowest cost is applied. What counts as a candidate depends on the type of MPC. In finite-control-set MPC, the candidates are the switching states of the rectifier, and the chosen state goes straight to the gate drivers. In continuous-control-set MPC, the controller computes an optimal voltage or duty-cycle reference, which a modulator then turns into switching signals.
 
-The three-phase AFE rectifier combines continuous electrical dynamics with discrete switching actions. Its available voltage vectors are also limited by the converter’s switching states and DC-link voltage.MPC can account for these characteristics within its prediction and optimization process.Its practical implementation nevertheless requires a sufficiently accurate discrete-time model, an appropriately defined cost function, suitable treatment of operating constraints, and computation that can be completed within the sampling period. This chapter introduces these elements and establishes the foundation for the AFE rectifier controller developed later.
+The AFE rectifier is a hybrid system: its currents and DC-link voltage evolve continuously, while the converter switches between a finite number of states, and the voltage vectors it can produce are bounded by the DC-link voltage. MPC can include both features directly in its prediction and optimization. In return, it needs a sufficiently accurate discrete-time model, a well-chosen cost function, a way to handle the operating limits, and an optimization that finishes within one sampling period. This chapter treats these elements for the AFE rectifier and uses them to build the controller that is evaluated at the end of the chapter.
 
 \subsection{Categorization of MPC Approaches}
 
-Two main approaches to model predictive control are commonly applied to power converters: finite-control-set MPC (FCS-MPC) and continuous-control-set MPC (CCS-MPC). Both use a model to predict the system response, but they differ in how the control action is selected and applied.
+Two main approaches to model predictive control are commonly applied to power converters: finite-\hspace{0pt}control-\hspace{0pt}set MPC (FCS-MPC) and continuous-\hspace{0pt}control-\hspace{0pt}set MPC (CCS-MPC). Both use a model to predict the system response, but they differ in how the control action is selected and applied~\cite{Rodriguez2012}.
 
-In FCS-MPC, the controller evaluates the available switching states of the converter and selects the one that best satisfies the control objectives.For a three-phase active front-end (AFE) rectifier, each switching state produces a corresponding converter voltage vector. The selected state can be applied directly to the converter without a separate modulator. This makes the approach straightforward to implement and allows switching transitions to be considered in the cost function. However, conventional FCS-MPC can produce variable switching frequency and current ripple.Techniques such as virtual voltage vectors, longer prediction horizons, and switching penalties can be used to address these limitations.
+In FCS-MPC, the controller evaluates the available switching states of the converter and selects the one that best satisfies the control objectives. For a three-phase active front-end (AFE) rectifier, each switching state produces a corresponding converter voltage vector. The selected state can be applied directly to the converter without a separate modulator. This makes the approach straightforward to implement and allows switching transitions to be considered in the cost function. However, conventional FCS-MPC can produce variable switching frequency and current ripple~\cite{Nguyen2017}. Techniques such as virtual voltage vectors, longer prediction horizons, and switching penalties can be used to address these limitations.
 
-In CCS-MPC, the controller calculates a continuous voltage or duty-cycle reference from the prediction model.A modulation method, such as space-vector modulation (SVM), then converts this reference into gate signals. This approach can provide a fixed switching frequency and reduced current ripple, although it requires a modulation stage and may involve a more demanding optimization problem. The computational effort of either approach depends on the prediction horizon, the number of candidates or decision variables, and the solution method.
+In CCS-MPC, the controller calculates a continuous voltage or duty-cycle reference from the prediction model. A modulation method, such as space-vector modulation (SVM), then converts this reference into gate signals. This approach can provide a fixed switching frequency and reduced current ripple, although it requires a modulation stage and may involve a more demanding optimization problem. The computational effort of either approach depends on the prediction horizon, the number of candidates or decision variables, and the solution method. The modulated predictive controller adopted in this thesis sits between the two families. Like FCS-MPC, it evaluates the discrete voltage vectors of the converter with a cost function; like CCS-MPC, it applies a continuous average voltage through a modulator, so the switching frequency is fixed.
 
-For a grid-connected AFE rectifier, the main control objectives are typically to regulate the DC-link voltage and control the grid currents.Current control can also be used to achieve the desired active and reactive power exchange with the grid. In a cascaded arrangement, an outer DC-link voltage controller generates an active-current reference, while the MPC controller regulates the converter currents.A reactive-current reference can be set independently, for example, to achieve operation near unity power factor.
+For a grid-connected AFE rectifier, the main control objectives are typically to regulate the DC-link voltage and control the grid currents. Current control can also be used to achieve the desired active and reactive power exchange with the grid. In a cascaded arrangement, an outer DC-link voltage controller generates an active-current reference, while the MPC controller regulates the converter currents. A reactive-current reference can be set independently, for example, to achieve operation near unity power factor.
 
-Short prediction horizons are often used because the controller must complete its calculations within the available sampling period.A one-step prediction can provide a fast response with limited computational effort, while longer horizons allow the controller to consider the effects of its decisions over additional sampling intervals.The implementation must also account for the timing of measurement, computation, and modulation. In particular, a computation delay can be included in the prediction so that the selected action reflects the system state when it is applied.
+Short prediction horizons are often used because the controller must complete its calculations within the available sampling period. A one-step prediction can provide a fast response with limited computational effort, while longer horizons allow the controller to consider the effects of its decisions over additional sampling intervals. The implementation must also account for the timing of measurement, computation, and modulation. In particular, a computation delay can be included in the prediction so that the selected action reflects the system state when it is applied~\cite{Nguyen2017}.
 
 The prediction model is commonly expressed in a stationary or synchronous reference frame. Its accuracy depends on the representation of the grid voltage, converter voltage, filter parameters, and sampling process. Practical effects such as dead time, semiconductor voltage drops, measurement delays, and limits on the available converter voltage can also be included in the model or considered during control selection. Parameter estimates may be updated when variations, such as changes in filter resistance or filter inductance with temperature, have a significant effect on performance.
 
 The cost function expresses the relative importance of the control objectives. For example, a current-tracking term can measure the predicted error between the grid currents and their references. Additional terms may penalize switching transitions or deviations in other controlled variables. Current and voltage limits can be treated as hard constraints or represented by penalty terms, depending on the controller formulation. When several objectives are combined, their terms can be normalized and weighted to make their relative influence clearer during tuning.
 
-The choice between FCS-MPC and CCS-MPC depends on the requirements of the AFE rectifier, including current quality, switching frequency, efficiency, and available processing time. The following sections develop the prediction model, cost function, constraints, and real-time implementation used for the controller in this thesis.
+The choice between FCS-MPC and CCS-MPC depends on the requirements of the AFE rectifier, including current quality, switching frequency, efficiency, and available processing time. The following sections develop the prediction model, the cost function and the voltage constraint of the controllers used in this thesis.
 
 % ==========================================================
 % Section: Discrete-Time Models for Power Converters
@@ -63,12 +64,12 @@ The choice between FCS-MPC and CCS-MPC depends on the requirements of the AFE re
 \label{sec:fcsmpc}
 
 \subsection{Methodology}
-In every sampling period, the controller picks the best switching state of the rectifier from all the states it can apply. FCS--MPC works in three steps. Every allowable switching state is considered, and the grid currents it would produce are predicted. A cost function then rates each prediction, and the state with the lowest cost is applied directly to the rectifier for the whole sampling period, with no duty cycles and no PWM stage. The controller is formulated entirely in the stationary \(\alpha\beta\) frame, following~\cite{Nguyen2017}. In this frame the current dynamics of the two axes are decoupled, the candidate voltage vectors of the rectifier are fixed and need no rotation, and the grid angle is only needed to build the current references \(i_\alpha^{\ast}\) and \(i_\beta^{\ast}\). The control scheme is shown in Fig.~\ref{fig:fcs-diagram}.
+In every sampling period, the controller picks the best switching state of the rectifier from all the states it can apply. FCS-MPC works in three steps. Every allowable switching state is considered, and the grid currents it would produce are predicted. A cost function then rates each prediction, and the state with the lowest cost is applied directly to the rectifier for the whole sampling period, with no duty cycles and no PWM stage. The controller is formulated entirely in the stationary \(\alpha\beta\) frame, following~\cite{Nguyen2017}. In this frame the current dynamics of the two axes are decoupled, the candidate voltage vectors of the rectifier are fixed and need no rotation, and the grid angle is only needed to build the current references \(i_\alpha^{\ast}\) and \(i_\beta^{\ast}\). The control scheme is shown in Fig.~\ref{fig:fcs-diagram}.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{FCS_ab}
-  \caption{Control schematic for the FCS--MPC controlled AFE rectifier in the stationary \(\alpha\beta\) frame.}
+  \caption{Control schematic for the FCS-MPC controlled AFE rectifier in the stationary \(\alpha\beta\) frame.}
   \label{fig:fcs-diagram}
 \end{figure}
 
@@ -77,7 +78,7 @@ In every control loop, the grid voltages, the grid currents and the DC-link volt
 \label{eq:fcs-known}
 \mathbf i[k]=\begin{bmatrix}i_\alpha[k]\\ i_\beta[k]\end{bmatrix},\quad
 \mathbf v[k]=\begin{bmatrix}v_\alpha[k]\\ v_\beta[k]\end{bmatrix},\quad
-\theta[k],\ \omega[k],\ V_{\mathrm{dc}}[k],\ \mathbf S[k{-}1],\ \mathbf i^{\ast}[k{+}2],
+\theta[k],\ \omega[k],\ v_{\mathrm{dc}}[k],\ \mathbf S[k{-}1],\ \mathbf i^{\ast}[k{+}2],
 \end{equation}
 where \(\mathbf v\) is the grid voltage vector, as in Table~\ref{tab:afe-notation}.
 
@@ -86,7 +87,7 @@ Each rectifier leg is either low ($0$) or high ($1$):
 \label{eq:fcs-S}
 \mathbf S=\begin{bmatrix}S_a\\ S_b\\ S_c\end{bmatrix}\in\{0,1\}^3 .
 \end{equation}
-This gives six active states and two zero states, as shown in Figure~\ref{fig:InverterStates}. The six active states are always tested, and the zero vectors can be included as well.
+This gives six active states and two zero states, as shown in Fig.~\ref{fig:InverterStates}. Since \(\mathbf v_0\) and \(\mathbf v_7\) produce the same zero voltage, seven distinct predictions cover all eight states.
 
 \begin{figure}[h]
 	\centering
@@ -187,18 +188,19 @@ The current references come from the outer loops, which still work with \(dq\) q
 \end{equation}
 \(\mathbf R(\cdot)\) here is the inverse of the Park transform of Equation~\eqref{eq:narr-park-i}. Because the reference is built from the PLL angle and not from the measured voltages, it remains a clean sinusoid even when the grid voltage is distorted. This is the condition~\cite{Nguyen2017} identifies for a stationary-frame predictive controller to draw low-distortion currents.
 
-The cost function has a tracking term, normalized so that the tuning stays consistent, and an optional switching penalty that limits the number of transitions. The tracking term is
+Two terms make up the cost function: a tracking term and, optionally, a penalty on the number of switching transitions. The tracking term adds the absolute errors between the two-step predicted currents and their references in both axes~\cite{11240060}:
 \begin{equation}
 \label{eq:fcs-Ji}
-J_i(\mathbf S_{i}) \;=\; \big\| \mathbf W_i \big(\mathbf i^{\ast}[k{+}2]-\hat{\mathbf i}^{i}[k{+}2 ]\big) \big\|_2^2
-=\frac{\big(i_\alpha^{\ast}[k{+}2]-\hat i_\alpha^{i}[k{+}2]\big)^2+\big(i_\beta^{\ast}[k{+}2]-\hat i_\beta^{i}[k{+}2]\big)^2}{\big(I^{\mathrm n}\big)^2},
+J_i(\mathbf S_{i}) = \left| i_\alpha^{\ast}[k{+}2]-\hat i_\alpha^{i}[k{+}2] \right| + \left| i_\beta^{\ast}[k{+}2]-\hat i_\beta^{i}[k{+}2] \right|,
 \end{equation}
-with the normalizer
-\begin{equation}
-\label{eq:fcs-Wi}
-\mathbf W_i=\mathrm{diag}\!\Big(\frac{1}{I^{\mathrm n}},\,\frac{1}{I^{\mathrm n}}\Big),
-\end{equation}
-where \(I^{\mathrm n}\) is the rated peak current. The same normalizer is used for both axes, because \(i_\alpha\) and \(i_\beta\) have the same amplitude in a balanced system. The switching effort is penalized by counting the number of legs that would change state:
+
+\noindent where:
+\begin{itemize}
+  \item $J_i(\mathbf S_{i})$: grid current tracking cost of the candidate state $\mathbf S_{i}$ in the $\alpha$ and $\beta$ axes.
+  \item $i_\alpha^{\ast}[k{+}2]$ and $i_\beta^{\ast}[k{+}2]$: grid current references in the $\alpha$ and $\beta$ axes.
+  \item $\hat i_\alpha^{i}[k{+}2]$ and $\hat i_\beta^{i}[k{+}2]$: two-step predicted grid currents in the $\alpha$ and $\beta$ axes when $\mathbf S_{i}$ is applied.
+\end{itemize}
+Both axes are weighted equally, because \(i_\alpha\) and \(i_\beta\) have the same amplitude in a balanced system. The switching effort is penalized by counting the number of legs that would change state:
 \begin{equation}
 \label{eq:fcs-Jdu}
 J_{\Delta u}(\mathbf S_{i})=\lambda_{\Delta u}\,\big\|\mathbf S_{i}[k]-\mathbf S[k-1]\big\|_1,
@@ -206,27 +208,26 @@ J_{\Delta u}(\mathbf S_{i})=\lambda_{\Delta u}\,\big\|\mathbf S_{i}[k]-\mathbf S
 and the total cost is
 \begin{equation}
 \label{eq:fcs-J}
-J_{i}=J_i(\mathbf S_{i})+J_{\Delta u}(\mathbf S_{i}).
+J(\mathbf S_{i})=J_i(\mathbf S_{i})+J_{\Delta u}(\mathbf S_{i}).
 \end{equation}
 
 The state with the smallest cost is passed to the gate driver:
 \begin{equation}
 \label{eq:fcs-argmin}
-\mathbf S^\star[k] \;=\; \arg\min_{\mathbf S_i\in\{0,1\}^3} J_{i}.
+\mathbf S^\star[k] \;=\; \arg\min_{\mathbf S_i\in\{0,1\}^3} J(\mathbf S_{i}).
 \end{equation}
 
 
 \subsection{Algorithm Summary}
 \begin{enumerate}
-  \item Define the controller data: \(T_s\), the AFE rectifier parameters, the limits and the cost function weights.
-  \item Acquire the signals every \(T_s\): \(i_{abc}\), \(v_{abc}\) and \(V_{dc}\). Transform them to \(i_\alpha,i_\beta,v_\alpha,v_\beta\) with the Clarke transform, and obtain \(\theta,\omega\) from the PLL.
-  \item Take the references \(i_d^\ast, i_q^\ast\) from the outer loops, apply saturation and rate limits, and rotate them to \(i_\alpha^\ast[k{+}2], i_\beta^\ast[k{+}2]\) with the angle \(\theta[k]+2\omega T_s\).
+  \item Define the controller data: \(T_s\), the AFE rectifier parameters and the switching-penalty weight \(\lambda_{\Delta u}\).
+  \item Acquire the signals every \(T_s\): \(i_{abc}\), \(v_{abc}\) and \(v_{\mathrm{dc}}\). Transform them to \(i_\alpha,i_\beta,v_\alpha,v_\beta\) with the Clarke transform, and obtain \(\theta,\omega\) from the PLL.
+  \item Take the references \(i_d^\ast, i_q^\ast\) from the outer loops and rotate them to \(i_\alpha^\ast[k{+}2], i_\beta^\ast[k{+}2]\) with the angle \(\theta[k]+2\omega T_s\).
   \item Predict \(\hat i_\alpha[k{+}1], \hat i_\beta[k{+}1]\) with the applied state \(\mathbf S[k{-}1]\), and advance the grid voltage to \(v_\alpha[k{+}1], v_\beta[k{+}1]\).
-  \item List the feasible rectifier switching states (8 for a two-level AFE rectifier) and take their \(\alpha\beta\) voltage vectors from Table~\ref{tab:fcs-vectors}, scaled by \(V_{dc}\).
+  \item List the feasible rectifier switching states (8 for a two-level AFE rectifier) and take their \(\alpha\beta\) voltage vectors from Table~\ref{tab:fcs-vectors}, scaled by \(V_{\mathrm{dc}}\).
   \item For each candidate, predict \(\hat i_\alpha^{i}[k{+}2], \hat i_\beta^{i}[k{+}2]\) with the discrete model.
   \item Evaluate the cost function of each candidate: the current-tracking error with respect to \(i_\alpha^\ast,i_\beta^\ast\) plus the switching effort.
-  \item Apply the current and voltage limits, and discard the infeasible candidates.
-  \item Select the feasible candidate with the lowest cost.
+  \item Select the candidate with the lowest cost.
   \item Apply the optimal switching state in the next control period.
   \item Store \(\mathbf S^\star[k]\) as \(\mathbf S[k{-}1]\) for the next sample, refresh \(\theta\), and repeat every \(T_s\).
 \end{enumerate}
@@ -234,17 +235,17 @@ The state with the smallest cost is passed to the gate driver:
 
 \subsection{Simulation Assessment}
 \label{subsec:fcs-assessment}
-The FCS–MPC described above, with the two-step prediction of \eqref{eq:fcs-delay-1}--\eqref{eq:fcs-delay-2}, was implemented in Simulink and tested on the AFE rectifier in an earlier study by the author~\cite{11240060}. Its results are not repeated in this thesis, because the controller does not meet the first requirement of a grid-connected rectifier: drawing grid currents with low harmonic distortion.
+The FCS-MPC described above, with the two-step prediction of \eqref{eq:fcs-delay-1}--\eqref{eq:fcs-delay-2}, was implemented in Simulink and tested on the AFE rectifier in an earlier study by the author~\cite{11240060}. Its results are not repeated in this thesis, because the controller does not meet the first requirement of a grid-connected rectifier: drawing grid currents with low harmonic distortion.
 
-The cause lies in how the controller actuates the converter. Only one switching state is applied during each sampling period, so the converter voltage jumps between the vertices of the hexagon and the origin instead of following the average voltage the current loop actually needs. Because the switching instants depend on the operating point, the switching frequency is not fixed, and the harmonics of the grid current spread over a wide band instead of gathering around a known carrier frequency. The boost inductor is sized for a fixed switching frequency and cannot attenuate this broadband ripple, and no passive filter can be tuned for it. In the simulations of~\cite{11240060}, this kept the grid current THD above the \(5\%\) limit of IEEE~519 and outside the IEC~61000 harmonic limits, so FCS–MPC was judged unsuitable for grid-connected operation. A switching-effort term in the cost function \eqref{eq:fcs-J} can lower the average switching frequency, but it adds a weighting factor that must be tuned by trial and error and leaves the spectrum spread.
+The cause lies in how the controller actuates the converter. Only one switching state is applied during each sampling period, so the converter voltage jumps between the vertices of the hexagon and the origin instead of following the average voltage the current loop actually needs. Because the switching instants depend on the operating point, the switching frequency is not fixed, and the harmonics of the grid current spread over a wide band instead of gathering around a known carrier frequency. The boost inductor attenuates high-frequency ripple well, but the spread spectrum also places harmonics at low and intermediate frequencies, where the inductor offers little attenuation and no passive filter can be tuned for them. In the simulations of~\cite{11240060}, this kept the grid current THD above the \(5\%\) limit of IEEE~519~\cite{IEEE519} and outside the harmonic current limits of IEC~61000-3-2~\cite{IEC:61000-3-2}, so FCS-MPC was judged unsuitable for grid-connected operation. A switching-effort term in the cost function \eqref{eq:fcs-J} can lower the average switching frequency, but it adds a weighting factor that must be tuned by trial and error and leaves the spectrum spread.
 
-The same study showed that the problem disappears once a modulator is added. With the duty cycles of two active vectors and a zero vector realized through SVM, the modulated controller kept the grid current THD at \(3.92\%\) under a balanced grid and at \(4\%\) under a \(10\%\) amplitude unbalance, while PI-based voltage-oriented control reached \(7.77\%\) under the same unbalance~\cite{11240060}. For this reason, FCS–MPC is used here only as the basis of the modulated controller, which shares its prediction model and cost function, and the simulation studies of this thesis compare the PI-based benchmark of Chapter~2 with the modulated predictive controller of Sec.~\ref{sec:mmpc}.
+The same study showed that the problem disappears once a modulator is added. With the duty cycles of two active vectors and a zero vector realized through SVM, the modulated controller kept the grid current THD at \(3.92\%\) under a balanced grid and at \(4\%\) under a \(10\%\) amplitude unbalance, while the PI-based VOC reached \(7.77\%\) under the same unbalance~\cite{11240060}. For this reason, FCS-MPC is used here only as the basis of the modulated controller, which shares its prediction model and cost function, and the simulation studies of this thesis compare the PI-based benchmark of Chapter~2 with the modulated predictive controller of Section~\ref{sec:mmpc}.
 
 \section{Modulated Model Predictive Control}
 \label{sec:mmpc}
 
 \subsection{Methodology}
-The reason for moving beyond FCS--MPC (Sec.~\ref{sec:fcsmpc}) is simple. When only one voltage vector is applied in each control period, the switching frequency depends on the operating point and the applied voltage is pushed to the vertices of the rectifier hexagon. This raises the grid current ripple and THD, spreads the harmonic spectrum, and forces a heuristic tuning of the switching penalty. The modulated predictive controller (M\textsuperscript{2}PC) used in this work keeps the same model-based prediction, but it optimizes a continuous average voltage that is realized with space-vector modulation (SVM). At every sampling instant, the controller predicts the effect of each voltage vector over the next period, finds the two adjacent active vectors that best reduce the current error, and computes their duty cycles together with that of a zero vector. The resulting average voltage drives the period-averaged current error toward zero. The switching frequency is fixed by construction, the current ripple and acoustic noise are lower, and the feasibility of the voltage is checked explicitly. As for FCS--MPC, the controller is formulated in the stationary \(\alpha\beta\) frame following~\cite{Nguyen2017}, and the model is discretized with the forward-Euler method so that the real-time computation is simple and deterministic. The complete scheme is shown in Fig.~\ref{fig:m2pc-diagram}.
+Section~\ref{sec:fcsmpc} showed the main weakness of FCS-MPC: when only one voltage vector is applied in each control period, the switching frequency depends on the operating point and the applied voltage is pushed to the vertices of the rectifier hexagon. This raises the grid current ripple and THD, spreads the harmonic spectrum, and forces a heuristic tuning of the switching penalty. The modulated predictive controller (M\textsuperscript{2}PC) used in this work keeps the same model-based prediction, but it optimizes a continuous average voltage that is realized with space-vector modulation (SVM). At every sampling instant, the controller predicts the effect of each voltage vector over the next period, finds the two adjacent active vectors that best reduce the current error, and computes their duty cycles together with that of a zero vector. The resulting average voltage drives the period-averaged current error toward zero. The switching frequency is fixed by construction, the current ripple is lower, and the feasibility of the voltage is checked explicitly. As for FCS-MPC, the controller is formulated in the stationary \(\alpha\beta\) frame following~\cite{Nguyen2017}, and the model is discretized with the forward-Euler method so that the real-time computation is simple and deterministic. The complete scheme is shown in Fig.~\ref{fig:m2pc-diagram}.
 
 \begin{figure}[H]
   \centering
@@ -308,22 +309,16 @@ Since the converter voltage enters the model linearly, the prediction for any ot
 \hat i^{j}_\beta[k{+}2] &= \hat i^{0}_\beta[k{+}2] - \frac{T_s}{L}\,v^{j}_{\mathrm{conv}\beta}.
 \end{align}
 
-\noindent Where:
+\noindent where:
 \begin{itemize}
   \item $\hat i^{0}_\alpha[k{+}2]$ and $\hat i^{0}_\beta[k{+}2]$: two-step predicted grid currents in the $\alpha$ and $\beta$ axes when a zero vector is applied.
   \item $\hat i^{i}_\alpha[k{+}2]$, $\hat i^{i}_\beta[k{+}2]$ and $\hat i^{j}_\alpha[k{+}2]$, $\hat i^{j}_\beta[k{+}2]$: two-step predicted grid currents when the active vector $i$ or $j$ is applied over the whole period.
   \item $v^{i}_{\mathrm{conv}\alpha}$, $v^{i}_{\mathrm{conv}\beta}$ and $v^{j}_{\mathrm{conv}\alpha}$, $v^{j}_{\mathrm{conv}\beta}$: $\alpha\beta$ components of the active vectors $i$ and $j$ from Table~\ref{tab:fcs-vectors}.
 \end{itemize}
 
-Unlike FCS--MPC, which selects one switching state from a finite set and usually operates at a variable switching frequency, M\textsuperscript{2}PC selects two adjacent active vectors \(\mathbf v_i\) and \(\mathbf v_j\) from the six pairs of Equation~\eqref{eq:m2pc-pairs}. The first and second vectors follow the sequences \([\mathbf v_1,\mathbf v_2,\mathbf v_3,\mathbf v_4,\mathbf v_5,\mathbf v_6]\) and \([\mathbf v_2,\mathbf v_3,\mathbf v_4,\mathbf v_5,\mathbf v_6,\mathbf v_1]\), respectively. The cost function accounts for how long each vector is applied within \(T_s\), expressed as the duty cycles \(d_1\) and \(d_2\) of the active vectors and \(d_0\) of the zero vector.
+Unlike FCS-MPC, which selects one switching state from a finite set and usually operates at a variable switching frequency, M\textsuperscript{2}PC selects two adjacent active vectors \(\mathbf v_i\) and \(\mathbf v_j\) from the six pairs of Equation~\eqref{eq:m2pc-pairs}. Going around the hexagon, the first vector of each pair runs through \(\mathbf v_1\) to \(\mathbf v_6\), and the second vector is always the next one, with \(\mathbf v_1\) following \(\mathbf v_6\)~\cite{11240060}. How long each vector acts within \(T_s\) is expressed by the duty cycles \(d_1\) and \(d_2\) of the active vectors and \(d_0\) of the zero vector, and the cost function takes these durations into account.
 
-The grid current reference at the prediction instant is the stationary-frame reference of Equation~\eqref{eq:fcs-iref}:
-\begin{equation}
-\label{eq:m2pc-target}
-\mathbf i^{\ast}[k{+}2]=\begin{bmatrix} i_\alpha^{\ast}[k{+}2]\\[2pt] i_\beta^{\ast}[k{+}2]\end{bmatrix}
-=\mathbf R\big(\theta[k]+2\omega[k]T_s\big)\begin{bmatrix} i_d^{\ast}\\[2pt] i_q^{\ast}\end{bmatrix}.
-\end{equation}
-Since the reference is generated from the PLL angle, it is a pure sinusoid even when the grid voltage contains harmonics. Building the reference this way is what allows a stationary-frame predictive controller to reject grid harmonics~\cite{Nguyen2017}.
+The grid current reference at the prediction instant is the same as for FCS-MPC: \(\mathbf i^{\ast}[k{+}2]\) is obtained from \(i_d^{\ast}\) and \(i_q^{\ast}\) with Equation~\eqref{eq:fcs-iref}, so it remains a clean sinusoid even when the grid voltage is distorted.
 
 The reference voltage is the average converter voltage that brings the predicted current exactly onto its reference at \(k{+}2\). Writing the prediction for an arbitrary average voltage as \(\hat{\mathbf i}[k{+}2]=\hat{\mathbf i}^{0}[k{+}2]-\tfrac{T_s}{L}\mathbf v_{\mathrm{conv}}[k{+}1]\) and setting \(\hat{\mathbf i}[k{+}2]=\mathbf i^{\ast}[k{+}2]\) gives
 \begin{equation}
@@ -335,7 +330,7 @@ The reference voltage is the average converter voltage that brings the predicted
 	\label{eq:FirstrefVb}
 \end{equation}
 
-\noindent Where:
+\noindent where:
 \begin{itemize}
 	\item $v^{*}_{\mathrm{conv}\alpha}[k{+}1]$ and $v^{*}_{\mathrm{conv}\beta}[k{+}1]$: reference converter voltages in the $\alpha$ and $\beta$ axes for the next period.
 	\item $i^{\ast}_\alpha[k{+}2]$ and $i^{\ast}_\beta[k{+}2]$: grid current references in the $\alpha$ and $\beta$ axes.
@@ -366,9 +361,9 @@ The zero vector fills the rest of the period:
 	d_0 = 1 - d_1 - d_2 .
 	\label{eq:dutyd0}
 \end{equation}
-In the \(\alpha\beta\) frame, the denominators of Equations~\eqref{eq:dutyd1} and~\eqref{eq:dutyd2} are constant for each pair and equal to \(\pm\tfrac{2}{3\sqrt3}V_{\mathrm{dc}}^2\), because the active vectors do not move. The duty cycles are calculated for all six pairs, just as the current predictions are. Both duty cycles are non-negative only for the pair whose sector contains the reference voltage. A pair that returns a negative duty cycle cannot produce the reference, so it is treated as infeasible and given an infinite cost.
+In the \(\alpha\beta\) frame, the denominators of Equations~\eqref{eq:dutyd1} and~\eqref{eq:dutyd2} are constant for each pair and equal to \(\pm\tfrac{2}{3\sqrt3}V_{\mathrm{dc}}^2\), because the active vectors do not move. The duty cycles are calculated for all six pairs, just as the current predictions are. For the pair whose sector contains the reference voltage, both duty cycles are non-negative, and Equations~\eqref{eq:dutyd1}--\eqref{eq:dutyd0} give the deadbeat solution: the average voltage that places the predicted current on its reference at \(k{+}2\). For the other pairs, at least one duty cycle is negative. These pairs are not discarded in advance; they enter the comparison through the magnitudes of their duty cycles in the global cost function below.
 
-Each predicted current is compared with the reference through a local cost function, one for each active vector of the pair:
+For every pair, each of the two active vectors receives its own local cost, built from its predicted current~\cite{11240060}:
 \begin{equation}
 	\begin{split}
 		g_i &= \left| i^{\ast}_\alpha[k{+}2] - \hat i^{i}_{\alpha}[k{+}2] \right| + \left| i^{\ast}_\beta[k{+}2] - \hat i^{i}_{\beta}[k{+}2] \right| \\
@@ -386,55 +381,50 @@ Each predicted current is compared with the reference through a local cost funct
 	\label{eq:CostFunctionj}
 \end{equation}
 
-\noindent Where:
+\noindent where:
 \begin{itemize}
 	\item $g_i$ and $g_j$: local cost functions of the active vectors $i$ and $j$, respectively.
 	\item $i$ and $j$: first and second active vectors of the pair.
 \end{itemize}
-The first two terms of each local cost are the tracking errors of the predicted current in the \(\alpha\) and \(\beta\) axes. The last two terms compare the prediction with the measured current \(i_\alpha[k]\), \(i_\beta[k]\), and penalize vectors that would change the current sharply over the horizon, which limits the current ripple.
+The first two terms of each local cost are the tracking errors of the predicted current in the \(\alpha\) and \(\beta\) axes. With these terms alone, the cost would favor the pair that synthesizes the deadbeat voltage, and the scheme would reduce to deadbeat control followed by SVM. The last two terms change this. They measure how far the current would move away from its present measured value \(i_\alpha[k]\), \(i_\beta[k]\) over the horizon if the vector were applied, and so penalize vectors that cause large current excursions within the period. This adds an explicit treatment of the current ripple to the tracking objective. For this reason, the controller is described in this work as a deadbeat-based M\textsuperscript{2}PC: the duty cycles follow from the deadbeat condition, while the choice of the vector pair also weighs the current ripple.
 
-The two local costs are combined into the global cost function \(J\), weighted by the duty cycles of the two active vectors, because each vector acts only for its own share of the period~\cite{Nguyen2017}:
+The two local costs are combined into the global cost function \(J\), weighted by the duty cycles of the two active vectors, because each vector acts only for its own share of the period~\cite{Nguyen2017}. The magnitudes of the duty cycles are used, so that \(J\) stays non-negative and all six pairs are compared on the same basis:
 \begin{equation}
-	J = d_1\, g_i + d_2\, g_j .
+	J = |d_1|\, g_i + |d_2|\, g_j .
 	\label{eq:GlobalCostFunction}
 \end{equation}
-The pair with the smallest \(J\) is selected. Its duty cycles are applied in the next period through SVM: \(\mathbf v_i\) for \(d_1T_s\), \(\mathbf v_j\) for \(d_2T_s\), and the zero vector for \(d_0T_s\), split equally between \(\mathbf v_0\) and \(\mathbf v_7\) in a symmetric sequence. The weighted cost thus gives the smallest current tracking error with the two most suitable active vectors, combining fast response with low ripple~\cite{Nguyen2017}.
+The pair with the smallest \(J\) is selected. Its duty cycles are applied in the next period through SVM: \(\mathbf v_i\) for \(d_1T_s\), \(\mathbf v_j\) for \(d_2T_s\), and the zero vector for \(d_0T_s\), split equally between \(\mathbf v_0\) and \(\mathbf v_7\) in a symmetric sequence. The weighted cost thus gives the smallest current tracking error with the two most suitable active vectors, combining fast response with low ripple~\cite{Nguyen2017,11240060}.
 
-Feasibility in linear modulation corresponds to $\tau_n=d_nT_s\in[0,T_s]$ and $\tau_0+\tau_1+\tau_2=T_s$. This is equivalent to requiring that the reference voltage lies inside the circle inscribed in the hexagon:
+A pair can synthesize the reference only if \(d_1\ge0\), \(d_2\ge0\) and \(d_1+d_2\le1\), that is, if the reference voltage lies inside the hexagon spanned by the active vectors. For a sinusoidal reference over a whole grid cycle, the linear range of SVM is the circle inscribed in the hexagon:
 \begin{equation}
 \label{eq:m2pc-vlimit}
 \sqrt{\big(v_{\mathrm{conv}\alpha}^\ast[k{+}1]\big)^2+\big(v_{\mathrm{conv}\beta}^\ast[k{+}1]\big)^2}\ \le\ \frac{V_{\mathrm{dc}}}{\sqrt3}.
 \end{equation}
-If \(d_1+d_2>1\), both duty cycles are scaled by \(1/(d_1+d_2)\) and \(d_0=0\), which keeps the direction of the reference voltage and limits its magnitude to the hexagon boundary.
+In the implementation, the phase duty cycles obtained from the selected pair are finally limited to the range \([0,1]\) before they reach the modulator.
 
-\noindent Where:
-\begin{itemize}
-	\item $\tau_0$: dwell time of the zero voltage vector.
-  \item $\tau_1$: dwell time of the first active voltage vector.
-  \item $\tau_2$: dwell time of the second active voltage vector.
-\end{itemize}
-
-In summary, the modulated model predictive controller evaluates the tracking error of all six vector pairs with the forward-Euler model of Equations~\eqref{eq:m2pc-fe-vector}--\eqref{eq:CostFunctionj}, entirely in the stationary \(\alpha\beta\) frame. Applying the two best vectors with weighted duty cycles gives a fixed switching frequency, a smooth control action and low ripple in the inner current loop. Together with the outer DC-link voltage loop, the controller is expected to perform competitively against the PI--VOC structure commonly used for AFE rectifiers.
+In summary, the modulated model predictive controller evaluates the tracking error of all six vector pairs with the forward-Euler model of Equations~\eqref{eq:m2pc-fe-vector}--\eqref{eq:CostFunctionj}, entirely in the stationary \(\alpha\beta\) frame. Applying the two best vectors with weighted duty cycles gives a fixed switching frequency, a smooth control action and low ripple in the inner current loop. Together with the outer DC-link voltage loop, the controller is expected to perform competitively against the PI-based VOC commonly used for AFE rectifiers.
 
 \newpage
 \subsection{Algorithm Summary}
 \begin{enumerate}
-  \item Acquire the three-phase grid currents $i_{abc}(k)$, grid voltages $v_{abc}(k)$ and DC-link voltage $V_{\mathrm{dc}}(k)$, and transform the currents and voltages to the $\alpha\beta$ frame.
-  \item Obtain $\theta(k)$ and $\omega(k)$ from the PLL, and calculate $\hat i_\alpha(k{+}1)$, $\hat i_\beta(k{+}1)$ with the applied voltage $\mathbf v_{\mathrm{conv}}(k)$, together with $v_\alpha(k{+}1)$, $v_\beta(k{+}1)$.
-  \item Calculate the references $i^{\ast}_\alpha(k{+}2)$ and $i^{\ast}_\beta(k{+}2)$ from $i_d^{\ast}$ and $i_q^{\ast}$.
-  \item Calculate $\hat i^{0}_{\alpha}(k{+}2)$, $\hat i^{0}_{\beta}(k{+}2)$ and the reference voltages $v^{*}_{\mathrm{conv}\alpha}(k{+}1)$, $v^{*}_{\mathrm{conv}\beta}(k{+}1)$.
+  \item Acquire the three-phase grid currents $i_{abc}[k]$, grid voltages $v_{abc}[k]$ and DC-link voltage $v_{\mathrm{dc}}[k]$, and transform the currents and voltages to the $\alpha\beta$ frame.
+  \item Obtain $\theta[k]$ and $\omega[k]$ from the PLL, and calculate $\hat i_\alpha[k{+}1]$, $\hat i_\beta[k{+}1]$ with the applied voltage $\mathbf v_{\mathrm{conv}}[k]$, together with $v_\alpha[k{+}1]$, $v_\beta[k{+}1]$.
+  \item Calculate the references $i^{\ast}_\alpha[k{+}2]$ and $i^{\ast}_\beta[k{+}2]$ from $i_d^{\ast}$ and $i_q^{\ast}$.
+  \item Calculate $\hat i^{0}_{\alpha}[k{+}2]$, $\hat i^{0}_{\beta}[k{+}2]$ and the reference voltages $v^{*}_{\mathrm{conv}\alpha}[k{+}1]$, $v^{*}_{\mathrm{conv}\beta}[k{+}1]$.
   \item Set the candidate vector indices to $i=1$ and $j=2$.
-  \item Determine $d_1(k)$, $d_2(k)$ and $d_0(k)$ for the selected pair, and mark the pair infeasible if a duty cycle is negative.
-  \item Calculate $\hat i^{i}_{\alpha}(k{+}2)$, $\hat i^{i}_{\beta}(k{+}2)$, $\hat i^{j}_{\alpha}(k{+}2)$ and $\hat i^{j}_{\beta}(k{+}2)$.
+  \item Determine $d_1[k]$, $d_2[k]$ and $d_0[k]$ for the pair.
+  \item Calculate $\hat i^{i}_{\alpha}[k{+}2]$, $\hat i^{i}_{\beta}[k{+}2]$, $\hat i^{j}_{\alpha}[k{+}2]$ and $\hat i^{j}_{\beta}[k{+}2]$.
   \item Compute $g_i$, $g_j$ and $J$ for the pair.
   \item Increment $i=i+1$ and $j=j+1$ (with $j=1$ after $j=6$), and repeat until $i>6$.
   \item Identify the vector pair that minimizes $J$.
-  \item Use the optimal duty cycles to update $v_{\mathrm{conv}\alpha}(k{+}1)$ and $v_{\mathrm{conv}\beta}(k{+}1)$.
-  \item Apply the selected $d_1$, $d_2$ and $d_0$ through SVM, and pass $v_{\mathrm{conv}\alpha}(k{+}1)$ and $v_{\mathrm{conv}\beta}(k{+}1)$ through the unit delay $z^{-1}$ to the prediction of the next control cycle.
+  \item Use the optimal duty cycles to update $v_{\mathrm{conv}\alpha}[k{+}1]$ and $v_{\mathrm{conv}\beta}[k{+}1]$.
+  \item Limit the phase duty cycles to $[0,1]$ and apply them through SVM. Pass $v_{\mathrm{conv}\alpha}[k{+}1]$ and $v_{\mathrm{conv}\beta}[k{+}1]$ through the unit delay $z^{-1}$ to the prediction of the next control cycle.
 \end{enumerate}
 %
 
-\par\noindent\makebox[\linewidth][c]{%
+\begin{figure}[H]
+\centering
+\makebox[\linewidth][c]{%
 \begingroup
 \definecolor{mTwoPcAccent}{RGB}{34,66,96}
 \begin{tikzpicture}[
@@ -460,29 +450,29 @@ In summary, the modulated model predictive controller evaluates the tracking err
 
     % Measurement and one-step calculations
     \node[highlighted] (measure) at (0,0)
-        {Measure \(i_{abc}(k)\), \(v_{abc}(k)\), and \(V_{\mathrm{dc}}(k)\);\\
+        {Measure \(i_{abc}[k]\), \(v_{abc}[k]\), and \(v_{\mathrm{dc}}[k]\);\\
          transform to the \(\alpha\beta\) frame};
     \node[process] (initial) at (0,-1.34)
-        {Calculate \(\hat i_\alpha(k+1)\), \(\hat i_\beta(k+1)\),\\
-         \(\theta(k)\), and \(\omega(k)\)};
+        {Calculate \(\hat i_\alpha[k+1]\), \(\hat i_\beta[k+1]\),\\
+         \(\theta[k]\), and \(\omega[k]\)};
     \node[process] (reference) at (0,-2.68)
-        {Calculate \(i_\alpha^*(k+2)\) and \(i_\beta^*(k+2)\)};
+        {Calculate \(i_\alpha^*[k+2]\) and \(i_\beta^*[k+2]\)};
     \node[process] (current) at (0,-4.02)
-        {Calculate \(\hat i_{\alpha 0}(k+2)\), \(\hat i_{\beta 0}(k+2)\),\\
-         \(v_{\mathrm{conv}\alpha}^*(k+1)\), and \(v_{\mathrm{conv}\beta}^*(k+1)\)};
+        {Calculate \(\hat i^{0}_{\alpha}[k+2]\), \(\hat i^{0}_{\beta}[k+2]\),\\
+         \(v_{\mathrm{conv}\alpha}^*[k+1]\), and \(v_{\mathrm{conv}\beta}^*[k+1]\)};
 
     % Candidate-vector loop
     \node[process] (initialize) at (0,-5.36)
         {Initialize vector indices \(i \to 1\) and \(j \to 2\)};
     \node[process] (duties) at (0,-6.70)
-        {Calculate \(d_1(k)\), \(d_2(k)\), and \(d_0(k)\)};
+        {Calculate \(d_1[k]\), \(d_2[k]\), and \(d_0[k]\)};
     \node[process] (predict) at (0,-8.10)
-        {Calculate \(\hat i_{\alpha i}(k+2)\), \(\hat i_{\beta i}(k+2)\),\\
-         \(\hat i_{\alpha j}(k+2)\), and \(\hat i_{\beta j}(k+2)\)};
+        {Calculate \(\hat i^{i}_{\alpha}[k+2]\), \(\hat i^{i}_{\beta}[k+2]\),\\
+         \(\hat i^{j}_{\alpha}[k+2]\), and \(\hat i^{j}_{\beta}[k+2]\)};
     \node[process] (costs) at (0,-9.50)
         {Calculate \(g_i\), \(g_j\), and \(J\)};
     \node[process] (increment) at (0,-10.84)
-        {Increment \(i \to i+1\) and \(j \to j+1\)};
+        {Increment \(i \to i+1\) and \(j \to j+1\)\\ (\(j \to 1\) after \(j=6\))};
     \node[decision] (test) at (0,-12.22) {\(i>6\)?};
 
     % Cost minimization, voltage update, and actuation
@@ -490,7 +480,7 @@ In summary, the modulated model predictive controller evaluates the tracking err
         {Select the vector pair with minimum \(J\)};
     \node[process] (update) at (0,-15.08)
         {Use the selected \(d_1\) and \(d_2\) to update\\
-         \(v_{\mathrm{conv}\alpha}(k+1)\) and \(v_{\mathrm{conv}\beta}(k+1)\)};
+         \(v_{\mathrm{conv}\alpha}[k+1]\) and \(v_{\mathrm{conv}\beta}[k+1]\)};
     \node[highlighted] (apply) at (0,-16.48)
         {Apply \(d_1\), \(d_2\), and \(d_0\) through SVM};
     \node[delay] (unit-delay) at (5.13,-16.48)
@@ -523,9 +513,9 @@ In summary, the modulated model predictive controller evaluates the tracking err
 \end{tikzpicture}%
 \endgroup
 }%
-\par
-\captionof{figure}{Flowchart of the modulated MPC algorithm in the stationary \(\alpha\beta\) frame.}
+\caption{Flowchart of the modulated MPC algorithm in the stationary \(\alpha\beta\) frame.}
 \label{fig:m2pc-flowchart}
+\end{figure}
 %
 
 \par\vspace{20pt}
@@ -534,146 +524,455 @@ In Fig.~\ref{fig:m2pc-flowchart}, the flowchart summarizes the modulated MPC alg
 
 \par\vspace{10pt}
 
-Once all pairs are evaluated, the algorithm selects the pair that minimizes the global cost function \(J\) and applies the corresponding duty cycles to generate the desired average voltage for the next control period. The unit delay block stores the applied average voltage, which is used in the next cycle to predict \(\hat i_\alpha(k+1)\) and \(\hat i_\beta(k+1)\) and so compensates for the computation delay.
+Once all pairs are evaluated, the algorithm selects the pair that minimizes the global cost function \(J\) and applies the corresponding duty cycles to generate the desired average voltage for the next control period. The unit delay block stores the applied average voltage, which is used in the next cycle to predict \(\hat i_\alpha[k+1]\) and \(\hat i_\beta[k+1]\) and so compensates for the computation delay.
 
-\newpage
-\subsection{Modeling and Simulations}
-This section validates the complete drive model and controllers through a focused suite of studies: (i) steady-state operation to verify ripple, losses, and harmonic content; (ii) low-speed operation to probe back-EMF limits and non-idealities; (iii)  dynamic performance under speed/current steps; (iv) parameter variation to gauge robustness against model mismatch; and (v) load variation to assess torque disturbance rejection.
-\subsubsection{Steady State Operation}
-With an ideal plant/inverter (no non-linearities or disturbances), the modulated MPC (SVM-based) holds 1000 rpm with very low harmonic content across loads: at low load (10\% rated torque, \(0.3~\mathrm{N\,m}\)) the phase-current THD is 0.4\% (see Fig.~\ref{fig:M2PCIdeal_1000rpm_low}), and at medium load (50\% rated torque, \(1.75~\mathrm{N\,m}\)) it is 0.7\% (see Fig.~\ref{fig:M2PCIdeal_1000rpm_med}). The improved spectral cleanliness stems from optimizing a continuous average voltage each sample and realizing it via SVM at fixed switching frequency, which suppresses staircase ripple. In this ideal setting the modulated MPC delivers robust steady-state operation with lower THD than PI at the same speed/load and far below FCS, while maintaining tight speed regulation.
+\section{Simulation Results}
+\label{sec:m2pc-sim}
 
-\begin{figure}[H]
-  \centering
-  % --- (a) Low load ---
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCMidSpeedLowLoadSteadyState}
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\),\\ THD \(=0.4\%\).}
-    \label{fig:M2PCIdeal_1000rpm_low}
-  \end{subfigure}\hfill
-  % --- (b) Medium load ---
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCMidSpeedMidLoadSteadyState}
-    \caption{Medium load: \(T=1.75~\mathrm{N\,m}\),\\ THD \(=0.7\%\).}
-    \label{fig:M2PCIdeal_1000rpm_med}
-  \end{subfigure}
+% Result figures and tables go to ./Chapters/CH3/Pictures/. Until a file is there, \resfig shows a placeholder box and \tbd marks every value still to fill.
+\providecommand{\tbd}{\textcolor{red}{[TBD]}}
+\providecommand{\resfig}[1]{\IfFileExists{./Chapters/CH3/Pictures/#1.pdf}{\includegraphics[width=\linewidth]{#1}}{\fbox{\parbox[c][4cm][c]{0.95\linewidth}{\centering\texttt{\detokenize{#1}} pending}}}}
 
-  \caption{Modulated MPC (SVM-based) steady state at 50\% rated speed (1000 rpm, ideal model). Each panel shows phase currents, \(i_{dq}\), and THD. The modulated formulation yields very low harmonic content at both loads.}
-  \label{fig:M2PCIdeal_1000rpm}
-\end{figure}
+This section validates the AFE rectifier with the M\textsuperscript{2}PC inner current controller of Section~\ref{sec:mmpc} and the DC-link voltage loop of Chapter~2, under the same operating point and the same three simulation studies used for the PI-based VOC in Section~\ref{sec:pi-sim}: (i) steady-state operation to verify DC-link voltage ripple, unity-power-factor operation, and the harmonic content (THD) of the grid currents; (ii) load variation to assess the rejection of DC-side load-current disturbances; and (iii) parameter variation to gauge robustness against a mismatch between the actual boost inductance \(L\) and the value used in the prediction model.
 
-\subsubsection{Low Speed Operation}
-Under an ideal plant/inverter (no non-linearities or disturbances), the modulated MPC maintains accurate sensorless control at very low speeds. At 5\% rated (100~rpm), the phase-current THD is 0.3\% at low load (\(0.3~\mathrm{N\,m}\), see Fig.~\ref{fig:M2PCIdeal_100rpm_low}) and 0.4\% at rated load (\(3.5~\mathrm{N\,m}\), see Fig.~\ref{fig:M2PCIdeal_100rpm_high}); at 10\% rated (200~rpm), the THD is 0.5\% at low load (\(0.3~\mathrm{N\,m}\), see Fig.~\ref{fig:M2PCIdeal_200rpm_low}) and 0.1\% at rated load (\(3.5~\mathrm{N\,m}\), see Fig.~\ref{fig:M2PCIdeal_200rpm_high}). Across these cases the controller tracks with negligible steady-state error and fixed-frequency, SVM-based actuation that suppresses staircase ripple. Overall, the low-speed THD is comparable to or better than the PI baseline and far below FCS, evidencing robust performance under all tested loads in the absence of disturbances.
-% Requires in preamble:
-% \usepackage{graphicx}
-% \usepackage{subcaption}
+\subsection{Steady-State Operation}
+\label{subsec:m2pc-ss}
+\raggedbottom
 
-% ---------- MPC at 5% rated (100 rpm) ----------
-\begin{figure}[t]
-  \centering
-  % Low load
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCSteadyStateLowLoad100Rpm}
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\); THD \(=0.3\%\).}
-    \label{fig:M2PCIdeal_100rpm_low}
-  \end{subfigure}\hfill
-  % Rated load
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCSteadyStateHighLoad100Rpm}
-    \caption{Rated load: \(T=3.5~\mathrm{N\,m}\); THD \(=0.4\%\).}
-    \label{fig:M2PCIdeal_100rpm_high}
-  \end{subfigure}
-  \caption{Modulated MPC (SVM-based) at 5\% rated speed (100 rpm, ideal model). Each panel shows phase currents, \(i_{dq}\), and THD.}
-  \label{fig:M2PCIdeal_100rpm}
-\end{figure}
-
-% ---------- MPC at 10% rated (200 rpm) ----------
-\begin{figure}[t]
-  \centering
-  % Low load
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCSteadyStateLowLoad200Rpm}
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\); THD \(=0.5\%\).}
-    \label{fig:M2PCIdeal_200rpm_low}
-  \end{subfigure}\hfill
-  % Rated load
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCSteadyStateHighLoad200Rpm}
-    \caption{Rated load: \(T=3.5~\mathrm{N\,m}\); THD \(=0.1\%\).}
-    \label{fig:M2PCIdeal_200rpm_high}
-  \end{subfigure}
-  \caption{Modulated MPC (SVM-based) at 10\% rated speed (200 rpm, ideal model). Each panel shows phase currents, \(i_{dq}\), and THD.}
-  \label{fig:M2PCIdeal_200rpm}
-\end{figure}
-
-\subsubsection{Dynamic Performance}
-With an ideal plant/inverter (no non-linearities or disturbances), the modulated MPC tracks speed commands within the 10–50\% band (100~rpm \(\rightarrow\) 1000~rpm) cleanly at both load extremes. At \emph{low load} (10\% rated, \(0.3~\mathrm{N\,m}\)), Fig.~\ref{fig:M2PCDyn_100to1000_low} shows overshoot \(\mathbf{<10\%}\) and negligible steady-state error; at rated load (\(3.5~\mathrm{N\,m}\)), Fig.~\ref{fig:M2PCDyn_100to1000_rated} exhibits similarly well-damped behavior with a modestly slower rise. In both cases, the SVM-realized average voltage yields markedly smoother \(i_q\)/phase currents—far lower torque ripple than FCS and noticeably lower than PI—confirming robust dynamic performance across the tested range.
-% Requires in preamble:
-% \usepackage{graphicx}
-% \usepackage{subcaption}
-
-\begin{figure}[t]
-  \centering
-  % --- (a) Low load ---
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCDynamicResponseLowLoad}
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\). Overshoot \(<10\%\); negligible steady-state error; smooth \(i_q\)/phase currents.}
-    \label{fig:M2PCDyn_100to1000_low}
-  \end{subfigure}\hfill
-  % --- (b) Rated load ---
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCDynamicResponseHighLoad}
-    \caption{Rated load: \(T=3.5~\mathrm{N\,m}\). Overshoot \(<10\%\); slightly slower rise; very low torque ripple.}
-    \label{fig:M2PCDyn_100to1000_rated}
-  \end{subfigure}
-
-  \caption{Modulated MPC (SVM-based) dynamic response (ideal model) for speed changes within the \(10\%\!\to\!50\%\) rated band (100~rpm to 1000~rpm). Each panel shows command vs.\ speed, \(i_q\), and phase currents. The modulated formulation yields markedly smoother currents and lower torque ripple than FCS and PI.}
-  \label{fig:M2PCDyn_100to1000}
-\end{figure}
-
-\subsubsection{Parameter Variation}
-At 5\% rated speed (100~rpm), using a biased prediction model (\(R_s{+}25\%\), \(L_{d,q}{-}25\%\)) leaves the modulated MPC’s steady-state quality unchanged: phase-current THD stays at 0.3\% (Fig.~\ref{fig:M2PCParamVariation}). The fixed-frequency, SVM-based actuation and per-sample voltage optimization make the controller largely insensitive to moderate \(R\!-\!L\) errors—more robust than PI (1.3\% \(\rightarrow\) 1.7\%) and far better than FCS (32\% \(\rightarrow\) 41\%).
-
-% Requires in preamble:
-% \usepackage{graphicx}
+The AFE rectifier was simulated with balanced grid voltages of \(110\)~V amplitude per phase, \(V_{dc}^{\ast}=300\)~V and the nominal load \(R_l=140~\Omega\). M\textsuperscript{2}PC was sampled at \(T_s=100~\mu\)s, so one \(10\)~kHz SVM period is applied per sample, and the voltage loop kept the gains of Chapter~2. The results are taken over the last five grid cycles (\(100\)~ms). As shown in Fig.~\ref{fig:M2PC_VIabc}, the grid currents are sinusoidal, balanced and in phase with the grid voltages, with a fundamental amplitude of \(3.96\)~A, the same as with the PI-based VOC. The power factor is \(0.9994\) and \(\cos\varphi_1=0.99965\) (\(\varphi_1=-1.51^\circ\), leading).
 
 \begin{figure}[H]
   \centering
-  % Replace with your exported composite plot (speed, dq currents, phase currents, THD)
-  \includegraphics[width=0.6\linewidth]{./MPCParameterVariation}
-  \caption{Modulated MPC under parameter variation at 5\% rated speed (100 rpm, ideal model).
-  The prediction model uses \(R_s{+}25\%\) and \(L_{d,q}{-}25\%\). The figure reports  phase currents, \(d\)- and \(q\)-axis currents, and the THD comparison, which remains at \(\mathbf{0.3\%}\)—indistinguishable from the no-variation case—indicating high robustness of bandwidth/cutoff and harmonic performance.}
-  \label{fig:M2PCParamVariation}
+  \resfig{M2PC_VIabc}
+  \caption{Steady-state grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) with M\textsuperscript{2}PC (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
+  \label{fig:M2PC_VIabc}
 \end{figure}
 
-\subsubsection{Load Variation}
-At 1000 rpm the load torque was stepped from 10\% to 100\% of rated in 20\% increments, each held to steady state. As shown in Fig.~\ref{fig:M2PCLoadVariation}, the modulated MPC maintains the commanded speed without droop; \(i_q\) increases in clean, proportional steps to furnish the added torque, and the phase currents remain smooth thanks to the fixed-frequency SVM realization of the optimized average voltage. Transients are well damped and steady-state ripple stays low throughout, evidencing robust disturbance rejection under load changes.
-% Requires in preamble:
-% \usepackage{graphicx}
+The current THD in Fig.~\ref{fig:M2PC_Iabc_FFT} for phases \(a\), \(b\) and \(c\) is \(0.23\%\), \(0.41\%\) and \(0.36\%\), between \(3.6\) and \(6.5\) times lower than the \(1.50/\)\allowbreak\(1.49/\)\allowbreak\(1.43\%\) obtained with the PI-based VOC. The fifth and seventh harmonics, which dominated the PI spectrum at about \(0.9\%\), have practically disappeared, because the predictive controller corrects the current error in every sample instead of acting through a \(100\)~Hz loop. No harmonic order exceeds \(0.15\%\). The largest is the second harmonic, at \(0.13\)--\(0.15\%\), and the others up to the fiftieth stay near or below \(0.1\%\).
 
 \begin{figure}[H]
   \centering
-  % Replace with your exported composite plot that contains
-  % (left) speed response, (middle) dq-currents, (right) phase currents
-  \includegraphics[width=0.6\linewidth]{./MPCLoadVariation}
-  \caption{Modulated MPC under load variation at 50\% rated speed (1000 rpm, ideal model).
-  The composite figure shows motor speed, \(q\)-axis currents, and phase currents during torque steps from 10\% to 100\% of rated in 20\% increments.}
-  \label{fig:M2PCLoadVariation}
+  \resfig{M2PC_Iabc_FFT}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) at steady state with M\textsuperscript{2}PC (\(f_1=50\)~Hz).}
+  \label{fig:M2PC_Iabc_FFT}
 \end{figure}
 
-% bridge to proposed controller
+The DC-link voltage in Fig.~\ref{fig:M2PC_Vdc} averages \(299.98\)~V, with a peak-to-peak ripple of \(0.35\)~V (\(0.12\%\)), a third of the \(0.36\%\) of the PI-based VOC. Its spectrum in Fig.~\ref{fig:M2PC_Vdc_FFT} gives a THD of only \(0.009\%\), defined as in Section~\ref{subsec:pi-ss}. The \(50\)~Hz bar (\(0.010\%\) peak, or \(0.007\%\) RMS) again collects the slow fluctuations around the voltage-loop bandwidth. Since the grid currents carry almost no fifth and seventh harmonics, the \(300\)~Hz ripple seen with the PI-based VOC is no longer visible (\(0.001\%\)).
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_Vdc}
+  \caption{Steady-state DC-link voltage \(V_{dc}\) with M\textsuperscript{2}PC.}
+  \label{fig:M2PC_Vdc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_Vdc_FFT}
+  \caption{Spectrum of the DC-link voltage \(V_{dc}\) relative to its DC value, with M\textsuperscript{2}PC.}
+  \label{fig:M2PC_Vdc_FFT}
+\end{figure}
+
+The DC current in Fig.~\ref{fig:M2PC_Idc} is \(2.143\)~A and varies by less than \(\pm0.0013\)~A. In Fig.~\ref{fig:M2PC_Idq}, \(i_d\) averages \(3.95\)~A, as with the PI-based VOC, and its standard deviation falls from \(0.056\)~A to \(0.020\)~A. The \(q\)-axis current does not settle exactly at its zero reference but at \(0.08\)~A (\(2\%\) of \(i_d\)), with a standard deviation of \(0.016\)~A. Unlike the PI controller, M\textsuperscript{2}PC has no integral action, so a small timing mismatch between the rotated reference and the period-averaged current is not removed. A phase shift of \(1.51^\circ\) is close to the \(1.8^\circ\) the grid voltage rotates in one sampling period (\(\omega T_s\)), which suggests this origin.
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_Idc}
+  \caption{Steady-state DC current \(I_{dc}\) with M\textsuperscript{2}PC.}
+  \label{fig:M2PC_Idc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_Idq}
+  \caption{Steady-state \(d\)- and \(q\)-axis grid currents with M\textsuperscript{2}PC (\(i_q^{\ast}=0\)).}
+  \label{fig:M2PC_Idq}
+\end{figure}
+
+The efficiency \(\eta=P_{dc}/P\) and the power factor \(\mathrm{PF}=P/S\) are evaluated as in Section~\ref{subsec:pi-ss}. The mean efficiency is \(98.37\%\): of the \(653.4\)~W taken from the grid, \(642.8\)~W reach the load and \(10.6\)~W are lost (Fig.~\ref{fig:M2PC_Eff}). The curve stays between \(98.35\%\) and \(98.36\%\). The losses are practically those of the PI-based VOC, since the fundamental current, the boost inductors and the switching frequency are the same: about \(8.0\)~W are copper losses in the inductors, and the remainder is lost in the idealized converter.
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_Eff}
+  \caption{Steady-state efficiency \(\eta=P_{dc}/P\) with M\textsuperscript{2}PC, computed over a ten-cycle (\(200\)~ms) sliding window.}
+  \label{fig:M2PC_Eff}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PF}
+  \caption{Steady-state power factor \(\mathrm{PF}=P/S\) and displacement factor \(\cos\varphi_1\) with M\textsuperscript{2}PC, computed over a one-cycle sliding window.}
+  \label{fig:M2PC_PF}
+\end{figure}
+
+The power factor in Fig.~\ref{fig:M2PC_PF} stays between \(0.99936\) and \(0.99939\), and \(\cos\varphi_1\) between \(0.99964\) and \(0.99967\). The power factor is thus slightly below the \(0.9996\) of the PI-based VOC, even though the low-order harmonics are much smaller. Both effects are small. The displacement caused by the residual \(i_q\) lowers \(\cos\varphi_1\) by about \(0.0003\). The remaining gap between PF and \(\cos\varphi_1\) comes from the switching ripple around \(10\)~kHz (about \(2.3\%\) of the fundamental, as with the PI-based VOC), which is fixed by the inductance and the switching frequency rather than by the controller.
+
+Table~\ref{tab:M2PC_SS} summarizes the steady state: a current THD below \(0.5\%\), a DC-link ripple of \(0.12\%\), a power factor above \(0.999\) and an efficiency above \(98\%\).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Steady-state performance of M\textsuperscript{2}PC at the nominal operating point (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
+  \label{tab:M2PC_SS}
+  \begin{tabular}{l c r}
+    \toprule
+    \textbf{Parameter} & \textbf{Symbol} & \textbf{Value} \\
+    \midrule
+    Output Power (W) & $P_{\mathrm{out}}$ & 642.8 \\
+    Three-Phase Grid Active Power (W) & $P$ & 653.4 \\
+    Efficiency (\%) & $\eta$ & 98.37 \\
+    DC Bus Voltage (V) & $V_{\mathrm{dc}}$ & 299.98 \\
+    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{\mathrm{dc}}$ & 0.118 \\
+    DC Bus Voltage THD (\%) & $\mathrm{THD}_{v_{dc}}$ & 0.009 \\
+    Load Current (A) & $I_{\mathrm{dc}}$ & 2.143 \\
+    Synchronous $d$-Axis Grid Current (A) & $I_d$ & 3.950 \\
+    Synchronous $q$-Axis Grid Current (A) & $I_q$ & 0.081 \\
+    Peak Grid Current per Phase (A) & $\hat{I}$ & 4.108 \\
+    Grid Current THD, Phase $a$ (\%) & $\mathrm{THD}_{i_a}$ & 0.23 \\
+    Grid Current THD, Phase $b$ (\%) & $\mathrm{THD}_{i_b}$ & 0.41 \\
+    Grid Current THD, Phase $c$ (\%) & $\mathrm{THD}_{i_c}$ & 0.36 \\
+    Power Factor & $\mathrm{PF}$ & 0.9994 \\
+    Displacement Power Factor & $\cos\varphi_1$ & 0.99965 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Load Variation}
+
+Starting from the nominal steady state of Section~\ref{subsec:m2pc-ss}, the load is first decreased (underloading) and then increased (overloading), with the same steps as in Chapter~2.
+
+\subsubsection{Load Decrease (Underloading)}
+
+At \(t=1.0\)~s, the load resistance was stepped from \(140~\Omega\) to \(280~\Omega\), halving the output power from \(642.6\)~W to \(321.4\)~W (Table~\ref{tab:M2PC_LS1}). The grid currents in Fig.~\ref{fig:M2PC_LS1_Step_VIabc} stay sinusoidal and fall smoothly from \(3.96\)~A to \(1.98\)~A. Their transient peak of \(4.03\)~A stays below the pre-step value of \(4.11\)~A.
+
+The surplus power charges the capacitor, so \(V_{dc}\) rises by \(34.5\)~V (\(+11.5\%\)) at \(17.4\)~ms and settles within \(\pm0.1\%\) in \(121\)~ms (Fig.~\ref{fig:M2PC_LS1_Full_Vdc}). With the PI-based VOC, the rise was \(37.5\)~V and the settling time \(192\)~ms. The load current halves at once to \(1.071\)~A (Fig.~\ref{fig:M2PC_LS1_Full_Idc}).
+
+In Fig.~\ref{fig:M2PC_LS1_Full_Idq}, \(i_d\) falls from \(3.950\)~A to \(1.967\)~A with a rise time of \(24.1\)~ms, undershoots by \(8.6\%\) and settles within \(\pm1\%\) in \(87\)~ms. The PI-based VOC gave \(13.9\%\) and \(120\)~ms. The \(q\)-axis current moves by only \(0.036\)~A, compared with \(0.55\)~A for the PI-based VOC, because the predictive controller tracks both axes in every sample and the \(dq\) cross-coupling has no time to act. Since the voltage-loop gains are the same in both cases, the faster DC-link recovery comes from the inner loop: \(i_d\) follows its reference almost without delay, so the outer loop behaves closer to its design.
+
+The transient efficiency in Fig.~\ref{fig:M2PC_LS1_Full_Eff}, which includes the energy exchanged with the capacitor and the inductors, stays between \(98.00\%\) and \(98.62\%\). The power factor in Fig.~\ref{fig:M2PC_LS1_Full_PF} dips to \(0.987\), against \(0.958\) for the PI-based VOC, while \(\cos\varphi_1\) does not fall below \(0.9995\). The dip is therefore not caused by a displacement. While the current amplitude is still changing within the one-cycle window, the RMS values that make up \(S\) are larger than the power that the window actually carries.
+
+At the lighter load, the efficiency rises from \(98.35\%\) to \(98.51\%\), as the losses drop from \(10.8\)~W to \(4.9\)~W with the copper losses falling with the square of the current. The power factor falls from \(0.9994\) to \(0.9985\), while \(\cos\varphi_1\) is practically unchanged (\(0.9996\) to \(0.9995\)). The reason is the same as with the PI-based VOC: the switching ripple keeps roughly the same amplitude while the fundamental halves.
+
+The current THD rises only slightly, from \(0.23/\)\allowbreak\(0.41/\)\allowbreak\(0.36\%\) to \(0.43/\)\allowbreak\(0.58/\)\allowbreak\(0.47\%\) (Fig.~\ref{fig:M2PC_LS1_Post_Iabc_FFT}). With the PI-based VOC it rose to \(3.61/\)\allowbreak\(3.41/\)\allowbreak\(3.10\%\), because its fifth and seventh harmonics kept their amplitude while the fundamental halved. \(V_{dc}\) settles at \(300.00\)~V with a THD of \(0.019\%\) (Fig.~\ref{fig:M2PC_LS1_Post_Vdc_FFT}). Overall, M\textsuperscript{2}PC absorbs a \(50\%\) load decrease with an \(11.5\%\) overshoot and restores \(V_{dc}\) in \(121\)~ms, about \(37\%\) faster than the PI-based VOC.
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS1_Step_VIabc}
+  \caption{Grid side during the load decrease with M\textsuperscript{2}PC, two grid cycles before and ten cycles after the step: grid voltages, grid currents with their amplitude, and the RMS current of each phase per cycle.}
+  \label{fig:M2PC_LS1_Step_VIabc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS1_Full_Vdc}
+  \caption{DC-link voltage \(v_{dc}\) during the load decrease with M\textsuperscript{2}PC, with the \(\pm0.1\%\) settling band.}
+  \label{fig:M2PC_LS1_Full_Vdc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS1_Full_Idc}
+  \caption{Load current \(I_{dc}\) during the load decrease with M\textsuperscript{2}PC.}
+  \label{fig:M2PC_LS1_Full_Idc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS1_Full_Idq}
+  \caption{\(d\)- and \(q\)-axis grid currents during the load decrease with M\textsuperscript{2}PC.}
+  \label{fig:M2PC_LS1_Full_Idq}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS1_Full_Eff}
+  \caption{Overall efficiency during the load decrease with M\textsuperscript{2}PC, including the energy stored in the DC-link capacitor and the inductors, computed over a one-cycle trailing window.}
+  \label{fig:M2PC_LS1_Full_Eff}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS1_Full_PF}
+  \caption{Power factor and displacement factor \(\cos\varphi_1\) during the load decrease with M\textsuperscript{2}PC, computed over a one-cycle trailing window.}
+  \label{fig:M2PC_LS1_Full_PF}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Load decrease from \(140~\Omega\) to \(280~\Omega\) with M\textsuperscript{2}PC: steady-state quantities before and after the step, and transient indices.}
+  \label{tab:M2PC_LS1}
+  \IfFileExists{./Chapters/CH3/Pictures/M2PC_LS1_Table.tex}{\input{./Chapters/CH3/Pictures/M2PC_LS1_Table.tex}}{\tbd}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS1_Post_Iabc_FFT}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) at the new steady state after the load decrease with M\textsuperscript{2}PC (\(f_1=50\)~Hz).}
+  \label{fig:M2PC_LS1_Post_Iabc_FFT}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS1_Post_Vdc_FFT}
+  \caption{Spectrum of the DC-link voltage \(v_{dc}\) at the new steady state after the load decrease with M\textsuperscript{2}PC, relative to its DC value.}
+  \label{fig:M2PC_LS1_Post_Vdc_FFT}
+\end{figure}
+
+
+\subsubsection{Load Increase (Overloading)}
+
+At \(t=1.0\)~s, the load resistance was stepped from \(140~\Omega\) to \(122.5~\Omega\), raising the output power from \(642.8\)~W to \(734.3\)~W (\(+14\%\), Table~\ref{tab:M2PC_LS2}). The grid currents in Fig.~\ref{fig:M2PC_LS2_Step_VIabc} stay sinusoidal and rise smoothly from \(3.96\)~A to \(4.53\)~A. Their transient peak of \(4.67\)~A stays below the final peak of \(4.69\)~A, so the currents do not overshoot.
+
+The extra power is first taken from the capacitor, so \(V_{dc}\) sags by \(8.1\)~V (\(-2.7\%\)) at \(15.2\)~ms and settles within \(\pm0.1\%\) in \(100\)~ms without noticeable overshoot (Fig.~\ref{fig:M2PC_LS2_Full_Vdc}). With the PI-based VOC, the sag was \(10.3\)~V and the settling time \(121\)~ms. The load current follows \(V_{dc}\) and settles at \(2.448\)~A after a dip to about \(2.38\)~A (Fig.~\ref{fig:M2PC_LS2_Full_Idc}).
+
+In Fig.~\ref{fig:M2PC_LS2_Full_Idq}, \(i_d\) rises from \(3.950\)~A to \(4.520\)~A with an overshoot of only \(0.5\%\), compared with \(5.6\%\) for the PI-based VOC, and settles within \(\pm1\%\) in \(86\)~ms. With the PI-based VOC, this band was narrower than the residual ripple of \(i_d\), so only a \(\pm5\%\) band could be used. The \(10\)--\(90\%\) rise time is \(43.5\)~ms, longer than the \(30.4\)~ms of the PI-based VOC. This is because \(i_d\) now approaches its final value without overshoot, whereas the PI response passes \(90\%\) on its way to the overshoot. The \(q\)-axis current moves by only \(0.012\)~A, against \(0.17\)~A for the PI-based VOC.
+
+The efficiency in Fig.~\ref{fig:M2PC_LS2_Full_Eff} changes smoothly and stays between \(98.23\%\) and \(98.40\%\). The power factor in Fig.~\ref{fig:M2PC_LS2_Full_PF} dips only to \(0.9990\), with \(\cos\varphi_1\) staying above \(0.9996\).
+
+The steady-state trends mirror the load decrease. The copper losses grow with the square of the current, so the total losses rise from \(10.6\)~W to \(13.2\)~W and the efficiency falls from \(98.37\%\) to \(98.23\%\). The power factor improves marginally, from \(0.9994\) to \(0.9995\), as the nearly constant switching ripple becomes relatively smaller, while \(\cos\varphi_1\) stays at \(0.9996\).
+
+For the same reason, the current THD decreases slightly, from \(0.23/\)\allowbreak\(0.41/\)\allowbreak\(0.36\%\) to \(0.22/\)\allowbreak\(0.37/\)\allowbreak\(0.35\%\), against \(1.20/1.23/\)\allowbreak\(1.30\%\) for the PI-based VOC (Fig.~\ref{fig:M2PC_LS2_Post_Iabc_FFT}). \(V_{dc}\) settles at \(299.91\)~V with a THD of \(0.020\%\) (Fig.~\ref{fig:M2PC_LS2_Post_Vdc_FFT}). Overall, M\textsuperscript{2}PC handles a \(14\%\) load increase with a \(2.7\%\) voltage dip and restores \(V_{dc}\) in \(100\)~ms at unity power factor, against a \(3.4\%\) dip and \(121\)~ms for the PI-based VOC.
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS2_Step_VIabc}
+  \caption{Grid side during the load increase with M\textsuperscript{2}PC, two grid cycles before and ten cycles after the step: grid voltages, grid currents with their amplitude, and the RMS current of each phase per cycle.}
+  \label{fig:M2PC_LS2_Step_VIabc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS2_Full_Vdc}
+  \caption{DC-link voltage \(v_{dc}\) during the load increase with M\textsuperscript{2}PC, with the \(\pm0.1\%\) settling band.}
+  \label{fig:M2PC_LS2_Full_Vdc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS2_Full_Idc}
+  \caption{Load current \(I_{dc}\) during the load increase with M\textsuperscript{2}PC.}
+  \label{fig:M2PC_LS2_Full_Idc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS2_Full_Idq}
+  \caption{\(d\)- and \(q\)-axis grid currents during the load increase with M\textsuperscript{2}PC.}
+  \label{fig:M2PC_LS2_Full_Idq}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS2_Full_Eff}
+  \caption{Overall efficiency during the load increase with M\textsuperscript{2}PC, including the energy stored in the DC-link capacitor and the inductors, computed over a one-cycle trailing window.}
+  \label{fig:M2PC_LS2_Full_Eff}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS2_Full_PF}
+  \caption{Power factor and displacement factor \(\cos\varphi_1\) during the load increase with M\textsuperscript{2}PC, computed over a one-cycle trailing window.}
+  \label{fig:M2PC_LS2_Full_PF}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Load increase from \(140~\Omega\) to \(122.5~\Omega\) with M\textsuperscript{2}PC: steady-state quantities before and after the step, and transient indices.}
+  \label{tab:M2PC_LS2}
+  \IfFileExists{./Chapters/CH3/Pictures/M2PC_LS2_Table.tex}{\input{./Chapters/CH3/Pictures/M2PC_LS2_Table.tex}}{\tbd}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS2_Post_Iabc_FFT}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) at the new steady state after the load increase with M\textsuperscript{2}PC (\(f_1=50\)~Hz).}
+  \label{fig:M2PC_LS2_Post_Iabc_FFT}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_LS2_Post_Vdc_FFT}
+  \caption{Spectrum of the DC-link voltage \(v_{dc}\) at the new steady state after the load increase with M\textsuperscript{2}PC, relative to its DC value.}
+  \label{fig:M2PC_LS2_Post_Vdc_FFT}
+\end{figure}
+
+
+
+\subsection{Parameter Variation}
+
+The prediction model of M\textsuperscript{2}PC relies on the boost inductance \(L\): it sets the voltage the controller applies for a given current correction, through the factor \(L/T_s\) in Equations~\eqref{eq:FirstrefVa} and~\eqref{eq:FirstrefVb}. The real inductance varies with saturation, temperature and manufacturing tolerances, so the value in the model will not match the plant exactly. To assess the sensitivity of M\textsuperscript{2}PC to such a mismatch, the inductance in the prediction model was decreased and then increased by \(50\%\) from its nominal \(9.5\)~mH, with the plant, the voltage-loop gains and the operating point of Table~\ref{tab:M2PC_SS} unchanged.
+
+\subsubsection{Circuit Parameters Decreased by 50\%}
+
+With the prediction-model inductance decreased by \(50\%\), to \(L=4.75\)~mH, while the plant keeps \(9.5\)~mH, the controller computes only half the voltage needed for a given current correction. In each sample, the current therefore moves only about halfway toward its reference, and the error decays by about half per sample instead of being removed in one step. The controller still corrects the error far faster than the grid period, so the loop remains stable and the converter operates correctly (Figs.~\ref{fig:M2PC_PV1_VIabc}--\ref{fig:M2PC_PV1_PF}).
+
+The weaker correction mainly shows in the low-order harmonics. The fifth harmonic grows to \(0.29\)--\(0.32\%\) and the seventh to \(0.17\)--\(0.24\%\), and the eleventh and thirteenth reach up to \(0.19\%\). The current THD thus rises from \(0.23/\)\allowbreak\(0.41/\)\allowbreak\(0.36\%\) to \(0.61/\)\allowbreak\(0.62/\)\allowbreak\(0.64\%\), still far below the \(5\%\) limit of IEEE~519. The switching ripple, on the other hand, is set by the plant inductance, which is unchanged, so the peak current only rises from \(4.11\)~A to \(4.13\)~A.
+
+The power factor even improves, from \(0.9994\) to \(0.9997\), with \(\cos\varphi_1=1.0000\) (\(\varphi_1=0.01^\circ\)). The weaker correction makes the current lag its reference by roughly one sample of rotation, which happens to cancel the small lead of the nominal case. The \(q\)-axis current therefore falls from \(0.081\)~A to \(-0.025\)~A, while \(i_d\) stays at \(3.950\)~A.
+
+\(V_{dc}\) averages \(300.00\)~V, with the ripple rising from \(0.12\%\) to \(0.17\%\) and the THD from \(0.009\%\) to \(0.018\%\), as a small \(300\)~Hz component (\(0.011\%\)) appears with the fifth and seventh current harmonics. The efficiency is practically unchanged at \(98.35\%\), and its curve stays between \(98.34\%\) and \(98.35\%\). Table~\ref{tab:M2PC_PV1} compares the two cases.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Steady-state performance of M\textsuperscript{2}PC with the nominal inductance and with the inductance decreased by \(50\%\) in the prediction model (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
+  \label{tab:M2PC_PV1}
+  \begin{tabular}{l c r r}
+    \toprule
+    \textbf{Parameter} & \textbf{Symbol} & \textbf{Nominal} & \textbf{$-50\%$} \\
+    \midrule
+    Prediction-Model Inductance (mH) & $L$ & 9.50 & 4.75 \\
+    Output Power (W) & $P_{\mathrm{out}}$ & 642.8 & 642.9 \\
+    Three-Phase Grid Active Power (W) & $P$ & 653.4 & 653.6 \\
+    Efficiency (\%) & $\eta$ & 98.37 & 98.35 \\
+    DC Bus Voltage (V) & $V_{\mathrm{dc}}$ & 299.98 & 300.00 \\
+    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{\mathrm{dc}}$ & 0.118 & 0.171 \\
+    DC Bus Voltage THD (\%) & $\mathrm{THD}_{v_{dc}}$ & 0.009 & 0.018 \\
+    Load Current (A) & $I_{\mathrm{dc}}$ & 2.143 & 2.143 \\
+    Synchronous $d$-Axis Grid Current (A) & $I_d$ & 3.950 & 3.950 \\
+    Synchronous $q$-Axis Grid Current (A) & $I_q$ & 0.081 & $-0.025$ \\
+    Peak Grid Current per Phase (A) & $\hat{I}$ & 4.108 & 4.131 \\
+    Grid Current THD, Phase $a$ (\%) & $\mathrm{THD}_{i_a}$ & 0.23 & 0.61 \\
+    Grid Current THD, Phase $b$ (\%) & $\mathrm{THD}_{i_b}$ & 0.41 & 0.62 \\
+    Grid Current THD, Phase $c$ (\%) & $\mathrm{THD}_{i_c}$ & 0.36 & 0.64 \\
+    Power Factor & $\mathrm{PF}$ & 0.9994 & 0.9997 \\
+    Displacement Power Factor & $\cos\varphi_1$ & 0.99965 & 1.00000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV1_VIabc}
+  \caption{Grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) with M\textsuperscript{2}PC and the prediction-model inductance decreased by \(50\%\).}
+  \label{fig:M2PC_PV1_VIabc}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV1_Iabc_FFT}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) with M\textsuperscript{2}PC and the prediction-model inductance decreased by \(50\%\) (\(f_1=50\)~Hz).}
+  \label{fig:M2PC_PV1_Iabc_FFT}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV1_Vdc}
+  \caption{DC-link voltage \(V_{dc}\) with M\textsuperscript{2}PC and the prediction-model inductance decreased by \(50\%\).}
+  \label{fig:M2PC_PV1_Vdc}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV1_Vdc_FFT}
+  \caption{Spectrum of the DC-link voltage \(V_{dc}\) relative to its DC value, with M\textsuperscript{2}PC and the prediction-model inductance decreased by \(50\%\).}
+  \label{fig:M2PC_PV1_Vdc_FFT}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV1_Idc}
+  \caption{DC current \(I_{dc}\) with M\textsuperscript{2}PC and the prediction-model inductance decreased by \(50\%\).}
+  \label{fig:M2PC_PV1_Idc}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV1_Idq}
+  \caption{\(d\)- and \(q\)-axis grid currents with M\textsuperscript{2}PC and the prediction-model inductance decreased by \(50\%\).}
+  \label{fig:M2PC_PV1_Idq}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV1_Eff}
+  \caption{Efficiency \(\eta=P_{dc}/P\) with M\textsuperscript{2}PC and the prediction-model inductance decreased by \(50\%\), computed over a ten-cycle (\(200\)~ms) sliding window.}
+  \label{fig:M2PC_PV1_Eff}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV1_PF}
+  \caption{Power factor \(\mathrm{PF}=P/S\) and displacement factor \(\cos\varphi_1\) with M\textsuperscript{2}PC and the prediction-model inductance decreased by \(50\%\), computed over a one-cycle sliding window.}
+  \label{fig:M2PC_PV1_PF}
+\end{figure}
+
+\subsubsection{Circuit Parameters Increased by 50\%}
+
+With the prediction-model inductance increased by \(50\%\), to \(L=14.25\)~mH, while the plant keeps \(9.5\)~mH, the controller computes \(1.5\) times the voltage needed for a given current correction. In each sample, the current therefore overshoots its reference by about half of the error, and the error changes sign and decays by about half per sample. The loop stays well damped, and the converter operates correctly (Figs.~\ref{fig:M2PC_PV2_VIabc}--\ref{fig:M2PC_PV2_PF}). In theory, the correction would lose its damping only if the model inductance approached twice the plant value.
+
+Unlike the \(-50\%\) case, the stronger correction does not let the low-order harmonics return. The fifth and seventh harmonics stay below \(0.07\%\), the largest order is again the second, at \(0.07\)--\(0.13\%\), and the current THD is \(0.16/\)\allowbreak\(0.38/\)\allowbreak\(0.37\%\), practically the nominal \(0.23/\)\allowbreak\(0.41/\)\allowbreak\(0.36\%\). The switching ripple is still set by the plant inductance, so the peak current remains at \(4.12\)~A.
+
+The cost of the over-correction is in the displacement. The current now leads its reference slightly more, with \(\varphi_1=-2.03^\circ\) against \(-1.51^\circ\) in the nominal case. This shift is opposite to the lag found in the \(-50\%\) case, and of the size the same reasoning predicts, about \(0.6^\circ\). The \(q\)-axis current rises from \(0.081\)~A to \(0.116\)~A, while \(i_d\) stays at \(3.951\)~A. As a result, \(\cos\varphi_1\) falls from \(0.99965\) to \(0.99937\) and the power factor from \(0.9994\) to \(0.9991\), with the curve between \(0.99908\) and \(0.99910\).
+
+\(V_{dc}\) averages \(300.00\)~V, with a ripple of \(0.12\%\) and a THD of \(0.007\%\), both practically unchanged. The efficiency is \(98.36\%\), and its curve stays between \(98.35\%\) and \(98.36\%\). Table~\ref{tab:M2PC_PV2} compares the two cases.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Steady-state performance of M\textsuperscript{2}PC with the nominal inductance and with the inductance increased by \(50\%\) in the prediction model (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
+  \label{tab:M2PC_PV2}
+  \begin{tabular}{l c r r}
+    \toprule
+    \textbf{Parameter} & \textbf{Symbol} & \textbf{Nominal} & \textbf{$+50\%$} \\
+    \midrule
+    Prediction-Model Inductance (mH) & $L$ & 9.50 & 14.25 \\
+    Output Power (W) & $P_{\mathrm{out}}$ & 642.8 & 642.8 \\
+    Three-Phase Grid Active Power (W) & $P$ & 653.4 & 653.6 \\
+    Efficiency (\%) & $\eta$ & 98.37 & 98.36 \\
+    DC Bus Voltage (V) & $V_{\mathrm{dc}}$ & 299.98 & 300.00 \\
+    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{\mathrm{dc}}$ & 0.118 & 0.115 \\
+    DC Bus Voltage THD (\%) & $\mathrm{THD}_{v_{dc}}$ & 0.009 & 0.007 \\
+    Load Current (A) & $I_{\mathrm{dc}}$ & 2.143 & 2.143 \\
+    Synchronous $d$-Axis Grid Current (A) & $I_d$ & 3.950 & 3.951 \\
+    Synchronous $q$-Axis Grid Current (A) & $I_q$ & 0.081 & 0.116 \\
+    Peak Grid Current per Phase (A) & $\hat{I}$ & 4.108 & 4.117 \\
+    Grid Current THD, Phase $a$ (\%) & $\mathrm{THD}_{i_a}$ & 0.23 & 0.16 \\
+    Grid Current THD, Phase $b$ (\%) & $\mathrm{THD}_{i_b}$ & 0.41 & 0.38 \\
+    Grid Current THD, Phase $c$ (\%) & $\mathrm{THD}_{i_c}$ & 0.36 & 0.37 \\
+    Power Factor & $\mathrm{PF}$ & 0.9994 & 0.9991 \\
+    Displacement Power Factor & $\cos\varphi_1$ & 0.99965 & 0.99937 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV2_VIabc}
+  \caption{Grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) with M\textsuperscript{2}PC and the prediction-model inductance increased by \(50\%\).}
+  \label{fig:M2PC_PV2_VIabc}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV2_Iabc_FFT}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) with M\textsuperscript{2}PC and the prediction-model inductance increased by \(50\%\) (\(f_1=50\)~Hz).}
+  \label{fig:M2PC_PV2_Iabc_FFT}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV2_Vdc}
+  \caption{DC-link voltage \(V_{dc}\) with M\textsuperscript{2}PC and the prediction-model inductance increased by \(50\%\).}
+  \label{fig:M2PC_PV2_Vdc}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV2_Vdc_FFT}
+  \caption{Spectrum of the DC-link voltage \(V_{dc}\) relative to its DC value, with M\textsuperscript{2}PC and the prediction-model inductance increased by \(50\%\).}
+  \label{fig:M2PC_PV2_Vdc_FFT}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV2_Idc}
+  \caption{DC current \(I_{dc}\) with M\textsuperscript{2}PC and the prediction-model inductance increased by \(50\%\).}
+  \label{fig:M2PC_PV2_Idc}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV2_Idq}
+  \caption{\(d\)- and \(q\)-axis grid currents with M\textsuperscript{2}PC and the prediction-model inductance increased by \(50\%\).}
+  \label{fig:M2PC_PV2_Idq}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV2_Eff}
+  \caption{Efficiency \(\eta=P_{dc}/P\) with M\textsuperscript{2}PC and the prediction-model inductance increased by \(50\%\), computed over a ten-cycle (\(200\)~ms) sliding window.}
+  \label{fig:M2PC_PV2_Eff}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resfig{M2PC_PV2_PF}
+  \caption{Power factor \(\mathrm{PF}=P/S\) and displacement factor \(\cos\varphi_1\) with M\textsuperscript{2}PC and the prediction-model inductance increased by \(50\%\), computed over a one-cycle sliding window.}
+  \label{fig:M2PC_PV2_PF}
+\end{figure}
+
+The prediction-model mismatch therefore acts mainly on the strength of the current correction. A model inductance that is too small weakens the correction and lets the fifth and seventh harmonics return, while one that is too large over-corrects and shifts the current phase slightly. In both cases, the current THD stays below \(0.7\%\), the power factor above \(0.999\) and the efficiency at \(98.35\%\), so M\textsuperscript{2}PC tolerates a model inductance between \(-50\%\) and \(+50\%\) of the plant value in steady state.

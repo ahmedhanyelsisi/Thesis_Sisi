@@ -286,13 +286,13 @@ $L$ & Boost inductor inductance \\
 $C$ & DC-link capacitance \\
 $R_l$ & Load resistance \\
 $v_a, v_b, v_c$ & Three-phase grid voltages \\
-$v_{conva}, v_{convb}, v_{convc}$ & Three-phase converter voltages \\
+$v_{\mathrm{conv}a}, v_{\mathrm{conv}b}, v_{\mathrm{conv}c}$ & Three-phase converter voltages \\
 $i_a, i_b, i_c$ & Three-phase grid currents \\
 $v_\alpha, v_\beta$ & Stationary-frame grid voltages \\
-$v_{conv\alpha}, v_{conv\beta}$ & Stationary-frame converter voltages \\
+$v_{\mathrm{conv}\alpha}, v_{\mathrm{conv}\beta}$ & Stationary-frame converter voltages \\
 $i_\alpha, i_\beta$ & Stationary-frame grid currents \\
 $v_{sd}, v_{sq}$ & Synchronous-frame grid voltages \\
-$v_{convd}, v_{convq}$ & Synchronous-frame converter voltages \\
+$v_{\mathrm{conv}d}, v_{\mathrm{conv}q}$ & Synchronous-frame converter voltages \\
 $i_d, i_q$ & Synchronous-frame grid currents \\
 $s_d, s_q$ & Synchronous-frame switching functions \\
 $v_{dc}$ & DC-link voltage \\
@@ -306,12 +306,12 @@ $Q$ & Three-phase reactive power drawn from the grid \\
 \end{table}
 \begin{equation}
 \label{eq:narr-abc-phase}
-v_\ell - v_{conv\ell} = R\, i_\ell + L\frac{\mathrm di_\ell}{\mathrm d t} \,, \qquad \ell \in \{a,b,c\} .
+v_\ell - v_{\mathrm{conv}\ell} = R\, i_\ell + L\frac{\mathrm di_\ell}{\mathrm d t} \,, \qquad \ell \in \{a,b,c\} .
 \end{equation}
 \begin{equation}
 \label{eq:narr-abc-vector}
 \begin{bmatrix} v_a \\ v_b \\ v_c \end{bmatrix} - 
-\begin{bmatrix} v_{conva} \\ v_{convb} \\ v_{convc} \end{bmatrix}
+\begin{bmatrix} v_{\mathrm{conv}a} \\ v_{\mathrm{conv}b} \\ v_{\mathrm{conv}c} \end{bmatrix}
 = R \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}
 + L\frac{\mathrm d}{\mathrm d t} \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix} .
 \end{equation}
@@ -331,11 +331,11 @@ Applying the amplitude-invariant Clarke transform of Equation~\eqref{eq:narr-cla
 \end{equation}
 \begin{equation}
 \label{eq:add-ab-volt-a}
- v_\alpha = R \, i_\alpha + L \, \frac{\mathrm d i_\alpha}{\mathrm d t} + v_{conv\alpha} .
+ v_\alpha = R \, i_\alpha + L \, \frac{\mathrm d i_\alpha}{\mathrm d t} + v_{\mathrm{conv}\alpha} .
 \end{equation}
 \begin{equation}
 \label{eq:add-ab-volt-b}
- v_\beta = R \, i_\beta + L \, \frac{\mathrm d i_\beta}{\mathrm d t} + v_{conv\beta} .
+ v_\beta = R \, i_\beta + L \, \frac{\mathrm d i_\beta}{\mathrm d t} + v_{\mathrm{conv}\beta} .
 \end{equation}
 
 
@@ -359,11 +359,11 @@ The Park transform rotates the \(\alpha\beta\) axes at the grid angular frequenc
 In the rotating frame, the \(d\)- and \(q\)-axis voltage balances become Equations~\eqref{eq:narr-dq-vd} and \eqref{eq:narr-dq-vq}. The terms proportional to \(\omega L\) couple the two axes and are compensated by decoupling in the current controller.
 \begin{equation}
 \label{eq:narr-dq-vd}
-v_{sd} = R\, i_d + L\frac{\mathrm d i_d}{\mathrm d t} - \omega L i_q + v_{convd} .
+v_{sd} = R\, i_d + L\frac{\mathrm d i_d}{\mathrm d t} - \omega L i_q + v_{\mathrm{conv}d} .
 \end{equation}
 \begin{equation}
 \label{eq:narr-dq-vq}
-v_{sq} = R\, i_q + L\frac{\mathrm d i_q}{\mathrm d t} + \omega L i_d + v_{convq} .
+v_{sq} = R\, i_q + L\frac{\mathrm d i_q}{\mathrm d t} + \omega L i_d + v_{\mathrm{conv}q} .
 \end{equation}
 
 
@@ -371,11 +371,11 @@ v_{sq} = R\, i_q + L\frac{\mathrm d i_q}{\mathrm d t} + \omega L i_d + v_{convq}
 Solving for the current derivatives gives the first-order dynamics in Equations~\eqref{eq:narr-dq-did} and \eqref{eq:narr-dq-diq}. Each axis current is driven by the difference between the grid and converter voltages, damped by the resistive drop, and coupled to the other axis through the \(\omega L\) term.
 \begin{equation}
 \label{eq:narr-dq-did}
-\dot{i}_d = \frac{1}{L} \Big( v_{sd} - R i_d + \omega L i_q - v_{convd}\Big) .
+\dot{i}_d = \frac{1}{L} \Big( v_{sd} - R i_d + \omega L i_q - v_{\mathrm{conv}d}\Big) .
 \end{equation}
 \begin{equation}
 \label{eq:narr-dq-diq}
-\dot{i}_q = \frac{1}{L} \Big( v_{sq} - R i_q - \omega L i_d - v_{convq}\Big) .
+\dot{i}_q = \frac{1}{L} \Big( v_{sq} - R i_q - \omega L i_d - v_{\mathrm{conv}q}\Big) .
 \end{equation}
 
 
@@ -449,13 +449,13 @@ Table~\ref{tab:afe-params} lists the parameters used throughout the modeling, th
 
 
 
-\section{Vector Oriented Control (VOC)}
-Vector-oriented control (VOC) regulates the grid currents in a synchronous \(dq\) frame aligned with the grid voltage vector. A phase-locked loop (PLL) provides the grid angle \(\hat{\theta}\) and frequency \(\hat{\omega}\). The measured currents are transformed from the \(abc\) frame to the stationary \(\alpha\beta\) frame by the Clarke transform, and then to the \(dq\) frame by the Park transform using \(\hat{\theta}\). In this frame, the fundamental quantities are constant in steady state and can be regulated with simple PI controllers. Since the \(d\)-axis is aligned with the grid voltage, \(v_{sq}=0\), and the active and reactive powers are controlled independently through \(i_d\) and \(i_q\). The outer DC-link voltage controller generates the reference \(i_d^{\ast}\), while \(i_q^{\ast}=0\) gives unity power factor. The inner \(d\)- and \(q\)-axis PI controllers produce the voltage references, which are transformed back to the stationary frame and synthesized by the rectifier with space-vector PWM (SVPWM). The complete scheme is shown in Fig.~\ref{fig:VOCDiagram}.
+\section{Voltage-Oriented Control (VOC)}
+Voltage-oriented control (VOC) regulates the grid currents in a synchronous \(dq\) frame aligned with the grid voltage vector. A phase-locked loop (PLL) provides the grid angle \(\hat{\theta}\) and frequency \(\hat{\omega}\). The measured currents are transformed from the \(abc\) frame to the stationary \(\alpha\beta\) frame by the Clarke transform, and then to the \(dq\) frame by the Park transform using \(\hat{\theta}\). In this frame, the fundamental quantities are constant in steady state and can be regulated with simple PI controllers. Since the \(d\)-axis is aligned with the grid voltage, \(v_{sq}=0\), and the active and reactive powers are controlled independently through \(i_d\) and \(i_q\). The outer DC-link voltage controller generates the reference \(i_d^{\ast}\), while \(i_q^{\ast}=0\) gives unity power factor. The inner \(d\)- and \(q\)-axis PI controllers produce the voltage references, which are transformed back to the stationary frame and synthesized by the rectifier with space-vector PWM (SVPWM). The complete scheme is shown in Fig.~\ref{fig:VOCDiagram}.
 
 \begin{figure}[h]
 	\centering
 	\resizebox{\textwidth}{!}{\input{Chapters/CH2/Pictures/AFE_VOC_TikZ.tex}}
-	\caption{Vector-oriented control of the three-phase grid-connected AFE rectifier.}
+	\caption{Voltage-oriented control of the three-phase grid-connected AFE rectifier.}
 	\label{fig:VOCDiagram}
 \end{figure}
 
@@ -555,7 +555,7 @@ For control design, the converter is represented by its average model over one s
 	\label{eq:iqcurr-dq}
 	L\frac{\mathrm d i_q}{\mathrm d t} + R\, i_q = u_q ,
 \end{equation}
-where \(u_d=v_{sd}-v_{convd}+\omega L i_q\) and \(u_q=v_{sq}-v_{convq}-\omega L i_d\) are the outputs of the PI current controllers.
+where \(u_d=v_{sd}-v_{\mathrm{conv}d}+\omega L i_q\) and \(u_q=v_{sq}-v_{\mathrm{conv}q}-\omega L i_d\) are the outputs of the PI current controllers.
 
 
 
@@ -608,7 +608,7 @@ On each axis, the controller is implemented with the error, the integrator state
 	e_q = i_q^{\ast} - i_q , \qquad \dot{x}_{I,q} = k_i\, e_q , \qquad u_q = k_p\,(e_q + x_{I,q}) .
 \end{equation}
 
-The voltage references across the boost inductors, \(v_d^{\ast}=v_{sd}-v_{convd}^{\ast}\) and \(v_q^{\ast}=v_{sq}-v_{convq}^{\ast}\), include the decoupling terms:
+The voltage references across the boost inductors, \(v_d^{\ast}=v_{sd}-v_{\mathrm{conv}d}^{\ast}\) and \(v_q^{\ast}=v_{sq}-v_{\mathrm{conv}q}^{\ast}\), include the decoupling terms:
 \begin{equation}
 	\label{eq:cur-vdcmd}
 	v_d^{\ast} \;=\; u_d \;-\; \hat{\omega}\, L\, i_q ,
@@ -825,7 +825,7 @@ The AFE rectifier was simulated with balanced grid voltages of \(110\)~V amplitu
   \label{fig:PI_VIabc}
 \end{figure}
 
-The spectrum in Fig.~\ref{fig:PI_Iabc_FFT} gives a current THD of \(1.50\%\), \(1.49\%\) and \(1.43\%\) for phases \(a\), \(b\) and \(c\), well below the \(5\%\) limit of IEEE~519. The fifth and seventh harmonics dominate, at \(0.88\)--\(0.96\%\) and \(0.66\)--\(0.89\%\), followed by the eleventh at about \(0.45\%\). With a \(100\)~Hz bandwidth, the current loop attenuates these \(6k\pm1\) harmonics only partly. In the \(dq\) frame they appear at \(300\)~Hz, which is visible in the \(dq\) currents and in the DC-link voltage.
+The spectrum in Fig.~\ref{fig:PI_Iabc_FFT} gives a current THD of \(1.50\%\), \(1.49\%\) and \(1.43\%\) for phases \(a\), \(b\) and \(c\), well below the \(5\%\) limit of IEEE~519~\cite{IEEE519}. The fifth and seventh harmonics dominate, at \(0.88\)--\(0.96\%\) and \(0.66\)--\(0.89\%\), followed by the eleventh at about \(0.45\%\). With a \(100\)~Hz bandwidth, the current loop attenuates these \(6k\pm1\) harmonics only partly. In the \(dq\) frame they appear at \(300\)~Hz, which is visible in the \(dq\) currents and in the DC-link voltage.
 
 \begin{figure}[H]
   \centering
@@ -834,7 +834,7 @@ The spectrum in Fig.~\ref{fig:PI_Iabc_FFT} gives a current THD of \(1.50\%\), \(
   \label{fig:PI_Iabc_FFT}
 \end{figure}
 
-The DC-link voltage in Fig.~\ref{fig:PI_Vdc} averages \(299.96\)~V, with a peak-to-peak ripple of \(1.08\)~V (\(0.36\%\)). Its spectrum in Fig.~\ref{fig:PI_Vdc_FFT} gives a THD of \(0.055\%\). The \(50\)~Hz bar (\(0.06\%\)) collects slow fluctuations of \(8\)--\(20\)~Hz around the voltage-loop bandwidth, below \(0.1\)~V, and the only distinct ripple is at \(300\)~Hz (\(0.03\%\)).
+The DC-link voltage in Fig.~\ref{fig:PI_Vdc} averages \(299.96\)~V, with a peak-to-peak ripple of \(1.08\)~V (\(0.36\%\)). Its spectrum in Fig.~\ref{fig:PI_Vdc_FFT} gives a THD of \(0.055\%\). Since the fundamental of \(v_{dc}\) is its DC component (\(0\)~Hz), this THD is the RMS value of all components above \(0\)~Hz divided by the DC value, whereas each bar shows a peak amplitude in percent of the DC value; a single bar can therefore exceed the THD. The \(50\)~Hz bar (\(0.06\%\)) collects slow fluctuations of \(8\)--\(20\)~Hz around the voltage-loop bandwidth, below \(0.1\)~V, and the only distinct ripple is at \(300\)~Hz (\(0.03\%\)).
 
 \begin{figure}[H]
   \centering
@@ -1104,11 +1104,11 @@ For the same reason, the current THD decreases from \(1.50/1.49/1.43\%\) to \(1.
 
 \subsection{Parameter Variation}
 
-The current-controller gains were calculated from the nominal parameters, but the real inductance varies with saturation, temperature and manufacturing tolerances. To assess the sensitivity of the PI-based VOC to such a mismatch, the plant inductance \(L\) was set to half and then to twice its nominal \(9.5\)~mH, with the controller gains unchanged and the converter at the nominal point of Table~\ref{tab:PI_SS}.
+The current-controller gains were calculated from the nominal parameters, but the real inductance varies with saturation, temperature and manufacturing tolerances. To assess the sensitivity of the PI-based VOC to such a mismatch, the plant inductance \(L\) was decreased and then increased by \(50\%\) from its nominal \(9.5\)~mH, with the controller gains unchanged and the converter at the nominal point of Table~\ref{tab:PI_SS}.
 
-\subsubsection{Circuit Parameters Halved}
+\subsubsection{Circuit Parameters Decreased by 50\%}
 
-With \(L=4.75\)~mH, the unchanged proportional gain acts on half the inductance, so the current-loop bandwidth roughly doubles to about \(200\)~Hz, and the controller zero no longer cancels the plant pole.
+With the inductance decreased by \(50\%\), to \(L=4.75\)~mH, the unchanged proportional gain acts on half the inductance, so the current-loop bandwidth roughly doubles to about \(200\)~Hz, and the controller zero no longer cancels the plant pole.
 
 Figs.~\ref{fig:PI_PV1_VIabc}--\ref{fig:PI_PV1_PF} show that the converter still operates correctly, with sinusoidal currents in phase with the grid voltages and \(\cos\varphi_1=0.99999\) (\(\varphi_1=-0.30^\circ\)). The smaller inductance filters the switching voltage less, so the switching ripple roughly doubles from about \(2.3\%\) to \(4.6\%\) of the fundamental, the peak current rises from \(4.15\)~A to \(4.36\)~A and the power factor drops from \(0.9996\) to \(0.9988\). The eleventh and thirteenth harmonics grow to about \(0.7\%\), and small second and third harmonics of up to \(0.7\%\) appear, so the THD rises from \(1.50/1.49/1.43\%\) to \(1.68/1.88/1.98\%\), still well below the IEEE~519 limit.
 
@@ -1116,11 +1116,11 @@ Figs.~\ref{fig:PI_PV1_VIabc}--\ref{fig:PI_PV1_PF} show that the converter still 
 
 \begin{table}[!htbp]
   \centering
-  \caption{Steady-state performance with the nominal boost inductance and with the inductance halved, using the design controller gains (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
+  \caption{Steady-state performance with the nominal boost inductance and with the inductance decreased by \(50\%\), using the design controller gains (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
   \label{tab:PI_PV1}
   \begin{tabular}{l c r r}
     \toprule
-    \textbf{Parameter} & \textbf{Symbol} & \textbf{Nominal} & \textbf{Halved} \\
+    \textbf{Parameter} & \textbf{Symbol} & \textbf{Nominal} & \textbf{$-50\%$} \\
     \midrule
     Boost Inductor Inductance (mH) & $L$ & 9.50 & 4.75 \\
     Output Power (W) & $P_{\mathrm{out}}$ & 642.7 & 643.0 \\
@@ -1144,153 +1144,153 @@ Figs.~\ref{fig:PI_PV1_VIabc}--\ref{fig:PI_PV1_PF} show that the converter still 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV1_VIabc}
-  \caption{Grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) with the boost inductance halved.}
+  \caption{Grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) with the boost inductance decreased by \(50\%\).}
   \label{fig:PI_PV1_VIabc}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV1_Iabc_FFT}
-  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) with the boost inductance halved (\(f_1=50\)~Hz).}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) with the boost inductance decreased by \(50\%\) (\(f_1=50\)~Hz).}
   \label{fig:PI_PV1_Iabc_FFT}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV1_Vdc}
-  \caption{DC-link voltage \(V_{dc}\) with the boost inductance halved.}
+  \caption{DC-link voltage \(V_{dc}\) with the boost inductance decreased by \(50\%\).}
   \label{fig:PI_PV1_Vdc}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV1_Vdc_FFT}
-  \caption{Spectrum of the DC-link voltage \(V_{dc}\) relative to its DC value, with the boost inductance halved.}
+  \caption{Spectrum of the DC-link voltage \(V_{dc}\) relative to its DC value, with the boost inductance decreased by \(50\%\).}
   \label{fig:PI_PV1_Vdc_FFT}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV1_Idc}
-  \caption{DC current \(I_{dc}\) with the boost inductance halved.}
+  \caption{DC current \(I_{dc}\) with the boost inductance decreased by \(50\%\).}
   \label{fig:PI_PV1_Idc}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV1_Idq}
-  \caption{\(d\)- and \(q\)-axis grid currents with the boost inductance halved.}
+  \caption{\(d\)- and \(q\)-axis grid currents with the boost inductance decreased by \(50\%\).}
   \label{fig:PI_PV1_Idq}
 \end{figure}
 
-Halving the inductance thus makes the current loops faster than designed without destabilizing them. The cost is a larger switching ripple, which lowers the power factor to \(0.9988\) and raises the THD by up to half a percentage point.
+Decreasing the inductance by \(50\%\) thus makes the current loops faster than designed without destabilizing them. The cost is a larger switching ripple, which lowers the power factor to \(0.9988\) and raises the THD by up to half a percentage point.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV1_Eff}
-  \caption{Efficiency \(\eta=P_{dc}/P\) with the boost inductance halved, computed over a ten-cycle (\(200\)~ms) sliding window.}
+  \caption{Efficiency \(\eta=P_{dc}/P\) with the boost inductance decreased by \(50\%\), computed over a ten-cycle (\(200\)~ms) sliding window.}
   \label{fig:PI_PV1_Eff}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV1_PF}
-  \caption{Power factor \(\mathrm{PF}=P/S\) and displacement factor \(\cos\varphi_1\) with the boost inductance halved, computed over a one-cycle sliding window.}
+  \caption{Power factor \(\mathrm{PF}=P/S\) and displacement factor \(\cos\varphi_1\) with the boost inductance decreased by \(50\%\), computed over a one-cycle sliding window.}
   \label{fig:PI_PV1_PF}
 \end{figure}
 
 
 
-\subsubsection{Circuit Parameters Doubled}
+\subsubsection{Circuit Parameters Increased by 50\%}
 
-With \(L=19\)~mH, the current-loop bandwidth falls to about \(50\)~Hz and the pole-zero cancellation is again lost, but the current loops remain five times faster than the \(10\)~Hz voltage loop.
+With the inductance increased by \(50\%\), to \(L=14.25\)~mH, the current-loop bandwidth falls to about \(67\)~Hz and the pole-zero cancellation is again lost, but the current loops remain more than six times faster than the \(10\)~Hz voltage loop.
 
-Figs.~\ref{fig:PI_PV2_VIabc}--\ref{fig:PI_PV2_PF} show that the steady state actually improves, with \(\cos\varphi_1=0.99998\) (\(\varphi_1=-0.38^\circ\)). The larger inductance halves the switching ripple to about \(1.2\%\), so the peak current drops from \(4.15\)~A to \(4.06\)~A and the power factor rises to \(0.9999\). No harmonic order exceeds \(0.3\%\), and the THD drops to \(0.55/0.53/0.58\%\): the stronger filtering outweighs the lower bandwidth.
+Figs.~\ref{fig:PI_PV2_VIabc}--\ref{fig:PI_PV2_PF} show that the steady state actually improves, with \(\cos\varphi_1=0.99998\) (\(\varphi_1=-0.34^\circ\)). The larger inductance reduces the switching ripple from about \(2.3\%\) to \(1.5\%\) of the fundamental, so the peak current drops from \(4.15\)~A to \(4.11\)~A and the power factor rises from \(0.9996\) to \(0.9998\). The fifth and seventh harmonics remain the largest, at \(0.68\)--\(0.81\%\) and \(0.49\)--\(0.60\%\), slightly below their nominal values, followed by the second harmonic at up to \(0.41\%\). The THD thus drops from \(1.50/1.49/1.43\%\) to \(1.15/1.13/1.01\%\): the stronger filtering outweighs the lower bandwidth.
 
-\(V_{dc}\) averages \(300.00\)~V, with the ripple falling from \(0.36\%\) to \(0.23\%\) and the THD from \(0.055\%\) to \(0.038\%\). The efficiency is almost unchanged at \(98.36\%\). Table~\ref{tab:PI_PV2} compares the two cases.
+\(V_{dc}\) averages \(299.98\)~V, with the ripple falling from \(0.36\%\) to \(0.29\%\) and the THD from \(0.055\%\) to \(0.048\%\). The efficiency is almost unchanged at \(98.33\%\), and its curve stays between \(98.35\%\) and \(98.38\%\). Table~\ref{tab:PI_PV2} compares the two cases.
 
 \begin{table}[!htbp]
   \centering
-  \caption{Steady-state performance with the nominal boost inductance and with the inductance doubled, using the design controller gains (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
+  \caption{Steady-state performance with the nominal boost inductance and with the inductance increased by \(50\%\), using the design controller gains (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
   \label{tab:PI_PV2}
   \begin{tabular}{l c r r}
     \toprule
-    \textbf{Parameter} & \textbf{Symbol} & \textbf{Nominal} & \textbf{Doubled} \\
+    \textbf{Parameter} & \textbf{Symbol} & \textbf{Nominal} & \textbf{$+50\%$} \\
     \midrule
-    Boost Inductor Inductance (mH) & $L$ & 9.50 & 19.00 \\
-    Output Power (W) & $P_{\mathrm{out}}$ & 642.7 & 642.9 \\
+    Boost Inductor Inductance (mH) & $L$ & 9.50 & 14.25 \\
+    Output Power (W) & $P_{\mathrm{out}}$ & 642.7 & 642.8 \\
     Three-Phase Grid Active Power (W) & $P$ & 653.2 & 653.6 \\
-    Efficiency (\%) & $\eta$ & 98.39 & 98.36 \\
-    DC Bus Voltage (V) & $V_{\mathrm{dc}}$ & 299.96 & 300.00 \\
-    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{\mathrm{dc}}$ & 0.360 & 0.231 \\
-    DC Bus Voltage THD (\%) & $\mathrm{THD}_{v_{dc}}$ & 0.055 & 0.038 \\
-    Synchronous $d$-Axis Grid Current (A) & $I_d$ & 3.948 & 3.956 \\
-    Synchronous $q$-Axis Grid Current (A) & $I_q$ & 0.000 & 0.001 \\
-    Peak Grid Current per Phase (A) & $\hat{I}$ & 4.154 & 4.059 \\
-    Grid Current THD, Phase $a$ (\%) & $\mathrm{THD}_{i_a}$ & 1.50 & 0.55 \\
-    Grid Current THD, Phase $b$ (\%) & $\mathrm{THD}_{i_b}$ & 1.49 & 0.53 \\
-    Grid Current THD, Phase $c$ (\%) & $\mathrm{THD}_{i_c}$ & 1.43 & 0.58 \\
-    Power Factor & $\mathrm{PF}$ & 0.9996 & 0.9999 \\
+    Efficiency (\%) & $\eta$ & 98.39 & 98.33 \\
+    DC Bus Voltage (V) & $V_{\mathrm{dc}}$ & 299.96 & 299.98 \\
+    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{\mathrm{dc}}$ & 0.360 & 0.294 \\
+    DC Bus Voltage THD (\%) & $\mathrm{THD}_{v_{dc}}$ & 0.055 & 0.048 \\
+    Synchronous $d$-Axis Grid Current (A) & $I_d$ & 3.948 & 3.954 \\
+    Synchronous $q$-Axis Grid Current (A) & $I_q$ & 0.000 & $-0.001$ \\
+    Peak Grid Current per Phase (A) & $\hat{I}$ & 4.154 & 4.107 \\
+    Grid Current THD, Phase $a$ (\%) & $\mathrm{THD}_{i_a}$ & 1.50 & 1.15 \\
+    Grid Current THD, Phase $b$ (\%) & $\mathrm{THD}_{i_b}$ & 1.49 & 1.13 \\
+    Grid Current THD, Phase $c$ (\%) & $\mathrm{THD}_{i_c}$ & 1.43 & 1.01 \\
+    Power Factor & $\mathrm{PF}$ & 0.9996 & 0.9998 \\
     Displacement Power Factor & $\cos\varphi_1$ & 0.99998 & 0.99998 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Doubling the inductance thus slows the current loops but improves the waveform quality, so the PI-based VOC tolerates a \(\pm50\%\) inductance deviation in steady state.
+Increasing the inductance by \(50\%\) thus slows the current loops but improves the waveform quality. Together with the \(-50\%\) case, this shows that the PI-based VOC tolerates a \(\pm50\%\) inductance deviation in steady state.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV2_VIabc}
-  \caption{Grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) with the boost inductance doubled.}
+  \caption{Grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) with the boost inductance increased by \(50\%\).}
   \label{fig:PI_PV2_VIabc}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV2_Iabc_FFT}
-  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) with the boost inductance doubled (\(f_1=50\)~Hz).}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) with the boost inductance increased by \(50\%\) (\(f_1=50\)~Hz).}
   \label{fig:PI_PV2_Iabc_FFT}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV2_Vdc}
-  \caption{DC-link voltage \(V_{dc}\) with the boost inductance doubled.}
+  \caption{DC-link voltage \(V_{dc}\) with the boost inductance increased by \(50\%\).}
   \label{fig:PI_PV2_Vdc}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV2_Vdc_FFT}
-  \caption{Spectrum of the DC-link voltage \(V_{dc}\) relative to its DC value, with the boost inductance doubled.}
+  \caption{Spectrum of the DC-link voltage \(V_{dc}\) relative to its DC value, with the boost inductance increased by \(50\%\).}
   \label{fig:PI_PV2_Vdc_FFT}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV2_Idc}
-  \caption{DC current \(I_{dc}\) with the boost inductance doubled.}
+  \caption{DC current \(I_{dc}\) with the boost inductance increased by \(50\%\).}
   \label{fig:PI_PV2_Idc}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV2_Idq}
-  \caption{\(d\)- and \(q\)-axis grid currents with the boost inductance doubled.}
+  \caption{\(d\)- and \(q\)-axis grid currents with the boost inductance increased by \(50\%\).}
   \label{fig:PI_PV2_Idq}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV2_Eff}
-  \caption{Efficiency \(\eta=P_{dc}/P\) with the boost inductance doubled, computed over a ten-cycle (\(200\)~ms) sliding window.}
+  \caption{Efficiency \(\eta=P_{dc}/P\) with the boost inductance increased by \(50\%\), computed over a ten-cycle (\(200\)~ms) sliding window.}
   \label{fig:PI_PV2_Eff}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{PI_PV2_PF}
-  \caption{Power factor \(\mathrm{PF}=P/S\) and displacement factor \(\cos\varphi_1\) with the boost inductance doubled, computed over a one-cycle sliding window.}
+  \caption{Power factor \(\mathrm{PF}=P/S\) and displacement factor \(\cos\varphi_1\) with the boost inductance increased by \(50\%\), computed over a one-cycle sliding window.}
   \label{fig:PI_PV2_PF}
 \end{figure}
 

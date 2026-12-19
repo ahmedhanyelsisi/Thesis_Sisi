@@ -20,6 +20,7 @@ Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'field_info' (item size: 4) to 10320 items.
 Database file #1: MAIN-blx.bib
 Database file #2: BIB_AD.bib
 Warning--I didn't find a database entry for "li2010tpel"
@@ -55,45 +56,45 @@ Warning--I didn't find a database entry for "MSRF_2016"
 Biblatex version: 3.19
 Reallocating 'wiz_functions' (item size: 4) to 9000 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
-You've used 4 entries,
+You've used 8 entries,
             6399 wiz_defined-function locations,
-            1258 strings with 10351 characters,
-and the built_in function-call counts, 28478 in all, are:
-= -- 2356
-> -- 391
-< -- 64
-+ -- 836
-- -- 163
-* -- 2045
-:= -- 3587
+            1288 strings with 11185 characters,
+and the built_in function-call counts, 53083 in all, are:
+= -- 4311
+> -- 700
+< -- 161
++ -- 1515
+- -- 269
+* -- 3633
+:= -- 6226
 add.period$ -- 0
-call.type$ -- 4
-change.case$ -- 21
+call.type$ -- 8
+change.case$ -- 81
 chr.to.int$ -- 42
-cite$ -- 6
-duplicate$ -- 2718
-empty$ -- 2461
-format.name$ -- 222
-if$ -- 5682
+cite$ -- 14
+duplicate$ -- 5427
+empty$ -- 4726
+format.name$ -- 419
+if$ -- 10689
 int.to.chr$ -- 0
-int.to.str$ -- 6
+int.to.str$ -- 16
 missing$ -- 0
-newline$ -- 126
-num.names$ -- 114
-pop$ -- 1162
+newline$ -- 234
+num.names$ -- 270
+pop$ -- 2570
 preamble$ -- 1
-purify$ -- 45
+purify$ -- 125
 quote$ -- 0
-skip$ -- 565
+skip$ -- 1194
 stack$ -- 0
-substring$ -- 4647
-swap$ -- 438
-text.length$ -- 92
+substring$ -- 8117
+swap$ -- 926
+text.length$ -- 164
 text.prefix$ -- 0
 top$ -- 1
-type$ -- 124
+type$ -- 260
 warning$ -- 0
-while$ -- 436
+while$ -- 757
 width$ -- 0
-write$ -- 123
+write$ -- 227
 (There were 30 warnings)

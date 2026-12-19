@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.4.4)  19 DEC 2026 02:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.4.4)  19 DEC 2026 18:03
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1358,72 +1358,6 @@ LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 1
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
 ) (MAIN.aux
 
-LaTeX Warning: Label `fig:M2PCIdeal_1000rpm_low' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:M2PCIdeal_1000rpm_low' multiply defined.
-
-
-LaTeX Warning: Label `fig:M2PCIdeal_1000rpm_med' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:M2PCIdeal_1000rpm_med' multiply defined.
-
-
-LaTeX Warning: Label `fig:M2PCIdeal_1000rpm' multiply defined.
-
-
-LaTeX Warning: Label `fig:M2PCIdeal_100rpm_low' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:M2PCIdeal_100rpm_low' multiply defined.
-
-
-LaTeX Warning: Label `fig:M2PCIdeal_100rpm_high' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:M2PCIdeal_100rpm_high' multiply defined.
-
-
-LaTeX Warning: Label `fig:M2PCIdeal_100rpm' multiply defined.
-
-
-LaTeX Warning: Label `fig:M2PCIdeal_200rpm_low' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:M2PCIdeal_200rpm_low' multiply defined.
-
-
-LaTeX Warning: Label `fig:M2PCIdeal_200rpm_high' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:M2PCIdeal_200rpm_high' multiply defined.
-
-
-LaTeX Warning: Label `fig:M2PCIdeal_200rpm' multiply defined.
-
-
-LaTeX Warning: Label `fig:M2PCDyn_100to1000_low' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:M2PCDyn_100to1000_low' multiply defined.
-
-
-LaTeX Warning: Label `fig:M2PCDyn_100to1000_rated' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:M2PCDyn_100to1000_rated' multiply defined.
-
-
-LaTeX Warning: Label `fig:M2PCDyn_100to1000' multiply defined.
-
-
-LaTeX Warning: Label `fig:M2PCParamVariation' multiply defined.
-
-
-LaTeX Warning: Label `fig:M2PCLoadVariation' multiply defined.
-
-
 LaTeX Warning: Label `eq:clarke' multiply defined.
 
 
@@ -1579,13 +1513,13 @@ File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 
 {C:/Users/user/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Program Fil
 es/MiKTeX/fonts/enc/dvips/base/8r.enc}]
-Overfull \hbox (13.25714pt too wide) in paragraph at lines 76--76
+Overfull \hbox (13.25714pt too wide) in paragraph at lines 78--78
  [][] [][]\OT1/ptm/b/n/12 Proposed Input--Output Power Con-trol Based Mod-u-lat
 ed Model 
  []
 
 [2]
-Overfull \hbox (0.59096pt too wide) in paragraph at lines 124--124
+Overfull \hbox (0.59096pt too wide) in paragraph at lines 126--126
  [][] [][]\OT1/ptm/m/n/12 Hybrid Mod-u-lated Model Pre-dic-tive Con-troller wit
 h Non-Linearities Har- 
  []
@@ -1594,53 +1528,49 @@ h Non-Linearities Har-
 \tf@toc=\write7
 \openout7 = `MAIN.toc'.
 
- [4] (MAIN.lot
-Overfull \hbox (3.51076pt too wide) in paragraph at lines 8--8
- \OT1/ptm/m/n/12 with the in-duc-tance halved, us-ing the de-sign con-troller g
-ains ($\OML/cmm/m/it/12 V[] \OT1/cmr/m/n/12 = 
- []
-
-)
+ [4] (MAIN.lot)
 \tf@lot=\write8
 \openout8 = `MAIN.lot'.
 
+
+Underfull \vbox (badness 2050) has occurred while \output is active []
+
  [5
 
-] (MAIN.lof
-Overfull \hbox (1.86461pt too wide) in paragraph at lines 4--4
- [][] [][]\OT1/ptm/m/n/12 Vector-oriented con-trol of the three-phase grid-conn
-ected AFE rec- 
- []
-
-
+]
+(MAIN.lof
 Underfull \vbox (badness 1502) has occurred while \output is active []
 
  [6
 
 ]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 1371) has occurred while \output is active []
 
  [7]
-Overfull \hbox (21.32239pt too wide) in paragraph at lines 57--57
- \OT1/ptm/m/n/12 rpm, ideal model). The pre-dic-tion model uses $\OML/cmm/m/it/
-12 R[][]\OT1/cmr/m/n/12 25%$ \OT1/ptm/m/n/12 and $\OML/cmm/m/it/12 L[][]\OT1/cm
-r/m/n/12 25%$\OT1/ptm/m/n/12 . 
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [8]
+Overfull \hbox (24.56683pt too wide) in paragraph at lines 77--77
+ [][] [][]\OT1/ptm/m/n/12 Grid phase volt-ages $\OML/cmm/m/it/12 v[]$ \OT1/ptm/
+m/n/12 and cur-rents $\OML/cmm/m/it/12 i[]$ \OT1/ptm/m/n/12 with M$[]$PC and th
+e prediction- 
  []
 
 
-Overfull \hbox (1.6pt too wide) in paragraph at lines 57--57
- \OT1/ptm/m/n/12 THD com-par-i-son, which re-mains at $[]$|indistinguishable fr
-om 
+Overfull \hbox (24.56683pt too wide) in paragraph at lines 85--85
+ [][] [][]\OT1/ptm/m/n/12 Grid phase volt-ages $\OML/cmm/m/it/12 v[]$ \OT1/ptm/
+m/n/12 and cur-rents $\OML/cmm/m/it/12 i[]$ \OT1/ptm/m/n/12 with M$[]$PC and th
+e prediction- 
  []
 
 
-Overfull \hbox (15.71301pt too wide) in paragraph at lines 57--57
- \OT1/ptm/m/n/12 the no-variation case|indicating high ro-bust-ness of band-wid
-th/cutoff 
+Overfull \hbox (5.62224pt too wide) in paragraph at lines 92--92
+ \OT1/ptm/m/n/12 M$[]$PC and the prediction-model in-duc-tance in-creased by $\
+OT1/cmr/m/n/12 50%$\OT1/ptm/m/n/12 , com- 
  []
 
 
-Overfull \hbox (4.49332pt too wide) in paragraph at lines 60--60
+Overfull \hbox (4.49332pt too wide) in paragraph at lines 94--94
  [][] [][]\OT1/ptm/m/n/12 Unbalanced fun-da-men-tal volt-age as the sum of two 
 counter-rotating 
  []
@@ -1648,77 +1578,76 @@ counter-rotating
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [8]
-Overfull \hbox (21.32239pt too wide) in paragraph at lines 67--67
+ [9]
+Overfull \hbox (21.32239pt too wide) in paragraph at lines 101--101
  \OT1/ptm/m/n/12 rpm, ideal model). The pre-dic-tion model uses $\OML/cmm/m/it/
 12 R[][]\OT1/cmr/m/n/12 25%$ \OT1/ptm/m/n/12 and $\OML/cmm/m/it/12 L[][]\OT1/cm
 r/m/n/12 25%$\OT1/ptm/m/n/12 . 
  []
 
 
-Overfull \hbox (1.6pt too wide) in paragraph at lines 67--67
+Overfull \hbox (1.6pt too wide) in paragraph at lines 101--101
  \OT1/ptm/m/n/12 THD com-par-i-son, which re-mains at $[]$|indistinguishable fr
 om 
  []
 
 
-Overfull \hbox (15.71301pt too wide) in paragraph at lines 67--67
+Overfull \hbox (15.71301pt too wide) in paragraph at lines 101--101
  \OT1/ptm/m/n/12 the no-variation case|indicating high ro-bust-ness of band-wid
 th/cutoff 
  []
 
 
-Overfull \hbox (1.0615pt too wide) in paragraph at lines 70--70
+Overfull \hbox (1.0615pt too wide) in paragraph at lines 104--104
  \OT1/ptm/m/n/12 bal-anced grid volt-age. The pro-posed con-troller com-bines t
 he IOPC 
  []
 
 
-Overfull \hbox (1.55258pt too wide) in paragraph at lines 73--73
+Overfull \hbox (1.55258pt too wide) in paragraph at lines 107--107
  [][] [][]\OT1/ptm/m/n/12 Flowchart of the pro-posed IOPC-based mod-u-lated MPC
  al-go-rithm. 
  []
 
 
-Overfull \hbox (4.66069pt too wide) in paragraph at lines 75--75
+Overfull \hbox (4.66069pt too wide) in paragraph at lines 109--109
  \OT1/ptm/m/n/12 MMPC ap-proach, and har-monic pre-dic-tion in mul-ti-ple syn-c
 hronous 
  []
 
 
-Overfull \hbox (2.78928pt too wide) in paragraph at lines 76--76
+Overfull \hbox (2.78928pt too wide) in paragraph at lines 110--110
  \OT1/ptm/m/n/12 un-der in-verter non-linearities (dead time, de-vice drops). E
 ach panel 
  []
 
 
-Overfull \hbox (1.86462pt too wide) in paragraph at lines 78--78
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [10]
+Overfull \hbox (1.86462pt too wide) in paragraph at lines 112--112
  [][] [][]\OT1/ptm/m/n/12 Dynamic per-for-mance of MMPC-HE un-der in-verter non
 -linearities 
  []
 
 
-Overfull \hbox (5.7531pt too wide) in paragraph at lines 80--80
+Overfull \hbox (5.7531pt too wide) in paragraph at lines 114--114
  [][] [][]\OT1/ptm/m/n/12 Proposed MMPC-HE un-der load vari-a-tion at 50% rated
  speed (1000 
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [9])
+)
 \tf@lof=\write9
 \openout9 = `MAIN.lof'.
 
-
-[10] (Chapters/FrontPages/Abstract.tex
+ [11] (Chapters/FrontPages/Abstract.tex
 Overfull \hbox (10.52179pt too wide) in paragraph at lines 21--22
 \OT1/ptm/m/n/12 50% rated), load steps (10--100% rated torque), and pa-ram-e-te
 r vari-a-tion ($\OML/cmm/m/it/12 R[]\OT1/cmr/m/n/12 25%$\OT1/ptm/m/n/12 , $\OML
 /cmm/m/it/12 L[]\OT1/cmr/m/n/12 25%$\OT1/ptm/m/n/12 ),
  []
 
-) [11
+) [12
 
 
 ]
@@ -1769,7 +1698,7 @@ Underfull \vbox (badness 1028) has occurred while \output is active []
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [8] [9] (Chapters/CH2/Pictures/DSOGI_PLL_TikZ.tex) [10] [11]
-<./Chapters/CH2/Pictures/./CurrentControllerBodePlot.pdf, id=1196, 380.12715pt 
+<./Chapters/CH2/Pictures/./CurrentControllerBodePlot.pdf, id=1321, 380.12715pt 
 x 269.76283pt>
 File: ./Chapters/CH2/Pictures/./CurrentControllerBodePlot.pdf Graphic file (typ
 e pdf)
@@ -1781,7 +1710,7 @@ f  used on input line 663.
 Underfull \vbox (badness 3386) has occurred while \output is active []
 
  [13 <./Chapters/CH2/Pictures/./CurrentControllerBodePlot.pdf>] [14]
-<./Chapters/CH2/Pictures/./VdcControllerBodePlot.pdf, id=1268, 380.12715pt x 26
+<./Chapters/CH2/Pictures/./VdcControllerBodePlot.pdf, id=1394, 380.12715pt x 26
 9.85216pt>
 File: ./Chapters/CH2/Pictures/./VdcControllerBodePlot.pdf Graphic file (type pd
 f)
@@ -1794,34 +1723,34 @@ sed on input line 800.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [15]
-<./Chapters/CH2/Pictures/PI_VIabc.pdf, id=1284, 437.635pt x 281.05pt>
+<./Chapters/CH2/Pictures/PI_VIabc.pdf, id=1410, 437.635pt x 281.05pt>
 File: ./Chapters/CH2/Pictures/PI_VIabc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_VIabc.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_VIabc.pdf  used on input li
 ne 823.
 (pdftex.def)             Requested size: 424.51515pt x 272.62674pt.
  [16 <./Chapters/CH2/Pictures/./VdcControllerBodePlot.pdf>]
-<./Chapters/CH2/Pictures/PI_Iabc_FFT.pdf, id=1309, 400.49625pt x 174.6525pt>
+<./Chapters/CH2/Pictures/PI_Iabc_FFT.pdf, id=1436, 400.49625pt x 174.6525pt>
 File: ./Chapters/CH2/Pictures/PI_Iabc_FFT.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_Iabc_FFT.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Iabc_FFT.pdf  used on input
  line 832.
 (pdftex.def)             Requested size: 424.51515pt x 185.13875pt.
-<./Chapters/CH2/Pictures/PI_Vdc.pdf, id=1312, 403.5075pt x 158.5925pt>
+ [17 <./Chapters/CH2/Pictures/PI_VIabc.pdf> <./Chapters/CH2/Pictures/PI_Iabc_FF
+T.pdf>]
+<./Chapters/CH2/Pictures/PI_Vdc.pdf, id=1509, 403.5075pt x 158.5925pt>
 File: ./Chapters/CH2/Pictures/PI_Vdc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_Vdc.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Vdc.pdf  used on input line
  841.
 (pdftex.def)             Requested size: 424.51515pt x 166.85127pt.
- [17 <./Chapters/CH2/Pictures/PI_VIabc.pdf> <./Chapters/CH2/Pictures/PI_Iabc_FF
-T.pdf>]
-<./Chapters/CH2/Pictures/PI_Vdc_FFT.pdf, id=1386, 415.5525pt x 171.64125pt>
+<./Chapters/CH2/Pictures/PI_Vdc_FFT.pdf, id=1514, 415.5525pt x 171.64125pt>
 File: ./Chapters/CH2/Pictures/PI_Vdc_FFT.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_Vdc_FFT.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Vdc_FFT.pdf  used on input 
 line 852.
 (pdftex.def)             Requested size: 424.51515pt x 175.34935pt.
-<./Chapters/CH2/Pictures/PI_Idc.pdf, id=1387, 400.49625pt x 158.5925pt>
+<./Chapters/CH2/Pictures/PI_Idc.pdf, id=1515, 400.49625pt x 158.5925pt>
 File: ./Chapters/CH2/Pictures/PI_Idc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_Idc.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Idc.pdf  used on input line
@@ -1829,13 +1758,13 @@ Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Idc.pdf  used on input line
 (pdftex.def)             Requested size: 424.51515pt x 168.11447pt.
  [18 <./Chapters/CH2/Pictures/PI_Vdc.pdf> <./Chapters/CH2/Pictures/PI_Vdc_FFT.p
 df>]
-<./Chapters/CH2/Pictures/PI_Idq.pdf, id=1446, 397.485pt x 158.5925pt>
+<./Chapters/CH2/Pictures/PI_Idq.pdf, id=1574, 397.485pt x 158.5925pt>
 File: ./Chapters/CH2/Pictures/PI_Idq.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_Idq.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Idq.pdf  used on input line
  868.
 (pdftex.def)             Requested size: 424.51515pt x 169.38252pt.
-<./Chapters/CH2/Pictures/PI_Eff.pdf, id=1447, 392.46625pt x 260.975pt>
+<./Chapters/CH2/Pictures/PI_Eff.pdf, id=1575, 392.46625pt x 260.975pt>
 File: ./Chapters/CH2/Pictures/PI_Eff.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_Eff.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Eff.pdf  used on input line
@@ -1843,7 +1772,7 @@ Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_Eff.pdf  used on input line
 (pdftex.def)             Requested size: 424.51515pt x 282.30276pt.
 
 [19 <./Chapters/CH2/Pictures/PI_Idc.pdf> <./Chapters/CH2/Pictures/PI_Idq.pdf>]
-<./Chapters/CH2/Pictures/PI_PF.pdf, id=1514, 404.51125pt x 247.92625pt>
+<./Chapters/CH2/Pictures/PI_PF.pdf, id=1643, 404.51125pt x 247.92625pt>
 File: ./Chapters/CH2/Pictures/PI_PF.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PF.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PF.pdf  used on input line 
@@ -1852,7 +1781,7 @@ Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PF.pdf  used on input line
 
 [20 <./Chapters/CH2/Pictures/PI_Eff.pdf>] [21 <./Chapters/CH2/Pictures/PI_PF.pd
 f>]
-<./Chapters/CH2/Pictures/PI_LS1_Step_VIabc.pdf, id=1614, 428.60126pt x 569.1262
+<./Chapters/CH2/Pictures/PI_LS1_Step_VIabc.pdf, id=1742, 428.60126pt x 569.1262
 5pt>
 File: ./Chapters/CH2/Pictures/PI_LS1_Step_VIabc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS1_Step_VIabc.pdf>
@@ -1860,21 +1789,21 @@ Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Step_VIabc.pdf  used on
  input line 945.
 (pdftex.def)             Requested size: 424.51515pt x 563.70595pt.
  [22]
-<./Chapters/CH2/Pictures/PI_LS1_Full_Vdc.pdf, id=1619, 403.5075pt x 204.765pt>
+<./Chapters/CH2/Pictures/PI_LS1_Full_Vdc.pdf, id=1747, 403.5075pt x 204.765pt>
 File: ./Chapters/CH2/Pictures/PI_LS1_Full_Vdc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS1_Full_Vdc.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Full_Vdc.pdf  used on i
 nput line 954.
 (pdftex.def)             Requested size: 424.51515pt x 215.42825pt.
  [23 <./Chapters/CH2/Pictures/PI_LS1_Step_VIabc.pdf>]
-<./Chapters/CH2/Pictures/PI_LS1_Full_Idc.pdf, id=1714, 404.51125pt x 209.78375p
+<./Chapters/CH2/Pictures/PI_LS1_Full_Idc.pdf, id=1842, 404.51125pt x 209.78375p
 t>
 File: ./Chapters/CH2/Pictures/PI_LS1_Full_Idc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS1_Full_Idc.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Full_Idc.pdf  used on i
 nput line 961.
 (pdftex.def)             Requested size: 424.51515pt x 220.16098pt.
-<./Chapters/CH2/Pictures/PI_LS1_Full_Idq.pdf, id=1715, 397.485pt x 209.78375pt>
+<./Chapters/CH2/Pictures/PI_LS1_Full_Idq.pdf, id=1843, 397.485pt x 209.78375pt>
 
 File: ./Chapters/CH2/Pictures/PI_LS1_Full_Idq.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS1_Full_Idq.pdf>
@@ -1883,13 +1812,13 @@ nput line 970.
 (pdftex.def)             Requested size: 424.51515pt x 224.05664pt.
  [24 <./Chapters/CH2/Pictures/PI_LS1_Full_Vdc.pdf> <./Chapters/CH2/Pictures/PI_
 LS1_Full_Idc.pdf>]
-<./Chapters/CH2/Pictures/PI_LS1_Full_Eff.pdf, id=1807, 398.48875pt x 281.05pt>
+<./Chapters/CH2/Pictures/PI_LS1_Full_Eff.pdf, id=1935, 398.48875pt x 281.05pt>
 File: ./Chapters/CH2/Pictures/PI_LS1_Full_Eff.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS1_Full_Eff.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Full_Eff.pdf  used on i
 nput line 979.
 (pdftex.def)             Requested size: 424.51515pt x 299.41682pt.
-<./Chapters/CH2/Pictures/PI_LS1_Full_PF.pdf, id=1808, 392.46625pt x 301.125pt>
+<./Chapters/CH2/Pictures/PI_LS1_Full_PF.pdf, id=1936, 392.46625pt x 301.125pt>
 File: ./Chapters/CH2/Pictures/PI_LS1_Full_PF.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS1_Full_PF.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Full_PF.pdf  used on in
@@ -1897,14 +1826,14 @@ put line 986.
 (pdftex.def)             Requested size: 424.51515pt x 325.73395pt.
 [25 <./Chapters/CH2/Pictures/PI_LS1_Full_Idq.pdf> <./Chapters/CH2/Pictures/PI_L
 S1_Full_Eff.pdf>] (Chapters/CH2/Pictures/PI_LS1_Table.tex)
-<./Chapters/CH2/Pictures/PI_LS1_Post_Iabc_FFT.pdf, id=1918, 406.51875pt x 174.6
+<./Chapters/CH2/Pictures/PI_LS1_Post_Iabc_FFT.pdf, id=2047, 406.51875pt x 174.6
 525pt>
 File: ./Chapters/CH2/Pictures/PI_LS1_Post_Iabc_FFT.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS1_Post_Iabc_FFT.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS1_Post_Iabc_FFT.pdf  used
  on input line 1004.
 (pdftex.def)             Requested size: 424.51515pt x 182.39116pt.
-<./Chapters/CH2/Pictures/PI_LS1_Post_Vdc_FFT.pdf, id=1919, 415.5525pt x 171.641
+<./Chapters/CH2/Pictures/PI_LS1_Post_Vdc_FFT.pdf, id=2048, 415.5525pt x 171.641
 25pt>
 File: ./Chapters/CH2/Pictures/PI_LS1_Post_Vdc_FFT.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS1_Post_Vdc_FFT.pdf>
@@ -1913,7 +1842,7 @@ on input line 1011.
 (pdftex.def)             Requested size: 424.51515pt x 175.34935pt.
  [26 <./Chapters/CH2/Pictures/PI_LS1_Full_PF.pdf> <./Chapters/CH2/Pictures/PI_L
 S1_Post_Iabc_FFT.pdf>] [27]
-<./Chapters/CH2/Pictures/PI_LS2_Step_VIabc.pdf, id=2011, 428.60126pt x 569.1262
+<./Chapters/CH2/Pictures/PI_LS2_Step_VIabc.pdf, id=2139, 428.60126pt x 569.1262
 5pt>
 File: ./Chapters/CH2/Pictures/PI_LS2_Step_VIabc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS2_Step_VIabc.pdf>
@@ -1921,21 +1850,21 @@ Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Step_VIabc.pdf  used on
  input line 1033.
 (pdftex.def)             Requested size: 424.51515pt x 563.70595pt.
  [28 <./Chapters/CH2/Pictures/PI_LS1_Post_Vdc_FFT.pdf>]
-<./Chapters/CH2/Pictures/PI_LS2_Full_Vdc.pdf, id=2040, 403.5075pt x 204.765pt>
+<./Chapters/CH2/Pictures/PI_LS2_Full_Vdc.pdf, id=2168, 403.5075pt x 204.765pt>
 File: ./Chapters/CH2/Pictures/PI_LS2_Full_Vdc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS2_Full_Vdc.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Full_Vdc.pdf  used on i
 nput line 1042.
 (pdftex.def)             Requested size: 424.51515pt x 215.42825pt.
  [29 <./Chapters/CH2/Pictures/PI_LS2_Step_VIabc.pdf>]
-<./Chapters/CH2/Pictures/PI_LS2_Full_Idc.pdf, id=2135, 400.49625pt x 209.78375p
+<./Chapters/CH2/Pictures/PI_LS2_Full_Idc.pdf, id=2263, 400.49625pt x 209.78375p
 t>
 File: ./Chapters/CH2/Pictures/PI_LS2_Full_Idc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS2_Full_Idc.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Full_Idc.pdf  used on i
 nput line 1049.
 (pdftex.def)             Requested size: 424.51515pt x 222.37929pt.
-<./Chapters/CH2/Pictures/PI_LS2_Full_Idq.pdf, id=2136, 397.485pt x 209.78375pt>
+<./Chapters/CH2/Pictures/PI_LS2_Full_Idq.pdf, id=2264, 397.485pt x 209.78375pt>
 
 File: ./Chapters/CH2/Pictures/PI_LS2_Full_Idq.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS2_Full_Idq.pdf>
@@ -1944,14 +1873,14 @@ nput line 1058.
 (pdftex.def)             Requested size: 424.51515pt x 224.05664pt.
  [30 <./Chapters/CH2/Pictures/PI_LS2_Full_Vdc.pdf> <./Chapters/CH2/Pictures/PI_
 LS2_Full_Idc.pdf>]
-<./Chapters/CH2/Pictures/PI_LS2_Full_Eff.pdf, id=2228, 398.48875pt x 260.975pt>
+<./Chapters/CH2/Pictures/PI_LS2_Full_Eff.pdf, id=2356, 398.48875pt x 260.975pt>
 
 File: ./Chapters/CH2/Pictures/PI_LS2_Full_Eff.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS2_Full_Eff.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Full_Eff.pdf  used on i
 nput line 1067.
 (pdftex.def)             Requested size: 424.51515pt x 278.02992pt.
-<./Chapters/CH2/Pictures/PI_LS2_Full_PF.pdf, id=2229, 404.51125pt x 281.05pt>
+<./Chapters/CH2/Pictures/PI_LS2_Full_PF.pdf, id=2357, 404.51125pt x 281.05pt>
 File: ./Chapters/CH2/Pictures/PI_LS2_Full_PF.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS2_Full_PF.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Full_PF.pdf  used on in
@@ -1960,14 +1889,14 @@ put line 1074.
  [31 <./Chapters/CH2/Pictures/PI_LS2_Full_Idq.pdf> <./Chapters/CH2/Pictures/PI_
 LS2_Full_Eff.pdf>]
 (Chapters/CH2/Pictures/PI_LS2_Table.tex)
-<./Chapters/CH2/Pictures/PI_LS2_Post_Iabc_FFT.pdf, id=2339, 400.49625pt x 174.6
+<./Chapters/CH2/Pictures/PI_LS2_Post_Iabc_FFT.pdf, id=2468, 400.49625pt x 174.6
 525pt>
 File: ./Chapters/CH2/Pictures/PI_LS2_Post_Iabc_FFT.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS2_Post_Iabc_FFT.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_LS2_Post_Iabc_FFT.pdf  used
  on input line 1092.
 (pdftex.def)             Requested size: 424.51515pt x 185.13875pt.
-<./Chapters/CH2/Pictures/PI_LS2_Post_Vdc_FFT.pdf, id=2340, 413.545pt x 171.6412
+<./Chapters/CH2/Pictures/PI_LS2_Post_Vdc_FFT.pdf, id=2469, 413.545pt x 171.6412
 5pt>
 File: ./Chapters/CH2/Pictures/PI_LS2_Post_Vdc_FFT.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_LS2_Post_Vdc_FFT.pdf>
@@ -1976,14 +1905,14 @@ on input line 1099.
 (pdftex.def)             Requested size: 424.51515pt x 176.19792pt.
  [32 <./Chapters/CH2/Pictures/PI_LS2_Full_PF.pdf> <./Chapters/CH2/Pictures/PI_L
 S2_Post_Iabc_FFT.pdf>] [33]
-<./Chapters/CH2/Pictures/PI_PV1_VIabc.pdf, id=2427, 437.635pt x 281.05pt>
+<./Chapters/CH2/Pictures/PI_PV1_VIabc.pdf, id=2555, 437.635pt x 281.05pt>
 File: ./Chapters/CH2/Pictures/PI_PV1_VIabc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV1_VIabc.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_VIabc.pdf  used on inpu
 t line 1146.
 (pdftex.def)             Requested size: 424.51515pt x 272.62674pt.
  [34 <./Chapters/CH2/Pictures/PI_LS2_Post_Vdc_FFT.pdf>]
-<./Chapters/CH2/Pictures/PI_PV1_Iabc_FFT.pdf, id=2457, 400.49625pt x 174.6525pt
+<./Chapters/CH2/Pictures/PI_PV1_Iabc_FFT.pdf, id=2585, 400.49625pt x 174.6525pt
 >
 File: ./Chapters/CH2/Pictures/PI_PV1_Iabc_FFT.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV1_Iabc_FFT.pdf>
@@ -1991,19 +1920,19 @@ Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_Iabc_FFT.pdf  used on i
 nput line 1153.
 (pdftex.def)             Requested size: 424.51515pt x 185.13875pt.
  [35 <./Chapters/CH2/Pictures/PI_PV1_VIabc.pdf>]
-<./Chapters/CH2/Pictures/PI_PV1_Vdc.pdf, id=2502, 403.5075pt x 158.5925pt>
+<./Chapters/CH2/Pictures/PI_PV1_Vdc.pdf, id=2630, 403.5075pt x 158.5925pt>
 File: ./Chapters/CH2/Pictures/PI_PV1_Vdc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV1_Vdc.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_Vdc.pdf  used on input 
 line 1160.
 (pdftex.def)             Requested size: 424.51515pt x 166.85127pt.
-<./Chapters/CH2/Pictures/PI_PV1_Vdc_FFT.pdf, id=2503, 413.545pt x 171.64125pt>
+<./Chapters/CH2/Pictures/PI_PV1_Vdc_FFT.pdf, id=2631, 413.545pt x 171.64125pt>
 File: ./Chapters/CH2/Pictures/PI_PV1_Vdc_FFT.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV1_Vdc_FFT.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_Vdc_FFT.pdf  used on in
 put line 1167.
 (pdftex.def)             Requested size: 424.51515pt x 176.19792pt.
-<./Chapters/CH2/Pictures/PI_PV1_Idc.pdf, id=2504, 400.49625pt x 158.5925pt>
+<./Chapters/CH2/Pictures/PI_PV1_Idc.pdf, id=2632, 400.49625pt x 158.5925pt>
 File: ./Chapters/CH2/Pictures/PI_PV1_Idc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV1_Idc.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_Idc.pdf  used on input 
@@ -2011,13 +1940,13 @@ line 1174.
 (pdftex.def)             Requested size: 424.51515pt x 168.11447pt.
  [36 <./Chapters/CH2/Pictures/PI_PV1_Iabc_FFT.pdf> <./Chapters/CH2/Pictures/PI_
 PV1_Vdc.pdf> <./Chapters/CH2/Pictures/PI_PV1_Vdc_FFT.pdf>]
-<./Chapters/CH2/Pictures/PI_PV1_Idq.pdf, id=2589, 397.485pt x 158.5925pt>
+<./Chapters/CH2/Pictures/PI_PV1_Idq.pdf, id=2717, 397.485pt x 158.5925pt>
 File: ./Chapters/CH2/Pictures/PI_PV1_Idq.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV1_Idq.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_Idq.pdf  used on input 
 line 1181.
 (pdftex.def)             Requested size: 424.51515pt x 169.38252pt.
-<./Chapters/CH2/Pictures/PI_PV1_Eff.pdf, id=2590, 392.46625pt x 260.975pt>
+<./Chapters/CH2/Pictures/PI_PV1_Eff.pdf, id=2718, 392.46625pt x 260.975pt>
 File: ./Chapters/CH2/Pictures/PI_PV1_Eff.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV1_Eff.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_Eff.pdf  used on input 
@@ -2025,7 +1954,7 @@ line 1190.
 (pdftex.def)             Requested size: 424.51515pt x 282.30276pt.
  [37 <./Chapters/CH2/Pictures/PI_PV1_Idc.pdf> <./Chapters/CH2/Pictures/PI_PV1_I
 dq.pdf>]
-<./Chapters/CH2/Pictures/PI_PV1_PF.pdf, id=2655, 398.48875pt x 247.92625pt>
+<./Chapters/CH2/Pictures/PI_PV1_PF.pdf, id=2784, 398.48875pt x 247.92625pt>
 File: ./Chapters/CH2/Pictures/PI_PV1_PF.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV1_PF.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV1_PF.pdf  used on input l
@@ -2034,21 +1963,21 @@ ine 1197.
 
 [38 <./Chapters/CH2/Pictures/PI_PV1_Eff.pdf> <./Chapters/CH2/Pictures/PI_PV1_PF
 .pdf>]
-<./Chapters/CH2/Pictures/PI_PV2_VIabc.pdf, id=2743, 437.635pt x 281.05pt>
+<./Chapters/CH2/Pictures/PI_PV2_VIabc.pdf, id=2871, 437.635pt x 281.05pt>
 File: ./Chapters/CH2/Pictures/PI_PV2_VIabc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV2_VIabc.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_VIabc.pdf  used on inpu
 t line 1243.
 (pdftex.def)             Requested size: 424.51515pt x 272.62674pt.
  [39]
-<./Chapters/CH2/Pictures/PI_PV2_Iabc_FFT.pdf, id=2748, 408.52625pt x 174.6525pt
+<./Chapters/CH2/Pictures/PI_PV2_Iabc_FFT.pdf, id=2876, 400.49625pt x 174.6525pt
 >
 File: ./Chapters/CH2/Pictures/PI_PV2_Iabc_FFT.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV2_Iabc_FFT.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_Iabc_FFT.pdf  used on i
 nput line 1250.
-(pdftex.def)             Requested size: 424.51515pt x 181.4984pt.
-<./Chapters/CH2/Pictures/PI_PV2_Vdc.pdf, id=2749, 403.5075pt x 158.5925pt>
+(pdftex.def)             Requested size: 424.51515pt x 185.13875pt.
+<./Chapters/CH2/Pictures/PI_PV2_Vdc.pdf, id=2877, 403.5075pt x 158.5925pt>
 File: ./Chapters/CH2/Pictures/PI_PV2_Vdc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV2_Vdc.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_Vdc.pdf  used on input 
@@ -2056,20 +1985,20 @@ line 1257.
 (pdftex.def)             Requested size: 424.51515pt x 166.85127pt.
  [40 <./Chapters/CH2/Pictures/PI_PV2_VIabc.pdf> <./Chapters/CH2/Pictures/PI_PV2
 _Iabc_FFT.pdf>]
-<./Chapters/CH2/Pictures/PI_PV2_Vdc_FFT.pdf, id=2819, 415.5525pt x 171.64125pt>
+<./Chapters/CH2/Pictures/PI_PV2_Vdc_FFT.pdf, id=2947, 415.5525pt x 171.64125pt>
 
 File: ./Chapters/CH2/Pictures/PI_PV2_Vdc_FFT.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV2_Vdc_FFT.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_Vdc_FFT.pdf  used on in
 put line 1264.
 (pdftex.def)             Requested size: 424.51515pt x 175.34935pt.
-<./Chapters/CH2/Pictures/PI_PV2_Idc.pdf, id=2820, 400.49625pt x 158.5925pt>
+<./Chapters/CH2/Pictures/PI_PV2_Idc.pdf, id=2948, 400.49625pt x 158.5925pt>
 File: ./Chapters/CH2/Pictures/PI_PV2_Idc.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV2_Idc.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_Idc.pdf  used on input 
 line 1271.
 (pdftex.def)             Requested size: 424.51515pt x 168.11447pt.
-<./Chapters/CH2/Pictures/PI_PV2_Idq.pdf, id=2821, 397.485pt x 158.5925pt>
+<./Chapters/CH2/Pictures/PI_PV2_Idq.pdf, id=2949, 397.485pt x 158.5925pt>
 File: ./Chapters/CH2/Pictures/PI_PV2_Idq.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV2_Idq.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_Idq.pdf  used on input 
@@ -2077,13 +2006,13 @@ line 1278.
 (pdftex.def)             Requested size: 424.51515pt x 169.38252pt.
  [41 <./Chapters/CH2/Pictures/PI_PV2_Vdc.pdf> <./Chapters/CH2/Pictures/PI_PV2_V
 dc_FFT.pdf> <./Chapters/CH2/Pictures/PI_PV2_Idc.pdf>]
-<./Chapters/CH2/Pictures/PI_PV2_Eff.pdf, id=2910, 392.46625pt x 260.975pt>
+<./Chapters/CH2/Pictures/PI_PV2_Eff.pdf, id=3038, 392.46625pt x 260.975pt>
 File: ./Chapters/CH2/Pictures/PI_PV2_Eff.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV2_Eff.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_Eff.pdf  used on input 
 line 1285.
 (pdftex.def)             Requested size: 424.51515pt x 282.30276pt.
-<./Chapters/CH2/Pictures/PI_PV2_PF.pdf, id=2911, 404.51125pt x 247.92625pt>
+<./Chapters/CH2/Pictures/PI_PV2_PF.pdf, id=3039, 404.51125pt x 247.92625pt>
 File: ./Chapters/CH2/Pictures/PI_PV2_PF.pdf Graphic file (type pdf)
 <use ./Chapters/CH2/Pictures/PI_PV2_PF.pdf>
 Package pdftex.def Info: ./Chapters/CH2/Pictures/PI_PV2_PF.pdf  used on input l
@@ -2092,172 +2021,348 @@ ine 1292.
 [42 <./Chapters/CH2/Pictures/PI_PV2_Idq.pdf> <./Chapters/CH2/Pictures/PI_PV2_Ef
 f.pdf>]) [43 <./Chapters/CH2/Pictures/PI_PV2_PF.pdf>]
 Chapter 3.
-(Chapters/CH3/CH3.tex
-Overfull \hbox (6.01395pt too wide) in paragraph at lines 16--17
-\OT1/ptm/m/n/12 vert-ers: finite-control-set MPC (FCS-MPC) and continuous-contr
-ol-set MPC (CCS-MPC).
- []
+(Chapters/CH3/CH3.tex [44
 
-[44
-
-]
-Overfull \hbox (4.52832pt too wide) in paragraph at lines 20--21
-\OT1/ptm/m/n/12 from the pre-dic-tion model.A mod-u-la-tion method, such as spa
-ce-vector mod-u-la-tion (SVM),
- []
-
-[45]
-<./Chapters/CH3/Pictures/FCS_ab.pdf, id=3040, 597.50627pt x 341.4326pt>
+] [45]
+<./Chapters/CH3/Pictures/FCS_ab.pdf, id=3176, 597.50627pt x 341.4326pt>
 File: ./Chapters/CH3/Pictures/FCS_ab.pdf Graphic file (type pdf)
 <use ./Chapters/CH3/Pictures/FCS_ab.pdf>
 Package pdftex.def Info: ./Chapters/CH3/Pictures/FCS_ab.pdf  used on input line
- 70.
+ 71.
 (pdftex.def)             Requested size: 424.51515pt x 242.58034pt.
  [46 <./Chapters/CH3/Pictures/FCS_ab.pdf>]
-<./Chapters/CH3/Pictures/./InverterStates.png, id=3071, 308.352pt x 223.43475pt
+<./Chapters/CH3/Pictures/./InverterStates.png, id=3206, 308.352pt x 223.43475pt
 >
 File: ./Chapters/CH3/Pictures/./InverterStates.png Graphic file (type png)
 <use ./Chapters/CH3/Pictures/./InverterStates.png>
 Package pdftex.def Info: ./Chapters/CH3/Pictures/./InverterStates.png  used on 
-input line 93.
+input line 94.
 (pdftex.def)             Requested size: 424.51515pt x 307.61409pt.
- [47 <./Chapters/CH3/Pictures/./InverterStates.png>] [48]
-Overfull \hbox (3.69707pt too wide) detected at line 195
-[][][]\OML/cmm/m/it/12 J[]\OT1/cmr/m/n/12 (\OT1/cmr/bx/n/12 S[]\OT1/cmr/m/n/12 
-)  =  []\OT1/cmr/bx/n/12 W[][]i[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k[]\OT1/cmr/
-m/n/12 2] \OMS/cmsy/m/n/12 ^^@ []\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k[]\OT1/cmr/
-m/n/12 2][][][] = []\OML/cmm/m/it/12 ;
- []
 
-[49] [50]
-<./Chapters/CH3/Pictures/M2PC_GRID_IEEE_ab.pdf, id=3147, 597.50627pt x 341.4326
+[47 <./Chapters/CH3/Pictures/./InverterStates.png>] [48] [49] [50]
+<./Chapters/CH3/Pictures/M2PC_GRID_IEEE_ab.pdf, id=3284, 597.50627pt x 341.4326
 pt>
 File: ./Chapters/CH3/Pictures/M2PC_GRID_IEEE_ab.pdf Graphic file (type pdf)
 <use ./Chapters/CH3/Pictures/M2PC_GRID_IEEE_ab.pdf>
 Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_GRID_IEEE_ab.pdf  used on
- input line 251.
+ input line 252.
 (pdftex.def)             Requested size: 424.51515pt x 242.58034pt.
- [51 <./Chapters/CH3/Pictures/M2PC_GRID_IEEE_ab.pdf>] [52] [53]
-[54]
-Overfull \hbox (11.07886pt too wide) in paragraph at lines 433--434
-[]\OT1/ptm/m/n/12 Apply the se-lected $\OML/cmm/m/it/12 d[]$\OT1/ptm/m/n/12 , $
-\OML/cmm/m/it/12 d[]$ \OT1/ptm/m/n/12 and $\OML/cmm/m/it/12 d[]$ \OT1/ptm/m/n/1
-2 through SVM, and pass $\OML/cmm/m/it/12 v[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 
-k[]\OT1/cmr/m/n/12 1)$ \OT1/ptm/m/n/12 and $\OML/cmm/m/it/12 v[]\OT1/cmr/m/n/12
- (\OML/cmm/m/it/12 k[]\OT1/cmr/m/n/12 1)$
- []
-
-
-Package caption Warning: \setcaptiontype
-(caption)                outside box or environment on input line 527.
-See the caption package documentation for explanation.
-
-
-Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 527.
-See the caption package documentation for explanation.
-
-[55] [56]
-<./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf, id=3246, 448.6762
-5pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf Graphic file 
-(type pdf)
-<use ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyStat
-e.pdf  used on input line 551.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf, id=3247, 448.6762
-5pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf Graphic file 
-(type pdf)
-<use ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyStat
-e.pdf  used on input line 559.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf, id=3252, 448.67625p
-t x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf Graphic file (t
-ype pdf)
-<use ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.
-pdf  used on input line 581.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf, id=3253, 448.67625
-pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf Graphic file (
-type pdf)
-<use ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm
-.pdf  used on input line 589.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf, id=3254, 448.67625p
-t x 325.215pt>
-File: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf Graphic file (t
-ype pdf)
-<use ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.
-pdf  used on input line 604.
-(pdftex.def)             Requested size: 205.8901pt x 149.23349pt.
-<./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf, id=3255, 448.67625
-pt x 323.2075pt>
-File: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf Graphic file (
-type pdf)
-<use ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm
-.pdf  used on input line 612.
-(pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
- [57 <./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf> <./Chapters/
-CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf>]
-<./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf, id=3278, 416.55624pt 
-x 313.17pt>
-File: ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf Graphic file (typ
-e pdf)
-<use ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pd
-f  used on input line 632.
-(pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
-<./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf, id=3279, 416.55624pt
- x 313.17pt>
-File: ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf Graphic file (ty
-pe pdf)
-<use ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.p
-df  used on input line 640.
-(pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
-<./Chapters/CH3/Pictures/./MPCParameterVariation.pdf, id=3281, 448.67625pt x 32
-3.2075pt>
-File: ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf Graphic file (type pd
-f)
-<use ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf  u
-sed on input line 658.
-(pdftex.def)             Requested size: 254.71167pt x 183.48056pt.
- [58 <./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf> <./Chapters/CH
-3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf> <./Chapters/CH3/Pictures/./MPCSt
-eadyStateLowLoad200Rpm.pdf> <./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad20
-0Rpm.pdf>]
-<./Chapters/CH3/Pictures/./MPCLoadVariation.pdf, id=3319, 416.55624pt x 313.17p
+ [51 <./Chapters/CH3/Pictures/M2PC_GRID_IEEE_ab.pdf>] [52] [53] [54] [55] [56] 
+[57]
+<./Chapters/CH3/Pictures/M2PC_VIabc.pdf, id=3391, 437.635pt x 281.05pt>
+File: ./Chapters/CH3/Pictures/M2PC_VIabc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_VIabc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_VIabc.pdf  used on input 
+line 546.
+(pdftex.def)             Requested size: 424.51515pt x 272.62674pt.
+ [58 <./Chapters/CH3/Pictures/M2PC_VIabc.pdf>]
+<./Chapters/CH3/Pictures/M2PC_Iabc_FFT.pdf, id=3437, 408.52625pt x 174.6525pt>
+File: ./Chapters/CH3/Pictures/M2PC_Iabc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_Iabc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_Iabc_FFT.pdf  used on inp
+ut line 555.
+(pdftex.def)             Requested size: 424.51515pt x 181.4984pt.
+<./Chapters/CH3/Pictures/M2PC_Vdc.pdf, id=3441, 403.5075pt x 158.5925pt>
+File: ./Chapters/CH3/Pictures/M2PC_Vdc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_Vdc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_Vdc.pdf  used on input li
+ne 564.
+(pdftex.def)             Requested size: 424.51515pt x 166.85127pt.
+<./Chapters/CH3/Pictures/M2PC_Vdc_FFT.pdf, id=3442, 415.5525pt x 171.64125pt>
+File: ./Chapters/CH3/Pictures/M2PC_Vdc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_Vdc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_Vdc_FFT.pdf  used on inpu
+t line 571.
+(pdftex.def)             Requested size: 424.51515pt x 175.34935pt.
+ [59 <./Chapters/CH3/Pictures/M2PC_Iabc_FFT.pdf> <./Chapters/CH3/Pictures/M2PC_
+Vdc.pdf>]
+<./Chapters/CH3/Pictures/M2PC_Idc.pdf, id=3504, 400.49625pt x 158.5925pt>
+File: ./Chapters/CH3/Pictures/M2PC_Idc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_Idc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_Idc.pdf  used on input li
+ne 580.
+(pdftex.def)             Requested size: 424.51515pt x 168.11447pt.
+<./Chapters/CH3/Pictures/M2PC_Idq.pdf, id=3505, 397.485pt x 158.5925pt>
+File: ./Chapters/CH3/Pictures/M2PC_Idq.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_Idq.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_Idq.pdf  used on input li
+ne 587.
+(pdftex.def)             Requested size: 424.51515pt x 169.38252pt.
+ [60 <./Chapters/CH3/Pictures/M2PC_Vdc_FFT.pdf> <./Chapters/CH3/Pictures/M2PC_I
+dc.pdf>]
+<./Chapters/CH3/Pictures/M2PC_Eff.pdf, id=3567, 392.46625pt x 260.975pt>
+File: ./Chapters/CH3/Pictures/M2PC_Eff.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_Eff.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_Eff.pdf  used on input li
+ne 596.
+(pdftex.def)             Requested size: 424.51515pt x 282.30276pt.
+<./Chapters/CH3/Pictures/M2PC_PF.pdf, id=3568, 404.51125pt x 247.92625pt>
+File: ./Chapters/CH3/Pictures/M2PC_PF.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PF.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PF.pdf  used on input lin
+e 603.
+(pdftex.def)             Requested size: 424.51515pt x 260.19026pt.
+ [61 <./Chapters/CH3/Pictures/M2PC_Idq.pdf> <./Chapters/CH3/Pictures/M2PC_Eff.p
+df>] [62 <./Chapters/CH3/Pictures/M2PC_PF.pdf>]
+<./Chapters/CH3/Pictures/M2PC_LS1_Step_VIabc.pdf, id=3699, 428.60126pt x 569.12
+625pt>
+File: ./Chapters/CH3/Pictures/M2PC_LS1_Step_VIabc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_LS1_Step_VIabc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS1_Step_VIabc.pdf  used 
+on input line 659.
+(pdftex.def)             Requested size: 424.51515pt x 563.70595pt.
+ [63]
+<./Chapters/CH3/Pictures/M2PC_LS1_Full_Vdc.pdf, id=3704, 403.5075pt x 204.765pt
+>
+File: ./Chapters/CH3/Pictures/M2PC_LS1_Full_Vdc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_LS1_Full_Vdc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS1_Full_Vdc.pdf  used on
+ input line 666.
+(pdftex.def)             Requested size: 424.51515pt x 215.42825pt.
+ [64 <./Chapters/CH3/Pictures/M2PC_LS1_Step_VIabc.pdf>]
+<./Chapters/CH3/Pictures/M2PC_LS1_Full_Idc.pdf, id=3799, 404.51125pt x 209.7837
+5pt>
+File: ./Chapters/CH3/Pictures/M2PC_LS1_Full_Idc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_LS1_Full_Idc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS1_Full_Idc.pdf  used on
+ input line 673.
+(pdftex.def)             Requested size: 424.51515pt x 220.16098pt.
+<./Chapters/CH3/Pictures/M2PC_LS1_Full_Idq.pdf, id=3800, 397.485pt x 209.78375p
 t>
-File: ./Chapters/CH3/Pictures/./MPCLoadVariation.pdf Graphic file (type pdf)
-<use ./Chapters/CH3/Pictures/./MPCLoadVariation.pdf>
-Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCLoadVariation.pdf  used o
-n input line 673.
-(pdftex.def)             Requested size: 254.71167pt x 191.49693pt.
- [59 <./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf> <./Chapters/CH3/
-Pictures/./MPCDynamicResponseHighLoad.pdf> <./Chapters/CH3/Pictures/./MPCParame
-terVariation.pdf>]) (Chapters/CH4/CH4.tex [60 <./Chapters/CH3/Pictures/./MPCLoa
-dVariation.pdf>]
-Chapter 4.
+File: ./Chapters/CH3/Pictures/M2PC_LS1_Full_Idq.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_LS1_Full_Idq.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS1_Full_Idq.pdf  used on
+ input line 680.
+(pdftex.def)             Requested size: 424.51515pt x 224.05664pt.
+ [65 <./Chapters/CH3/Pictures/M2PC_LS1_Full_Vdc.pdf> <./Chapters/CH3/Pictures/M
+2PC_LS1_Full_Idc.pdf>]
+<./Chapters/CH3/Pictures/M2PC_LS1_Full_Eff.pdf, id=3892, 398.48875pt x 281.05pt
+>
+File: ./Chapters/CH3/Pictures/M2PC_LS1_Full_Eff.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_LS1_Full_Eff.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS1_Full_Eff.pdf  used on
+ input line 687.
+(pdftex.def)             Requested size: 424.51515pt x 299.41682pt.
+<./Chapters/CH3/Pictures/M2PC_LS1_Full_PF.pdf, id=3893, 392.46625pt x 301.125pt
+>
+File: ./Chapters/CH3/Pictures/M2PC_LS1_Full_PF.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_LS1_Full_PF.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS1_Full_PF.pdf  used on 
+input line 694.
+(pdftex.def)             Requested size: 424.51515pt x 325.73395pt.
+ [66 <./Chapters/CH3/Pictures/M2PC_LS1_Full_Idq.pdf> <./Chapters/CH3/Pictures/M
+2PC_LS1_Full_Eff.pdf>]
+(Chapters/CH3/Pictures/M2PC_LS1_Table.tex)
+<./Chapters/CH3/Pictures/M2PC_LS1_Post_Iabc_FFT.pdf, id=4003, 408.52625pt x 174
+.6525pt>
+File: ./Chapters/CH3/Pictures/M2PC_LS1_Post_Iabc_FFT.pdf Graphic file (type pdf
+)
+<use ./Chapters/CH3/Pictures/M2PC_LS1_Post_Iabc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS1_Post_Iabc_FFT.pdf  us
+ed on input line 708.
+(pdftex.def)             Requested size: 424.51515pt x 181.4984pt.
+<./Chapters/CH3/Pictures/M2PC_LS1_Post_Vdc_FFT.pdf, id=4004, 415.5525pt x 171.6
+4125pt>
+File: ./Chapters/CH3/Pictures/M2PC_LS1_Post_Vdc_FFT.pdf Graphic file (type pdf)
 
+<use ./Chapters/CH3/Pictures/M2PC_LS1_Post_Vdc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS1_Post_Vdc_FFT.pdf  use
+d on input line 715.
+(pdftex.def)             Requested size: 424.51515pt x 175.34935pt.
+ [67 <./Chapters/CH3/Pictures/M2PC_LS1_Full_PF.pdf> <./Chapters/CH3/Pictures/M2
+PC_LS1_Post_Iabc_FFT.pdf>] [68]
+<./Chapters/CH3/Pictures/M2PC_LS2_Step_VIabc.pdf, id=4096, 428.60126pt x 569.12
+625pt>
+File: ./Chapters/CH3/Pictures/M2PC_LS2_Step_VIabc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_LS2_Step_VIabc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS2_Step_VIabc.pdf  used 
+on input line 737.
+(pdftex.def)             Requested size: 424.51515pt x 563.70595pt.
+
+[69 <./Chapters/CH3/Pictures/M2PC_LS1_Post_Vdc_FFT.pdf>]
+<./Chapters/CH3/Pictures/M2PC_LS2_Full_Vdc.pdf, id=4126, 403.5075pt x 204.765pt
+>
+File: ./Chapters/CH3/Pictures/M2PC_LS2_Full_Vdc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_LS2_Full_Vdc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS2_Full_Vdc.pdf  used on
+ input line 744.
+(pdftex.def)             Requested size: 424.51515pt x 215.42825pt.
+ [70 <./Chapters/CH3/Pictures/M2PC_LS2_Step_VIabc.pdf>]
+<./Chapters/CH3/Pictures/M2PC_LS2_Full_Idc.pdf, id=4221, 400.49625pt x 209.7837
+5pt>
+File: ./Chapters/CH3/Pictures/M2PC_LS2_Full_Idc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_LS2_Full_Idc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS2_Full_Idc.pdf  used on
+ input line 751.
+(pdftex.def)             Requested size: 424.51515pt x 222.37929pt.
+<./Chapters/CH3/Pictures/M2PC_LS2_Full_Idq.pdf, id=4222, 396.48125pt x 209.7837
+5pt>
+File: ./Chapters/CH3/Pictures/M2PC_LS2_Full_Idq.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_LS2_Full_Idq.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS2_Full_Idq.pdf  used on
+ input line 758.
+(pdftex.def)             Requested size: 424.51515pt x 224.62323pt.
+ [71 <./Chapters/CH3/Pictures/M2PC_LS2_Full_Vdc.pdf> <./Chapters/CH3/Pictures/M
+2PC_LS2_Full_Idc.pdf>]
+<./Chapters/CH3/Pictures/M2PC_LS2_Full_Eff.pdf, id=4314, 398.48875pt x 281.05pt
+>
+File: ./Chapters/CH3/Pictures/M2PC_LS2_Full_Eff.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_LS2_Full_Eff.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS2_Full_Eff.pdf  used on
+ input line 765.
+(pdftex.def)             Requested size: 424.51515pt x 299.41682pt.
+<./Chapters/CH3/Pictures/M2PC_LS2_Full_PF.pdf, id=4315, 404.51125pt x 301.125pt
+>
+File: ./Chapters/CH3/Pictures/M2PC_LS2_Full_PF.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_LS2_Full_PF.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS2_Full_PF.pdf  used on 
+input line 772.
+(pdftex.def)             Requested size: 424.51515pt x 316.02055pt.
+ [72 <./Chapters/CH3/Pictures/M2PC_LS2_Full_Idq.pdf> <./Chapters/CH3/Pictures/M
+2PC_LS2_Full_Eff.pdf>]
+(Chapters/CH3/Pictures/M2PC_LS2_Table.tex)
+<./Chapters/CH3/Pictures/M2PC_LS2_Post_Iabc_FFT.pdf, id=4425, 408.52625pt x 174
+.6525pt>
+File: ./Chapters/CH3/Pictures/M2PC_LS2_Post_Iabc_FFT.pdf Graphic file (type pdf
+)
+<use ./Chapters/CH3/Pictures/M2PC_LS2_Post_Iabc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS2_Post_Iabc_FFT.pdf  us
+ed on input line 786.
+(pdftex.def)             Requested size: 424.51515pt x 181.4984pt.
+<./Chapters/CH3/Pictures/M2PC_LS2_Post_Vdc_FFT.pdf, id=4426, 415.5525pt x 171.6
+4125pt>
+File: ./Chapters/CH3/Pictures/M2PC_LS2_Post_Vdc_FFT.pdf Graphic file (type pdf)
+
+<use ./Chapters/CH3/Pictures/M2PC_LS2_Post_Vdc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_LS2_Post_Vdc_FFT.pdf  use
+d on input line 793.
+(pdftex.def)             Requested size: 424.51515pt x 175.34935pt.
+ [73 <./Chapters/CH3/Pictures/M2PC_LS2_Full_PF.pdf> <./Chapters/CH3/Pictures/M2
+PC_LS2_Post_Iabc_FFT.pdf>] [74]
+[75 <./Chapters/CH3/Pictures/M2PC_LS2_Post_Vdc_FFT.pdf>]
+<./Chapters/CH3/Pictures/M2PC_PV1_VIabc.pdf, id=4544, 437.635pt x 281.05pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV1_VIabc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV1_VIabc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV1_VIabc.pdf  used on in
+put line 844.
+(pdftex.def)             Requested size: 424.51515pt x 272.62674pt.
+<./Chapters/CH3/Pictures/M2PC_PV1_Iabc_FFT.pdf, id=4545, 408.52625pt x 174.6525
+pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV1_Iabc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV1_Iabc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV1_Iabc_FFT.pdf  used on
+ input line 850.
+(pdftex.def)             Requested size: 424.51515pt x 181.4984pt.
+<./Chapters/CH3/Pictures/M2PC_PV1_Vdc.pdf, id=4546, 403.5075pt x 158.5925pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV1_Vdc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV1_Vdc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV1_Vdc.pdf  used on inpu
+t line 856.
+(pdftex.def)             Requested size: 424.51515pt x 166.85127pt.
+ [76 <./Chapters/CH3/Pictures/M2PC_PV1_VIabc.pdf>]
+<./Chapters/CH3/Pictures/M2PC_PV1_Vdc_FFT.pdf, id=4591, 415.5525pt x 171.64125p
+t>
+File: ./Chapters/CH3/Pictures/M2PC_PV1_Vdc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV1_Vdc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV1_Vdc_FFT.pdf  used on 
+input line 862.
+(pdftex.def)             Requested size: 424.51515pt x 175.34935pt.
+<./Chapters/CH3/Pictures/M2PC_PV1_Idc.pdf, id=4592, 400.49625pt x 158.5925pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV1_Idc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV1_Idc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV1_Idc.pdf  used on inpu
+t line 868.
+(pdftex.def)             Requested size: 424.51515pt x 168.11447pt.
+<./Chapters/CH3/Pictures/M2PC_PV1_Idq.pdf, id=4593, 397.485pt x 158.5925pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV1_Idq.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV1_Idq.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV1_Idq.pdf  used on inpu
+t line 874.
+(pdftex.def)             Requested size: 424.51515pt x 169.38252pt.
+ [77 <./Chapters/CH3/Pictures/M2PC_PV1_Iabc_FFT.pdf> <./Chapters/CH3/Pictures/M
+2PC_PV1_Vdc.pdf> <./Chapters/CH3/Pictures/M2PC_PV1_Vdc_FFT.pdf>]
+<./Chapters/CH3/Pictures/M2PC_PV1_Eff.pdf, id=4678, 392.46625pt x 260.975pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV1_Eff.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV1_Eff.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV1_Eff.pdf  used on inpu
+t line 880.
+(pdftex.def)             Requested size: 424.51515pt x 282.30276pt.
+<./Chapters/CH3/Pictures/M2PC_PV1_PF.pdf, id=4679, 404.51125pt x 247.92625pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV1_PF.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV1_PF.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV1_PF.pdf  used on input
+ line 886.
+(pdftex.def)             Requested size: 424.51515pt x 260.19026pt.
+ [78 <./Chapters/CH3/Pictures/M2PC_PV1_Idc.pdf> <./Chapters/CH3/Pictures/M2PC_P
+V1_Idq.pdf>] [79 <./Chapters/CH3/Pictures/M2PC_PV1_Eff.pdf> <./Chapters/CH3/Pic
+tures/M2PC_PV1_PF.pdf>]
+<./Chapters/CH3/Pictures/M2PC_PV2_VIabc.pdf, id=4831, 437.635pt x 281.05pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV2_VIabc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV2_VIabc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV2_VIabc.pdf  used on in
+put line 931.
+(pdftex.def)             Requested size: 424.51515pt x 272.62674pt.
+<./Chapters/CH3/Pictures/M2PC_PV2_Iabc_FFT.pdf, id=4832, 408.52625pt x 174.6525
+pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV2_Iabc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV2_Iabc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV2_Iabc_FFT.pdf  used on
+ input line 937.
+(pdftex.def)             Requested size: 424.51515pt x 181.4984pt.
+ [80]
+<./Chapters/CH3/Pictures/M2PC_PV2_Vdc.pdf, id=4837, 403.5075pt x 158.5925pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV2_Vdc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV2_Vdc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV2_Vdc.pdf  used on inpu
+t line 943.
+(pdftex.def)             Requested size: 424.51515pt x 166.85127pt.
+<./Chapters/CH3/Pictures/M2PC_PV2_Vdc_FFT.pdf, id=4838, 415.5525pt x 171.64125p
+t>
+File: ./Chapters/CH3/Pictures/M2PC_PV2_Vdc_FFT.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV2_Vdc_FFT.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV2_Vdc_FFT.pdf  used on 
+input line 949.
+(pdftex.def)             Requested size: 424.51515pt x 175.34935pt.
+ [81 <./Chapters/CH3/Pictures/M2PC_PV2_VIabc.pdf> <./Chapters/CH3/Pictures/M2PC
+_PV2_Iabc_FFT.pdf>]
+<./Chapters/CH3/Pictures/M2PC_PV2_Idc.pdf, id=4908, 400.49625pt x 158.5925pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV2_Idc.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV2_Idc.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV2_Idc.pdf  used on inpu
+t line 955.
+(pdftex.def)             Requested size: 424.51515pt x 168.11447pt.
+<./Chapters/CH3/Pictures/M2PC_PV2_Idq.pdf, id=4909, 397.485pt x 158.5925pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV2_Idq.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV2_Idq.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV2_Idq.pdf  used on inpu
+t line 961.
+(pdftex.def)             Requested size: 424.51515pt x 169.38252pt.
+<./Chapters/CH3/Pictures/M2PC_PV2_Eff.pdf, id=4910, 392.46625pt x 260.975pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV2_Eff.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV2_Eff.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV2_Eff.pdf  used on inpu
+t line 967.
+(pdftex.def)             Requested size: 424.51515pt x 282.30276pt.
+ [82 <./Chapters/CH3/Pictures/M2PC_PV2_Vdc.pdf> <./Chapters/CH3/Pictures/M2PC_P
+V2_Vdc_FFT.pdf> <./Chapters/CH3/Pictures/M2PC_PV2_Idc.pdf>]
+<./Chapters/CH3/Pictures/M2PC_PV2_PF.pdf, id=5000, 404.51125pt x 247.92625pt>
+File: ./Chapters/CH3/Pictures/M2PC_PV2_PF.pdf Graphic file (type pdf)
+<use ./Chapters/CH3/Pictures/M2PC_PV2_PF.pdf>
+Package pdftex.def Info: ./Chapters/CH3/Pictures/M2PC_PV2_PF.pdf  used on input
+ line 973.
+(pdftex.def)             Requested size: 424.51515pt x 260.19026pt.
+ [83 <./Chapters/CH3/Pictures/M2PC_PV2_Idq.pdf> <./Chapters/CH3/Pictures/M2PC_P
+V2_Eff.pdf>]) (Chapters/CH4/CH4.tex
+[84 <./Chapters/CH3/Pictures/M2PC_PV2_PF.pdf>]
+Chapter 4.
+[85
+
+]
 Underfull \hbox (badness 3942) in paragraph at lines 30--30
 |[]\OT1/ptm/b/n/16 Mathematical Rep-re-sen-ta-tion of Un-bal-anced Three-
  []
 
-[61
-
-]
 LaTeX Font Info:    Calculating math sizes for size <16> on input line 61.
-
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <16> not available
 (Font)              size <17.28> substituted on input line 61.
@@ -2303,151 +2408,179 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 61.
 
 
-LaTeX Warning: Reference `eq:abc_time' on page 62 undefined on input line 83.
+LaTeX Warning: Reference `eq:abc_time' on page 86 undefined on input line 83.
 
-[62]
+[86]
 
-LaTeX Warning: Citation 'li2010tpel' on page 63 undefined on input line 135.
+LaTeX Warning: Citation 'li2010tpel' on page 87 undefined on input line 135.
+
+[87]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 143.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 143.
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 143.
-
-[63]
-
-LaTeX Warning: Reference `eq:ch4-clarke' on page 64 undefined on input line 413
+LaTeX Warning: Reference `eq:ch4-clarke' on page 88 undefined on input line 413
 .
 
-[64]
+[88]
 
-LaTeX Warning: Citation 'li2010journal' on page 65 undefined on input line 434.
+LaTeX Warning: Citation 'li2010journal' on page 89 undefined on input line 434.
 
 
-[65]
+[89]
 
-LaTeX Warning: Citation 'li2010tpel' on page 66 undefined on input line 503.
+LaTeX Warning: Citation 'li2010tpel' on page 90 undefined on input line 503.
 
-[66] [67] [68] [69]
+[90] [91] [92] [93] [94]
 
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
 (hyperref)                than one, level fixed on input line 619.
 
+<./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf, id=5229, 448.6762
+5pt x 323.2075pt>
 File: ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf Graphic file 
 (type pdf)
 <use ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf>
 Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyStat
 e.pdf  used on input line 628.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
+<./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf, id=5230, 448.6762
+5pt x 323.2075pt>
 File: ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf Graphic file 
 (type pdf)
 <use ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf>
 Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCMidSpeedMidLoadSteadyStat
 e.pdf  used on input line 636.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
+<./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf, id=5235, 448.67625p
+t x 323.2075pt>
 File: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf Graphic file (t
 ype pdf)
 <use ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf>
 Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.
 pdf  used on input line 658.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
+<./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf, id=5236, 448.67625
+pt x 323.2075pt>
 File: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf Graphic file (
 type pdf)
 <use ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf>
 Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad100Rpm
 .pdf  used on input line 666.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
+[95 <./Chapters/CH3/Pictures/./MPCMidSpeedLowLoadSteadyState.pdf> <./Chapters/C
+H3/Pictures/./MPCMidSpeedMidLoadSteadyState.pdf>]
+<./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf, id=5257, 448.67625p
+t x 325.215pt>
 File: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf Graphic file (t
 ype pdf)
 <use ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf>
 Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad200Rpm.
 pdf  used on input line 681.
 (pdftex.def)             Requested size: 205.8901pt x 149.23349pt.
+<./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf, id=5258, 448.67625
+pt x 323.2075pt>
 File: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf Graphic file (
 type pdf)
 <use ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf>
 Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad200Rpm
 .pdf  used on input line 689.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-[70]
+<./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf, id=5261, 416.55624pt 
+x 313.17pt>
 File: ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf Graphic file (typ
 e pdf)
 <use ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf>
 Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pd
 f  used on input line 709.
 (pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
+<./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf, id=5262, 416.55624pt
+ x 313.17pt>
 File: ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf Graphic file (ty
 pe pdf)
 <use ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.pdf>
 Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCDynamicResponseHighLoad.p
 df  used on input line 717.
 (pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
+ [96 <./Chapters/CH3/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf> <./Chapters/CH
+3/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf> <./Chapters/CH3/Pictures/./MPCSt
+eadyStateLowLoad200Rpm.pdf> <./Chapters/CH3/Pictures/./MPCSteadyStateHighLoad20
+0Rpm.pdf>]
+<./Chapters/CH3/Pictures/./MPCParameterVariation.pdf, id=5300, 448.67625pt x 32
+3.2075pt>
 File: ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf Graphic file (type pd
 f)
 <use ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf>
 Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCParameterVariation.pdf  u
 sed on input line 735.
 (pdftex.def)             Requested size: 254.71167pt x 183.48056pt.
- [71]
+ [97 <./Chapters/CH3/Pictures/./MPCDynamicResponseLowLoad.pdf> <./Chapters/CH3/
+Pictures/./MPCDynamicResponseHighLoad.pdf> <./Chapters/CH3/Pictures/./MPCParame
+terVariation.pdf>]
+<./Chapters/CH3/Pictures/./MPCLoadVariation.pdf, id=5325, 416.55624pt x 313.17p
+t>
 File: ./Chapters/CH3/Pictures/./MPCLoadVariation.pdf Graphic file (type pdf)
 <use ./Chapters/CH3/Pictures/./MPCLoadVariation.pdf>
 Package pdftex.def Info: ./Chapters/CH3/Pictures/./MPCLoadVariation.pdf  used o
 n input line 750.
 (pdftex.def)             Requested size: 254.71167pt x 191.49693pt.
- [72]) (Chapters/CH5/CH5.tex [73]
+)
+(Chapters/CH5/CH5.tex [98 <./Chapters/CH3/Pictures/./MPCLoadVariation.pdf>]
 Chapter 5.
 
-LaTeX Warning: Citation 'rioual1996' on page 74 undefined on input line 30.
+LaTeX Warning: Citation 'rioual1996' on page 99 undefined on input line 30.
 
 
-LaTeX Warning: Citation 'song1999' on page 74 undefined on input line 30.
+LaTeX Warning: Citation 'song1999' on page 99 undefined on input line 30.
 
 
-LaTeX Warning: Citation 'suh2002pesc' on page 74 undefined on input line 30.
+LaTeX Warning: Citation 'suh2002pesc' on page 99 undefined on input line 30.
 
 
-LaTeX Warning: Citation 'suh2002ias' on page 74 undefined on input line 30.
+LaTeX Warning: Citation 'suh2002ias' on page 99 undefined on input line 30.
 
 
-LaTeX Warning: Citation 'suh2006tia' on page 74 undefined on input line 30.
+LaTeX Warning: Citation 'suh2006tia' on page 99 undefined on input line 30.
 
 
-LaTeX Warning: Citation 'suh2006tpwrd' on page 74 undefined on input line 30.
+LaTeX Warning: Citation 'suh2006tpwrd' on page 99 undefined on input line 30.
 
 
-LaTeX Warning: Citation 'wu2008analysis' on page 74 undefined on input line 30.
+LaTeX Warning: Citation 'wu2008analysis' on page 99 undefined on input line 30.
 
 
 
-LaTeX Warning: Citation 'wu2008repetitive' on page 74 undefined on input line 3
+LaTeX Warning: Citation 'wu2008repetitive' on page 99 undefined on input line 3
 0.
 
 
-LaTeX Warning: Citation 'stankovic2001' on page 74 undefined on input line 30.
+LaTeX Warning: Citation 'stankovic2001' on page 99 undefined on input line 30.
 
 
-LaTeX Warning: Citation 'yin2008' on page 74 undefined on input line 30.
+LaTeX Warning: Citation 'yin2008' on page 99 undefined on input line 30.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 74 undefined on input line 30.
+LaTeX Warning: Citation 'li2010tpel' on page 99 undefined on input line 30.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 74 undefined on input line 30.
+LaTeX Warning: Citation 'li2010tpel' on page 99 undefined on input line 30.
 
-[74
+[99
 
 ]
 
-LaTeX Warning: Citation 'li2010tpel' on page 75 undefined on input line 34.
+LaTeX Warning: Citation 'li2010tpel' on page 100 undefined on input line 34.
 
-[75]
+[100] [101]
 
-LaTeX Warning: Citation 'li2010tpel' on page 76 undefined on input line 91.
+LaTeX Warning: Citation 'li2010tpel' on page 102 undefined on input line 91.
 
-[76]
+
 Overfull \hbox (15.93175pt too wide) detected at line 97
 [][][]\OML/cmm/m/it/12 i[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k\OT1/cmr/m/n/12 ] 
 = \OML/cmm/m/it/12 K[] "[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 k\OT1/cmr/m/n/12 ] 
@@ -2461,35 +2594,35 @@ m/it/12 k\OT1/cmr/m/n/12 ]\OML/cmm/m/it/12 :
  []
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 77 undefined on input line 106.
+LaTeX Warning: Citation 'li2010tpel' on page 102 undefined on input line 106.
 
 
-LaTeX Warning: Citation 'timbus2006' on page 77 undefined on input line 123.
+LaTeX Warning: Citation 'timbus2006' on page 102 undefined on input line 123.
 
 
-LaTeX Warning: Citation 'rioual1996' on page 77 undefined on input line 124.
+LaTeX Warning: Citation 'rioual1996' on page 102 undefined on input line 124.
 
 
-LaTeX Warning: Citation 'song1999' on page 77 undefined on input line 124.
+LaTeX Warning: Citation 'song1999' on page 102 undefined on input line 124.
 
 
-LaTeX Warning: Citation 'yin2008' on page 77 undefined on input line 125.
+LaTeX Warning: Citation 'yin2008' on page 102 undefined on input line 125.
 
 
-LaTeX Warning: Citation 'suh2002pesc' on page 77 undefined on input line 126.
+LaTeX Warning: Citation 'suh2002pesc' on page 102 undefined on input line 126.
 
 
-LaTeX Warning: Citation 'suh2002ias' on page 77 undefined on input line 126.
+LaTeX Warning: Citation 'suh2002ias' on page 102 undefined on input line 126.
 
 
-LaTeX Warning: Citation 'suh2006tia' on page 77 undefined on input line 126.
+LaTeX Warning: Citation 'suh2006tia' on page 102 undefined on input line 126.
 
 
-LaTeX Warning: Citation 'stankovic2001' on page 77 undefined on input line 126.
+LaTeX Warning: Citation 'stankovic2001' on page 102 undefined on input line 126
+.
 
 
-
-LaTeX Warning: Citation 'li2010tpel' on page 77 undefined on input line 126.
+LaTeX Warning: Citation 'li2010tpel' on page 102 undefined on input line 126.
 
 
 Underfull \hbox (badness 1394) in paragraph at lines 126--126
@@ -2497,10 +2630,10 @@ Underfull \hbox (badness 1394) in paragraph at lines 126--126
  []
 
 
-LaTeX Warning: Citation 'song1999' on page 77 undefined on input line 128.
+LaTeX Warning: Citation 'song1999' on page 102 undefined on input line 128.
 
 
-LaTeX Warning: Citation 'xu2008' on page 77 undefined on input line 128.
+LaTeX Warning: Citation 'xu2008' on page 102 undefined on input line 128.
 
 
 Underfull \hbox (badness 1087) in paragraph at lines 127--128
@@ -2508,181 +2641,182 @@ Underfull \hbox (badness 1087) in paragraph at lines 127--128
  []
 
 
-LaTeX Warning: Citation 'zmood2001' on page 77 undefined on input line 129.
+LaTeX Warning: Citation 'zmood2001' on page 102 undefined on input line 129.
 
 
-LaTeX Warning: Citation 'zmood2003' on page 77 undefined on input line 129.
+LaTeX Warning: Citation 'zmood2003' on page 102 undefined on input line 129.
 
 
-LaTeX Warning: Citation 'roiu2008' on page 77 undefined on input line 129.
+LaTeX Warning: Citation 'roiu2008' on page 102 undefined on input line 129.
 
 
-LaTeX Warning: Citation 'etxeberria2007' on page 77 undefined on input line 129
+LaTeX Warning: Citation 'etxeberria2007' on page 102 undefined on input line 12
+9.
+
+
+LaTeX Warning: Citation 'hu2009' on page 102 undefined on input line 130.
+
+
+LaTeX Warning: Citation 'bojoi2005' on page 102 undefined on input line 130.
+
+
+LaTeX Warning: Citation 'liserre2006' on page 102 undefined on input line 130.
+
+
+LaTeX Warning: Citation 'wu2008repetitive' on page 102 undefined on input line 
+131.
+
+
+LaTeX Warning: Citation 'santos2009' on page 102 undefined on input line 132.
+
+
+LaTeX Warning: Citation 'song1999' on page 102 undefined on input line 135.
+
+
+LaTeX Warning: Citation 'timbus2006' on page 102 undefined on input line 135.
+
+
+LaTeX Warning: Citation 'yazdani2009' on page 102 undefined on input line 136.
+
+
+LaTeX Warning: Citation 'stankovic2009' on page 102 undefined on input line 137
 .
 
 
-LaTeX Warning: Citation 'hu2009' on page 77 undefined on input line 130.
+LaTeX Warning: Citation 'li2010tpel' on page 102 undefined on input line 138.
 
 
-LaTeX Warning: Citation 'bojoi2005' on page 77 undefined on input line 130.
+LaTeX Warning: Citation 'timbus2006' on page 102 undefined on input line 182.
+
+[102] [103]
+
+LaTeX Warning: Citation 'rioual1996' on page 104 undefined on input line 194.
 
 
-LaTeX Warning: Citation 'liserre2006' on page 77 undefined on input line 130.
+LaTeX Warning: Citation 'song1999' on page 104 undefined on input line 194.
 
 
-LaTeX Warning: Citation 'wu2008repetitive' on page 77 undefined on input line 1
-31.
+LaTeX Warning: Citation 'li2010tpel' on page 104 undefined on input line 205.
+
+[104]
+
+LaTeX Warning: Citation 'li2010tpel' on page 105 undefined on input line 221.
 
 
-LaTeX Warning: Citation 'santos2009' on page 77 undefined on input line 132.
+LaTeX Warning: Citation 'hwang2007' on page 105 undefined on input line 221.
 
 
-LaTeX Warning: Citation 'song1999' on page 77 undefined on input line 135.
+LaTeX Warning: Citation 'yin2008' on page 105 undefined on input line 226.
 
 
-LaTeX Warning: Citation 'timbus2006' on page 77 undefined on input line 135.
+LaTeX Warning: Citation 'li2010tpel' on page 105 undefined on input line 226.
 
 
-LaTeX Warning: Citation 'yazdani2009' on page 77 undefined on input line 136.
+LaTeX Warning: Citation 'yin2008' on page 105 undefined on input line 234.
 
 
-LaTeX Warning: Citation 'stankovic2009' on page 77 undefined on input line 137.
+LaTeX Warning: Citation 'li2010tpel' on page 105 undefined on input line 244.
+
+
+LaTeX Warning: Citation 'suh2002pesc' on page 105 undefined on input line 253.
+
+
+LaTeX Warning: Citation 'suh2002ias' on page 105 undefined on input line 253.
+
+
+LaTeX Warning: Citation 'suh2006tia' on page 105 undefined on input line 253.
+
+
+LaTeX Warning: Citation 'suh2006tpwrd' on page 105 undefined on input line 253.
 
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 77 undefined on input line 138.
+LaTeX Warning: Citation 'wu2008analysis' on page 105 undefined on input line 25
+3.
 
 
-LaTeX Warning: Citation 'timbus2006' on page 77 undefined on input line 182.
-
-[77] [78]
-
-LaTeX Warning: Citation 'rioual1996' on page 79 undefined on input line 194.
+LaTeX Warning: Citation 'wu2008repetitive' on page 105 undefined on input line 
+253.
 
 
-LaTeX Warning: Citation 'song1999' on page 79 undefined on input line 194.
-
-
-LaTeX Warning: Citation 'li2010tpel' on page 79 undefined on input line 205.
-
-
-LaTeX Warning: Citation 'li2010tpel' on page 79 undefined on input line 221.
-
-
-LaTeX Warning: Citation 'hwang2007' on page 79 undefined on input line 221.
-
-
-LaTeX Warning: Citation 'yin2008' on page 79 undefined on input line 226.
-
-
-LaTeX Warning: Citation 'li2010tpel' on page 79 undefined on input line 226.
-
-[79]
-
-LaTeX Warning: Citation 'yin2008' on page 80 undefined on input line 234.
-
-
-LaTeX Warning: Citation 'li2010tpel' on page 80 undefined on input line 244.
-
-
-LaTeX Warning: Citation 'suh2002pesc' on page 80 undefined on input line 253.
-
-
-LaTeX Warning: Citation 'suh2002ias' on page 80 undefined on input line 253.
-
-
-LaTeX Warning: Citation 'suh2006tia' on page 80 undefined on input line 253.
-
-
-LaTeX Warning: Citation 'suh2006tpwrd' on page 80 undefined on input line 253.
-
-
-LaTeX Warning: Citation 'wu2008analysis' on page 80 undefined on input line 253
+LaTeX Warning: Citation 'stankovic2001' on page 105 undefined on input line 253
 .
 
 
-LaTeX Warning: Citation 'wu2008repetitive' on page 80 undefined on input line 2
-53.
+LaTeX Warning: Citation 'suh2006tia' on page 105 undefined on input line 253.
 
 
-LaTeX Warning: Citation 'stankovic2001' on page 80 undefined on input line 253.
-
-
-
-LaTeX Warning: Citation 'suh2006tia' on page 80 undefined on input line 253.
-
-
-LaTeX Warning: Citation 'stankovic2009' on page 80 undefined on input line 253.
-
-
-
-LaTeX Warning: Citation 'roiu2008' on page 80 undefined on input line 253.
-
-
-LaTeX Warning: Citation 'etxeberria2007' on page 80 undefined on input line 253
+LaTeX Warning: Citation 'stankovic2009' on page 105 undefined on input line 253
 .
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 80 undefined on input line 255.
+LaTeX Warning: Citation 'roiu2008' on page 105 undefined on input line 253.
 
 
-LaTeX Warning: Citation 'timbus2006' on page 80 undefined on input line 255.
+LaTeX Warning: Citation 'etxeberria2007' on page 105 undefined on input line 25
+3.
+
+[105]
+
+LaTeX Warning: Citation 'li2010tpel' on page 106 undefined on input line 255.
 
 
-LaTeX Warning: Citation 'yazdani2009' on page 80 undefined on input line 255.
+LaTeX Warning: Citation 'timbus2006' on page 106 undefined on input line 255.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 80 undefined on input line 255.
-
-[80]
-
-LaTeX Warning: Citation 'song1999' on page 81 undefined on input line 261.
+LaTeX Warning: Citation 'yazdani2009' on page 106 undefined on input line 255.
 
 
-LaTeX Warning: Citation 'xu2008' on page 81 undefined on input line 261.
+LaTeX Warning: Citation 'li2010tpel' on page 106 undefined on input line 255.
 
 
-LaTeX Warning: Citation 'xu2008' on page 81 undefined on input line 261.
+LaTeX Warning: Citation 'song1999' on page 106 undefined on input line 261.
 
 
-LaTeX Warning: Citation 'zmood2001' on page 81 undefined on input line 262.
+LaTeX Warning: Citation 'xu2008' on page 106 undefined on input line 261.
 
 
-LaTeX Warning: Citation 'zmood2003' on page 81 undefined on input line 262.
+LaTeX Warning: Citation 'xu2008' on page 106 undefined on input line 261.
 
 
-LaTeX Warning: Citation 'hwang2007' on page 81 undefined on input line 262.
+LaTeX Warning: Citation 'zmood2001' on page 106 undefined on input line 262.
 
 
-LaTeX Warning: Citation 'roiu2008' on page 81 undefined on input line 262.
+LaTeX Warning: Citation 'zmood2003' on page 106 undefined on input line 262.
 
 
-LaTeX Warning: Citation 'etxeberria2007' on page 81 undefined on input line 262
-.
+LaTeX Warning: Citation 'hwang2007' on page 106 undefined on input line 262.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 262.
+LaTeX Warning: Citation 'roiu2008' on page 106 undefined on input line 262.
 
 
-LaTeX Warning: Citation 'hu2009' on page 81 undefined on input line 262.
+LaTeX Warning: Citation 'etxeberria2007' on page 106 undefined on input line 26
+2.
 
 
-LaTeX Warning: Citation 'bojoi2005' on page 81 undefined on input line 262.
+LaTeX Warning: Citation 'li2010tpel' on page 106 undefined on input line 262.
 
 
-LaTeX Warning: Citation 'liserre2006' on page 81 undefined on input line 262.
+LaTeX Warning: Citation 'hu2009' on page 106 undefined on input line 262.
 
 
-LaTeX Warning: Citation 'hwang2006' on page 81 undefined on input line 262.
+LaTeX Warning: Citation 'bojoi2005' on page 106 undefined on input line 262.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 262.
+LaTeX Warning: Citation 'liserre2006' on page 106 undefined on input line 262.
 
 
-LaTeX Warning: Citation 'li2008epe' on page 81 undefined on input line 262.
+LaTeX Warning: Citation 'hwang2006' on page 106 undefined on input line 262.
 
 
-LaTeX Warning: Citation 'li2010tie' on page 81 undefined on input line 262.
+LaTeX Warning: Citation 'li2010tpel' on page 106 undefined on input line 262.
+
+
+LaTeX Warning: Citation 'li2008epe' on page 106 undefined on input line 262.
+
+
+LaTeX Warning: Citation 'li2010tie' on page 106 undefined on input line 262.
 
 
 Underfull \hbox (badness 1009) in paragraph at lines 262--263
@@ -2691,45 +2825,46 @@ n/12 [[], []]
  []
 
 
-LaTeX Warning: Citation 'wu2008repetitive' on page 81 undefined on input line 2
-63.
+LaTeX Warning: Citation 'wu2008repetitive' on page 106 undefined on input line 
+263.
 
 
-LaTeX Warning: Citation 'santos2009' on page 81 undefined on input line 264.
+LaTeX Warning: Citation 'santos2009' on page 106 undefined on input line 264.
+
+[106]
+
+LaTeX Warning: Citation 'li2010tpel' on page 107 undefined on input line 270.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 270.
+LaTeX Warning: Citation 'li2010tpel' on page 107 undefined on input line 294.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 294.
+LaTeX Warning: Citation 'li2010tpel' on page 107 undefined on input line 294.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 294.
+LaTeX Warning: Citation 'li2010tpel' on page 107 undefined on input line 294.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 294.
-
-
-LaTeX Warning: Citation 'li2010tpel' on page 81 undefined on input line 294.
+LaTeX Warning: Citation 'li2010tpel' on page 107 undefined on input line 294.
 
 
 Overfull \hbox (27.11967pt too wide) in paragraph at lines 297--311
  [][] 
  []
 
-[81] [82]
+[107]
 
-LaTeX Warning: Citation 'li2010tpel' on page 83 undefined on input line 315.
+LaTeX Warning: Citation 'li2010tpel' on page 108 undefined on input line 315.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 83 undefined on input line 324.
+LaTeX Warning: Citation 'li2010tpel' on page 108 undefined on input line 324.
 
 
 Underfull \hbox (badness 1354) in paragraph at lines 329--329
 |[]\OT1/ptm/b/n/16 Instantaneous Power in the Sta-tion-ary Frame Us-ing
  []
 
-
+[108]
 Overfull \hbox (17.42178pt too wide) detected at line 338
 [][][][] \OT1/cmr/m/n/12 = [] [] \OML/cmm/m/it/12 ;  [] \OT1/cmr/m/n/12 = [] []
  \OML/cmm/m/it/12 ;  [][][][] \OT1/cmr/m/n/12 = [] [] \OML/cmm/m/it/12 :
@@ -2740,26 +2875,27 @@ Overfull \hbox (38.53766pt too wide) detected at line 349
 []
  []
 
-[83]
 
-LaTeX Warning: Citation 'li2010tpel' on page 84 undefined on input line 350.
-
-
-LaTeX Warning: Citation 'li2010tpel' on page 84 undefined on input line 352.
+LaTeX Warning: Citation 'li2010tpel' on page 109 undefined on input line 350.
 
 
-LaTeX Warning: Citation 'suh2006tia' on page 84 undefined on input line 366.
+LaTeX Warning: Citation 'li2010tpel' on page 109 undefined on input line 352.
 
 
-LaTeX Warning: Citation 'suh2006tpwrd' on page 84 undefined on input line 366.
+LaTeX Warning: Citation 'suh2006tia' on page 109 undefined on input line 366.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 84 undefined on input line 374.
+LaTeX Warning: Citation 'suh2006tpwrd' on page 109 undefined on input line 366.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 84 undefined on input line 391.
 
-[84]
+LaTeX Warning: Citation 'li2010tpel' on page 109 undefined on input line 374.
+
+[109]
+
+LaTeX Warning: Citation 'li2010tpel' on page 110 undefined on input line 391.
+
+
 Overfull \hbox (47.24652pt too wide) detected at line 404
 [][][][][] \OT1/cmr/m/n/12 = [] []\OML/cmm/m/it/12 ;  [][] \OT1/cmr/m/n/12 = \O
 MS/cmsy/m/n/12 ^^@[] []\OML/cmm/m/it/12 ;  [] \OT1/cmr/m/n/12 = [][][][] \OMS/c
@@ -2768,27 +2904,28 @@ msy/m/n/12 ^^@ [][][][] \OT1/cmr/m/n/12 = [][][][] \OMS/cmsy/m/n/12 ^^@ [][][][
  []
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 85 undefined on input line 405.
+LaTeX Warning: Citation 'li2010tpel' on page 110 undefined on input line 405.
+
+[110]
+
+LaTeX Warning: Citation 'li2010tpel' on page 111 undefined on input line 434.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 85 undefined on input line 434.
+LaTeX Warning: Citation 'li2010tpel' on page 111 undefined on input line 446.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 85 undefined on input line 446.
-
-[85]
-
-LaTeX Warning: Citation 'li2010tpel' on page 86 undefined on input line 452.
+LaTeX Warning: Citation 'li2010tpel' on page 111 undefined on input line 452.
 
 
-LaTeX Warning: Citation 'suh2006tia' on page 86 undefined on input line 459.
+LaTeX Warning: Citation 'suh2006tia' on page 111 undefined on input line 459.
 
 
-LaTeX Warning: Citation 'li2010tpel' on page 86 undefined on input line 464.
+LaTeX Warning: Citation 'li2010tpel' on page 111 undefined on input line 464.
 
 
-LaTeX Warning: Citation 'timbus2006' on page 86 undefined on input line 467.
+LaTeX Warning: Citation 'timbus2006' on page 111 undefined on input line 467.
 
+[111]
 
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
 (hyperref)                than one, level fixed on input line 480.
@@ -2797,21 +2934,22 @@ Package hyperref Warning: Difference (2) between bookmark levels is greater
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
 (hyperref)                be the same. Added a new anchor on input line 480.
 
-[86] [87] [88]
+[112] [113] [114]
 
-LaTeX Warning: Reference `eq:SecondID' on page 89 undefined on input line 618.
-
-
-LaTeX Warning: Reference `eq:SecondIQ' on page 89 undefined on input line 618.
-
-[89]
-
-LaTeX Warning: Reference `eq:FirstrefVd' on page 90 undefined on input line 636
-.
+LaTeX Warning: Reference `eq:SecondID' on page 115 undefined on input line 618.
 
 
-LaTeX Warning: Reference `eq:FirstrefVq' on page 90 undefined on input line 636
-.
+
+LaTeX Warning: Reference `eq:SecondIQ' on page 115 undefined on input line 618.
+
+
+
+LaTeX Warning: Reference `eq:FirstrefVd' on page 115 undefined on input line 63
+6.
+
+
+LaTeX Warning: Reference `eq:FirstrefVq' on page 115 undefined on input line 63
+6.
 
 
 Overfull \hbox (116.30196pt too wide) detected at line 644
@@ -2820,37 +2958,43 @@ Overfull \hbox (116.30196pt too wide) detected at line 644
 /12 ^^@ \OML/cmm/m/it/12 d[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 d[]:
  []
 
-
-Underfull \hbox (badness 1117) in paragraph at lines 644--646
+[115]
+Overfull \hbox (10.03053pt too wide) in paragraph at lines 644--646
 \OT1/ptm/m/n/12 For ad-ja-cent vec-tors, the de-nom-i-na-tor is the same for ev
--ery pair, $[][] [] [][] \OT1/cmr/m/n/12 =
+-ery pair, $[][] [] [][] \OT1/cmr/m/n/12 = []\OML/cmm/m/it/12 V[] []\OT1/cmr/m/
+n/12 (\OML/cmm/m/it/12 ^^Y=\OT1/cmr/m/n/12 3) =
  []
 
-[90] [91]
+[116] [117]
 
-LaTeX Warning: Citation 'li2010tpel' on page 92 undefined on input line 727.
+LaTeX Warning: Citation 'li2010tpel' on page 118 undefined on input line 727.
 
-[92] [93]
+[118]
+
+Package caption Warning: \setcaptiontype
+(caption)                outside box or environment on input line 848.
+See the caption package documentation for explanation.
+
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
 (caption)                particular \caption on input line 848.
 See the caption package documentation for explanation.
 
-[94] [95]
+[119] [120]
 
-LaTeX Warning: Citation 'li2010tpel' on page 96 undefined on input line 906.
+LaTeX Warning: Citation 'li2010tpel' on page 121 undefined on input line 906.
 
-) [96]
+) [121]
 Chapter 6.
-(Chapters/CH6/CH6.tex [97
+(Chapters/CH6/CH6.tex [122
 
-] [98] [99]
+] [123] [124]
 Underfull \hbox (badness 1540) in paragraph at lines 211--211
 |[]\OT1/ptm/b/n/16 Hybrid Mod-u-lated Model Pre-dic-tive Con-troller with
  []
 
 
-LaTeX Warning: Reference `eq:iq_total' on page 100 undefined on input line 246.
+LaTeX Warning: Reference `eq:iq_total' on page 125 undefined on input line 246.
 
 
 
@@ -2858,23 +3002,23 @@ Overfull \hbox (76.89859pt too wide) detected at line 280
 [][][][][]
  []
 
-[100]
+[125]
 
-LaTeX Warning: Citation 'harmonics_MSRF' on page 101 undefined on input line 31
+LaTeX Warning: Citation 'harmonics_MSRF' on page 126 undefined on input line 31
 3.
 
 
-LaTeX Warning: Citation 'MSRF_2016' on page 101 undefined on input line 313.
+LaTeX Warning: Citation 'MSRF_2016' on page 126 undefined on input line 313.
 
-[101] [102]
-<./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf, id=3919, 796.9775pt x 541.0212
+[126] [127]
+<./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf, id=5772, 796.9775pt x 541.0212
 6pt>
 File: ./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf>
 Package pdftex.def Info: ./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf  used o
 n input line 585.
 (pdftex.def)             Requested size: 424.51515pt x 288.17632pt.
- [103 <./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf>]
+ [128 <./Chapters/CH5/Pictures/hybrid_MPC_updated.pdf>]
 Underfull \hbox (badness 10000) in paragraph at lines 662--668
 []\OT1/ptm/m/n/12 Form the de-com-posed voltage-drop com-po-nents
  []
@@ -2885,8 +3029,8 @@ Overfull \hbox (18.38185pt too wide) detected at line 680
 OML/cmm/m/it/12 :
  []
 
-[104]
-<./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.pdf, id=3957, 448.67625p
+[129]
+<./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.pdf, id=5809, 448.67625p
 t x 323.2075pt>
 File: ./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.pdf Graphic file (t
 ype pdf)
@@ -2894,7 +3038,7 @@ ype pdf)
 Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.
 pdf  used on input line 706.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH5/Pictures/MPCMidSpeedMidLoadSteadyState.pdf, id=3958, 448.67625p
+<./Chapters/CH5/Pictures/MPCMidSpeedMidLoadSteadyState.pdf, id=5810, 448.67625p
 t x 323.2075pt>
 File: ./Chapters/CH5/Pictures/MPCMidSpeedMidLoadSteadyState.pdf Graphic file (t
 ype pdf)
@@ -2902,7 +3046,7 @@ ype pdf)
 Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCMidSpeedMidLoadSteadyState.
 pdf  used on input line 714.
 (pdftex.def)             Requested size: 205.8901pt x 148.3123pt.
-<./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf, id=3959, 448.67625p
+<./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf, id=5811, 448.67625p
 t x 323.2075pt>
 File: ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad100Rpm.pdf Graphic file (t
 ype pdf)
@@ -2910,7 +3054,7 @@ ype pdf)
 Package pdftex.def Info: ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad100Rpm.
 pdf  used on input line 733.
 (pdftex.def)             Requested size: 169.80347pt x 122.31708pt.
-<./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf, id=3960, 448.67625
+<./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf, id=5812, 448.67625
 pt x 323.2075pt>
 File: ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad100Rpm.pdf Graphic file (
 type pdf)
@@ -2918,7 +3062,7 @@ type pdf)
 Package pdftex.def Info: ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad100Rpm
 .pdf  used on input line 740.
 (pdftex.def)             Requested size: 169.80347pt x 122.31708pt.
-<./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf, id=3961, 448.67625p
+<./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf, id=5813, 448.67625p
 t x 323.2075pt>
 File: ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf Graphic file (t
 ype pdf)
@@ -2926,7 +3070,7 @@ ype pdf)
 Package pdftex.def Info: ./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.
 pdf  used on input line 751.
 (pdftex.def)             Requested size: 169.80347pt x 122.31708pt.
-<./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf, id=3962, 448.67625
+<./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf, id=5814, 448.67625
 pt x 323.2075pt>
 File: ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf Graphic file (
 type pdf)
@@ -2934,12 +3078,12 @@ type pdf)
 Package pdftex.def Info: ./Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm
 .pdf  used on input line 758.
 (pdftex.def)             Requested size: 169.80347pt x 122.31708pt.
- [105 <./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.pdf> <./Chapters/C
-H5/Pictures/MPCMidSpeedMidLoadSteadyState.pdf>] [106 <./Chapters/CH5/Pictures/.
+ [130 <./Chapters/CH5/Pictures/MPCMidSpeedLowLoadSteadyState.pdf> <./Chapters/C
+H5/Pictures/MPCMidSpeedMidLoadSteadyState.pdf>] [131 <./Chapters/CH5/Pictures/.
 /MPCSteadyStateLowLoad100Rpm.pdf> <./Chapters/CH5/Pictures/./MPCSteadyStateHigh
 Load100Rpm.pdf> <./Chapters/CH5/Pictures/./MPCSteadyStateLowLoad200Rpm.pdf> <./
 Chapters/CH5/Pictures/./MPCSteadyStateHighLoad200Rpm.pdf>]
-<./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf, id=4027, 416.55624pt x 
+<./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf, id=5879, 416.55624pt x 
 313.17pt>
 File: ./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf Graphic file (type 
 pdf)
@@ -2947,7 +3091,7 @@ pdf)
 Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf 
  used on input line 780.
 (pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
-<./Chapters/CH5/Pictures/MPCDynamicResponseHighLoad.pdf, id=4028, 416.55624pt x
+<./Chapters/CH5/Pictures/MPCDynamicResponseHighLoad.pdf, id=5880, 416.55624pt x
  313.17pt>
 File: ./Chapters/CH5/Pictures/MPCDynamicResponseHighLoad.pdf Graphic file (type
  pdf)
@@ -2957,10 +3101,10 @@ Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCDynamicResponseHighLoad.pdf
 (pdftex.def)             Requested size: 205.8901pt x 154.79263pt.
 
 
-LaTeX Warning: Reference `fig:M2PCNL_ParamVariation' on page 107 undefined on i
+LaTeX Warning: Reference `fig:M2PCNL_ParamVariation' on page 132 undefined on i
 nput line 800.
 
-<./Chapters/CH5/Pictures/MPCParameterVariation.pdf, id=4030, 448.67625pt x 323.
+<./Chapters/CH5/Pictures/MPCParameterVariation.pdf, id=5882, 448.67625pt x 323.
 2075pt>
 File: ./Chapters/CH5/Pictures/MPCParameterVariation.pdf Graphic file (type pdf)
 
@@ -2972,35 +3116,35 @@ d on input line 808.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:M2PCNL_LoadVariation' on page 107 undefined on in
+LaTeX Warning: Reference `fig:M2PCNL_LoadVariation' on page 132 undefined on in
 put line 817.
 
-<./Chapters/CH5/Pictures/MPCLoadVariation.pdf, id=4032, 416.55624pt x 313.17pt>
+<./Chapters/CH5/Pictures/MPCLoadVariation.pdf, id=5884, 416.55624pt x 313.17pt>
 
 File: ./Chapters/CH5/Pictures/MPCLoadVariation.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/MPCLoadVariation.pdf>
 Package pdftex.def Info: ./Chapters/CH5/Pictures/MPCLoadVariation.pdf  used on 
 input line 826.
 (pdftex.def)             Requested size: 254.71167pt x 191.49693pt.
-[107 <./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf> <./Chapters/CH5/Pi
-ctures/MPCDynamicResponseHighLoad.pdf>] [108 <./Chapters/CH5/Pictures/MPCParame
+[132 <./Chapters/CH5/Pictures/MPCDynamicResponseLowLoad.pdf> <./Chapters/CH5/Pi
+ctures/MPCDynamicResponseHighLoad.pdf>] [133 <./Chapters/CH5/Pictures/MPCParame
 terVariation.pdf> <./Chapters/CH5/Pictures/MPCLoadVariation.pdf>]
-<./Chapters/CH5/Pictures/./SteadyState100Rpm.pdf, id=4067, 448.67625pt x 335.25
+<./Chapters/CH5/Pictures/./SteadyState100Rpm.pdf, id=5920, 448.67625pt x 335.25
 25pt>
 File: ./Chapters/CH5/Pictures/./SteadyState100Rpm.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/./SteadyState100Rpm.pdf>
 Package pdftex.def Info: ./Chapters/CH5/Pictures/./SteadyState100Rpm.pdf  used 
 on input line 863.
 (pdftex.def)             Requested size: 339.6134pt x 253.76633pt.
- [109]
-<./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf, id=4072, 429.605pt x 321.2pt>
+ [134]
+<./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf, id=5925, 429.605pt x 321.2pt>
 
 File: ./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf>
 Package pdftex.def Info: ./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf  used 
 on input line 870.
 (pdftex.def)             Requested size: 339.6134pt x 253.92166pt.
-<./Chapters/CH5/Pictures/./hardware_setup.pdf, id=4073, 2549.525pt x 2623.8025p
+<./Chapters/CH5/Pictures/./hardware_setup.pdf, id=5926, 2549.525pt x 2623.8025p
 t>
 File: ./Chapters/CH5/Pictures/./hardware_setup.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/./hardware_setup.pdf>
@@ -3008,26 +3152,26 @@ Package pdftex.def Info: ./Chapters/CH5/Pictures/./hardware_setup.pdf  used on
 input line 877.
 (pdftex.def)             Requested size: 227.62204pt x 234.25035pt.
 
-[110 <./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf> <./Chapters/CH5/Pictures
+[135 <./Chapters/CH5/Pictures/./SteadyState200Rpm.pdf> <./Chapters/CH5/Pictures
 /./SteadyState100Rpm.pdf>]
-<./Chapters/CH5/Pictures/./DynamicResponseHE.pdf, id=4097, 416.55624pt x 313.17
+<./Chapters/CH5/Pictures/./DynamicResponseHE.pdf, id=5949, 416.55624pt x 313.17
 pt>
 File: ./Chapters/CH5/Pictures/./DynamicResponseHE.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/./DynamicResponseHE.pdf>
 Package pdftex.def Info: ./Chapters/CH5/Pictures/./DynamicResponseHE.pdf  used 
 on input line 889.
 (pdftex.def)             Requested size: 254.71167pt x 191.49693pt.
- [111 <./Chapters/CH5/Pictures/./hardware_setup.pdf>]
-<./Chapters/CH5/Pictures/./DynamicResponseAll.pdf, id=4106, 416.55624pt x 318.1
+ [136 <./Chapters/CH5/Pictures/./hardware_setup.pdf>]
+<./Chapters/CH5/Pictures/./DynamicResponseAll.pdf, id=5958, 416.55624pt x 318.1
 8875pt>
 File: ./Chapters/CH5/Pictures/./DynamicResponseAll.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/./DynamicResponseAll.pdf>
 Package pdftex.def Info: ./Chapters/CH5/Pictures/./DynamicResponseAll.pdf  used
  on input line 896.
 (pdftex.def)             Requested size: 254.71167pt x 194.5658pt.
-[112 <./Chapters/CH5/Pictures/./DynamicResponseHE.pdf> <./Chapters/CH5/Pictures
+[137 <./Chapters/CH5/Pictures/./DynamicResponseHE.pdf> <./Chapters/CH5/Pictures
 /./DynamicResponseAll.pdf>]
-<./Chapters/CH5/Pictures/./ParameterVariation.pdf, id=4122, 429.605pt x 321.2pt
+<./Chapters/CH5/Pictures/./ParameterVariation.pdf, id=5974, 429.605pt x 321.2pt
 >
 File: ./Chapters/CH5/Pictures/./ParameterVariation.pdf Graphic file (type pdf)
 <use ./Chapters/CH5/Pictures/./ParameterVariation.pdf>
@@ -3038,32 +3182,32 @@ Package pdftex.def Info: ./Chapters/CH5/Pictures/./ParameterVariation.pdf  used
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<./Chapters/CH5/Pictures/./CPU_Load_PI.png, id=4124, 1541.76pt x 1027.84pt>
+<./Chapters/CH5/Pictures/./CPU_Load_PI.png, id=5976, 1541.76pt x 1027.84pt>
 File: ./Chapters/CH5/Pictures/./CPU_Load_PI.png Graphic file (type png)
 <use ./Chapters/CH5/Pictures/./CPU_Load_PI.png>
 Package pdftex.def Info: ./Chapters/CH5/Pictures/./CPU_Load_PI.png  used on inp
 ut line 939.
 (pdftex.def)             Requested size: 127.35583pt x 84.89508pt.
-<./Chapters/CH5/Pictures/./CPU_Load_MPC_NHE.png, id=4125, 1541.76pt x 1027.84pt
+<./Chapters/CH5/Pictures/./CPU_Load_MPC_NHE.png, id=5977, 1541.76pt x 1027.84pt
 >
 File: ./Chapters/CH5/Pictures/./CPU_Load_MPC_NHE.png Graphic file (type png)
 <use ./Chapters/CH5/Pictures/./CPU_Load_MPC_NHE.png>
 Package pdftex.def Info: ./Chapters/CH5/Pictures/./CPU_Load_MPC_NHE.png  used o
 n input line 943.
 (pdftex.def)             Requested size: 127.35583pt x 84.89508pt.
-<./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png, id=4126, 1541.76pt x 1027.84pt>
+<./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png, id=5978, 1541.76pt x 1027.84pt>
 
 File: ./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png Graphic file (type png)
 <use ./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png>
 Package pdftex.def Info: ./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png  used on
  input line 947.
 (pdftex.def)             Requested size: 127.35583pt x 84.89508pt.
-) [113 <./Chapters/CH5/Pictures/./ParameterVariation.pdf>] [114 <./Chapters/CH5
+) [138 <./Chapters/CH5/Pictures/./ParameterVariation.pdf>] [139 <./Chapters/CH5
 /Pictures/./CPU_Load_PI.png (PNG copy)> <./Chapters/CH5/Pictures/./CPU_Load_MPC
 _NHE.png (PNG copy)> <./Chapters/CH5/Pictures/./CPU_Load_MPC_HE.png (PNG copy)>
 ]
 Chapter 7.
-(Chapters/Conclusion/Conclusion.tex [115
+(Chapters/Conclusion/Conclusion.tex [140
 
 ]
 Underfull \hbox (badness 1337) in paragraph at lines 30--31
@@ -3071,15 +3215,19 @@ Underfull \hbox (badness 1337) in paragraph at lines 30--31
 har-monic ex-trac-
  []
 
-[116]) [117]
+[141]) [142]
+
+Package biblatex Warning: No driver for 'standard'.
+(biblatex)                Using fallback driver on input line 242.
+
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 2
 42.
- (C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/psnfss\ot1pcr.fd
+(C:\Users\user\AppData\Roaming\MiKTeX\tex/latex/psnfss\ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
-)
-[118
+) [143
 
-] (MAIN.aux)
+]
+(MAIN.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
@@ -3096,7 +3244,7 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `MAIN.out' has not changed.
-(rerunfilecheck)             Checksum: B9FFCA677B8093148C55B4F8FE18CAB7;30608.
+(rerunfilecheck)             Checksum: B956F942370FB11C69A9AFA5EB583A2F;31279.
 
 Package biblatex Warning: Please (re)run BibTeX on the file(s):
 (biblatex)                MAIN
@@ -3107,13 +3255,13 @@ Package logreq Info: Writing requests to 'MAIN.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 69686 strings out of 474486
- 1756947 string characters out of 5753574
- 2641160 words of memory out of 5000000
- 90478 multiletter control sequences out of 15000+600000
- 604066 words of font info for 150 fonts, out of 8000000 for 9000
+ 70243 strings out of 474486
+ 1777970 string characters out of 5753574
+ 2653453 words of memory out of 5000000
+ 90958 multiletter control sequences out of 15000+600000
+ 605692 words of font info for 152 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 88i,19n,93p,1865b,1960s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 88i,19n,93p,1865b,1972s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Progra
 m Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx8.pfb><C:/Program Files/MiKTe
 X/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Program Files/MiKTeX/fonts/type
@@ -3138,9 +3286,9 @@ rw/helvetic/uhvb8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/helvetic/uhvr8a
 Files/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Program Files/MiKTeX/fonts/ty
 pe1/urw/times/utmr8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmri8a
 .pfb>
-Output written on MAIN.pdf (129 pages, 41191581 bytes).
+Output written on MAIN.pdf (155 pages, 52258433 bytes).
 PDF statistics:
- 4408 PDF objects out of 5155 (max. 8388607)
- 649 named destinations out of 1000 (max. 500000)
- 1492 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 6277 PDF objects out of 7423 (max. 8388607)
+ 717 named destinations out of 1000 (max. 500000)
+ 1708 words of extra memory for PDF output out of 10000 (max. 10000000)
 

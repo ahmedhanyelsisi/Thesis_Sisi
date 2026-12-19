@@ -17,6 +17,100 @@
 \endgroup
 
 \datalist[entry]{none/global//global/global}
+  \entry{IEEE519}{standard}{}
+    \list{organization}{1}{%
+      {IEEE}%
+    }
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/IEEESTD.2022.9848440
+    \endverb
+    \field{number}{519-2022}
+    \field{title}{IEEE Standard for Harmonic Control in Electric Power Systems}
+    \field{year}{2022}
+  \endentry
+
+  \entry{Kouro2009}{article}{}
+    \name{author}{5}{}{%
+      {{hash=KS}{%
+         family={Kouro},
+         familyi={K\bibinitperiod},
+         given={Samir},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=CP}{%
+         family={Cort{\'e}s},
+         familyi={C\bibinitperiod},
+         given={Patricio},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=VR}{%
+         family={Vargas},
+         familyi={V\bibinitperiod},
+         given={Ren{\'e}},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=AU}{%
+         family={Ammann},
+         familyi={A\bibinitperiod},
+         given={Ulrich},
+         giveni={U\bibinitperiod},
+      }}%
+      {{hash=RJ}{%
+         family={Rodr{\'i}guez},
+         familyi={R\bibinitperiod},
+         given={Jos{\'e}},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KS+1}
+    \strng{fullhash}{KSCPVRAURJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/TIE.2008.2008349
+    \endverb
+    \field{number}{6}
+    \field{pages}{1826\bibrangedash 1838}
+    \field{title}{Model Predictive Control---A Simple and Powerful Method to
+  Control Power Converters}
+    \field{volume}{56}
+    \field{journaltitle}{IEEE Transactions on Industrial Electronics}
+    \field{year}{2009}
+  \endentry
+
+  \entry{Rodriguez2012}{book}{}
+    \name{author}{2}{}{%
+      {{hash=RJ}{%
+         family={Rodr{\'i}guez},
+         familyi={R\bibinitperiod},
+         given={Jos{\'e}},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=CP}{%
+         family={Cort{\'e}s},
+         familyi={C\bibinitperiod},
+         given={Patricio},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Wiley-IEEE Press}%
+    }
+    \strng{namehash}{RJCP1}
+    \strng{fullhash}{RJCP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1002/9781119941446
+    \endverb
+    \field{title}{Predictive Control of Power Converters and Electrical Drives}
+    \list{location}{1}{%
+      {Chichester, UK}%
+    }
+    \field{year}{2012}
+  \endentry
+
   \entry{Nguyen2017}{article}{}
     \name{author}{2}{}{%
       {{hash=NTH}{%
@@ -88,6 +182,23 @@
     \field{title}{Modulated Model Predictive Control M2PC for Active Front-End
   Rectifier Under Unbalanced Grid Voltages}
     \field{year}{2025}
+  \endentry
+
+  \entry{IEC:61000-3-2}{misc}{}
+    \name{author}{1}{}{%
+      {{hash=I}{%
+         family={{International Electrotechnical Commission}},
+         familyi={I\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{I1}
+    \strng{fullhash}{I1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{IEC 61000-3-2:2018 - Electromagnetic compatibility (EMC) -
+  Part 3-2: Limits - Limits for harmonic current emissions (equipment input
+  current \(\le\) 16 A per phase)}
+    \field{year}{2018}
   \endentry
 
   \entry{ma2015}{article}{}

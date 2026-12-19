@@ -1,5 +1,5 @@
 % =====================================================================
-% Vector-oriented control (VOC) of a three-phase grid-connected
+% Voltage-oriented control (VOC) of a three-phase grid-connected
 % Active Front End (AFE) rectifier.
 % Requires: tikz (arrows.meta, backgrounds, calc), circuitikz
 % Symbols follow Table "Symbols used in the AFE model" and the
@@ -122,7 +122,7 @@
 \draw[sig] (11.9,4.05) -- node[pos=0, left, lbl] {$\hat{\omega} L\, i_q$} (sd.north);
 \node[sgn] at ($(sd)+(45:0.42)$) {$-$};
 \node[sgn] at ($(sd)+(-45:0.42)$) {$+$};
-\draw[sig] (sd.west) -- node[above, lbl] {$v_{convd}^{\ast}$} (sd.west -| dqab.east);
+\draw[sig] (sd.west) -- node[above, lbl] {$v_{\mathrm{conv}d}^{\ast}$} (sd.west -| dqab.east);
 
 % q-axis current loop
 \draw[sig] (14.9,2.35) node[left, lbl] {$i_q^{\ast}=0$} -- (siq.north);
@@ -132,11 +132,11 @@
 \draw[sig] (11.9,0.35) -- node[pos=0, left, lbl] {$\hat{\omega} L\, i_d$} (sq.south);
 \node[sgn] at ($(sq)+(-45:0.42)$) {$+$};
 \node[sgn] at ($(sq)+(45:0.42)$) {$+$};
-\draw[sig] (sq.west) -- node[above, lbl] {$v_{convq}^{\ast}$} (sq.west -| dqab.east);
+\draw[sig] (sq.west) -- node[above, lbl] {$v_{\mathrm{conv}q}^{\ast}$} (sq.west -| dqab.east);
 
 % modulation and gating
-\draw[sig] ($(dqab.west)+(0,0.35)$) -- node[above, lbl] {$v_{conv\alpha}^{\ast}$} ($(svm.east)+(0,0.35)$);
-\draw[sig] ($(dqab.west)+(0,-0.35)$) -- node[below, lbl] {$v_{conv\beta}^{\ast}$} ($(svm.east)+(0,-0.35)$);
+\draw[sig] ($(dqab.west)+(0,0.35)$) -- node[above, lbl] {$v_{\mathrm{conv}\alpha}^{\ast}$} ($(svm.east)+(0,0.35)$);
+\draw[sig] ($(dqab.west)+(0,-0.35)$) -- node[below, lbl] {$v_{\mathrm{conv}\beta}^{\ast}$} ($(svm.east)+(0,-0.35)$);
 \draw[sig] (svm.north) -- node[right, lbl] {$S_1,\dots,S_6$} (afe.south);
 
 % measurements
