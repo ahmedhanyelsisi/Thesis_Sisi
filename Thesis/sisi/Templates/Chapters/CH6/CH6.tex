@@ -25,7 +25,7 @@ i_c(t) &= I_1 \cos\!\Big(\omega t+\tfrac{2\pi}{3}+\theta_1\Big)
 0 & \tfrac{\sqrt{3}}{2} & -\tfrac{\sqrt{3}}{2}
 \end{bmatrix}
 \begin{bmatrix} i_a \\[2pt] i_b \\[2pt] i_c \end{bmatrix},
-\label{eq:clarke}
+\label{eq:clarke-pmsm}
 \end{equation}
 and then the Park transformation to rotate into the fundamental synchronous frame aligned with the rotor flux,
 \begin{equation}
@@ -51,7 +51,7 @@ u_q &= R_s i_q + \frac{d\psi_q}{dt} + \omega\,\psi_d,
 \end{equation}
 and the electromagnetic torque reduces to $T_e=\tfrac{3}{2}p\,\psi_f\,i_q$ for the non-salient case (pole pairs $p$).
 
-At this point the literature makes a crucial observation: if 5th and 7th current harmonics are present in the three-phase variables, they do \emph{not} become constant in the fundamental frame. Instead, after \eqref{eq:clarke}–\eqref{eq:park} their projections appear as sinusoids at $\mp 6\omega$ (respectively) superimposed on $(i_d,i_q)$. A convenient schematic is
+At this point the literature makes a crucial observation: if 5th and 7th current harmonics are present in the three-phase variables, they do \emph{not} become constant in the fundamental frame. Instead, after \eqref{eq:clarke-pmsm}–\eqref{eq:park} their projections appear as sinusoids at $\mp 6\omega$ (respectively) superimposed on $(i_d,i_q)$. A convenient schematic is
 \begin{equation}
 \begin{bmatrix} i_d \\[2pt] i_q \end{bmatrix}
 \approx

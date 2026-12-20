@@ -1,0 +1,205 @@
+% =====================================================================
+% Instantaneous power flow through the three-phase AFE rectifier
+% (Fig. "powerflow", Chapter 4). Circuit as in Fig. afe_schematic,
+% zone style as in Fig. VOCDiagram.
+% Requires: tikz (arrows.meta, backgrounds, calc), circuitikz,
+%           \sv, \jj, \dd from CH4.tex
+% Balances follow Eqs. (dc_energy), (ac_balance) and (q_def):
+%   p_in = p_out + p_R + p_L,  q_in = q_out + q_L,  p_out = p_dc = p_C + p_load
+% Waveform glyphs are qualitative (mean value + 2w ripple).
+% =====================================================================
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    american, thick,
+    font=\large,
+    line cap=round,
+    line join=round,
+    region/.style={draw=#1!55!black, dashed, line width=0.6pt, rounded corners=4pt, fill=#1!35},
+    regtitle/.style={font=\normalsize\itshape, text=black!70, inner sep=4pt},
+    plane/.style={black!65, dash pattern=on 5pt off 3pt, line width=0.9pt},
+    tag/.style={draw=black!75, fill=black!75, text=white, rounded corners=2pt, font=\normalsize\bfseries, align=center, inner sep=3pt},
+    pband/.style={line width=0.34cm, draw=pcol, -{Triangle[length=0.55cm, width=0.75cm]}, rounded corners=0.45cm, line cap=butt},
+    qband/.style={line width=0.28cm, draw=qcol, -{Triangle[length=0.5cm, width=0.65cm]}, rounded corners=0.45cm, line cap=butt},
+    xchg/.style={line width=2.2pt, draw=#1, {Triangle[length=0.28cm, width=0.32cm]}-{Triangle[length=0.28cm, width=0.32cm]}},
+    loss/.style={line width=2.2pt, draw=lcol, -{Triangle[length=0.28cm, width=0.32cm]}},
+    plab/.style={font=\Large, inner sep=2pt},
+]
+
+% ---------------------------------------------------------------------
+% Colours: flows saturated, zones pastel (zone fills as in Fig. VOCDiagram)
+% ---------------------------------------------------------------------
+\definecolor{pcol}{rgb}{0.80,0.16,0.10}   % active power
+\definecolor{qcol}{rgb}{0.10,0.33,0.72}   % reactive power
+\definecolor{scol}{rgb}{0.00,0.50,0.45}   % stored-energy exchange
+\definecolor{lcol}{rgb}{0.90,0.50,0.00}   % dissipation
+\colorlet{zGrid}{cyan!22}
+\colorlet{zFilt}{orange!22}
+\colorlet{zConv}{violet!18}
+\colorlet{zDC}{green!22}
+\colorlet{zLoad}{black!10}
+
+% Qualitative waveform glyph: #1 lower-left corner, #2 zero level,
+% #3 mean above zero, #4 2w amplitude, #5 colour, #6 phase (deg)
+\def\glyph#1#2#3#4#5#6{%
+    \begin{scope}[shift={#1}, line cap=round]
+        \draw[black!45, line width=0.4pt, fill=white, rounded corners=1.5pt] (0,0) rectangle (1.15,0.62);
+        \draw[black!40, line width=0.4pt, densely dotted] (0.07,#2) -- (1.08,#2);
+        \draw[#5, line width=0.9pt, domain=0.08:1.07, samples=60, smooth, variable=\t]
+            plot (\t, {#2 + #3 + #4*sin(2*360*(\t-0.08)/0.99 + #6)});
+    \end{scope}}
+
+% ---------------------------------------------------------------------
+% Geometry (circuit as in Fig. afe_schematic)
+% ---------------------------------------------------------------------
+\def\yTop{7}\def\yBot{0}
+\def\yA{5}\def\yB{3.5}\def\yC{2}
+\def\ySwTop{6}\def\ySwBot{1}
+\def\xPCC{3.0}     % plane 1: point of common coupling
+\def\xAC{8.3}      % plane 2: converter AC terminals
+\def\xDC{14.7}     % plane 3: converter DC terminals
+\def\xLegA{9.3}\def\xLegB{11.5}\def\xLegC{13.7}
+\def\xCap{15.7}\def\xLoad{18.8}\def\xZL{17.7}\def\xR{21.0}
+\def\yP{9.1}       % active-power band
+\def\yQ{-1.9}      % reactive-power band
+
+% =====================================================================
+% Zones
+% =====================================================================
+\begin{scope}[on background layer]
+    \path[region=zGrid] (-0.7,-0.7) rectangle (\xPCC,7.9);
+    \path[region=zFilt] (\xPCC,-0.7) rectangle (\xAC,7.9);
+    \path[region=zConv] (\xAC,-0.7)  rectangle (\xDC,7.9);
+    \path[region=zDC]   (\xDC,-0.7)  rectangle (\xZL,7.9);
+    \path[region=zLoad] (\xZL,-0.7)  rectangle (\xR,7.9);
+\end{scope}
+\node[regtitle, anchor=north west] at (-0.7,7.9) {Unbalanced grid};
+\node[regtitle, anchor=north west] at (\xPCC,7.9) {Boost filter};
+\node[regtitle, anchor=north west] at (\xAC,7.9)  {AFE bridge};
+\node[regtitle, anchor=north west] at (\xDC,7.9)  {DC link};
+\node[regtitle, anchor=north west] at (\xZL,7.9)  {Load};
+\node[font=\large] at (1.15,0.35) {$\sv{v}=\sv{v}^{+}+\sv{v}^{-}$};
+
+% =====================================================================
+% Power circuit
+% =====================================================================
+\draw (0,\yA) -- (0,\yC);
+\draw (0,\yA) -- (0.6,\yA) to[sV, l=$v_a$] (2.2,\yA) -- (4.0,\yA)
+      to[R, l=$R$] (5.6,\yA) -- (5.8,\yA) to[L, l=$L$] (7.6,\yA) -- (\xLegA,\yA) node[circ]{};
+\draw (0,\yB) -- (0.6,\yB) to[sV, l=$v_b$] (2.2,\yB) -- (4.0,\yB)
+      to[R, l=$R$] (5.6,\yB) -- (5.8,\yB) to[L, l=$L$] (7.6,\yB) -- (\xLegB,\yB) node[circ]{};
+\draw (0,\yC) -- (0.6,\yC) to[sV, l=$v_c$] (2.2,\yC) -- (4.0,\yC)
+      to[R, l=$R$] (5.6,\yC) -- (5.8,\yC) to[L, l=$L$] (7.6,\yC) -- (\xLegC,\yC) node[circ]{};
+
+\foreach \y/\k in {\yA/a, \yB/b, \yC/c}
+    \draw[-latex, line width=1.1pt] (3.2,\y+0.25) -- (3.85,\y+0.25) node[midway, above] {$i_\k$};
+
+% bridge
+\draw (\xLegA,\yTop) -- (\xLoad,\yTop);
+\draw (\xLegA,\yBot) -- (\xLoad,\yBot);
+\foreach \x/\n/\up/\dn in {\xLegA/A/1/4, \xLegB/B/3/6, \xLegC/C/5/2} {
+    \node[nigbt, bodydiode] (T\n) at (\x,\ySwTop) {};
+    \node[nigbt, bodydiode] (B\n) at (\x,\ySwBot) {};
+    \draw (T\n.C) -- (\x,\yTop);
+    \draw (T\n.E) -- (B\n.C);
+    \draw (B\n.E) -- (\x,\yBot);
+    \node at (\x+0.75,\ySwTop) {$\mathbf{S_{\up}}$};
+    \node at (\x+0.75,\ySwBot) {$\mathbf{S_{\dn}}$};
+}
+\draw[-latex, line width=1.1pt] (\xDC-0.7,\yTop+0.25) -- (\xDC-0.1,\yTop+0.25) node[midway, above] {$i_{dc}$};
+
+% dc link and load
+\draw (\xCap,\yTop) to[C, l_=$C$] (\xCap,\yBot);
+\node[circ] at (\xCap,\yTop) {};
+\node[circ] at (\xCap,\yBot) {};
+\draw (\xLoad,\yTop) to[R, l_=$R_l$] (\xLoad,\yBot);
+\node at (\xLoad+0.4,\yTop-0.8) {$+$};
+\node at (\xLoad+0.4,\yBot+0.8) {$-$};
+\draw[-latex, line width=1.1pt] (\xLoad+1.1,\yBot+1.5) -- (\xLoad+1.1,\yTop-1.5) node[midway, right] {$V_{dc}$};
+
+% =====================================================================
+% Measurement planes
+% =====================================================================
+\foreach \x in {\xPCC, \xAC, \xDC}
+    \draw[plane] (\x,-3.1) -- (\x,10.7);
+\node[tag, anchor=south] at (\xPCC,10.7) {PCC\\[-1pt]{\normalsize$\sv{v},\ \sv{i}$}};
+\node[tag, anchor=south] at (\xAC,10.7)  {AC terminals\\[-1pt]{\normalsize$\sv{v}_{\mathrm{conv}},\ \sv{i}$}};
+\node[tag, anchor=south] at (\xDC,10.7)  {DC terminals\\[-1pt]{\normalsize$V_{dc},\ i_{dc}$}};
+
+% =====================================================================
+% Active power: grid -> filter -> bridge -> dc link -> load
+% =====================================================================
+\draw[pband] (1.4,7.95) -- (1.4,\yP) -- (\xLoad,\yP) -- (\xLoad,7.95);
+
+\node[plab, text=pcol, anchor=south east] at (\xPCC-0.1,\yP+0.3) {$p_{\mathrm{in}}$};
+\node[plab, text=pcol, anchor=south east] at (\xAC-0.1,\yP+0.3)  {$p_{\mathrm{out}}$};
+\node[plab, text=pcol, anchor=south east] at (\xDC-0.1,\yP+0.3)  {$p_{dc}$};
+\node[plab, text=pcol, anchor=south west] at (\xLoad+0.45,9.2) {$p_{\mathrm{load}}$};
+\glyph{(\xPCC+0.12,\yP+0.3)}{0.1}{0.3}{0.17}{pcol}{0}
+\glyph{(\xAC+0.12,\yP+0.3)}{0.1}{0.29}{0.17}{pcol}{25}
+\glyph{(\xDC+0.12,\yP+0.3)}{0.1}{0.29}{0.17}{pcol}{25}
+\glyph{(\xLoad+0.45,8.55)}{0.1}{0.3}{0.03}{pcol}{-65}
+
+% copper loss leaves the system as heat
+\draw[loss] (5.0,\yP+0.17) -- (5.0,10.2);
+\foreach \dx in {-0.25, 0, 0.25}
+    \draw[lcol, line width=1pt] (5.0+\dx,10.35) sin ++(0.08,0.14) cos ++(-0.08,0.14) sin ++(0.08,0.14) cos ++(-0.08,0.14);
+\node[plab, text=lcol, anchor=west] at (5.4,10.0) {$p_R$};
+
+% inductor and capacitor energy exchange (zero mean, 2w)
+\draw[xchg=scol] (6.7,\yP-0.17) -- (6.7,6.0);
+\node[plab, text=scol, anchor=west] at (6.8,7.35) {$p_L$};
+\glyph{(6.85,6.2)}{0.31}{0}{0.18}{scol}{25}
+
+\draw[xchg=scol] (\xCap+0.55,\yP-0.17) -- (\xCap+0.55,3.9);
+\node[plab, text=scol, anchor=west] at (\xCap+0.65,6.15) {$p_C$};
+\glyph{(\xCap+0.65,4.95)}{0.31}{0}{0.18}{scol}{25}
+
+% =====================================================================
+% Reactive power: grid <-> filter <-> bridge, none on the dc side
+% =====================================================================
+\draw[qband] (1.4,-0.75) -- (1.4,\yQ) -- (13.55,\yQ);
+\draw[qcol, line width=3pt, line cap=butt] (14.15,\yQ-0.45) -- (14.15,\yQ+0.45);
+\node[font=\normalsize\itshape, text=qcol, align=left, anchor=west] at (14.9,\yQ)
+    {$q$ circulates among the phases:\\ no reactive power on the DC side};
+
+\node[plab, text=qcol, anchor=north east] at (\xPCC-0.1,\yQ-0.3) {$q_{\mathrm{in}}$};
+\node[plab, text=qcol, anchor=north east] at (\xAC-0.1,\yQ-0.3)  {$q_{\mathrm{out}}$};
+\glyph{(\xPCC+0.12,\yQ-0.92)}{0.31}{-0.02}{0.17}{qcol}{60}
+\glyph{(\xAC+0.12,\yQ-0.92)}{0.31}{-0.12}{0.15}{qcol}{75}
+
+\draw[qcol, line width=2.2pt, -{Triangle[length=0.28cm, width=0.32cm]}] (6.9,\yQ+0.14) -- (6.9,1.55);
+\node[plab, text=qcol, anchor=west] at (7.0,0.45) {$q_L$};
+\glyph{(7.0,-0.62)}{0.1}{0.26}{0.07}{qcol}{25}
+
+% =====================================================================
+% Power balance and legend
+% =====================================================================
+\node[draw=black!50, line width=0.6pt, fill=white, rounded corners=3pt, inner sep=6pt, anchor=north,
+      font=\large] at (10.15,-3.45) {%
+    \renewcommand{\arraystretch}{1.55}%
+    \begin{tabular}{c@{\hspace{1.1cm}}c@{\hspace{1.1cm}}c}
+        $p_{\mathrm{in}}+\jj q_{\mathrm{in}}=\tfrac32\,\sv{v}\,\sv{i}^{*}$ &
+        $p_{\mathrm{out}}+\jj q_{\mathrm{out}}=\tfrac32\,\sv{v}_{\mathrm{conv}}\sv{i}^{*}$ &
+        $p_{dc}=V_{dc}\,i_{dc}$ \\
+        $\color{pcol}p_{\mathrm{in}}=p_{\mathrm{out}}+\color{lcol}p_R\color{pcol}+\color{scol}p_L$ &
+        $\color{qcol}q_{\mathrm{in}}=q_{\mathrm{out}}+q_L$ &
+        $\color{pcol}p_{\mathrm{out}}=p_{dc}=\color{scol}p_C\color{pcol}+p_{\mathrm{load}}$ \\
+        $p_R=\tfrac32R\,|\sv{i}|^{2},\ \ p_L=\tfrac{\dd}{\dd t}\!\left(\tfrac34L\,|\sv{i}|^{2}\right)$ &
+        $q_L=\tfrac32\,\Im\!\left\{L\,\tfrac{\dd\sv{i}}{\dd t}\,\sv{i}^{*}\right\}$ &
+        $p_C=\tfrac{\dd}{\dd t}\!\left(\tfrac12CV_{dc}^{2}\right),\ \ p_{\mathrm{load}}=\dfrac{V_{dc}^{2}}{R_l}$
+    \end{tabular}};
+
+\begin{scope}[shift={(0.9,-7.45)}, font=\normalsize]
+    \draw[line width=0.3cm, pcol, line cap=butt, -{Triangle[length=0.35cm, width=0.5cm]}] (0,0) -- (1.1,0);
+    \node[anchor=west] at (1.25,0) {active power};
+    \draw[line width=0.25cm, qcol, line cap=butt, -{Triangle[length=0.32cm, width=0.45cm]}] (4.2,0) -- (5.3,0);
+    \node[anchor=west] at (5.45,0) {reactive power};
+    \draw[loss] (8.75,-0.25) -- (8.75,0.3);
+    \node[anchor=west] at (9.0,0) {dissipation};
+    \draw[xchg=scol] (11.6,-0.3) -- (11.6,0.3);
+    \node[anchor=west] at (11.85,0) {energy exchange};
+    \glyph{(15.15,-0.31)}{0.1}{0.3}{0.15}{black!70}{0}
+    \node[anchor=west] at (16.4,0) {mean $+$ $2\omega$ ripple};
+\end{scope}
+
+\end{tikzpicture}

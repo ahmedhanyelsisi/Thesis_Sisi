@@ -1,8 +1,10 @@
 %claude
+\graphicspath{{./Chapters/CH4/Pictures/}}
 % =====================================================================
 % Chapter: Unbalanced grid operating conditions of three-phase AFE rectifiers
 % Required packages: amsmath, amssymb, mathtools, bm, booktabs, tabularx, rotating,
 %                    graphicx, tikz (arrows.meta, calc, positioning), pgfplots
+% Notation follows Table 2.1: v = grid voltage, v_conv = converter voltage, R = filter resistance.
 % =====================================================================
 \providecommand{\jj}{\mathrm{j}}
 \providecommand{\sv}[1]{\underline{#1}}          % complex space vector / sequence phasor
@@ -17,740 +19,988 @@
 \section{Introduction to Unbalanced Grid Operating Conditions}
 \label{sec:intro_unbalance}
 
-The previous chapters presented the modeling and control of the three-phase active front-end (AFE) rectifier under balanced grid conditions. Chapter~2 introduced the rectifier model and voltage-oriented control, while Chapter~3 discussed finite-control-set and modulated model predictive control approaches. Under balanced sinusoidal operation, the three grid voltages have equal magnitudes and are separated by $120^\circ$. In this case, the fundamental voltage and current components can be represented as constant quantities in a synchronous reference frame, which simplifies the design of the current controller and the regulation of active and reactive power.
+Chapters~\ref{chap:modeling} and~\ref{chap:mpc} treated the AFE rectifier on a balanced grid, first with voltage-oriented control (VOC) and then with model predictive control. On a balanced grid, the three phase voltages have equal amplitudes and are \(120^\circ\) apart, so the fundamental voltages and currents are constant in the synchronous frame. This is what makes PI current control and the regulation of active and reactive power straightforward.
 
-In practical power systems, however, the grid voltages may become unbalanced because of asymmetrical faults, unequal loads, or differences in the impedances of the three phases. Under these conditions, the grid voltage contains both positive- and negative-sequence components. The negative-sequence component rotates in the opposite direction to the positive-sequence component and appears as a double-frequency oscillation in the positive synchronous reference frame. Consequently, a controller designed for balanced operation may experience oscillations in its measured variables and increased difficulty in tracking the desired grid currents.
+Real grids are often unbalanced, because of asymmetrical faults, unequal single-phase loads or unequal line impedances. The grid voltage then contains a negative-sequence component in addition to the positive one. The negative sequence rotates in the opposite direction and appears as a double-frequency (\(2\omega\)) oscillation in the positive synchronous frame, a disturbance that a controller designed for balanced operation is not built to reject.
 
-Voltage unbalance also affects the power exchanged between the grid and the rectifier. The interaction between positive- and negative-sequence voltage and current components can produce oscillations in the instantaneous active and reactive powers. Active-power oscillations may, in turn, cause a double-frequency ripple in the DC-link voltage. Depending on the selected current references, unbalanced operation can also lead to unequal phase currents and increased current stress on the converter components. These effects make it necessary to consider current quality, power oscillations, and DC-link voltage regulation together when evaluating the performance of the AFE rectifier.
+The interaction of positive- and negative-sequence voltages and currents makes the instantaneous active and reactive powers oscillate at \(2\omega\). The active-power oscillation produces a \(2\omega\) ripple on the DC-link voltage, and, depending on the current references, the phase currents may become unequal and raise the current stress on the converter. A three-wire converter has only four current components to work with, so balanced currents, constant active power and constant reactive power cannot all be obtained at once. Ma et al.~\cite{ma2015} analyze these controllability limits, which underlie the trade-offs examined in this chapter.
 
-The control objectives under unbalanced conditions are not always independent. For a conventional three-phase, three-wire converter, the available current components limit the number of objectives that can be achieved simultaneously. For example, maintaining balanced grid currents and eliminating active-power oscillations may require different current references. The resulting choice also depends on the converter's current and voltage limits. Ma et al.~\cite{ma2015} discuss these controllability limitations. Their findings provide a useful basis for examining the trade-offs of the three-wire AFE considered in this thesis.
-
-This chapter extends the analysis of the previous chapters to unbalanced grid operation. It first describes the positive- and negative-sequence components and their representation in stationary and synchronous reference frames. It then examines their effects on grid currents, instantaneous power, and DC-link voltage that arise under voltage unbalance. This analysis establishes the background for assessing and developing AFE rectifier control strategies under non-ideal grid conditions.
+Section~\ref{sec:math_voltages} introduces the symmetrical components, and Sections~\ref{sec:alphabeta} and~\ref{sec:dq} represent them in the stationary and synchronous frames. Section~\ref{sec:model} gives the rectifier model under unbalance, and Sections~\ref{sec:power_unbalanced} and~\ref{sec:dclink} derive the resulting power oscillations and DC-link ripple. Section~\ref{sec:unb-sim} then tests both controllers of the previous chapters on two unbalanced grids.
 
 \section{Mathematical Representation of Unbalanced Three-Phase Voltages}
 \label{sec:math_voltages}
 
-Let $x_a(t),x_b(t),x_c(t)$ be the phase quantities of a three-phase system at fundamental frequency $\omega$, and let their complex phasors be $X_a,X_b,X_c$. Accordingly, the phasors are resolved into three balanced sets,
+The symbols of Table~\ref{tab:afe-notation} are kept: \(v_{a,b,c}\) are the grid phase voltages, \(v_{\mathrm{conv}a,b,c}\) the converter voltages and \(i_{a,b,c}\) the grid currents, taken as positive from the grid into the rectifier. Let \(X_a,X_b,X_c\) be the complex phasors of a three-phase quantity at the fundamental frequency \(\omega\). The Fortescue transformation resolves them into three balanced sets,
 \begin{equation}
 \begin{bmatrix} X^{0}\\ X^{+}\\ X^{-}\end{bmatrix}
 =\frac13
 \begin{bmatrix} 1&1&1\\ 1&a&a^{2}\\ 1&a^{2}&a\end{bmatrix}
 \begin{bmatrix} X_a\\ X_b\\ X_c\end{bmatrix},
-\qquad a=e^{\jj 2\pi/3},
+\qquad a=e^{\jj 2\pi/3}.
 \label{eq:fortescue}
 \end{equation}
-and the inverse is
+The positive-sequence set has the phase order \(a\to b\to c\), the negative-sequence set the reverse order \(a\to c\to b\), and the zero-sequence set consists of three equal phasors. Applied to the grid voltages, \eqref{eq:fortescue} gives \(V^{+}\), \(V^{-}\) and \(V^{0}\). The voltages are balanced only when \(V^{-}=V^{0}=0\), and the departure from balance is measured by the voltage unbalance factor
 \begin{equation}
-X_a=X^{0}+X^{+}+X^{-},\quad
-X_b=X^{0}+a^{2}X^{+}+aX^{-},\quad
-X_c=X^{0}+aX^{+}+a^{2}X^{-}.
-\label{eq:fortescue_inv}
-\end{equation}
-The positive-sequence set has phase order $a\to b\to c$ and the negative-sequence set the reverse order $a\to c\to b$. The zero-sequence set is three equal phasors. A voltage system is balanced exactly when $X^{-}=X^{0}=0$, and its departure from balance is conventionally measured by the voltage unbalance factor
-\begin{equation}
-u=\frac{|E^{-}|}{|E^{+}|},
+u=\frac{|V^{-}|}{|V^{+}|}.
 \label{eq:vuf}
 \end{equation}
-Take a sag in phase~$a$ only, to $h\,E$ with $0\le h\le1$, phases~$b$ and~$c$ staying nominal. Then \eqref{eq:fortescue} gives
+The current unbalance factor \(u_i=|I^{-}|/|I^{+}|\) is defined in the same way. If only phase~\(a\) sags, to \(hV\) with \(0\le h\le1\), while phases~\(b\) and~\(c\) keep the nominal amplitude \(V\), \eqref{eq:fortescue} gives
 \begin{equation}
-E^{+}=\frac{2+h}{3}E,\qquad E^{-}=E^{0}=\frac{h-1}{3}E,\qquad u=\frac{1-h}{2+h}.
+V^{+}=\frac{2+h}{3}V,\qquad V^{-}=V^{0}=\frac{h-1}{3}V,\qquad u=\frac{1-h}{2+h}.
 \label{eq:single_phase_sag}
 \end{equation}
-A complete collapse of phase~$a$ ($h=0$) therefore gives $u=0.5$, and the zero-sequence component is as large as the negative-sequence one. A general sag therefore contains all three sequences, as Ma et al.\ \cite{ma2015} stress, and the fault type decides how much of each.
+Even a complete loss of phase~\(a\) (\(h=0\)) gives only \(u=0.5\), with a zero-sequence component as large as the negative-sequence one. A single-phase sag thus contains all three sequences, and the share of each depends on the fault type~\cite{ma2015}.
 
 \section{Representation in the Stationary $\alpha\beta$ Reference Frame}
 \label{sec:alphabeta}
 
-\subsection{Clarke transformation and space vectors}
+\subsection{Clarke Transformation and Space Vectors}
 
-For a three-wire system we use the amplitude-invariant Clarke transformation,
-\begin{equation}
-\begin{bmatrix}x_\alpha\\ x_\beta\end{bmatrix}
-=\frac23
-\begin{bmatrix}1&-\tfrac12&-\tfrac12\\[2pt] 0&\tfrac{\sqrt3}{2}&-\tfrac{\sqrt3}{2}\end{bmatrix}
-\begin{bmatrix}x_a\\ x_b\\ x_c\end{bmatrix},
-\qquad
-\begin{bmatrix}x_a\\ x_b\\ x_c\end{bmatrix}
-=\begin{bmatrix}1&0\\ -\tfrac12&\tfrac{\sqrt3}{2}\\ -\tfrac12&-\tfrac{\sqrt3}{2}\end{bmatrix}
-\begin{bmatrix}x_\alpha\\ x_\beta\end{bmatrix},
-\label{eq:clarke}
-\end{equation}
-valid when $x_a+x_b+x_c=0$. The $2/3$ scaling means that a balanced set of amplitude $X$ becomes an $\alpha\beta$ pair of amplitude $X$. The price is a factor $3/2$ in every power expression where the complex space vector is
+The amplitude-invariant Clarke transformation \eqref{eq:narr-clarke} of Chapter~\ref{chap:modeling} is used here in complex form,
 \begin{equation}
 \sv{x}=x_\alpha+\jj x_\beta=\tfrac23\left(x_a+a\,x_b+a^{2}x_c\right).
-\label{eq:spacevector}
+\label{eq:clarke}
 \end{equation}
-Applying \eqref{eq:spacevector} to \eqref{eq:abc_time} and using $1+a+a^{2}=0$ gives the central result of this section: the unbalanced voltage vector is the sum of two vectors of constant length turning in opposite directions,
+A balanced set of amplitude \(X\) becomes a vector of the same length \(X\), so every power expression carries the factor \(3/2\). Because \(1+a+a^{2}=0\), the zero sequence does not appear in \eqref{eq:clarke}; in a three-wire converter it drives no current and is ignored from here on. Writing each phase voltage as \(v_k=\Re\{V_k e^{\jj\omega t}\}\) and applying \eqref{eq:clarke} shows that the unbalanced voltage vector is the sum of two vectors of constant length rotating in opposite directions,
 \begin{equation}
-\sv{e}(t)=\sv{e}^{+}(t)+\sv{e}^{-}(t)=\sv{E}^{+}e^{\jj\omega t}+\sv{E}^{-}e^{-\jj\omega t},
+\sv{v}(t)=\sv{v}^{+}(t)+\sv{v}^{-}(t)=\sv{V}^{+}e^{\jj\omega t}+\sv{V}^{-}e^{-\jj\omega t},
 \qquad
-\sv{E}^{\pm}=E_d^{\pm}+\jj E_q^{\pm}.
+\sv{V}^{\pm}=V_d^{\pm}+\jj V_q^{\pm}.
 \label{eq:evector}
 \end{equation}
-The complex constants $\sv{E}^{\pm}$ carry the amplitude and the initial phase of each sequence; their real and imaginary parts are the $d$ and $q$ components that will appear in the synchronous frames of Section~\ref{sec:dq}. Taking real and imaginary parts of \eqref{eq:evector},
-\begin{equation}
-\begin{aligned}
-e_\alpha&=(E_d^{+}+E_d^{-})\cos\omega t-(E_q^{+}-E_q^{-})\sin\omega t,\\
-e_\beta&=(E_d^{+}-E_d^{-})\sin\omega t+(E_q^{+}+E_q^{-})\cos\omega t.
-\end{aligned}
-\label{eq:ealphabeta}
-\end{equation}
-Both components are sinusoids of frequency $\omega$ but with different amplitudes and with a phase difference other than $90^\circ$, which is how unbalance shows up in the stationary frame (Fig.~\ref{fig:vectors}). The tip of $\sv{e}$ traces an ellipse whose semi-axes are $|\sv{E}^{+}|+|\sv{E}^{-}|$ and $\big||\sv{E}^{+}|-|\sv{E}^{-}|\big|$; the circle of the balanced case is recovered for $\sv{E}^{-}=0$. The same decomposition holds for the currents, $\sv{i}=\sv{I}^{+}e^{\jj\omega t}+\sv{I}^{-}e^{-\jj\omega t}$, and the converter voltage $\sv{v}$, which must contain both sequences to control both current sequences.
+The constants \(\sv{V}^{\pm}\) hold the amplitude (\(|\sv{V}^{\pm}|=|V^{\pm}|\)) and the initial phase of each sequence, and their real and imaginary parts are the \(d\) and \(q\) components seen in the synchronous frames of Section~\ref{sec:dq}. In the stationary frame, \(v_\alpha\) and \(v_\beta\) are still sinusoids of frequency \(\omega\), but with unequal amplitudes and a phase shift other than \(90^\circ\). The tip of \(\sv{v}\) therefore traces an ellipse with semi-axes \(|\sv{V}^{+}|+|\sv{V}^{-}|\) and \(\big||\sv{V}^{+}|-|\sv{V}^{-}|\big|\) (Fig.~\ref{fig:vectors}), which reduces to the circle of the balanced case when \(\sv{V}^{-}=0\). The grid current, \(\sv{i}=\sv{I}^{+}e^{\jj\omega t}+\sv{I}^{-}e^{-\jj\omega t}\) with \(\sv{I}^{\pm}=I_d^{\pm}+\jj I_q^{\pm}\), and the converter voltage \(\sv{v}_{\mathrm{conv}}\) decompose in the same way.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Stealth,scale=0.95]
+% Drawn to scale: |V+| = 1.5, |V-| = 0.5, zero initial phases, omega t = 40 deg.
+% Colours as in the alpha-beta result figures (palette of the extract_* scripts).
+\definecolor{seqpos}{rgb}{0.93,0.40,0.00}
+\definecolor{seqneg}{rgb}{0.10,0.55,0.15}
+\definecolor{seqloc}{rgb}{0.00,0.22,0.60}
+\begin{tikzpicture}[>=Stealth, x=1.75cm, y=1.75cm, font=\small,
+    dim/.style={<->, thin, black!70, >={Stealth[length=4pt]}},
+    help/.style={black!45, densely dotted, thin}]
+  \def\Vp{1.5}\def\Vn{0.5}\def\th{40}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at ({\Vp*cos(\th)},{\Vp*sin(\th)});
+  \coordinate (N) at ($(P)+({\Vn*cos(-\th)},{\Vn*sin(-\th)})$);
   % axes
-  \draw[->,gray] (-2.6,0) -- (2.8,0) node[right] {$\alpha$};
-  \draw[->,gray] (0,-1.7) -- (0,1.9) node[above] {$\beta$};
-  % ellipse traced by the tip of e
-  \draw[thick,dashed,blue!60!black] (0,0) ellipse (2.0cm and 1.0cm);
-  % positive and negative vectors at an instant
-  \coordinate (P) at (1.1,0.95);
-  \coordinate (N) at ($(P)+(0.75,-0.55)$);
-  \draw[->,very thick,red!70!black] (0,0) -- (P) node[midway,above left] {$\sv{e}^{+}$};
-  \draw[->,very thick,green!50!black] (P) -- (N) node[midway,above right] {$\sv{e}^{-}$};
-  \draw[->,thick] (0,0) -- (N) node[right] {$\sv{e}$};
-  % rotation arrows
-  \draw[->,red!70!black] (0.55,0.15) arc (15:55:0.6);
-  \node[red!70!black] at (0.8,0.5) {\scriptsize $+\omega$};
-  \draw[->,green!50!black] ($(P)+(0.0,-0.55)$) arc (-90:-130:0.45);
-  \node[green!50!black] at ($(P)+(-0.15,-0.8)$) {\scriptsize $-\omega$};
-  \node[blue!60!black,anchor=west] at (1.4,-1.25) {\scriptsize locus of $\sv{e}$ (ellipse)};
+  \draw[->, thin, black!70] (-2.45,0) -- (2.65,0) node[below] {$\alpha$};
+  \draw[->, thin, black!70] (0,-1.45) -- (0,1.85) node[left] {$\beta$};
+  % locus of v
+  \draw[seqloc, thick] (O) ellipse ({\Vp+\Vn} and {\Vp-\Vn});
+  \draw[seqloc, thin] (-1.55,-0.64) -- (-1.95,-1.05) node[below, align=center, font=\footnotesize] {locus of $\sv{v}$};
+  % semi-axes
+  \draw[dim] (0,-1.22) -- node[below, font=\footnotesize] {$|\sv{V}^{+}|+|\sv{V}^{-}|$} ({\Vp+\Vn},-1.22);
+  \draw[help] ({\Vp+\Vn},0) -- ({\Vp+\Vn},-1.3);
+  \draw[dim] (-0.22,0) -- node[left, font=\footnotesize] {$|\sv{V}^{+}|-|\sv{V}^{-}|$} (-0.22,{\Vp-\Vn});
+  \draw[help] (0,{\Vp-\Vn}) -- (-0.3,{\Vp-\Vn});
+  % angles
+  \draw[seqpos] (0.5,0) arc (0:\th:0.5);
+  \node[seqpos, font=\footnotesize] at ({0.66*cos(\th/2)},{0.66*sin(\th/2)}) {$\omega t$};
+  % vectors
+  \draw[->, very thick, seqpos] (O) -- (P) node[pos=0.55, above left=-1pt] {$\sv{v}^{+}$};
+  \draw[->, very thick, seqneg] (P) -- (N) node[pos=0.55, above right=-1pt] {$\sv{v}^{-}$};
+  \draw[->, thick] (O) -- (N) node[pos=0.62, below right=-1pt] {$\sv{v}$};
+  % directions of rotation
+  \draw[->, seqpos, semithick] ({\th+8}:{\Vp+0.12}) arc ({\th+8}:{\th+28}:{\Vp+0.12})
+        node[above left=-2pt, font=\footnotesize] {$+\omega$};
+  \draw[->, seqneg, semithick] ($(P)+(20:0.62)$) arc (20:-22:0.62)
+        node[right=1pt, font=\footnotesize] {$-\omega$};
+  \fill (O) circle (0.7pt);
 \end{tikzpicture}
-\caption{Unbalanced fundamental voltage as the sum of two counter-rotating space vectors in the stationary frame. The vector $\sv{e}^{+}$ turns anticlockwise at $+\omega$, $\sv{e}^{-}$ clockwise at $-\omega$, and the tip of $\sv{e}$ describes an ellipse.}
+\caption{Unbalanced grid voltage vector $\sv{v}$ as the sum of the positive-sequence vector $\sv{v}^{+}$, rotating anticlockwise at $+\omega$, and the negative-sequence vector $\sv{v}^{-}$, rotating clockwise at $-\omega$ (zero initial phases, $|\sv{V}^{-}|=|\sv{V}^{+}|/3$). The tip of $\sv{v}$ traces an ellipse with semi-axes $|\sv{V}^{+}|+|\sv{V}^{-}|$ and $|\sv{V}^{+}|-|\sv{V}^{-}|$.}
 \label{fig:vectors}
 \end{figure}
 
-\subsection{Quadrature signals and the stationary-frame form used by Li et al.}
+\subsection{Quadrature Signals}
 
-In order to avoid rotating transformations altogether by working with each $\alpha\beta$ signal together with a copy delayed by a quarter of the fundamental period. If $x'$ denotes $x$ lagging by $90^\circ$, then each sequence vector is delayed in the sense of its own rotation: a delay of $T/4$ multiplies $e^{\jj\omega t}$ by $-\jj$ and $e^{-\jj\omega t}$ by $+\jj$. Hence
+Li et al.~\cite{li2010tpel} avoid rotating frames altogether by pairing each \(\alpha\beta\) signal with a copy of itself delayed by a quarter of the fundamental period. Let \(x'\) denote \(x\) lagging by \(90^\circ\). Each sequence vector is delayed in the sense of its own rotation, so the delay multiplies \(e^{\jj\omega t}\) by \(-\jj\) and \(e^{-\jj\omega t}\) by \(+\jj\):
 \begin{equation}
-\sv{e}'=-\jj\,\sv{e}^{+}+\jj\,\sv{e}^{-},
+\sv{v}'=-\jj\,\sv{v}^{+}+\jj\,\sv{v}^{-},
 \qquad
-\sv{e}^{+}=\tfrac12\left(\sv{e}+\jj\,\sv{e}'\right),\quad
-\sv{e}^{-}=\tfrac12\left(\sv{e}-\jj\,\sv{e}'\right).
+\sv{v}^{+}=\tfrac12\left(\sv{v}+\jj\,\sv{v}'\right),\quad
+\sv{v}^{-}=\tfrac12\left(\sv{v}-\jj\,\sv{v}'\right).
 \label{eq:quadrature}
 \end{equation}
-These relations are derived here, not copied from the papers. They show that $(\sv{e},\sv{e}')$ carries the same information as $(\sv{e}^{+},\sv{e}^{-})$, so sequence-dependent quantities can be written without any rotating frame or sequence separation; the price is that $\sv{e}'$ has to be generated, This can be done by storing sampled data or with a harmonic-insensitive resonant filter \cite{li2010tpel}. For two sinusoids $x,y$ of the same frequency, with delayed copies $x',y'$, a short trigonometric calculation gives
+The pair \((\sv{v},\sv{v}')\) thus carries the same information as \((\sv{v}^{+},\sv{v}^{-})\), and sequence-dependent quantities can be computed without a rotating frame or an explicit sequence separation. The delayed signal still has to be generated, either from stored samples or with a harmonic-insensitive resonant filter~\cite{li2010tpel}. For two sinusoids \(x\) and \(y\) of the same frequency, with delayed copies \(x'\) and \(y'\),
 \begin{equation}
 \overline{xy}=\tfrac12\,(xy+x'y'),\qquad
 \widetilde{xy}=\tfrac12\,(xy-x'y'),
 \label{eq:avg_ripple_delay}
 \end{equation}
-where the overbar is the mean and the tilde the $2\omega$ ripple. Substituting $x\to e_\alpha$, $y\to i_\alpha$ and so on yields the dc and ripple parts of the power in terms of instantaneous and delayed variables. Because the pole voltage obeys $e=L\,\dd i/\dd t+v$ (resistance neglected), the same trick turns the delayed pole voltage into $v'_{\alpha\beta}=e'_{\alpha\beta}-\omega L\,i_{\alpha\beta}$ which removes the need to delay the control variables themselves.
+where the overbar denotes the mean and the tilde the \(2\omega\) ripple. Applied to the products of \(v_{\alpha\beta}\) and \(i_{\alpha\beta}\), \eqref{eq:avg_ripple_delay} gives the average and ripple of the power from instantaneous and delayed signals (Section~\ref{subsec:stationary_power}). The delayed converter voltage does not have to be measured either. With the resistance neglected, \(\sv{v}=L\,\dd\sv{i}/\dd t+\sv{v}_{\mathrm{conv}}\), and delaying the derivative of a sinusoid by a quarter period gives \(\omega\) times the signal itself, so \(\sv{v}_{\mathrm{conv}}'=\sv{v}'-\omega L\,\sv{i}\).
 
 \section{Representation in the Positive and Negative Synchronous $dq$ Frames}
 \label{sec:dq}
 
-Let $\theta=\omega t$ be the angle supplied by the phase-locked loop (the grid phase is absorbed in $\sv{E}^{\pm}$). The positive synchronous frame rotates at $+\omega$ and the negative one at $-\omega$,
+Let \(\theta=\omega t\) be the grid angle supplied by the PLL, with the grid phase absorbed in \(\sv{V}^{\pm}\). The positive synchronous frame rotates at \(+\omega\) and the negative one at \(-\omega\),
 \begin{equation}
 \sv{x}_{dq}^{+}=e^{-\jj\theta}\sv{x},\qquad
 \sv{x}_{dq}^{-}=e^{+\jj\theta}\sv{x}.
 \label{eq:park_complex}
 \end{equation}
-Written with real matrices, with $\bm{R}(\theta)$ the rotation matrix,
-\begin{equation}
-\begin{bmatrix}x_d^{+}\\ x_q^{+}\end{bmatrix}
-=\bm{R}(\theta)\begin{bmatrix}x_\alpha\\ x_\beta\end{bmatrix},\quad
-\begin{bmatrix}x_d^{-}\\ x_q^{-}\end{bmatrix}
-=\bm{R}(-\theta)\begin{bmatrix}x_\alpha\\ x_\beta\end{bmatrix},\quad
-\bm{R}(\theta)=\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix},
-\label{eq:park_real}
-\end{equation}
-with the inverse $\bm{R}^{-1}(\pm\theta)=\bm{R}(\mp\theta)$. Inserting \eqref{eq:evector} into \eqref{eq:park_complex}:
+In real form, the positive-frame transformation is the Park transformation \eqref{eq:narr-park-i} of Chapter~\ref{chap:modeling}, and the negative-frame one is the same matrix with \(-\theta\) in place of \(\theta\). Inserting \eqref{eq:evector} into \eqref{eq:park_complex} gives
 \begin{equation}
 \sv{x}_{dq}^{+}=\sv{X}^{+}+\sv{X}^{-}e^{-\jj2\omega t},\qquad
 \sv{x}_{dq}^{-}=\sv{X}^{-}+\sv{X}^{+}e^{+\jj2\omega t}.
 \label{eq:dq_content}
 \end{equation}
-In the positive frame the vector of the positive sequence stands still and is therefore a dc quantity; the negative sequence, which was already turning at $-\omega$, is now seen from a frame turning at $+\omega$ and so appears at $-2\omega$, that is as a $2\omega$ oscillation. The negative frame does the reverse. In components,
+In the positive frame, the positive-sequence vector stands still and becomes a DC quantity. The negative sequence, already rotating at \(-\omega\), is seen from a frame rotating at \(+\omega\) and appears as a \(2\omega\) oscillation. The negative frame does the reverse. In components,
 \begin{equation}
 \begin{aligned}
-x_d^{+}&=X_d^{+}+X_d^{-}\cos2\omega t+X_q^{-}\sin2\omega t, &
+x_d^{+}&=X_d^{+}+X_d^{-}\cos2\omega t+X_q^{-}\sin2\omega t,\\
 x_q^{+}&=X_q^{+}+X_q^{-}\cos2\omega t-X_d^{-}\sin2\omega t,\\
-x_d^{-}&=X_d^{-}+X_d^{+}\cos2\omega t-X_q^{+}\sin2\omega t, &
+x_d^{-}&=X_d^{-}+X_d^{+}\cos2\omega t-X_q^{+}\sin2\omega t,\\
 x_q^{-}&=X_q^{-}+X_q^{+}\cos2\omega t+X_d^{+}\sin2\omega t.
 \end{aligned}
 \label{eq:dq_components}
 \end{equation}
-The two frames are tied together by $\sv{x}_{dq}^{-}=e^{\jj2\omega t}\sv{x}_{dq}^{+}$, and the stationary quantity is rebuilt from the sequence constants by
-\begin{equation}
-\sv{x}=\sv{X}^{+}e^{\jj\omega t}+\sv{X}^{-}e^{-\jj\omega t}
-=e^{\jj\omega t}\sv{x}_{dq}^{+,\mathrm{dc}}+e^{-\jj\omega t}\sv{x}_{dq}^{-,\mathrm{dc}},
-\label{eq:reconstruct}
-\end{equation}
-where the superscript ``dc'' denotes the part that is constant in the corresponding frame, namely $\sv{X}^{\pm}$ themselves.
 
 \section{Mathematical Model of the AFE Rectifier Under Grid Unbalance}
 \label{sec:model}
-\begin{figure}[htbp]
-    \centering
 
-    \resizebox{\textwidth}{!}{%
-    \begin{circuitikz}[american, thick]
+\subsection{Circuit Equations and Sign Convention}
 
-        % ==========================================
-        % COORDINATES
-        % ==========================================
-
-        % Vertical coordinates
-        \def\yTop{7}
-        \def\yBot{0}
-
-        \def\yA{5}
-        \def\yB{3.5}
-        \def\yC{2}
-
-        \def\ySwTop{6}
-        \def\ySwBot{1}
-
-        % Horizontal coordinates
-        \def\xNeu{0}
-        \def\xSrc{1}
-        \def\xR{2.5}
-        \def\xL{4.5}
-        \def\xEndL{6.5}
-
-        % Converter legs
-        \def\xLegA{9.5}
-        \def\xLegB{12}
-        \def\xLegC{14.5}
-
-        % DC-link components
-        \def\xCap{17}
-        \def\xLoad{19.5}
-
-        % Power-flow indicator positions
-        \def\xPin{2.35}
-        \def\xPout{7.7}
-
-        % ==========================================
-        % 1. LINE SIDE: SOURCES AND IMPEDANCES
-        % ==========================================
-
-        % Common neutral
-        \draw (\xNeu,\yA) -- (\xNeu,\yC);
-
-        % Phase A
-        \draw (\xNeu,\yA) -- (\xSrc,\yA)
-            to[sV, l=$V_a$] (\xR,\yA)
-            to[R, l=$R_s$] (\xL,\yA)
-            to[L, l=$L_s$] (\xEndL,\yA)
-            -- (\xLegA,\yA) node[circ]{};
-
-        % Phase B
-        \draw (\xNeu,\yB) -- (\xSrc,\yB)
-            to[sV, l=$V_b$] (\xR,\yB)
-            to[R, l=$R_s$] (\xL,\yB)
-            to[L, l=$L_s$] (\xEndL,\yB)
-            -- (\xLegB,\yB) node[circ]{};
-
-        % Phase C
-        \draw (\xNeu,\yC) -- (\xSrc,\yC)
-            to[sV, l=$V_c$] (\xR,\yC)
-            to[R, l=$R_s$] (\xL,\yC)
-            to[L, l=$L_s$] (\xEndL,\yC)
-            -- (\xLegC,\yC) node[circ]{};
-
-        % ==========================================
-        % 2. PHASE-CURRENT ARROWS
-        % ==========================================
-
-        \draw[-latex, line width=1.1pt]
-            (\xEndL+0.05,\yA+0.28)
-            -- (\xEndL+0.75,\yA+0.28)
-            node[midway, above] {$i_a$};
-
-        \draw[-latex, line width=1.1pt]
-            (\xEndL+0.05,\yB+0.28)
-            -- (\xEndL+0.75,\yB+0.28)
-            node[midway, above] {$i_b$};
-
-        \draw[-latex, line width=1.1pt]
-            (\xEndL+0.05,\yC+0.28)
-            -- (\xEndL+0.75,\yC+0.28)
-            node[midway, above] {$i_c$};
-
-        % ==========================================
-        % 3. POWER-FLOW INDICATORS
-        % ==========================================
-
-        % Input power: before the line impedances
-        \draw[densely dotted, line width=0.8pt]
-            (\xPin,\yC-0.7)
-            -- (\xPin,\yA+0.7);
-
-        \draw[-latex, line width=1pt]
-            (\xPin,\yA+0.7)
-            -- ++(0.65,0)
-            node[midway, above] {$p_{\mathrm{in}}$};
-
-        \draw[-latex, line width=1pt]
-            (\xPin,\yC-0.7)
-            -- ++(0.65,0);
-
-        % Output power: after the line impedances
-        \draw[densely dotted, line width=0.8pt]
-            (\xPout,\yC-0.7)
-            -- (\xPout,\yA+0.7);
-
-        \draw[-latex, line width=1pt]
-            (\xPout,\yA+0.7)
-            -- ++(0.65,0)
-            node[midway, above] {$p_{\mathrm{out}}$};
-
-        \draw[-latex, line width=1pt]
-            (\xPout,\yC-0.7)
-            -- ++(0.65,0);
-
-        % ==========================================
-        % 4. ACTIVE RECTIFIER BRIDGE
-        % ==========================================
-
-        % Upper and lower DC buses
-        \draw (\xLegA,\yTop) -- (\xLoad,\yTop);
-        \draw (\xLegA,\yBot) -- (\xLoad,\yBot);
-
-        % Upper IGBTs
-        \node[nigbt, bodydiode] (S1)
-            at (\xLegA,\ySwTop) {};
-
-        \node[nigbt, bodydiode] (S3)
-            at (\xLegB,\ySwTop) {};
-
-        \node[nigbt, bodydiode] (S5)
-            at (\xLegC,\ySwTop) {};
-
-        % Lower IGBTs
-        \node[nigbt, bodydiode] (S4)
-            at (\xLegA,\ySwBot) {};
-
-        \node[nigbt, bodydiode] (S6)
-            at (\xLegB,\ySwBot) {};
-
-        \node[nigbt, bodydiode] (S2)
-            at (\xLegC,\ySwBot) {};
-
-        % Phase A leg
-        \draw (S1.C) -- (\xLegA,\yTop);
-        \draw (S1.E) -- (S4.C);
-        \draw (S4.E) -- (\xLegA,\yBot);
-
-        % Phase B leg
-        \draw (S3.C) -- (\xLegB,\yTop);
-        \draw (S3.E) -- (S6.C);
-        \draw (S6.E) -- (\xLegB,\yBot);
-
-        % Phase C leg
-        \draw (S5.C) -- (\xLegC,\yTop);
-        \draw (S5.E) -- (S2.C);
-        \draw (S2.E) -- (\xLegC,\yBot);
-
-        % Upper-switch labels
-        \node at (\xLegA+0.8,\ySwTop) {$\mathbf{S_1}$};
-        \node at (\xLegB+0.8,\ySwTop) {$\mathbf{S_3}$};
-        \node at (\xLegC+0.8,\ySwTop) {$\mathbf{S_5}$};
-
-        % Lower-switch labels
-        \node at (\xLegA+0.8,\ySwBot) {$\mathbf{S_4}$};
-        \node at (\xLegB+0.8,\ySwBot) {$\mathbf{S_6}$};
-        \node at (\xLegC+0.8,\ySwBot) {$\mathbf{S_2}$};
-
-        % ==========================================
-        % 5. DC LINK AND LOAD
-        % ==========================================
-
-        % DC-link capacitor
-        \draw (\xCap,\yTop)
-            to[C, l_=$C$] (\xCap,\yBot);
-
-        % Resistive load
-        \draw (\xLoad,\yTop)
-            to[R, l_=$R_{\mathrm{load}}$] (\xLoad,\yBot);
-
-        % Capacitor junctions
-        \node[circ] at (\xCap,\yTop) {};
-        \node[circ] at (\xCap,\yBot) {};
-
-        % DC output current
-        \draw[-latex, line width=1.1pt]
-            (\xLegC+0.6,\yTop)
-            -- (\xCap-0.35,\yTop)
-            node[midway, above] {$i_{dc}$};
-
-        % Load current
-        \draw[-latex, line width=1.1pt]
-            (\xCap+0.4,\yTop)
-            -- (\xLoad-0.4,\yTop)
-            node[midway, above] {$i_L$};
-
-        % DC voltage polarity
-        \node[font=\Large]
-            at (\xLoad+0.4,\yTop-0.8) {$+$};
-
-        \node[font=\Large]
-            at (\xLoad+0.4,\yBot+0.8) {$-$};
-
-        % DC voltage arrow
-        \draw[-latex, line width=1.1pt]
-            (\xLoad+1.2,\yBot+1.5)
-            -- (\xLoad+1.2,\yTop-1.5)
-            node[midway, right] {$V_{dc}$};
-
-    \end{circuitikz}%
-    }
-
-    \caption{Three-phase active front-end rectifier with input and
-    output power-flow indicators.}
-    \label{fig:afe_schematic_powerflow}
-\end{figure}
-
-Assume equal filter inductances \(L\), resistances \(R\), and averaged converter phase voltages. The phase equations, with current toward the rectifier, are
-\begin{equation}\label{eq:abc}
-L\frac{di_k}{dt}=v_k-Ri_k-v_{\mathrm{conv}k},\qquad k\in\{a,b,c\}.
-\end{equation}
-Applying \eqref{eq:ch4-clarke} gives the stationary-frame model
-\begin{equation}\label{eq:model}
-L\dot{\underline i}=\underline v_{\mathrm{s}}-R\underline i-\underline v_{\mathrm{conv}}.
-\end{equation}
-For either synchronous rotation \(s\omega\), differentiation of \(\underline i=e^{js\theta}\underline i_{dq}^s\) yields
-\begin{equation}\label{eq:dqmodel}
-\begin{aligned}
-L\dot i_d^s&=v_{\mathrm{s}d}^s-Ri_d^s-v_{\mathrm{conv}d}^s+s\omega L i_q^s,\\
-L\dot i_q^s&=v_{\mathrm{s}q}^s-Ri_q^s-v_{\mathrm{conv}q}^s-s\omega L i_d^s.
-\end{aligned}
-\end{equation}
-The cross-coupling signs reverse in the negative frame. These equations apply to the complete signal in the selected frame or to the extracted corresponding sequence.
-
-Define grid and converter-terminal powers as \(p_{\mathrm{in}}=\sum v_ki_k\) and \(p_{\mathrm{out}}=\sum v_{\mathrm{conv}k}i_k\). With \(W_L=\tfrac12L\sum i_k^2\), multiplication of \eqref{eq:abc} by current and summation gives
-\begin{equation}\label{eq:energy}
-p_{\mathrm{in}}=p_{\mathrm{out}}+R\sum_{k=a,b,c}i_k^2+\frac{dW_L}{dt}.
-\end{equation}
-For an ideal converter, DC-link capacitance \(C\), voltage \(V_{\mathrm{dc}}\), and load power \(p_{\rm load}\),
-\begin{equation}\label{eq:dc}
-\frac{d}{dt}\left(\frac12 CV_{\mathrm{dc}}^2\right)=p_{\mathrm{out}}-p_{\rm load}.
-\end{equation}
-Converter losses can be included as an additional subtraction. Equations \eqref{eq:energy} and \eqref{eq:dc} show why the grid input power and power supplied to the DC link cannot generally be treated as identical \cite{li2010journal}.
-
-\section{Circuit equations and sign convention}
-
-Figure~\ref{fig:powerflow} shows the system considered from here on. The grid, with phase voltages $e_{a,b,c}$ behind a neutral $n$, feeds the bridge through three identical filter branches of inductance $L$ and series resistance $r$. The bridge terminal voltages relative to the source neutral are $v_{a,b,c}$, the dc-link capacitor is $C$, and the load draws the current $i_L$. We take the line current $i_{a,b,c}$ to be positive when it flows from the grid into the converter, so that \emph{positive active power means rectification}. Active power is $p=\tfrac32\,\Re\{\sv{e}\,\sv{i}^{*}\}$ and reactive power is
+The circuit is that of Fig.~\ref{fig:afe_schematic}: the grid feeds the converter through three identical filter branches of inductance \(L\) and resistance \(R\), and the DC link consists of the capacitor \(C\) and the load resistance \(R_l\). The grid current is positive when it flows from the grid into the converter, so positive active power means rectification. The active power is \(p=\tfrac32\Re\{\sv{v}\,\sv{i}^{*}\}\) and the reactive power is
 \begin{equation}
-q=\tfrac32\,\Im\{\sv{e}\,\sv{i}^{*}\}=\tfrac32\left(e_\beta i_\alpha-e_\alpha i_\beta\right),
+q=\tfrac32\,\Im\{\sv{v}\,\sv{i}^{*}\}=\tfrac32\left(v_\beta i_\alpha-v_\alpha i_\beta\right),
 \label{eq:q_def}
 \end{equation}
-so that $q>0$ means that the converter draws \emph{inductive} reactive power from the grid under balanced conditions. With the current positive when flowing out of the converter; to carry their expressions to the rectifier, currents and hence $p$ and $q$ change sign.
+in agreement with \eqref{eq:narr-qe}, so that \(q>0\) means that the rectifier absorbs inductive reactive power from a balanced grid. Part of the cited literature takes the current as positive out of the converter; its expressions carry over to the rectifier once the signs of the currents, and hence of \(p\) and \(q\), are reversed. Fig.~\ref{fig:powerflow} shows how the power flows from the grid to the load.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Stealth,node distance=1.2cm,
-  blk/.style={draw,thick,rounded corners=2pt,minimum height=1.0cm,align=center,font=\small},
-  lab/.style={font=\scriptsize,align=center}]
-  \node[blk] (grid) {Grid\\ $\sv{e}=\sv{e}^{+}+\sv{e}^{-}$};
-  \node[blk,right=1.5cm of grid] (filt) {Filter\\ $r,\;L$};
-  \node[blk,right=1.5cm of filt] (conv) {AFE bridge\\ $\sv{v}$};
-  \node[blk,right=1.5cm of conv] (dc) {DC link\\ $C,\;V_{dc}$};
-  \node[blk,right=1.2cm of dc] (load) {Load\\ $p_{L}$};
-  \draw[->,thick] (grid) -- node[above,lab] {$p_{\mathrm{in}}$} (filt);
-  \draw[->,thick] (filt) -- node[above,lab] {$p_{\mathrm{out}}$} (conv);
-  \draw[->,thick] (conv) -- node[above,lab] {$p_{\mathrm{out}}$} (dc);
-  \draw[->,thick] (dc) -- node[above,lab] {$p_{\mathrm{load}}$} (load);
-  \draw[->,thick,red!70!black] (filt.south) -- ++(0,-0.8) node[below,lab,red!70!black] {$p_{r}+p_{\mathrm{L}}$\\ (loss + stored-energy rate)};
-  \draw[->,thick,blue!60!black] (dc.south) -- ++(0,-0.8) node[below,lab,blue!60!black] {$\tfrac{\dd}{\dd t}\!\left(\tfrac12CV_{dc}^{2}\right)$};
-\end{tikzpicture}
-\caption{Power flow through the AFE rectifier. The grid-side power $p_{\mathrm{in}}$ differs from the bridge power $p_{\mathrm{out}}$ by the resistive loss and the rate of change of energy stored in the filter inductors; $p_{\mathrm{out}}$ in turn minus the load power charges the dc-link capacitor.}
+\resizebox{\textwidth}{!}{\input{Chapters/CH4/Pictures/AFE_PowerFlow_TikZ.tex}}
+\caption{Instantaneous power flow through the AFE rectifier on an unbalanced grid. The dashed planes mark where the powers of the simulation results are computed: $p_{\mathrm{in}}$ and $q_{\mathrm{in}}$ at the PCC, $p_{\mathrm{out}}$ and $q_{\mathrm{out}}$ at the converter AC terminals, and $p_{dc}$ at the DC terminals. In the filter, the resistance dissipates $p_R$, while the inductors exchange $p_L$, which has zero mean, and absorb $q_L$. The bridge is taken as lossless, so only active power reaches the DC link, where the capacitor takes up the $2\omega$ ripple as $p_C$. The waveform sketches are qualitative and show the mean value and the $2\omega$ ripple of each term.}
 \label{fig:powerflow}
 \end{figure}
 
-In the $abc$ domain each phase obeys $e_k-v_k=L\,\dd i_k/\dd t+r\,i_k$. With the Clarke transformation \eqref{eq:clarke}, and no zero-sequence term to carry, the three equations collapse to
+In each phase, \(v_k-v_{\mathrm{conv}k}=L\,\dd i_k/\dd t+R\,i_k\). With \eqref{eq:clarke}, and no zero-sequence current, the three equations reduce to the stationary-frame model
 \begin{equation}
-L\frac{\dd\sv{i}}{\dd t}=\sv{e}-\sv{v}-r\,\sv{i},
-\qquad\text{i.e.}\qquad
-\begin{bmatrix}e_\alpha\\ e_\beta\end{bmatrix}=
-L\frac{\dd}{\dd t}\begin{bmatrix}i_\alpha\\ i_\beta\end{bmatrix}+r\begin{bmatrix}i_\alpha\\ i_\beta\end{bmatrix}+\begin{bmatrix}v_\alpha\\ v_\beta\end{bmatrix},
+L\frac{\dd\sv{i}}{\dd t}=\sv{v}-\sv{v}_{\mathrm{conv}}-R\,\sv{i},
 \label{eq:model_alphabeta}
 \end{equation}
+which is \eqref{eq:add-ab-volt-a}--\eqref{eq:add-ab-volt-b} of Chapter~\ref{chap:modeling} written as one complex equation.
 
+\subsection{Sequence-Frame Dynamics}
 
-\section{Sequence-frame dynamics}
-
-Writing $\sv{i}=e^{\jj\omega t}\sv{i}^{+}_{dq}$ in the positive frame gives $\dd\sv{i}/\dd t=e^{\jj\omega t}(\dd\sv{i}^{+}_{dq}/\dd t+\jj\omega\sv{i}^{+}_{dq})$, and in the negative frame $\sv{i}=e^{-\jj\omega t}\sv{i}^{-}_{dq}$ gives $\dd\sv{i}/\dd t=e^{-\jj\omega t}(\dd\sv{i}^{-}_{dq}/\dd t-\jj\omega\sv{i}^{-}_{dq})$. Substituting into \eqref{eq:model_alphabeta} and multiplying by $e^{\mp\jj\omega t}$ gives the two decoupled systems
+Writing \(\sv{i}=e^{\jj\omega t}\sv{i}^{+}_{dq}\) gives \(\dd\sv{i}/\dd t=e^{\jj\omega t}(\dd\sv{i}^{+}_{dq}/\dd t+\jj\omega\sv{i}^{+}_{dq})\), and \(\sv{i}=e^{-\jj\omega t}\sv{i}^{-}_{dq}\) gives the same expression with \(-\jj\omega\). Substituting into \eqref{eq:model_alphabeta} and multiplying by \(e^{\mp\jj\omega t}\) gives the models of the two frames,
 \begin{align}
-L\frac{\dd\sv{i}^{+}_{dq}}{\dd t}&=\sv{e}^{+}_{dq}-\sv{v}^{+}_{dq}-(r+\jj\omega L)\,\sv{i}^{+}_{dq},
+L\frac{\dd\sv{i}^{+}_{dq}}{\dd t}&=\sv{v}^{+}_{dq}-\sv{v}^{+}_{\mathrm{conv},dq}-(R+\jj\omega L)\,\sv{i}^{+}_{dq},
 \label{eq:model_pos}\\
-L\frac{\dd\sv{i}^{-}_{dq}}{\dd t}&=\sv{e}^{-}_{dq}-\sv{v}^{-}_{dq}-(r-\jj\omega L)\,\sv{i}^{-}_{dq},
+L\frac{\dd\sv{i}^{-}_{dq}}{\dd t}&=\sv{v}^{-}_{dq}-\sv{v}^{-}_{\mathrm{conv},dq}-(R-\jj\omega L)\,\sv{i}^{-}_{dq},
 \label{eq:model_neg}
 \end{align}
-in which the $\sv{e}^{\pm}_{dq}$ and $\sv{v}^{\pm}_{dq}$ contain the $2\omega$ cross terms of \eqref{eq:dq_content} unless the sequences have been separated. In components,
+where the voltages still contain the \(2\omega\) terms of \eqref{eq:dq_content} unless the sequences have been separated. In components, with the upper sign for the positive and the lower sign for the negative frame,
 \begin{equation}
 \begin{aligned}
-L\dot i_d^{\pm}&=e_d^{\pm}-v_d^{\pm}-r\,i_d^{\pm}\pm\omega L\,i_q^{\pm},\\
-L\dot i_q^{\pm}&=e_q^{\pm}-v_q^{\pm}-r\,i_q^{\pm}\mp\omega L\,i_d^{\pm},
+L\dot i_d^{\pm}&=v_d^{\pm}-v_{\mathrm{conv}d}^{\pm}-R\,i_d^{\pm}\pm\omega L\,i_q^{\pm},\\
+L\dot i_q^{\pm}&=v_q^{\pm}-v_{\mathrm{conv}q}^{\pm}-R\,i_q^{\pm}\mp\omega L\,i_d^{\pm}.
 \end{aligned}
 \label{eq:model_dq_components}
 \end{equation}
-where the upper sign belongs to the positive and the lower to the negative frame. The cross-coupling has opposite signs in the two frames because the frames turn in opposite directions. In steady state the derivatives vanish and
+The cross-coupling terms change sign because the two frames rotate in opposite directions. In steady state, with the sequences separated, the derivatives vanish and
 \begin{equation}
-\sv{V}^{+}=\sv{E}^{+}-(r+\jj\omega L)\sv{I}^{+},\qquad
-\sv{V}^{-}=\sv{E}^{-}-(r-\jj\omega L)\sv{I}^{-},
+\sv{V}_{\mathrm{conv}}^{+}=\sv{V}^{+}-(R+\jj\omega L)\sv{I}^{+},\qquad
+\sv{V}_{\mathrm{conv}}^{-}=\sv{V}^{-}-(R-\jj\omega L)\sv{I}^{-},
 \label{eq:steady_state}
 \end{equation}
-which gives the converter voltage needed to impose a chosen current pair. The terms $\jj\omega L\sv{I}^{\pm}$ are the decoupling terms of the control law of Song and Nam. The two subsystems are independent: the positive-sequence current depends only on positive-sequence voltages and likewise for the negative sequence.
+which gives the converter voltage required for a chosen pair of current sequences. The two sequence subsystems are decoupled, since each current sequence is driven only by the voltages of the same sequence. Dual-frame current controllers (Section~\ref{sec:c5-review}) cancel the terms \(\pm\jj\omega L\sv{I}^{\pm}\) by feed-forward.
 
-\section{DC-link dynamics and power balance}
+\subsection{Power Flow and Power Balance}
+\label{subsec:power_flow}
 
-On the dc side, $C\,\dd V_{dc}/\dd t=i_{dc}-i_L$, and with a lossless bridge the bridge power is $p_{\mathrm{out}}=V_{dc}\,i_{dc}=\tfrac32\,\Re\{\sv{v}\,\sv{i}^{*}\}$, in agreement with the modulation relation (5) of \cite{li2010tpel}. Multiplying the capacitor equation by $V_{dc}$,
+Fig.~\ref{fig:powerflow} cuts the rectifier at three planes and assigns a power to each. At the PCC, the grid voltage and current give
+\begin{equation}
+p_{\mathrm{in}}+\jj q_{\mathrm{in}}=\tfrac32\,\sv{v}\,\sv{i}^{*},
+\label{eq:s_in}
+\end{equation}
+which are the powers \(p\) and \(q\) of \eqref{eq:q_def}. At the AC terminals of the bridge, the same current meets the converter voltage,
+\begin{equation}
+p_{\mathrm{out}}+\jj q_{\mathrm{out}}=\tfrac32\,\sv{v}_{\mathrm{conv}}\,\sv{i}^{*},
+\label{eq:s_out}
+\end{equation}
+and at the DC terminals the power is \(p_{dc}=V_{dc}\,i_{dc}\), with \(i_{dc}\) the DC current of the bridge. The grid current has no zero-sequence component, so the sum of the three phase powers, \(\sum_k v_k i_k\), equals \(p_{\mathrm{in}}\) at every instant, and the zero-sequence voltage of a sag such as \eqref{eq:single_phase_sag} carries no power.
+
+Multiplying \eqref{eq:model_alphabeta} by \(\tfrac32\sv{i}^{*}\) gives
+\begin{equation*}
+\tfrac32\,\sv{v}\,\sv{i}^{*}=\tfrac32\,\sv{v}_{\mathrm{conv}}\,\sv{i}^{*}+\tfrac32\,R\,|\sv{i}|^{2}+\tfrac32\,L\,\frac{\dd\sv{i}}{\dd t}\,\sv{i}^{*},
+\end{equation*}
+and its real and imaginary parts are the active and reactive power balances of the filter,
+\begin{equation}
+p_{\mathrm{in}}=p_{\mathrm{out}}+p_{R}+p_{L},\qquad
+q_{\mathrm{in}}=q_{\mathrm{out}}+q_{L},
+\label{eq:ac_balance}
+\end{equation}
+with
+\begin{equation}
+\begin{aligned}
+p_{R}&=\tfrac32\,R\,|\sv{i}|^{2},\\
+p_{L}&=\tfrac32\,\Re\!\Big\{L\,\frac{\dd\sv{i}}{\dd t}\,\sv{i}^{*}\Big\}=\frac{\dd}{\dd t}\!\left(\tfrac34L\,|\sv{i}|^{2}\right),\\
+q_{L}&=\tfrac32\,\Im\!\Big\{L\,\frac{\dd\sv{i}}{\dd t}\,\sv{i}^{*}\Big\}.
+\end{aligned}
+\label{eq:filter_powers}
+\end{equation}
+The resistance turns \(p_R\) into heat. The quantity \(\tfrac34L|\sv{i}|^{2}\) is the magnetic energy of the three inductors, so \(p_L\) is the rate at which this energy changes and averages to zero in steady state, while \(q_L\) is the reactive power taken up by the inductors.
+
+On the DC side, the DC-link equation \eqref{eq:narr-dclink}, written with the bridge current as \(C\,\dd V_{dc}/\dd t=i_{dc}-V_{dc}/R_l\) and multiplied by \(V_{dc}\), gives
+\begin{equation}
+\begin{aligned}
+p_{dc}&=p_{C}+p_{\mathrm{load}},\qquad
+p_{\mathrm{load}}=\frac{V_{dc}^{2}}{R_l}=V_{dc}\,I_{dc},\\
+p_{C}&=\frac{\dd}{\dd t}\!\left(\tfrac12CV_{dc}^{2}\right)=C\,V_{dc}\,\frac{\dd V_{dc}}{\dd t},
+\end{aligned}
+\label{eq:dc_balance}
+\end{equation}
+where \(I_{dc}=V_{dc}/R_l\) is the load current, the DC current plotted in Section~\ref{sec:unb-sim}. The bridge stores no energy. If it is also lossless, \(p_{\mathrm{out}}=p_{dc}\), and the two balances combine into
 \begin{equation}
 \frac{\dd}{\dd t}\!\left(\tfrac12CV_{dc}^{2}\right)=p_{\mathrm{out}}-p_{\mathrm{load}}.
 \label{eq:dc_energy}
 \end{equation}
-On the ac side, multiplying \eqref{eq:model_alphabeta} by $\tfrac32\sv{i}^{*}$ and taking real parts gives
+Only active power crosses the bridge. The reactive power \(q_{\mathrm{out}}\) is exchanged among the three phases through the switches and has no counterpart on the DC side, so the reactive-power path of Fig.~\ref{fig:powerflow} ends at the bridge. In the simulations of Section~\ref{sec:unb-sim}, the mean of \(p_{\mathrm{out}}\) exceeds that of \(p_{dc}\) by \(2.5\) to \(2.7\)~W, close to the converter loss of balanced operation (Section~\ref{subsec:pi-ss}), while the \(2\omega\) terms of the two powers agree. Each figure of \(p_{\mathrm{out}}\) also shows \(p_{dc}\) as a check, computed from the DC-side quantities as \(V_{dc}I_{dc}+CV_{dc}\,\dd V_{dc}/\dd t\).
+
+With \(\sv{i}=\sv{I}^{+}e^{\jj\omega t}+\sv{I}^{-}e^{-\jj\omega t}\), the two current products in \eqref{eq:filter_powers} become
 \begin{equation}
-p_{\mathrm{in}}=p_{\mathrm{out}}+p_{L}+p_{r},\qquad
-p_{L}=\frac{\dd}{\dd t}\!\left(\tfrac34L\,|\sv{i}|^{2}\right),\quad
-p_{r}=\tfrac32\,r\,|\sv{i}|^{2}.
-\label{eq:ac_balance}
+\begin{aligned}
+|\sv{i}|^{2}&=|\sv{I}^{+}|^{2}+|\sv{I}^{-}|^{2}+2\,\Re\!\left\{\sv{I}^{+}\sv{I}^{-*}e^{\jj2\omega t}\right\},\\
+L\,\frac{\dd\sv{i}}{\dd t}\,\sv{i}^{*}&=\jj\omega L\left(|\sv{I}^{+}|^{2}-|\sv{I}^{-}|^{2}\right)-2\,\omega L\,\Im\!\left\{\sv{I}^{+}\sv{I}^{-*}e^{\jj2\omega t}\right\},
+\end{aligned}
+\label{eq:i_products}
 \end{equation}
-The grid power is therefore \emph{not} the power that reaches the dc link: the filter inductors absorb the instantaneous power $p_L$, the rate of change of the magnetic energy $\tfrac34L|\sv{i}|^{2}$. Under unbalanced currents $|\sv{i}|^{2}=|\sv{I}^{+}|^{2}+|\sv{I}^{-}|^{2}+2\Re\{\sv{I}^{+}\sv{I}^{-*}e^{\jj2\omega t}\}$ is not constant, so $p_L$ has no average but does have a $2\omega$ component,
+and the three filter powers follow in closed form:
+\begin{align}
+p_{R}(t)&=\tfrac32\,R\left(|\sv{I}^{+}|^{2}+|\sv{I}^{-}|^{2}\right)+3R\,\Re\!\left\{\sv{I}^{+}\sv{I}^{-*}e^{\jj2\omega t}\right\},
+\label{eq:pR}\\
+p_{L}(t)&=-3\,\omega L\,\Im\!\left\{\sv{I}^{+}\sv{I}^{-*}e^{\jj2\omega t}\right\},
+\qquad |\tilde p_L|=3\,\omega L\,|\sv{I}^{+}||\sv{I}^{-}|,
+\label{eq:pL}\\
+q_{L}&=\tfrac32\,\omega L\left(|\sv{I}^{+}|^{2}-|\sv{I}^{-}|^{2}\right).
+\label{eq:qL}
+\end{align}
+The inductors take no mean active power. When both current sequences flow, though, \(|\sv{i}|\) pulsates at \(2\omega\), and the inductors exchange the power \(p_L\), which grows with the filter reactance and vanishes only when one of the two sequences is zero. The copper loss has the mean \(\tfrac32R(|\sv{I}^{+}|^{2}+|\sv{I}^{-}|^{2})\), so a negative-sequence current adds loss to that of the positive sequence. Its \(2\omega\) part, of amplitude \(3R|\sv{I}^{+}||\sv{I}^{-}|\), is smaller than \(|\tilde p_L|\) by the factor \(R/\omega L\), which is \(0.11\) for the filter of Table~\ref{tab:afe-params}. The reactive power of the inductors has no \(2\omega\) term at all. The filter shifts only the mean reactive power, and \(q_{\mathrm{in}}\) and \(q_{\mathrm{out}}\) oscillate identically. When \(q_{\mathrm{in}}\) is held near zero, the mean of \(q_{\mathrm{out}}\) is close to \(-q_L\), because the converter supplies the reactive power of the inductors.
+
+Averaged over whole cycles, \(p_L\) and \(p_C\) drop out of the balances. The mean grid power \(P\), written \(P_0\) in Section~\ref{sec:power_unbalanced}, then splits into the mean load power \(P_{dc}\), the mean copper loss \(P_R=\tfrac32R(|\sv{I}^{+}|^{2}+|\sv{I}^{-}|^{2})\) and the small converter loss \(P_{\mathrm{conv}}\). The efficiency plotted in Section~\ref{sec:unb-sim} is
 \begin{equation}
-p_{L}(t)=-3\,\omega L\,\Im\!\left\{\sv{I}^{+}\sv{I}^{-*}e^{\jj2\omega t}\right\},
-\qquad |\tilde p_L|=3\,\omega L\,|\sv{I}^{+}||\sv{I}^{-}|.
-\label{eq:pL}
+\eta=\frac{P_{dc}}{P}=1-\frac{P_R+P_{\mathrm{conv}}}{P}.
+\label{eq:eta_unb}
 \end{equation}
-This term is the hinge of Section~\ref{sec:dclink}. It vanishes only when one of the two current sequences vanishes, and it grows with the filter reactance.
+Since \(\tfrac32(|\sv{I}^{+}|^{2}+|\sv{I}^{-}|^{2})\) is also the sum of the squared rms phase currents, \(P_R=R\sum_k I_{\mathrm{rms},k}^{2}\). The same rms currents enter the apparent power \(S\), so a negative-sequence current that carries little power tends to lower the power factor \(P/S\) along with the efficiency.
 
 \section{Instantaneous Active and Reactive Power Under Unbalanced Conditions}
 \label{sec:power_unbalanced}
 
-\subsection{Derivation of the coefficients}
+\subsection{Power Coefficients}
 
-With $p+\jj q=\tfrac32\sv{e}\sv{i}^{*}$ and the sequence forms of $\sv{e}$ and $\sv{i}$,
+Inserting the sequence forms of \(\sv{v}\) and \(\sv{i}\) into \eqref{eq:s_in} gives
 \begin{equation}
-\tfrac23\,(p+\jj q)=\sv{E}^{+}\sv{I}^{+*}+\sv{E}^{-}\sv{I}^{-*}
-+\sv{E}^{+}\sv{I}^{-*}e^{\jj2\omega t}+\sv{E}^{-}\sv{I}^{+*}e^{-\jj2\omega t}.
+\tfrac23\,(p_{\mathrm{in}}+\jj q_{\mathrm{in}})=\sv{V}^{+}\sv{I}^{+*}+\sv{V}^{-}\sv{I}^{-*}
++\sv{V}^{+}\sv{I}^{-*}e^{\jj2\omega t}+\sv{V}^{-}\sv{I}^{+*}e^{-\jj2\omega t}.
 \label{eq:S_expand}
 \end{equation}
-The first two terms are constant and the last two oscillate at $2\omega$. They are the product of a vector with a vector turning in the \emph{opposite} direction: relative to each other the two vectors turn at $2\omega$, and nothing else is available to cancel the product. That is the physical origin of the double-frequency oscillation. Same-sequence products do not oscillate because $e^{\jj\omega t}e^{-\jj\omega t}=1$. Define $\sv{A}=\sv{E}^{+}\sv{I}^{-*}$ and $\sv{B}=\sv{E}^{-}\sv{I}^{+*}$. Taking real and imaginary parts of \eqref{eq:S_expand} gives
+Same-sequence products are constant, because \(e^{\jj\omega t}e^{-\jj\omega t}=1\). The last two terms are products of vectors that rotate in opposite directions, so they oscillate at \(2\omega\); this is the origin of the double-frequency power oscillation. Taking real and imaginary parts gives
 \begin{align}
-p(t)&=P_0+P_{c2}\cos2\omega t+P_{s2}\sin2\omega t,\label{eq:p_general}\\
-q(t)&=Q_0+Q_{c2}\cos2\omega t+Q_{s2}\sin2\omega t,\label{eq:q_general}
+p_{\mathrm{in}}(t)&=P_0+P_{c2}\cos2\omega t+P_{s2}\sin2\omega t,\label{eq:p_general}\\
+q_{\mathrm{in}}(t)&=Q_0+Q_{c2}\cos2\omega t+Q_{s2}\sin2\omega t,\label{eq:q_general}
 \end{align}
 with the coefficients
 \begin{equation}
 \begin{aligned}
-P_0&=\tfrac32\left(E_d^{+}I_d^{+}+E_q^{+}I_q^{+}+E_d^{-}I_d^{-}+E_q^{-}I_q^{-}\right),\\
-Q_0&=\tfrac32\left(E_q^{+}I_d^{+}-E_d^{+}I_q^{+}+E_q^{-}I_d^{-}-E_d^{-}I_q^{-}\right),\\
-P_{c2}&=\tfrac32\left(E_d^{-}I_d^{+}+E_q^{-}I_q^{+}+E_d^{+}I_d^{-}+E_q^{+}I_q^{-}\right),\\
-P_{s2}&=\tfrac32\left(E_q^{-}I_d^{+}-E_d^{-}I_q^{+}-E_q^{+}I_d^{-}+E_d^{+}I_q^{-}\right),\\
-Q_{c2}&=\tfrac32\left(E_q^{-}I_d^{+}-E_d^{-}I_q^{+}+E_q^{+}I_d^{-}-E_d^{+}I_q^{-}\right),\\
-Q_{s2}&=\tfrac32\left(E_d^{+}I_d^{-}+E_q^{+}I_q^{-}-E_d^{-}I_d^{+}-E_q^{-}I_q^{+}\right).
+P_0&=\tfrac32\left(V_d^{+}I_d^{+}+V_q^{+}I_q^{+}+V_d^{-}I_d^{-}+V_q^{-}I_q^{-}\right),\\
+Q_0&=\tfrac32\left(V_q^{+}I_d^{+}-V_d^{+}I_q^{+}+V_q^{-}I_d^{-}-V_d^{-}I_q^{-}\right),\\
+P_{c2}&=\tfrac32\left(V_d^{-}I_d^{+}+V_q^{-}I_q^{+}+V_d^{+}I_d^{-}+V_q^{+}I_q^{-}\right),\\
+P_{s2}&=\tfrac32\left(V_q^{-}I_d^{+}-V_d^{-}I_q^{+}-V_q^{+}I_d^{-}+V_d^{+}I_q^{-}\right),\\
+Q_{c2}&=\tfrac32\left(V_q^{-}I_d^{+}-V_d^{-}I_q^{+}+V_q^{+}I_d^{-}-V_d^{+}I_q^{-}\right),\\
+Q_{s2}&=\tfrac32\left(V_d^{+}I_d^{-}+V_q^{+}I_q^{-}-V_d^{-}I_d^{+}-V_q^{-}I_q^{+}\right).
 \end{aligned}
 \label{eq:coefficients}
 \end{equation}
-This agreement holds in the convention of this chapter, with the negative frame rotating at $-\omega$;the negative-sequence voltage is parametrized with a differently signed $q$ component, so their amplitude--phase expressions look different although the coefficient formulas coincide. We also checked \eqref{eq:coefficients} numerically against $p=e_ai_a+e_bi_b+e_ci_c$ for random sequence amplitudes.
+These are the coefficients of the dual-frame formulation used in the literature~\cite{ma2015}; apparent sign differences between papers come from defining the negative-sequence \(q\)-axis with the opposite sign. The mean powers split by sequence, \(P_0=P_0^{+}+P_0^{-}\) with \(P_0^{\pm}=\tfrac32\Re\{\sv{V}^{\pm}\sv{I}^{\pm*}\}\), and likewise for \(Q_0\), so a negative-sequence current that is not in quadrature with \(\sv{V}^{-}\) carries part of the mean power.
 
-\subsection{Matrix form and its use}
+Moving the time origin rotates the pairs \((P_{c2},P_{s2})\) and \((Q_{c2},Q_{s2})\) but leaves the ripple amplitudes unchanged. In terms of the cross-sequence products, these amplitudes are
+\begin{equation}
+\begin{aligned}
+|\tilde p_{\mathrm{in}}|&=\sqrt{P_{c2}^{2}+P_{s2}^{2}}=\tfrac32\left|\sv{V}^{+}\sv{I}^{-*}+\sv{V}^{-*}\sv{I}^{+}\right|,\\
+|\tilde q_{\mathrm{in}}|&=\sqrt{Q_{c2}^{2}+Q_{s2}^{2}}=\tfrac32\left|\sv{V}^{+}\sv{I}^{-*}-\sv{V}^{-*}\sv{I}^{+}\right|.
+\end{aligned}
+\label{eq:ripple_amp}
+\end{equation}
+The power figures of Section~\ref{sec:unb-sim} use this split, with \(t\) counted from the start of the analysis window and the measurement plane added to each subscript: \(P_{\mathrm{in},0}\), \(P_{\mathrm{in},c2}\) and \(P_{\mathrm{in},s2}\) are the coefficients of \eqref{eq:p_general}, and the \(2\omega\) amplitude given below each figure is \(|\tilde p_{\mathrm{in}}|\).
 
-Stacking the average terms and the oscillation terms against the four unknown current components gives
+\subsection{Powers at the Converter Terminals}
+\label{subsec:pout_coefficients}
+
+The converter voltage splits into sequences in the same way, \(\sv{v}_{\mathrm{conv}}=\sv{V}_{\mathrm{conv}}^{+}e^{\jj\omega t}+\sv{V}_{\mathrm{conv}}^{-}e^{-\jj\omega t}\). Equations \eqref{eq:S_expand}--\eqref{eq:ripple_amp} therefore also describe \(p_{\mathrm{out}}\) and \(q_{\mathrm{out}}\) once \(\sv{V}^{\pm}\) is replaced by \(\sv{V}_{\mathrm{conv}}^{\pm}\), and the resulting coefficients are written \(P_{\mathrm{out},0}\), \(P_{\mathrm{out},c2}\), \(P_{\mathrm{out},s2}\), and so on. Inserting \eqref{eq:steady_state}, or subtracting the filter powers \eqref{eq:pR}--\eqref{eq:qL} from the grid-side powers, relates them to the grid-side coefficients:
+\begin{equation}
+\begin{aligned}
+P_{\mathrm{out},0}&=P_0-\tfrac32R\left(|\sv{I}^{+}|^{2}+|\sv{I}^{-}|^{2}\right),\\
+Q_{\mathrm{out},0}&=Q_0-\tfrac32\,\omega L\left(|\sv{I}^{+}|^{2}-|\sv{I}^{-}|^{2}\right),\\
+P_{\mathrm{out},c2}-\jj P_{\mathrm{out},s2}&=P_{c2}-\jj P_{s2}-3\,(R+\jj\omega L)\,\sv{I}^{+}\sv{I}^{-*},\\
+Q_{\mathrm{out},c2}-\jj Q_{\mathrm{out},s2}&=Q_{c2}-\jj Q_{s2}.
+\end{aligned}
+\label{eq:out_coefficients}
+\end{equation}
+The mean active power at the converter terminals is lower than at the PCC by the copper loss, and the mean reactive power by \(q_L\). The reactive ripple is the same on both sides, since \(q_L\) has no \(2\omega\) term, whereas the active ripple changes by \(\tilde p_R+\tilde p_L\), whose amplitude is \(3\,|R+\jj\omega L|\,|\sv{I}^{+}||\sv{I}^{-}|\). With \(\sv{I}^{-}=0\), the converter terminals see the same ripples as the PCC. Section~\ref{sec:unb-sim} overlays the two sides in one figure for each test. Evaluated with the measured sequence phasors, the same relations give the model values in brackets in the result tables: \(|\tilde p_L|\) from \eqref{eq:pL}, and the DC-link ripple from the converter-side coefficients through \eqref{eq:dcripple}.
+
+\subsection{Matrix Form and Controllability}
+
+Stacking the average and oscillating terms against the four current components gives
 \begin{equation}
 \begin{bmatrix}P_0\\Q_0\\P_{s2}\\P_{c2}\\Q_{c2}\\Q_{s2}\end{bmatrix}
 =\frac32
 \underbrace{\begin{bmatrix}
-E_d^{+}&E_q^{+}&E_d^{-}&E_q^{-}\\
-E_q^{+}&-E_d^{+}&E_q^{-}&-E_d^{-}\\
-E_q^{-}&-E_d^{-}&-E_q^{+}&E_d^{+}\\
-E_d^{-}&E_q^{-}&E_d^{+}&E_q^{+}\\
-E_q^{-}&-E_d^{-}&E_q^{+}&-E_d^{+}\\
--E_d^{-}&-E_q^{-}&E_d^{+}&E_q^{+}
-\end{bmatrix}}_{\bm{M}_E}
+V_d^{+}&V_q^{+}&V_d^{-}&V_q^{-}\\
+V_q^{+}&-V_d^{+}&V_q^{-}&-V_d^{-}\\
+V_q^{-}&-V_d^{-}&-V_q^{+}&V_d^{+}\\
+V_d^{-}&V_q^{-}&V_d^{+}&V_q^{+}\\
+V_q^{-}&-V_d^{-}&V_q^{+}&-V_d^{+}\\
+-V_d^{-}&-V_q^{-}&V_d^{+}&V_q^{+}
+\end{bmatrix}}_{\bm{M}_V}
 \begin{bmatrix}I_d^{+}\\I_q^{+}\\I_d^{-}\\I_q^{-}\end{bmatrix}.
 \label{eq:matrix6}
 \end{equation}
-Two properties of $\bm{M}_E$ shape the rest of the chapter. First, whenever $\sv{E}^{+}$ and $\sv{E}^{-}$ are not both zero, the $6\times4$ matrix has rank four; there are six power quantities to prescribe but only four free current components, so at most four independent power conditions can be imposed. Second, the four oscillation rows are invertible combinations of $\Re\sv{A},\Im\sv{A},\Re\sv{B},\Im\sv{B}$ ($P_{c2}\propto\Re\sv{A}+\Re\sv{B}$, $P_{s2}\propto\Im\sv{B}-\Im\sv{A}$, $Q_{c2}\propto\Im\sv{A}+\Im\sv{B}$, $Q_{s2}\propto\Re\sv{A}-\Re\sv{B}$). Hence, if all four vanish, then $\sv{A}=\sv{B}=0$, which for $\sv{E}^{\pm}\neq0$ forces $\sv{I}^{+}=\sv{I}^{-}=0$ and with them $P_0=Q_0=0$. In words: the $2\omega$ terms of $p$ and $q$ cannot be zero simultaneously unless no power is transferred.
+Two properties of \(\bm{M}_V\) shape the rest of the analysis. First, whenever \(\sv{V}^{+}\) and \(\sv{V}^{-}\) are not both zero, the \(6\times4\) matrix has rank four, so the four current components can prescribe at most four of the six power quantities. Second, with \(\sv{A}=\sv{V}^{+}\sv{I}^{-*}\) and \(\sv{B}=\sv{V}^{-}\sv{I}^{+*}\), the four oscillating terms are invertible combinations of the real and imaginary parts of \(\sv{A}\) and \(\sv{B}\): \(P_{c2}\propto\Re\sv{A}+\Re\sv{B}\), \(P_{s2}\propto\Im\sv{B}-\Im\sv{A}\), \(Q_{c2}\propto\Im\sv{A}+\Im\sv{B}\) and \(Q_{s2}\propto\Re\sv{A}-\Re\sv{B}\). Equivalently, the amplitudes \eqref{eq:ripple_amp} are \(\tfrac32|\sv{A}+\sv{B}^{*}|\) and \(\tfrac32|\sv{A}-\sv{B}^{*}|\). If both vanish, then \(\sv{A}=\sv{B}=0\), which for \(\sv{V}^{\pm}\neq0\) forces \(\sv{I}^{+}=\sv{I}^{-}=0\) and hence \(P_0=Q_0=0\). On an unbalanced grid, the \(2\omega\) terms of \(p_{\mathrm{in}}\) and \(q_{\mathrm{in}}\) can therefore not be removed together while power is being transferred. With \(\sv{V}_{\mathrm{conv}}^{\pm}\) in place of \(\sv{V}^{\pm}\), the same matrix describes the converter-side powers, and the same limits apply to \(p_{\mathrm{out}}\) and \(q_{\mathrm{out}}\).
 
-\section{Average versus second-harmonic terms, and harmonics}
+\subsection{Average and Oscillating Terms}
 
-The average powers $P_0,Q_0$ involve only same-sequence products and are what the outer loops regulate. The oscillation terms involve cross-sequence products and exist only if both $\sv{E}^{-}$ and some current of the opposite sequence are non-zero; a pure fundamental unbalance produces only $2\omega$ oscillations. Other voltage harmonics produce further frequencies which include the $5$th, $7$th, $11$th and $13$th harmonic sequences and obtain oscillations at the orders $x\pm1$ times the fundamental, such as $4\omega,6\omega,10\omega,12\omega$, in addition to $2\omega$. Only the fundamental model is retained here, since it captures the dominant effect and permits closed forms.
-
-\section{Stationary-frame form}
-
-In order to write the same quantities without $\sv{E}^{\pm}$, using \eqref{eq:avg_ripple_delay}:
+The average powers \(P_0\) and \(Q_0\) contain only same-sequence products and are the quantities regulated by the outer loops. The oscillating terms contain only the cross-sequence products \(\sv{A}\) and \(\sv{B}\), so they appear as soon as a voltage sequence meets a current of the opposite sequence. Two cases recur in Section~\ref{sec:unb-sim}. If the currents are balanced, \(\sv{I}^{-}=0\), then \(\sv{A}=0\), the filter terms of \eqref{eq:out_coefficients} vanish, and
 \begin{equation}
-\bar p_{\mathrm{in}}=\tfrac34\left(e_\alpha i_\alpha+e_\beta i_\beta+e'_\alpha i'_\alpha+e'_\beta i'_\beta\right),\qquad
-\tilde p_{\mathrm{in}}=\tfrac34\left(e_\alpha i_\alpha+e_\beta i_\beta-e'_\alpha i'_\alpha-e'_\beta i'_\beta\right).
+|\tilde p_{\mathrm{in}}|=|\tilde q_{\mathrm{in}}|=|\tilde p_{\mathrm{out}}|=|\tilde q_{\mathrm{out}}|=\tfrac32\,|\sv{V}^{-}||\sv{I}^{+}|,
+\label{eq:ripple_balanced}
+\end{equation}
+which equals \(uP_0\) when \(\sv{I}^{+}\) is in phase with \(\sv{V}^{+}\). If both current sequences flow, all four products of \eqref{eq:S_expand} are present, none of the \(2\omega\) terms vanishes in general, and the active ripples on the two sides of the filter differ by \(\tilde p_R+\tilde p_L\).
+
+A fundamental-frequency unbalance produces oscillations at \(2\omega\) only. Grid voltage harmonics of order \(h\) add oscillations at \((h\pm1)\omega\), for example at \(4\omega\) and \(6\omega\) for the fifth harmonic, and the PWM adds ripple around the switching frequency. Only the fundamental model is kept here, since it captures the dominant effect and gives closed-form results. The power figures of Section~\ref{sec:unb-sim} show what it leaves out as a separate trace, the difference between each power and its mean and \(2\omega\) terms.
+
+\subsection{Stationary-Frame Form}
+\label{subsec:stationary_power}
+
+Without the sequence vectors, \eqref{eq:avg_ripple_delay} gives the average and ripple of the grid-side active power directly from the instantaneous and delayed signals,
+\begin{equation}
+\begin{aligned}
+\bar p_{\mathrm{in}}&=\tfrac34\left(v_\alpha i_\alpha+v_\beta i_\beta+v'_\alpha i'_\alpha+v'_\beta i'_\beta\right),\\
+\tilde p_{\mathrm{in}}&=\tfrac34\left(v_\alpha i_\alpha+v_\beta i_\beta-v'_\alpha i'_\alpha-v'_\beta i'_\beta\right).
+\end{aligned}
 \label{eq:li_p}
 \end{equation}
-Both forms describe the same power; they only differ by whether the sequences or the delayed signals are used as intermediate variables. A word of caution about reactive power: Li et al.\ define it from the $90^{\circ}$-delayed voltage, $q_{\mathrm{in}}=\tfrac32(e'_\alpha i_\alpha+e'_\beta i_\beta)$. By \eqref{eq:quadrature} the delayed vector is $-\jj\sv{e}^{+}+\jj\sv{e}^{-}$, whereas the cross-product definition \eqref{eq:q_def} corresponds to $-\jj(\sv{e}^{+}+\sv{e}^{-})$; the two agree for positive-sequence voltages and differ in the sign of the negative-sequence contribution otherwise.
+Both forms describe the same power and differ only in the intermediate variables. The converter-side power follows in the same way from \(\sv{v}_{\mathrm{conv}}\) and its delayed copy \(\sv{v}_{\mathrm{conv}}'=\sv{v}'-\omega L\,\sv{i}\) of Section~\ref{sec:alphabeta}, with \(R\) neglected. The reactive power needs more care. Li et al.~\cite{li2010tpel} define it with the delayed voltage, \(q_{\mathrm{in}}=\tfrac32(v'_\alpha i_\alpha+v'_\beta i_\beta)\). By \eqref{eq:quadrature}, the delayed vector is \(-\jj\sv{v}^{+}+\jj\sv{v}^{-}\), whereas \eqref{eq:q_def} corresponds to \(-\jj(\sv{v}^{+}+\sv{v}^{-})\). The two definitions agree for positive-sequence voltages, but give the negative-sequence contribution with opposite signs.
 
-\section{Effect of Unbalanced Grid Voltages on the DC-Link Voltage}
+\section{Effect of Unbalanced Grid Voltages on the DC-Link \mbox{Voltage}}
 \label{sec:dclink}
 
-\subsection{From rectifier power ripple to voltage ripple}
+\subsection{From Converter Power Ripple to DC-Link Voltage Ripple}
 
-Equation \eqref{eq:dc_energy} is the starting point. Write $V_{dc}=V_0+\tilde v$ and $p_{\mathrm{out}}=\bar p_{\mathrm{out}}+\tilde p_{\mathrm{out}}$, and assume that the load power is constant and equal to $\bar p_{\mathrm{out}}$. Then $CV_0\dot{\tilde v}+C\tilde v\dot{\tilde v}=\tilde p_{\mathrm{out}}$. If $|\tilde v|\ll V_0$ the second term can be dropped and the voltage ripple is the integral of the power ripple. For $\tilde p_{\mathrm{out}}=P_c\cos2\omega t+P_s\sin2\omega t$,
+The DC link obeys \eqref{eq:dc_balance} with \(p_{dc}=p_{\mathrm{out}}\). Let \(V_{dc}=V_0+\tilde v\) and \(p_{\mathrm{out}}=P_{\mathrm{out},0}+\tilde p_{\mathrm{out}}\), where the mean converter power supplies the mean load power, \(P_{\mathrm{out},0}=V_0^{2}/R_l\). For \(|\tilde v|\ll V_0\), the capacitor and load powers are, to first order, \(p_C\approx CV_0\,\dd\tilde v/\dd t\) and \(p_{\mathrm{load}}\approx V_0^{2}/R_l+2V_0\tilde v/R_l\), so that
 \begin{equation}
-\tilde v(t)\approx\frac{P_c\sin2\omega t-P_s\cos2\omega t}{2\omega\,C\,V_0},
-\qquad
-\Delta V=\frac{\sqrt{P_c^{2}+P_s^{2}}}{2\omega\,C\,V_0}\ \ (\text{amplitude}).
+CV_0\,\frac{\dd\tilde v}{\dd t}+\frac{2V_0}{R_l}\,\tilde v=\tilde p_{\mathrm{out}}.
+\label{eq:dc_ripple_ode}
+\end{equation}
+For \(\tilde p_{\mathrm{out}}=P_{\mathrm{out},c2}\cos2\omega t+P_{\mathrm{out},s2}\sin2\omega t\), the steady-state ripple is a \(2\omega\) sinusoid of amplitude \(\Delta V\),
+\begin{equation}
+\begin{aligned}
+\Delta V&=\frac{|\tilde p_{\mathrm{out}}|}{V_0\sqrt{(2\omega C)^{2}+(2/R_l)^{2}}}\approx\frac{|\tilde p_{\mathrm{out}}|}{2\omega\,C\,V_0},\\
+\tilde v(t)&\approx\frac{P_{\mathrm{out},c2}\sin2\omega t-P_{\mathrm{out},s2}\cos2\omega t}{2\omega\,C\,V_0}.
+\end{aligned}
 \label{eq:dcripple}
 \end{equation}
-The approximation is a small-signal one and also assumes a lossless bridge, a load power that does not respond to the ripple (a resistive load adds damping that is negligible when $2\omega RC\gg1$), and an outer voltage loop too slow to react at $2\omega$. The message is robust: the ripple is proportional to the \emph{bridge-side} power ripple and inversely proportional to $C$, $V_0$ and the ripple frequency. For the same power ripple, a $60$\,Hz grid gives a $120$\,Hz ripple whose amplitude is $5/6$ of that produced by the $100$\,Hz ripple of a $50$\,Hz grid, because $\Delta V\propto1/(2\omega)$.
+The approximate forms drop the load term. It is small because \(2\omega C\) exceeds \(2/R_l\) by the factor \(\omega R_lC\approx9.7\) for the parameters of Table~\ref{tab:afe-params}, and it lowers \(\Delta V\) by only about \(0.5\%\). The result also assumes a lossless converter and a voltage loop too slow to react at \(2\omega\). The ripple is therefore proportional to the converter-side power ripple and inversely proportional to \(C\), \(V_0\) and the ripple frequency. With the converter-side coefficients of \eqref{eq:out_coefficients}, the exact form of \eqref{eq:dcripple} predicts the ripple from the sequence phasors and the circuit parameters alone, and this is how the model values in the result tables are obtained.
 
-\subsection{Why grid-side power control is not enough}
+The same first-order terms show how the DC side shares the ripple of \(p_{dc}\). The capacitor takes \(\tilde p_C\approx CV_0\,\dd\tilde v/\dd t\), whose amplitude is close to \(|\tilde p_{\mathrm{out}}|\), and the load takes \(\tilde p_{\mathrm{load}}=2V_0\tilde v/R_l\), which is in quadrature with \(\tilde p_C\) and smaller by the factor \(1/(\omega R_lC)\approx0.10\). The capacitor thus absorbs almost the whole ripple, as drawn in Fig.~\ref{fig:powerflow}, and the load current \(I_{dc}=V_{dc}/R_l\) follows the voltage, varying by \(\pm\Delta V/R_l\) around \(V_0/R_l\).
 
-Solving \eqref{eq:ac_balance} for the bridge power and neglecting the resistive ripple $|\tilde p_r|=3r|\sv{I}^{+}||\sv{I}^{-}|$, which is smaller than $|\tilde p_L|$ by the factor $r/\omega L$,
+\subsection{Why Grid-Side Power Control Is Not Enough}
+
+By \eqref{eq:ac_balance}, the ripple that reaches the DC link is the grid-side ripple minus that of the filter,
 \begin{equation}
-\tilde p_{\mathrm{out}}=\tilde p_{\mathrm{in}}-\tilde p_{L},\qquad
-\tilde p_L=-3\omega L\,\Im\{\sv{I}^{+}\sv{I}^{-*}e^{\jj2\omega t}\}.
+\tilde p_{\mathrm{out}}=\tilde p_{\mathrm{in}}-\tilde p_{R}-\tilde p_{L}\approx\tilde p_{\mathrm{in}}-\tilde p_{L},\qquad
+\tilde p_L=-3\omega L\,\Im\{\sv{I}^{+}\sv{I}^{-*}e^{\jj2\omega t}\},
 \label{eq:pout_ripple}
 \end{equation}
-Suppose a controller removes the oscillation of the grid-side active power, $\tilde p_{\mathrm{in}}=0$. This needs $P_{c2}=P_{s2}=0$, and it requires $\sv{I}^{-}=-k\sv{E}^{-}\neq0$ whenever $\sv{E}^{-}\neq0$. The filter inductor then oscillates in energy, and $\tilde p_{\mathrm{out}}=-\tilde p_L$ does \emph{not} vanish. Its amplitude is $3\omega L|\sv{I}^{+}||\sv{I}^{-}|$. With $|\sv{I}^{-}|=u|\sv{I}^{+}|$ and $S\approx\tfrac32|\sv{E}^{+}||\sv{I}^{+}|$, the relative size is
+where the resistive ripple \(|\tilde p_R|=3R|\sv{I}^{+}||\sv{I}^{-}|\), smaller than \(|\tilde p_L|\) by the factor \(R/\omega L\), has been neglected. For the reactive power, \eqref{eq:out_coefficients} gives \(\tilde q_{\mathrm{out}}=\tilde q_{\mathrm{in}}\) within the fundamental model, so only the active power differs between the two sides of the filter.
+
+Suppose the controller removes the oscillation of the grid-side power, \(\tilde p_{\mathrm{in}}=0\). This requires \(P_{c2}=P_{s2}=0\), which for a positive-sequence current at unity power factor, \(\sv{I}^{+}=k\sv{V}^{+}\) with \(k\) real, means \(\sv{I}^{-}=-k\sv{V}^{-}\neq0\). The inductors then exchange energy at \(2\omega\), and \(\tilde p_{\mathrm{out}}=-\tilde p_L\) does not vanish: its amplitude is \(3\omega L|\sv{I}^{+}||\sv{I}^{-}|\). With \(S\approx\tfrac32|\sv{V}^{+}||\sv{I}^{+}|\),
 \begin{equation}
-\frac{|\tilde p_L|}{S}\approx 2\,x_L\,u,\qquad x_L=\frac{\omega L|\sv{I}^{+}|}{|\sv{E}^{+}|},
+\frac{|\tilde p_L|}{S}\approx 2\,x_L\,u_i,\qquad x_L=\frac{\omega L|\sv{I}^{+}|}{|\sv{V}^{+}|}.
 \label{eq:pL_rel}
 \end{equation}
-so a per-unit reactance of $0.1$ and an unbalance factor of $0.3$ already leave a bridge-side ripple of about $6\,\%$ of the apparent power. The ripple-free input active power does not guarantee ripple-free output active power, because the instantaneous power of the filter inductors, which also oscillates at twice the fundamental frequency, is superposed on it.
-The converse follows at once. If the output power is made constant, $\tilde p_{\mathrm{out}}=0$, then $\tilde p_{\mathrm{in}}=\tilde p_L\neq0$ (neglecting $r$): the grid sees an oscillating active power equal to the filter's. Input power control and output power control therefore hold constant two different quantities whose difference is $\tilde p_L$, and no strategy with $\sv{I}^{-}\neq0$ can make both constant. The grid voltage is used in the power expressions and report a regulated dc link; this is consistent with a small filter contribution.
+This ratio holds for any pair of current sequences. Under input-power control, \(u_i=u\), because \(|\sv{I}^{-}|/|\sv{I}^{+}|=|\sv{V}^{-}|/|\sv{V}^{+}|\). A per-unit reactance of \(0.1\) and an unbalance factor of \(0.3\) thus leave a converter-side ripple of about \(6\%\) of the apparent power, although the grid power is constant. The filter of Table~\ref{tab:afe-params} has \(x_L\approx0.11\) at the balanced operating point of the simulations.
 
-\newpage
-\section{Modeling and Simulations}
-This section validates the complete drive model and controllers through a focused suite of studies: (i) steady-state operation to verify ripple, losses, and harmonic content; (ii) low-speed operation to probe back-EMF limits and non-idealities; (iii)  dynamic performance under speed/current steps; (iv) parameter variation to gauge robustness against model mismatch; and (v) load variation to assess torque disturbance rejection.
-\subsubsection{Steady State Operation}
-With an ideal plant/inverter (no non-linearities or disturbances), the modulated MPC (SVM-based) holds 1000 rpm with very low harmonic content across loads: at low load (10\% rated torque, \(0.3~\mathrm{N\,m}\)) the phase-current THD is 0.4\% (see Fig.~\ref{fig:M2PCIdeal_1000rpm_low}), and at medium load (50\% rated torque, \(1.75~\mathrm{N\,m}\)) it is 0.7\% (see Fig.~\ref{fig:M2PCIdeal_1000rpm_med}). The improved spectral cleanliness stems from optimizing a continuous average voltage each sample and realizing it via SVM at fixed switching frequency, which suppresses staircase ripple. In this ideal setting the modulated MPC delivers robust steady-state operation with lower THD than PI at the same speed/load and far below FCS, while maintaining tight speed regulation.
+Conversely, if the converter power is held constant, \(\tilde p_{\mathrm{out}}=0\), then \(\tilde p_{\mathrm{in}}=\tilde p_L\neq0\) (with \(R\) neglected), and the grid supplies an oscillating active power. Input-power control and output-power control therefore hold two different quantities constant, which differ by \(\tilde p_L\), and no strategy with \(\sv{I}^{-}\neq0\) can hold both constant. Only when the filter reactance is small do the two objectives nearly coincide. With balanced currents, \(\tilde p_L=\tilde p_R=0\), and the two sides carry the same ripple \eqref{eq:ripple_balanced}, which then reaches the DC link in full. When both current sequences flow and neither power is held constant, \(\tilde p_{\mathrm{in}}\) and \(\tilde p_{\mathrm{out}}\) are both present and differ by \(\tilde p_R+\tilde p_L\), and only \(\tilde p_{\mathrm{out}}\) sets the DC-link ripple through \eqref{eq:dcripple}.
 
-\begin{figure}[H]
+\section{Simulation Results}
+\label{sec:unb-sim}
+\raggedbottom
+% pcfigure: a float centred on the paper, not on the text block. The twoside
+% margins (35.4 mm inner, 25.4 mm outer) move the text block 5 mm between odd
+% and even pages; the body is shifted back by that amount (needs two runs).
+\newsavebox{\pcbox}
+\newenvironment{pcfigure}[1][!htbp]
+  {\begin{figure}[#1]\begin{lrbox}{\pcbox}\begin{minipage}{\linewidth}\centering}
+  {\end{minipage}\end{lrbox}\checkoddpage
+   \makebox[\linewidth][l]{\hspace*{\ifoddpage-5mm\else5mm\fi}\usebox{\pcbox}}\end{figure}}
+
+The AFE was simulated on two unbalanced grids with both controllers of the previous chapters, the PI-based VOC of Section~\ref{sec:pi-sim} and the M\textsuperscript{2}PC of Section~\ref{sec:mmpc}. Their gains, DSOGI-PLL and references were left unchanged (\(V_{dc}^{\ast}=300\)~V, \(i_q^{\ast}=0\), \(R_l=140~\Omega\)). In the first grid, phase~\(a\) drops by \(40\)~V (Sections~\ref{subsec:unb-pi-a} and~\ref{subsec:unb-m2pc-a}). In the second, phases~\(b\) and~\(c\) change by \(-20\)~V and \(+20\)~V (Sections~\ref{subsec:unb-pi-bc} and~\ref{subsec:unb-m2pc-bc}). Neither controller has a negative-sequence path: both track a balanced current reference. All results are taken over the last five grid cycles of a \(1\)~s run.
+
+\subsection{Unbalance in Phase A Using the PI-Based VOC}
+\label{subsec:unb-pi-a}
+
+Phase~\(a\) is reduced from \(110\)~V to \(70\)~V, while phases~\(b\) and~\(c\) stay at \(110\)~V. With \(h=0.636\), \eqref{eq:single_phase_sag} gives \(|V^{+}|=96.67\)~V, \(|V^{-}|=|V^{0}|=13.33\)~V and \(u=13.79\%\), the values found in Fig.~\ref{fig:PI_PhaseA_SeqV}. Without a neutral connection, no zero-sequence current flows. The DSOGI-PLL aligns the \(d\)-axis with \(\sv{V}^{+}\), and the positive-sequence current, \(|I^{+}|=4.27\)~A, is in phase with it to within \(0.4^{\circ}\). The negative-sequence current reaches \(2.02\)~A, so \(u_i=47.4\%\), more than three times \(u\) (Fig.~\ref{fig:PI_PhaseA_SeqI}). In the positive frame, \(\sv{I}^{-}\) is a \(100\)~Hz disturbance, and the PI loops, whose bandwidth is also \(100\)~Hz, reject it only in part: the converter produces \(12.1\)~V of negative-sequence voltage against the \(13.3\)~V of the grid. Without this voltage, the filter impedance alone would let about \(4.4\)~A flow.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_SeqV}
+  \caption{Grid phase voltages with phase~\(a\) reduced by \(40\)~V to \(70\)~V and their positive-, negative- and zero-sequence amplitudes.}
+  \label{fig:PI_PhaseA_SeqV}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_SeqI}
+  \caption{Grid currents and their positive-, negative- and zero-sequence amplitudes under the phase-\(a\) sag with the PI-based VOC.}
+  \label{fig:PI_PhaseA_SeqI}
+\end{pcfigure}
+
+The two unbalance factors stay practically constant over the window, with \(u_i\) between \(47.1\%\) and \(47.8\%\) (Fig.~\ref{fig:PI_PhaseA_Unbalance}). In the \(\alpha\beta\) plane (Fig.~\ref{fig:PI_PhaseA_AlphaBeta}), the voltage traces an ellipse with semi-axes of \(110.0\)~V and \(83.3\)~V, as predicted in Section~\ref{sec:alphabeta}, and the current a much flatter one, with semi-axes of \(6.29\)~A and \(2.24\)~A. Table~\ref{tab:PI_PhaseA_Unbalance} summarizes the sequence quantities.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_Unbalance}
+  \caption{Voltage unbalance factor \(u\) and current unbalance factor \(u_i\) under the phase-\(a\) sag with the PI-based VOC.}
+  \label{fig:PI_PhaseA_Unbalance}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_AlphaBeta}
+  \caption{\(\alpha\beta\) loci of the grid voltage and current vectors with their sequence components under the phase-\(a\) sag with the PI-based VOC.}
+  \label{fig:PI_PhaseA_AlphaBeta}
+\end{pcfigure}
+
+\begin{table}[!htbp]
   \centering
-  % --- (a) Low load ---
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCMidSpeedLowLoadSteadyState}
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\),\\ THD \(=0.4\%\).}
-    \label{fig:M2PCIdeal_1000rpm_low}
-  \end{subfigure}\hfill
-  % --- (b) Medium load ---
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCMidSpeedMidLoadSteadyState}
-    \caption{Medium load: \(T=1.75~\mathrm{N\,m}\),\\ THD \(=0.7\%\).}
-    \label{fig:M2PCIdeal_1000rpm_med}
-  \end{subfigure}
+  \caption{Unbalance quantities and DC-link ripple of the PI-based VOC under the phase-\(a\) sag. Values in brackets are predicted by the sequence model.}
+  \label{tab:PI_PhaseA_Unbalance}
+  \input{./Chapters/CH4/Pictures/PI_PhaseA_Unbalance_Table.tex}
+\end{table}
 
-  \caption{Modulated MPC (SVM-based) steady state at 50\% rated speed (1000 rpm, ideal model). Each panel shows phase currents, \(i_{dq}\), and THD. The modulated formulation yields very low harmonic content at both loads.}
-  \label{fig:M2PCIdeal_1000rpm}
-\end{figure}
+\subsubsection{Grid Currents}
 
-\subsubsection{Low Speed Operation}
-Under an ideal plant/inverter (no non-linearities or disturbances), the modulated MPC maintains accurate sensorless control at very low speeds. At 5\% rated (100~rpm), the phase-current THD is 0.3\% at low load (\(0.3~\mathrm{N\,m}\), see Fig.~\ref{fig:M2PCIdeal_100rpm_low}) and 0.4\% at rated load (\(3.5~\mathrm{N\,m}\), see Fig.~\ref{fig:M2PCIdeal_100rpm_high}); at 10\% rated (200~rpm), the THD is 0.5\% at low load (\(0.3~\mathrm{N\,m}\), see Fig.~\ref{fig:M2PCIdeal_200rpm_low}) and 0.1\% at rated load (\(3.5~\mathrm{N\,m}\), see Fig.~\ref{fig:M2PCIdeal_200rpm_high}). Across these cases the controller tracks with negligible steady-state error and fixed-frequency, SVM-based actuation that suppresses staircase ripple. Overall, the low-speed THD is comparable to or better than the PI baseline and far below FCS, evidencing robust performance under all tested loads in the absence of disturbances.
-% Requires in preamble:
-% \usepackage{graphicx}
-% \usepackage{subcaption}
+The fundamental current amplitudes are \(2.45\)~A, \(5.95\)~A and \(5.06\)~A in phases \(a\), \(b\) and \(c\) (Fig.~\ref{fig:PI_PhaseA_VIabc}), since the healthy phases carry the power that the reduced phase cannot supply. Phase~\(b\) peaks at \(6.15\)~A, \(48\%\) above balanced operation, and the displacement angles are \(-16.1^{\circ}\), \(-13.3^{\circ}\) and \(+22.8^{\circ}\). The THD is \(5.57\%\), \(1.78\%\) and \(2.35\%\) (Fig.~\ref{fig:PI_PhaseA_Iabc_FFT}), led by the third harmonic, which comes from the \(100\)~Hz ripple in the \(dq\) currents and in \(V_{dc}\). In amperes, this harmonic is about the same in all phases (\(0.10\)--\(0.13\)~A), and phase~\(a\) exceeds \(5\%\) only because its fundamental is the smallest. Referred to the balanced load current, as the demand distortion (TDD) of IEEE~519~\cite{IEEE519} is, its distortion is about \(3.4\%\).
 
-% ---------- MPC at 5% rated (100 rpm) ----------
-\begin{figure}[t]
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_VIabc}
+  \caption{Grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) under the phase-\(a\) sag with the PI-based VOC (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
+  \label{fig:PI_PhaseA_VIabc}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_Iabc_FFT}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) under the phase-\(a\) sag with the PI-based VOC (\(f_1=50\)~Hz).}
+  \label{fig:PI_PhaseA_Iabc_FFT}
+\end{pcfigure}
+
+In the positive frame (Fig.~\ref{fig:PI_PhaseA_Idq}), \(\sv{I}^{-}\) appears as a \(2\omega\) oscillation of amplitude \(|I^{-}|\), as \eqref{eq:dq_content} predicts. The averages follow their references (\(i_d=4.26\)~A, \(i_q=0\)), but \(i_d\) swings between \(2.12\)~A and \(6.37\)~A and \(i_q\) by about \(\pm2.0\)~A. The mean \(i_d\) is \(0.31\)~A above its balanced value because \(|V^{+}|\) is \(12\%\) lower.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_Idq}
+  \caption{\(d\)- and \(q\)-axis grid currents in the positive synchronous frame under the phase-\(a\) sag with the PI-based VOC (\(i_q^{\ast}=0\)).}
+  \label{fig:PI_PhaseA_Idq}
+\end{pcfigure}
+
+\subsubsection{Instantaneous Power}
+
+The grid-side active power (Fig.~\ref{fig:PI_PhaseA_Pin}) averages \(657.0\)~W, of which \(38.3\)~W flow through the negative sequence, and oscillates at \(2\omega\) with an amplitude of \(390.0\)~W, \(59\%\) of the average. The reactive power (Fig.~\ref{fig:PI_PhaseA_Qin}) averages \(-17.2\)~var although \(i_q=0\), mostly (\(-13.0\)~var) through the negative sequence, and oscillates by \(200.8\)~var. As expected from Section~\ref{sec:power_unbalanced}, none of the four \(2\omega\) terms vanishes.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_Pin}
+  \caption{Grid-side active power \(p_{\mathrm{in}}\) and its average and \(2\omega\) terms under the phase-\(a\) sag with the PI-based VOC.}
+  \label{fig:PI_PhaseA_Pin}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_Qin}
+  \caption{Grid-side reactive power \(q_{\mathrm{in}}\) and its average and \(2\omega\) terms under the phase-\(a\) sag with the PI-based VOC.}
+  \label{fig:PI_PhaseA_Qin}
+\end{pcfigure}
+
+At the converter terminals (Figs.~\ref{fig:PI_PhaseA_Pout} and~\ref{fig:PI_PhaseA_Qout}), the active power averages \(645.6\)~W, \(11.4\)~W less than on the grid side because of the filter copper loss, and oscillates by \(384.2\)~W. Fig.~\ref{fig:PI_PhaseA_PQ} overlays both sides. By \eqref{eq:ac_balance}, they differ by \(p_R+p_L\): the copper loss gives the offset of the means, and the inductor power \(p_L\), which has no average, oscillates by \(80.9\)~W, against \(77.3\)~W from \eqref{eq:pL}. The reactive power at the converter terminals averages \(-80.4\)~var. The inductors take \(63.2\)~var of the difference, against \(63.4\)~var from \eqref{eq:qL}, and the \(2\omega\) amplitude, \(205.8\)~var, stays within \(3\%\) of the grid side, as \eqref{eq:out_coefficients} predicts. Removing only \(\tilde p_{\mathrm{in}}\) would therefore still leave about \(80\)~W of ripple at the converter, as argued in Section~\ref{sec:dclink}.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_Pout}
+  \caption{Converter-side active power \(p_{\mathrm{out}}\) and its average and \(2\omega\) terms under the phase-\(a\) sag with the PI-based VOC, compared with the DC-side power.}
+  \label{fig:PI_PhaseA_Pout}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_Qout}
+  \caption{Converter-side reactive power \(q_{\mathrm{out}}\) and its average and \(2\omega\) terms under the phase-\(a\) sag with the PI-based VOC.}
+  \label{fig:PI_PhaseA_Qout}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_PQ}
+  \caption{Grid-side and converter-side active and reactive power under the phase-\(a\) sag with the PI-based VOC.}
+  \label{fig:PI_PhaseA_PQ}
+\end{pcfigure}
+
+\subsubsection{DC Link}
+
+The DC-link voltage (Fig.~\ref{fig:PI_PhaseA_Vdc}) still averages \(299.97\)~V, but swings between \(290.4\)~V and \(309.6\)~V, a peak-to-peak ripple of \(6.4\%\) against \(0.36\%\) in balanced operation. Its spectrum (Fig.~\ref{fig:PI_PhaseA_Vdc_FFT}) contains a single \(100\)~Hz component of \(9.22\)~V, and the THD is \(2.18\%\). From the measured converter-side power ripple, the approximate form of \eqref{eq:dcripple} predicts \(9.27\)~V, the exact form with the load term \(9.22\)~V, and the exact form with the sequence-model coefficients \(8.86\)~V. The \(10\)~Hz voltage loop cannot react at \(100\)~Hz, so the capacitor absorbs almost the whole ripple. The DC current (Fig.~\ref{fig:PI_PhaseA_Idc}) follows the voltage through the resistive load, varying between \(2.07\)~A and \(2.21\)~A around \(2.143\)~A.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_Vdc}
+  \caption{DC-link voltage \(V_{dc}\) under the phase-\(a\) sag with the PI-based VOC.}
+  \label{fig:PI_PhaseA_Vdc}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_Vdc_FFT}
+  \caption{Spectrum of the DC-link voltage \(V_{dc}\) relative to its DC value under the phase-\(a\) sag with the PI-based VOC.}
+  \label{fig:PI_PhaseA_Vdc_FFT}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_Idc}
+  \caption{DC current \(I_{dc}\) under the phase-\(a\) sag with the PI-based VOC.}
+  \label{fig:PI_PhaseA_Idc}
+\end{pcfigure}
+
+\subsubsection{Efficiency and Power Factor}
+
+The efficiency (Fig.~\ref{fig:PI_PhaseA_Eff}) falls from \(98.39\%\) to \(97.86\%\), as the losses rise from \(10.5\)~W to \(14.1\)~W. Most of the increase is filter copper loss (\(11.4\)~W against \(8.0\)~W), because \(\sv{I}^{-}\) raises the rms currents while carrying only \(38.3\)~W of the power. The power factor drops to \(0.951\) (Fig.~\ref{fig:PI_PhaseA_PF}), since the unequal phase currents raise the apparent power to \(691.2\)~VA. As in Section~\ref{subsec:pi-ss}, this is the arithmetic apparent power \(S=\sum_k V_{\mathrm{rms},k}I_{\mathrm{rms},k}\). For unbalanced systems, IEEE Std~1459~\cite{IEEE1459} recommends the effective apparent power \(S_e=3V_eI_e\), where \(V_e\) and \(I_e\) are the effective voltage and current of the three phases. With \(S_e\) the power factor is about \(0.949\), almost the same value here. The displacement factor \(\cos\varphi_1\) stays at \(0.999\), but this hides the per-phase picture. It is computed from the average of the three displacement angles taken as phasors, \(-2.4^{\circ}\), in which angles of opposite sign cancel, whereas the individual displacement factors are \(0.961\), \(0.973\) and \(0.922\).
+
+Under this unbalance, the PI-based VOC keeps the average quantities regulated, while everything that oscillates at \(2\omega\) or depends on a single phase degrades. The measured sequence voltages, inductor power and DC-link ripple agree with the analysis of this chapter to within \(5\%\). Since the PI loops are designed for constant references in the positive frame, they reject the negative-sequence current only in part, and its interaction with the unbalanced voltage produces the \(2\omega\) ripple that reaches the DC link.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_Eff}
+  \caption{Efficiency \(\eta=P_{dc}/P\) under the phase-\(a\) sag with the PI-based VOC, computed over a ten-cycle (\(200\)~ms) sliding window.}
+  \label{fig:PI_PhaseA_Eff}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseA_PF}
+  \caption{Power factor \(\mathrm{PF}=P/S\) and displacement factor \(\cos\varphi_1\) under the phase-\(a\) sag with the PI-based VOC, computed over a one-cycle sliding window.}
+  \label{fig:PI_PhaseA_PF}
+\end{pcfigure}
+
+\FloatBarrier
+\subsection{Unbalance in Phase B and Phase C Using the PI-Based VOC}
+\label{subsec:unb-pi-bc}
+
+Phase~\(b\) is lowered by \(20\)~V to \(90\)~V and phase~\(c\) raised by \(20\)~V to \(130\)~V, while phase~\(a\) stays at \(110\)~V. Since the phase angles are unchanged and the amplitudes still average \(110\)~V, \eqref{eq:fortescue} gives \(|V^{+}|=110\)~V and \(|V^{-}|=|V^{0}|=20/\sqrt{3}=11.55\)~V, so \(u=10.50\%\) (Fig.~\ref{fig:PI_PhaseBC_SeqV}). The positive-sequence current, \(|I^{+}|=3.79\)~A, is again in phase with \(\sv{V}^{+}\) to within \(0.4^{\circ}\). The negative-sequence current is \(1.81\)~A, so \(u_i=47.7\%\), four and a half times \(u\) (Fig.~\ref{fig:PI_PhaseBC_SeqI}). The converter produces \(10.3\)~V of the \(11.5\)~V negative-sequence grid voltage; without it, about \(3.8\)~A would flow. Although \(u\) is lower than in Section~\ref{subsec:unb-pi-a}, \(u_i\) is almost the same, because the unchanged \(|V^{+}|\) needs a smaller positive-sequence current for the same load.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_SeqV}
+  \caption{Grid phase voltages with phase~\(b\) at \(90\)~V and phase~\(c\) at \(130\)~V and their positive-, negative- and zero-sequence amplitudes.}
+  \label{fig:PI_PhaseBC_SeqV}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_SeqI}
+  \caption{Grid currents and their positive-, negative- and zero-sequence amplitudes under the phase-\(b\)/\(c\) unbalance with the PI-based VOC.}
+  \label{fig:PI_PhaseBC_SeqI}
+\end{pcfigure}
+
+The unbalance factors again stay practically constant, with \(u_i\) between \(47.2\%\) and \(48.0\%\) (Fig.~\ref{fig:PI_PhaseBC_Unbalance}). The voltage ellipse (Fig.~\ref{fig:PI_PhaseBC_AlphaBeta}) has semi-axes of \(121.5\)~V and \(98.4\)~V, and the current ellipse \(5.59\)~A and \(1.98\)~A. Table~\ref{tab:PI_PhaseBC_Unbalance} summarizes the sequence quantities.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_Unbalance}
+  \caption{Voltage unbalance factor \(u\) and current unbalance factor \(u_i\) under the phase-\(b\)/\(c\) unbalance with the PI-based VOC.}
+  \label{fig:PI_PhaseBC_Unbalance}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_AlphaBeta}
+  \caption{\(\alpha\beta\) loci of the grid voltage and current vectors with their sequence components under the phase-\(b\)/\(c\) unbalance with the PI-based VOC.}
+  \label{fig:PI_PhaseBC_AlphaBeta}
+\end{pcfigure}
+
+\begin{table}[!htbp]
   \centering
-  % Low load
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCSteadyStateLowLoad100Rpm}
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\); THD \(=0.3\%\).}
-    \label{fig:M2PCIdeal_100rpm_low}
-  \end{subfigure}\hfill
-  % Rated load
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCSteadyStateHighLoad100Rpm}
-    \caption{Rated load: \(T=3.5~\mathrm{N\,m}\); THD \(=0.4\%\).}
-    \label{fig:M2PCIdeal_100rpm_high}
-  \end{subfigure}
-  \caption{Modulated MPC (SVM-based) at 5\% rated speed (100 rpm, ideal model). Each panel shows phase currents, \(i_{dq}\), and THD.}
-  \label{fig:M2PCIdeal_100rpm}
-\end{figure}
+  \caption{Unbalance quantities and DC-link ripple of the PI-based VOC under the phase-\(b\)/\(c\) unbalance. Values in brackets are predicted by the sequence model.}
+  \label{tab:PI_PhaseBC_Unbalance}
+  \input{./Chapters/CH4/Pictures/PI_PhaseBC_Unbalance_Table.tex}
+\end{table}
 
-% ---------- MPC at 10% rated (200 rpm) ----------
-\begin{figure}[t]
+\subsubsection{Grid Currents}
+
+The fundamental current amplitudes are \(3.57\)~A, \(3.00\)~A and \(5.58\)~A in phases \(a\), \(b\) and \(c\) (Fig.~\ref{fig:PI_PhaseBC_VIabc}): the raised phase~\(c\) carries the most current and the lowered phase~\(b\) the least. Phase~\(c\) peaks at \(5.81\)~A, \(40\%\) above balanced operation, and the displacement angles are \(+27.8^{\circ}\), \(-28.2^{\circ}\) and \(-3.3^{\circ}\). The THD is \(2.55\%\), \(1.78\%\) and \(1.16\%\) (Fig.~\ref{fig:PI_PhaseBC_Iabc_FFT}), all within the \(5\%\) limit of IEEE~519, and the third harmonic again leads in every phase, at \(0.04\)--\(0.08\)~A.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_VIabc}
+  \caption{Grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) under the phase-\(b\)/\(c\) unbalance with the PI-based VOC (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
+  \label{fig:PI_PhaseBC_VIabc}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_Iabc_FFT}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) under the phase-\(b\)/\(c\) unbalance with the PI-based VOC (\(f_1=50\)~Hz).}
+  \label{fig:PI_PhaseBC_Iabc_FFT}
+\end{pcfigure}
+
+In the positive frame (Fig.~\ref{fig:PI_PhaseBC_Idq}), the averages again follow their references (\(i_d=3.78\)~A, \(i_q=0\)), while \(i_d\) swings between \(1.91\)~A and \(5.71\)~A and \(i_q\) by about \(\pm1.8\)~A. The mean \(i_d\) is \(0.17\)~A below its balanced value, since \(|V^{+}|\) is unchanged and part of the power now flows through the negative sequence.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_Idq}
+  \caption{\(d\)- and \(q\)-axis grid currents in the positive synchronous frame under the phase-\(b\)/\(c\) unbalance with the PI-based VOC (\(i_q^{\ast}=0\)).}
+  \label{fig:PI_PhaseBC_Idq}
+\end{pcfigure}
+
+\subsubsection{Instantaneous Power}
+
+The grid-side active power (Fig.~\ref{fig:PI_PhaseBC_Pin}) averages \(654.4\)~W, \(29.3\)~W of it through the negative sequence, and oscillates by \(367.7\)~W, \(56\%\) of the average. The reactive power (Fig.~\ref{fig:PI_PhaseBC_Qin}) averages \(-14.8\)~var, mostly (\(-10.9\)~var) through the negative sequence, and oscillates by \(230.1\)~var.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_Pin}
+  \caption{Grid-side active power \(p_{\mathrm{in}}\) and its average and \(2\omega\) terms under the phase-\(b\)/\(c\) unbalance with the PI-based VOC.}
+  \label{fig:PI_PhaseBC_Pin}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_Qin}
+  \caption{Grid-side reactive power \(q_{\mathrm{in}}\) and its average and \(2\omega\) terms under the phase-\(b\)/\(c\) unbalance with the PI-based VOC.}
+  \label{fig:PI_PhaseBC_Qin}
+\end{pcfigure}
+
+At the converter terminals (Figs.~\ref{fig:PI_PhaseBC_Pout} and~\ref{fig:PI_PhaseBC_Qout}), the active power averages \(645.4\)~W, \(9.0\)~W below the grid side, and oscillates by \(362.7\)~W. Of the difference between the two sides (Fig.~\ref{fig:PI_PhaseBC_PQ}), the inductor power oscillates by \(62.7\)~W, against \(61.2\)~W from \eqref{eq:pL}. The converter-side reactive power averages \(-64.4\)~var, \(49.6\)~var below the grid side, the value of \eqref{eq:qL}, and oscillates by \(229.0\)~var, practically the grid-side amplitude.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_Pout}
+  \caption{Converter-side active power \(p_{\mathrm{out}}\) and its average and \(2\omega\) terms under the phase-\(b\)/\(c\) unbalance with the PI-based VOC, compared with the DC-side power.}
+  \label{fig:PI_PhaseBC_Pout}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_Qout}
+  \caption{Converter-side reactive power \(q_{\mathrm{out}}\) and its average and \(2\omega\) terms under the phase-\(b\)/\(c\) unbalance with the PI-based VOC.}
+  \label{fig:PI_PhaseBC_Qout}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_PQ}
+  \caption{Grid-side and converter-side active and reactive power under the phase-\(b\)/\(c\) unbalance with the PI-based VOC.}
+  \label{fig:PI_PhaseBC_PQ}
+\end{pcfigure}
+
+\subsubsection{DC Link}
+
+The DC-link voltage (Fig.~\ref{fig:PI_PhaseBC_Vdc}) averages \(299.97\)~V and swings between \(290.8\)~V and \(308.7\)~V, a peak-to-peak ripple of \(6.0\%\). Its \(100\)~Hz component (Fig.~\ref{fig:PI_PhaseBC_Vdc_FFT}) is \(8.71\)~V, with a THD of \(2.06\%\), against \(8.75\)~V from \eqref{eq:dcripple} and \(8.51\)~V from the sequence model. It is close to the \(9.22\)~V of the first case because the converter-side power ripple is close too. The DC current (Fig.~\ref{fig:PI_PhaseBC_Idc}) varies between \(2.08\)~A and \(2.21\)~A.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_Vdc}
+  \caption{DC-link voltage \(V_{dc}\) under the phase-\(b\)/\(c\) unbalance with the PI-based VOC.}
+  \label{fig:PI_PhaseBC_Vdc}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_Vdc_FFT}
+  \caption{Spectrum of the DC-link voltage \(V_{dc}\) relative to its DC value under the phase-\(b\)/\(c\) unbalance with the PI-based VOC.}
+  \label{fig:PI_PhaseBC_Vdc_FFT}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_Idc}
+  \caption{DC current \(I_{dc}\) under the phase-\(b\)/\(c\) unbalance with the PI-based VOC.}
+  \label{fig:PI_PhaseBC_Idc}
+\end{pcfigure}
+
+\subsubsection{Efficiency and Power Factor}
+
+The efficiency (Fig.~\ref{fig:PI_PhaseBC_Eff}) falls only slightly, from \(98.39\%\) to \(98.24\%\), as the losses rise from \(10.5\)~W to \(11.5\)~W, mostly as filter copper loss (\(9.0\)~W against \(8.0\)~W). The power factor drops to \(0.943\) (Fig.~\ref{fig:PI_PhaseBC_PF}), or to about \(0.939\) with the effective apparent power of IEEE Std~1459, because the unequal currents raise the apparent power to \(694.1\)~VA. The displacement factor of \(0.9997\) again hides the per-phase angles: the averaged angle is only \(-1.3^{\circ}\) because those of phases~\(a\) and~\(b\) nearly cancel, while the individual displacement factors are \(0.885\), \(0.881\) and \(0.998\).
+
+In this case too, the inductor power and the DC-link ripple agree with the analysis to within \(3\%\). A smaller voltage unbalance than in the phase-\(a\) case still gives the same current unbalance and a DC-link ripple of the same size, since the PI loops again reject the negative-sequence current only in part.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_Eff}
+  \caption{Efficiency \(\eta=P_{dc}/P\) under the phase-\(b\)/\(c\) unbalance with the PI-based VOC, computed over a ten-cycle (\(200\)~ms) sliding window.}
+  \label{fig:PI_PhaseBC_Eff}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{PI_PhaseBC_PF}
+  \caption{Power factor \(\mathrm{PF}=P/S\) and displacement factor \(\cos\varphi_1\) under the phase-\(b\)/\(c\) unbalance with the PI-based VOC, computed over a one-cycle sliding window.}
+  \label{fig:PI_PhaseBC_PF}
+\end{pcfigure}
+
+\FloatBarrier
+\subsection{Unbalance in Phase A Using \texorpdfstring{M\textsuperscript{2}PC}{M2PC}}
+\label{subsec:unb-m2pc-a}
+
+The grid of Section~\ref{subsec:unb-pi-a} is now applied with the M\textsuperscript{2}PC, so the voltage sequences are unchanged: \(|V^{+}|=96.67\)~V, \(|V^{-}|=|V^{0}|=13.33\)~V and \(u=13.79\%\) (Fig.~\ref{fig:M2PC_PhaseA_SeqV}). The currents, however, stay balanced (Fig.~\ref{fig:M2PC_PhaseA_SeqI}): \(|I^{+}|=4.52\)~A and \(|I^{-}|=0.03\)~A, so \(u_i=0.65\%\), against \(47.4\%\) with the PI-based VOC. The M\textsuperscript{2}PC predicts the current two samples ahead and selects the converter voltage that brings it onto its balanced reference, so the \(100\)~Hz disturbance is corrected like any other error. The converter therefore produces \(13.4\)~V of negative-sequence voltage, practically the \(13.3\)~V of the grid, and nothing is left to drive \(\sv{I}^{-}\) through the filter. In the terms of Section~\ref{sec:power_unbalanced}, the M\textsuperscript{2}PC acts as a balanced-current strategy.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_SeqV}
+  \caption{Grid phase voltages with phase~\(a\) reduced by \(40\)~V to \(70\)~V and their positive-, negative- and zero-sequence amplitudes (M\textsuperscript{2}PC run).}
+  \label{fig:M2PC_PhaseA_SeqV}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_SeqI}
+  \caption{Grid currents and their positive-, negative- and zero-sequence amplitudes under the phase-\(a\) sag with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseA_SeqI}
+\end{pcfigure}
+
+The current unbalance factor stays between \(0.61\%\) and \(0.72\%\) (Fig.~\ref{fig:M2PC_PhaseA_Unbalance}). In the \(\alpha\beta\) plane (Fig.~\ref{fig:M2PC_PhaseA_AlphaBeta}), the voltage traces the same ellipse as in the PI case, while the current traces a circle of radius \(4.52\)~A. Table~\ref{tab:M2PC_PhaseA_Unbalance} summarizes the sequence quantities.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_Unbalance}
+  \caption{Voltage unbalance factor \(u\) and current unbalance factor \(u_i\) under the phase-\(a\) sag with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseA_Unbalance}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_AlphaBeta}
+  \caption{\(\alpha\beta\) loci of the grid voltage and current vectors with their sequence components under the phase-\(a\) sag with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseA_AlphaBeta}
+\end{pcfigure}
+
+\begin{table}[!htbp]
   \centering
-  % Low load
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCSteadyStateLowLoad200Rpm}
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\); THD \(=0.5\%\).}
-    \label{fig:M2PCIdeal_200rpm_low}
-  \end{subfigure}\hfill
-  % Rated load
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCSteadyStateHighLoad200Rpm}
-    \caption{Rated load: \(T=3.5~\mathrm{N\,m}\); THD \(=0.1\%\).}
-    \label{fig:M2PCIdeal_200rpm_high}
-  \end{subfigure}
-  \caption{Modulated MPC (SVM-based) at 10\% rated speed (200 rpm, ideal model). Each panel shows phase currents, \(i_{dq}\), and THD.}
-  \label{fig:M2PCIdeal_200rpm}
-\end{figure}
+  \caption{Unbalance quantities and DC-link ripple of the M\textsuperscript{2}PC under the phase-\(a\) sag. Values in brackets are predicted by the sequence model.}
+  \label{tab:M2PC_PhaseA_Unbalance}
+  \input{./Chapters/CH4/Pictures/M2PC_PhaseA_Unbalance_Table.tex}
+\end{table}
 
-\subsubsection{Dynamic Performance}
-With an ideal plant/inverter (no non-linearities or disturbances), the modulated MPC tracks speed commands within the 10–50\% band (100~rpm \(\rightarrow\) 1000~rpm) cleanly at both load extremes. At \emph{low load} (10\% rated, \(0.3~\mathrm{N\,m}\)), Fig.~\ref{fig:M2PCDyn_100to1000_low} shows overshoot \(\mathbf{<10\%}\) and negligible steady-state error; at rated load (\(3.5~\mathrm{N\,m}\)), Fig.~\ref{fig:M2PCDyn_100to1000_rated} exhibits similarly well-damped behavior with a modestly slower rise. In both cases, the SVM-realized average voltage yields markedly smoother \(i_q\)/phase currents—far lower torque ripple than FCS and noticeably lower than PI—confirming robust dynamic performance across the tested range.
-% Requires in preamble:
-% \usepackage{graphicx}
-% \usepackage{subcaption}
+\subsubsection{Grid Currents}
 
-\begin{figure}[t]
+The three phase currents have nearly equal amplitudes, \(4.51\)~A, \(4.51\)~A and \(4.55\)~A (Fig.~\ref{fig:M2PC_PhaseA_VIabc}), with peaks of \(4.66\)~A, \(4.62\)~A and \(4.74\)~A. The peaks are \(13\)--\(15\%\) above the \(4.11\)~A of balanced operation (Table~\ref{tab:M2PC_SS}), because \(|V^{+}|\) is \(12\%\) lower and all the power flows through the positive sequence, but the highest one is still \(23\%\) below the \(6.15\)~A of the PI case. The displacement angles are \(-1.1^{\circ}\), \(-1.8^{\circ}\) and \(-1.5^{\circ}\). The THD is \(0.70\%\), \(0.76\%\) and \(0.79\%\) (Fig.~\ref{fig:M2PC_PhaseA_Iabc_FFT}), higher than the \(0.23\)--\(0.41\%\) of balanced operation because of a third harmonic of \(0.6\)--\(0.7\%\) caused by the \(100\)~Hz ripple of \(V_{dc}\).
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_VIabc}
+  \caption{Grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) under the phase-\(a\) sag with the M\textsuperscript{2}PC (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
+  \label{fig:M2PC_PhaseA_VIabc}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_Iabc_FFT}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) under the phase-\(a\) sag with the M\textsuperscript{2}PC (\(f_1=50\)~Hz).}
+  \label{fig:M2PC_PhaseA_Iabc_FFT}
+\end{pcfigure}
+
+With no negative-sequence current, the \(dq\) currents do not oscillate at \(2\omega\) (Fig.~\ref{fig:M2PC_PhaseA_Idq}). The \(d\)-axis current averages \(4.51\)~A, between \(4.42\)~A and \(4.61\)~A, \(0.56\)~A above its balanced value because \(|V^{+}|\) is lower. The \(q\)-axis current averages \(0.088\)~A, the small offset already seen in balanced operation (Section~\ref{sec:m2pc-sim}).
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_Idq}
+  \caption{\(d\)- and \(q\)-axis grid currents in the positive synchronous frame under the phase-\(a\) sag with the M\textsuperscript{2}PC (\(i_q^{\ast}=0\)).}
+  \label{fig:M2PC_PhaseA_Idq}
+\end{pcfigure}
+
+\subsubsection{Instantaneous Power}
+
+With balanced currents, the terms of \eqref{eq:S_expand} that contain \(\sv{I}^{-}\) disappear, and only \(\sv{V}^{-}\sv{I}^{+*}\) is left to oscillate, with an amplitude \(\tfrac32|V^{-}||I^{+}|=90.4\)~W by \eqref{eq:ripple_balanced}. The grid-side active power (Fig.~\ref{fig:M2PC_PhaseA_Pin}) averages \(655.9\)~W and oscillates by \(94.0\)~W, \(14\%\) of the average and a quarter of the PI case. The reactive power (Fig.~\ref{fig:M2PC_PhaseA_Qin}) averages \(-16.2\)~var, mainly because of the \(i_q\) offset, and oscillates by \(90.2\)~var. As shown in Section~\ref{sec:power_unbalanced}, these ripples cannot be removed while the currents stay balanced.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_Pin}
+  \caption{Grid-side active power \(p_{\mathrm{in}}\) and its average and \(2\omega\) terms under the phase-\(a\) sag with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseA_Pin}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_Qin}
+  \caption{Grid-side reactive power \(q_{\mathrm{in}}\) and its average and \(2\omega\) terms under the phase-\(a\) sag with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseA_Qin}
+\end{pcfigure}
+
+At the converter terminals (Figs.~\ref{fig:M2PC_PhaseA_Pout} and~\ref{fig:M2PC_PhaseA_Qout}), the active power averages \(645.5\)~W, \(10.4\)~W below the grid side, and oscillates by \(96.1\)~W. The inductor power (Fig.~\ref{fig:M2PC_PhaseA_PQ}) oscillates by only \(2.4\)~W, since \eqref{eq:pL} vanishes for \(\sv{I}^{-}=0\). The grid-side and converter-side ripples are therefore almost equal, as expected for balanced currents, and the difference discussed in Section~\ref{sec:dclink} disappears. The converter-side reactive power averages \(-107.7\)~var, \(91.5\)~var below the grid side, the value of \eqref{eq:qL}, and oscillates by \(87.9\)~var.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_Pout}
+  \caption{Converter-side active power \(p_{\mathrm{out}}\) and its average and \(2\omega\) terms under the phase-\(a\) sag with the M\textsuperscript{2}PC, compared with the DC-side power.}
+  \label{fig:M2PC_PhaseA_Pout}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_Qout}
+  \caption{Converter-side reactive power \(q_{\mathrm{out}}\) and its average and \(2\omega\) terms under the phase-\(a\) sag with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseA_Qout}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_PQ}
+  \caption{Grid-side and converter-side active and reactive power under the phase-\(a\) sag with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseA_PQ}
+\end{pcfigure}
+
+\subsubsection{DC Link}
+
+The DC-link voltage (Fig.~\ref{fig:M2PC_PhaseA_Vdc}) averages \(299.99\)~V and stays between \(297.5\)~V and \(302.5\)~V, a peak-to-peak ripple of \(1.65\%\), against \(6.4\%\) with the PI-based VOC and \(0.12\%\) in balanced operation. Its \(100\)~Hz component (Fig.~\ref{fig:M2PC_PhaseA_Vdc_FFT}) is \(2.30\)~V, with a THD of \(0.54\%\), against \(2.32\)~V from \eqref{eq:dcripple} and \(2.24\)~V from the sequence model. The DC current (Fig.~\ref{fig:M2PC_PhaseA_Idc}) varies between \(2.13\)~A and \(2.16\)~A.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_Vdc}
+  \caption{DC-link voltage \(V_{dc}\) under the phase-\(a\) sag with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseA_Vdc}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_Vdc_FFT}
+  \caption{Spectrum of the DC-link voltage \(V_{dc}\) relative to its DC value under the phase-\(a\) sag with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseA_Vdc_FFT}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_Idc}
+  \caption{DC current \(I_{dc}\) under the phase-\(a\) sag with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseA_Idc}
+\end{pcfigure}
+
+\subsubsection{Efficiency and Power Factor}
+
+The efficiency (Fig.~\ref{fig:M2PC_PhaseA_Eff}) falls from \(98.37\%\) in balanced operation to \(98.00\%\), as the losses rise from \(10.6\)~W to \(13.1\)~W, mostly as filter copper loss (\(10.4\)~W) due to the larger positive-sequence current. The power factor stays at \(0.9994\) and \(\cos\varphi_1\) at \(0.9996\) (Fig.~\ref{fig:M2PC_PhaseA_PF}), as in balanced operation, since the three currents are balanced and almost in phase with their voltages. With the effective apparent power of IEEE Std~1459, the power factor is lower, about \(0.990\), because this definition also counts the voltage unbalance: on an unbalanced grid, balanced currents are not the smallest currents that could deliver the same power.
+
+On the same grid as in Section~\ref{subsec:unb-pi-a}, the M\textsuperscript{2}PC keeps the currents balanced and thus avoids the inductor power and the per-phase penalties of the PI case: the peak current, the power factor and the losses stay close to balanced operation. The remaining \(2\omega\) ripple comes from \(\sv{V}^{-}\sv{I}^{+*}\), which no balanced-current strategy can avoid. It leaves a DC-link ripple of \(2.30\)~V, four times smaller than with the PI-based VOC and within \(3\%\) of the analysis.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_Eff}
+  \caption{Efficiency \(\eta=P_{dc}/P\) under the phase-\(a\) sag with the M\textsuperscript{2}PC, computed over a ten-cycle (\(200\)~ms) sliding window.}
+  \label{fig:M2PC_PhaseA_Eff}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseA_PF}
+  \caption{Power factor \(\mathrm{PF}=P/S\) and displacement factor \(\cos\varphi_1\) under the phase-\(a\) sag with the M\textsuperscript{2}PC, computed over a one-cycle sliding window.}
+  \label{fig:M2PC_PhaseA_PF}
+\end{pcfigure}
+
+\FloatBarrier
+\subsection{Unbalance in Phase B and Phase C Using \texorpdfstring{M\textsuperscript{2}PC}{M2PC}}
+\label{subsec:unb-m2pc-bc}
+
+On the grid of Section~\ref{subsec:unb-pi-bc}, with \(|V^{+}|=110\)~V, \(|V^{-}|=|V^{0}|=11.55\)~V and \(u=10.50\%\) (Fig.~\ref{fig:M2PC_PhaseBC_SeqV}), the M\textsuperscript{2}PC again keeps the currents balanced (Fig.~\ref{fig:M2PC_PhaseBC_SeqI}). The positive-sequence current is \(|I^{+}|=3.96\)~A and the negative-sequence current \(0.02\)~A, so \(u_i=0.60\%\), against \(47.7\%\) with the PI-based VOC. The converter produces \(11.6\)~V of negative-sequence voltage, practically the \(11.5\)~V of the grid.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_SeqV}
+  \caption{Grid phase voltages with phase~\(b\) at \(90\)~V and phase~\(c\) at \(130\)~V and their positive-, negative- and zero-sequence amplitudes (M\textsuperscript{2}PC run).}
+  \label{fig:M2PC_PhaseBC_SeqV}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_SeqI}
+  \caption{Grid currents and their positive-, negative- and zero-sequence amplitudes under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseBC_SeqI}
+\end{pcfigure}
+
+The current unbalance factor stays between \(0.51\%\) and \(0.66\%\) (Fig.~\ref{fig:M2PC_PhaseBC_Unbalance}). The voltage ellipse (Fig.~\ref{fig:M2PC_PhaseBC_AlphaBeta}) is that of the PI case, and the current traces a circle of radius \(3.96\)~A. Table~\ref{tab:M2PC_PhaseBC_Unbalance} summarizes the sequence quantities.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_Unbalance}
+  \caption{Voltage unbalance factor \(u\) and current unbalance factor \(u_i\) under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseBC_Unbalance}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_AlphaBeta}
+  \caption{\(\alpha\beta\) loci of the grid voltage and current vectors with their sequence components under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseBC_AlphaBeta}
+\end{pcfigure}
+
+\begin{table}[!htbp]
   \centering
-  % --- (a) Low load ---
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCDynamicResponseLowLoad}
-    \caption{Low load: \(T=0.3~\mathrm{N\,m}\). Overshoot \(<10\%\); negligible steady-state error; smooth \(i_q\)/phase currents.}
-    \label{fig:M2PCDyn_100to1000_low}
-  \end{subfigure}\hfill
-  % --- (b) Rated load ---
-  \begin{subfigure}{0.485\textwidth}
-    \centering
-    % Replace with your exported plot/image
-    \includegraphics[width=\linewidth]{./MPCDynamicResponseHighLoad}
-    \caption{Rated load: \(T=3.5~\mathrm{N\,m}\). Overshoot \(<10\%\); slightly slower rise; very low torque ripple.}
-    \label{fig:M2PCDyn_100to1000_rated}
-  \end{subfigure}
+  \caption{Unbalance quantities and DC-link ripple of the M\textsuperscript{2}PC under the phase-\(b\)/\(c\) unbalance. Values in brackets are predicted by the sequence model.}
+  \label{tab:M2PC_PhaseBC_Unbalance}
+  \input{./Chapters/CH4/Pictures/M2PC_PhaseBC_Unbalance_Table.tex}
+\end{table}
 
-  \caption{Modulated MPC (SVM-based) dynamic response (ideal model) for speed changes within the \(10\%\!\to\!50\%\) rated band (100~rpm to 1000~rpm). Each panel shows command vs.\ speed, \(i_q\), and phase currents. The modulated formulation yields markedly smoother currents and lower torque ripple than FCS and PI.}
-  \label{fig:M2PCDyn_100to1000}
-\end{figure}
+\subsubsection{Grid Currents}
 
-\subsubsection{Parameter Variation}
-At 5\% rated speed (100~rpm), using a biased prediction model (\(R_s{+}25\%\), \(L_{d,q}{-}25\%\)) leaves the modulated MPC’s steady-state quality unchanged: phase-current THD stays at 0.3\% (Fig.~\ref{fig:M2PCParamVariation}). The fixed-frequency, SVM-based actuation and per-sample voltage optimization make the controller largely insensitive to moderate \(R\!-\!L\) errors—more robust than PI (1.3\% \(\rightarrow\) 1.7\%) and far better than FCS (32\% \(\rightarrow\) 41\%).
+The phase currents have amplitudes of \(3.98\)~A, \(3.94\)~A and \(3.96\)~A (Fig.~\ref{fig:M2PC_PhaseBC_VIabc}) and peaks of \(4.15\)~A, \(4.07\)~A and \(4.11\)~A. Since \(|V^{+}|\) is unchanged, these are the values of balanced operation (\(4.11\)~A peak, Table~\ref{tab:M2PC_SS}), and the highest peak is \(29\%\) below the \(5.81\)~A of the PI case. The displacement angles are \(-1.4^{\circ}\), \(-1.3^{\circ}\) and \(-1.9^{\circ}\). The THD is \(0.60\%\), \(0.74\%\) and \(0.66\%\) (Fig.~\ref{fig:M2PC_PhaseBC_Iabc_FFT}), again led by a third harmonic of \(0.55\)--\(0.62\%\) from the \(100\)~Hz ripple of \(V_{dc}\).
 
-% Requires in preamble:
-% \usepackage{graphicx}
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_VIabc}
+  \caption{Grid phase voltages \(v_{abc}\) and currents \(i_{abc}\) under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC (\(V_{dc}^{\ast}=300\)~V, \(R_l=140~\Omega\)).}
+  \label{fig:M2PC_PhaseBC_VIabc}
+\end{pcfigure}
 
-\begin{figure}[H]
-  \centering
-  % Replace with your exported composite plot (speed, dq currents, phase currents, THD)
-  \includegraphics[width=0.6\linewidth]{./MPCParameterVariation}
-  \caption{Modulated MPC under parameter variation at 5\% rated speed (100 rpm, ideal model).
-  The prediction model uses \(R_s{+}25\%\) and \(L_{d,q}{-}25\%\). The figure reports  phase currents, \(d\)- and \(q\)-axis currents, and the THD comparison, which remains at \(\mathbf{0.3\%}\)—indistinguishable from the no-variation case—indicating high robustness of bandwidth/cutoff and harmonic performance.}
-  \label{fig:M2PCParamVariation}
-\end{figure}
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_Iabc_FFT}
+  \caption{Harmonic spectrum of the grid currents \(i_{abc}\) under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC (\(f_1=50\)~Hz).}
+  \label{fig:M2PC_PhaseBC_Iabc_FFT}
+\end{pcfigure}
 
-\subsubsection{Load Variation}
-At 1000 rpm the load torque was stepped from 10\% to 100\% of rated in 20\% increments, each held to steady state. As shown in Fig.~\ref{fig:M2PCLoadVariation}, the modulated MPC maintains the commanded speed without droop; \(i_q\) increases in clean, proportional steps to furnish the added torque, and the phase currents remain smooth thanks to the fixed-frequency SVM realization of the optimized average voltage. Transients are well damped and steady-state ripple stays low throughout, evidencing robust disturbance rejection under load changes.
-% Requires in preamble:
-% \usepackage{graphicx}
+The \(dq\) currents (Fig.~\ref{fig:M2PC_PhaseBC_Idq}) show no \(2\omega\) oscillation. The \(d\)-axis current averages its balanced value of \(3.95\)~A, between \(3.87\)~A and \(4.03\)~A, and the \(q\)-axis current keeps its offset of \(0.082\)~A.
 
-\begin{figure}[H]
-  \centering
-  % Replace with your exported composite plot that contains
-  % (left) speed response, (middle) dq-currents, (right) phase currents
-  \includegraphics[width=0.6\linewidth]{./MPCLoadVariation}
-  \caption{Modulated MPC under load variation at 50\% rated speed (1000 rpm, ideal model).
-  The composite figure shows motor speed, \(q\)-axis currents, and phase currents during torque steps from 10\% to 100\% of rated in 20\% increments.}
-  \label{fig:M2PCLoadVariation}
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_Idq}
+  \caption{\(d\)- and \(q\)-axis grid currents in the positive synchronous frame under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC (\(i_q^{\ast}=0\)).}
+  \label{fig:M2PC_PhaseBC_Idq}
+\end{pcfigure}
+
+\subsubsection{Instantaneous Power}
+
+Only \(\sv{V}^{-}\sv{I}^{+*}\) is left to oscillate, with an amplitude \(\tfrac32|V^{-}||I^{+}|=68.6\)~W by \eqref{eq:ripple_balanced}. The grid-side active power (Fig.~\ref{fig:M2PC_PhaseBC_Pin}) averages \(653.4\)~W and oscillates by \(71.6\)~W, \(11\%\) of the average and about a fifth of the PI case. The reactive power (Fig.~\ref{fig:M2PC_PhaseBC_Qin}) averages \(-17.0\)~var, mainly because of the \(i_q\) offset, and oscillates by \(68.6\)~var.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_Pin}
+  \caption{Grid-side active power \(p_{\mathrm{in}}\) and its average and \(2\omega\) terms under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseBC_Pin}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_Qin}
+  \caption{Grid-side reactive power \(q_{\mathrm{in}}\) and its average and \(2\omega\) terms under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseBC_Qin}
+\end{pcfigure}
+
+At the converter terminals (Figs.~\ref{fig:M2PC_PhaseBC_Pout} and~\ref{fig:M2PC_PhaseBC_Qout}), the active power averages \(645.4\)~W, \(8.0\)~W below the grid side, and oscillates by \(73.0\)~W. The inductor power (Fig.~\ref{fig:M2PC_PhaseBC_PQ}) oscillates by only \(1.6\)~W, so the two sides again have almost the same ripple. The converter-side reactive power averages \(-87.2\)~var, \(70.2\)~var below the grid side, the value of \eqref{eq:qL}, and oscillates by \(67.1\)~var.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_Pout}
+  \caption{Converter-side active power \(p_{\mathrm{out}}\) and its average and \(2\omega\) terms under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC, compared with the DC-side power.}
+  \label{fig:M2PC_PhaseBC_Pout}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_Qout}
+  \caption{Converter-side reactive power \(q_{\mathrm{out}}\) and its average and \(2\omega\) terms under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseBC_Qout}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_PQ}
+  \caption{Grid-side and converter-side active and reactive power under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseBC_PQ}
+\end{pcfigure}
+
+\subsubsection{DC Link}
+
+The DC-link voltage (Fig.~\ref{fig:M2PC_PhaseBC_Vdc}) averages \(299.99\)~V and stays between \(298.0\)~V and \(301.9\)~V, a peak-to-peak ripple of \(1.28\%\), against \(6.0\%\) with the PI-based VOC. Its \(100\)~Hz component (Fig.~\ref{fig:M2PC_PhaseBC_Vdc_FFT}) is \(1.75\)~V, with a THD of \(0.41\%\), against \(1.76\)~V from \eqref{eq:dcripple} and \(1.70\)~V from the sequence model. The DC current (Fig.~\ref{fig:M2PC_PhaseBC_Idc}) varies between \(2.13\)~A and \(2.16\)~A.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_Vdc}
+  \caption{DC-link voltage \(V_{dc}\) under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseBC_Vdc}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_Vdc_FFT}
+  \caption{Spectrum of the DC-link voltage \(V_{dc}\) relative to its DC value under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseBC_Vdc_FFT}
+\end{pcfigure}
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_Idc}
+  \caption{DC current \(I_{dc}\) under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC.}
+  \label{fig:M2PC_PhaseBC_Idc}
+\end{pcfigure}
+
+\subsubsection{Efficiency and Power Factor}
+
+The efficiency (Fig.~\ref{fig:M2PC_PhaseBC_Eff}) is \(98.37\%\), as in balanced operation, with \(10.7\)~W of losses, \(8.0\)~W of them filter copper loss. The power factor stays at \(0.9993\), or about \(0.994\) with the effective apparent power of IEEE Std~1459, and \(\cos\varphi_1\) at \(0.9996\) (Fig.~\ref{fig:M2PC_PhaseBC_PF}). With \(|V^{+}|\) unchanged and the currents balanced, the M\textsuperscript{2}PC therefore stays at its balanced operating point, and the unbalance shows only as a DC-link ripple of \(1.75\)~V.
+
+\begin{pcfigure}
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_Eff}
+  \caption{Efficiency \(\eta=P_{dc}/P\) under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC, computed over a ten-cycle (\(200\)~ms) sliding window.}
+  \label{fig:M2PC_PhaseBC_Eff}
+\end{pcfigure}
+
+% Float pages from here to the end of the chapter start at the top (reset in CH5).
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
+% Last figure of the chapter with the closing paragraph in the same float, so the
+% paragraph follows the figure on its page (text after the figures would print first).
+\begin{figure}[!htbp]
+  \begin{lrbox}{\pcbox}\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=\linewidth]{M2PC_PhaseBC_PF}
+  \caption{Power factor \(\mathrm{PF}=P/S\) and displacement factor \(\cos\varphi_1\) under the phase-\(b\)/\(c\) unbalance with the M\textsuperscript{2}PC, computed over a one-cycle sliding window.}
+  \label{fig:M2PC_PhaseBC_PF}
+  \end{minipage}\end{lrbox}\checkoddpage
+  \makebox[\linewidth][l]{\hspace*{\ifoddpage-5mm\else5mm\fi}\usebox{\pcbox}}
+  \par\bigskip
+  \setlength{\parindent}{12pt}\indent
+Across the four tests, the simulations confirm the analysis of this chapter: every \(2\omega\) power oscillation comes from the cross-sequence products of \eqref{eq:S_expand}, and the resulting DC-link ripple agrees with \eqref{eq:dcripple} to within \(5\%\). The two controllers differ in how they handle the negative-sequence current. The PI current loops, with a \(100\)~Hz bandwidth, see it exactly at \(100\)~Hz and reject it only in part (\(u_i\approx47\%\)), whereas the M\textsuperscript{2}PC, which corrects the predicted current error at every sample, keeps \(u_i\) below \(0.7\%\). With balanced currents, the M\textsuperscript{2}PC lowers the peak current by \(23\)--\(29\%\), keeps the power factor at \(0.999\) (\(0.990\)--\(0.994\) with the effective apparent power of IEEE Std~1459) and reduces the DC-link ripple by a factor of four to five. The product \(\sv{V}^{-}\sv{I}^{+*}\) still leaves a \(2\omega\) ripple in \(p_{\mathrm{in}}\) and \(p_{\mathrm{out}}\), which, as shown in Section~\ref{sec:power_unbalanced}, only a controlled negative-sequence current can remove. Chapter~\ref{ch:proposed} uses the fast current tracking of the M\textsuperscript{2}PC to regulate these powers directly.
 \end{figure}
 
 % bridge to proposed controller
