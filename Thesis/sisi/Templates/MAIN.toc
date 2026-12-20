@@ -1,8 +1,8 @@
 \contentsline {chapter}{List of Tables}{vi}{Doc-Start}%
-\contentsline {chapter}{List of Figures}{xi}{Doc-Start}%
-\contentsline {chapter}{List of Abbreviations}{xii}{Doc-Start}%
-\contentsline {chapter}{List of Symbols}{xii}{Doc-Start}%
-\contentsline {chapter}{Abstract}{xii}{Doc-Start}%
+\contentsline {chapter}{List of Figures}{xviii}{Doc-Start}%
+\contentsline {chapter}{List of Abbreviations}{xix}{Doc-Start}%
+\contentsline {chapter}{List of Symbols}{xix}{Doc-Start}%
+\contentsline {chapter}{Abstract}{xix}{Doc-Start}%
 \contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Motivation and context}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Problem statement}{1}{section.1.2}%
@@ -52,89 +52,116 @@
 \contentsline {subsubsection}{\numberline {3.4.3.2}Circuit Parameters Increased by 50\%}{80}{subsubsection.3.4.3.2}%
 \contentsline {chapter}{\numberline {4}Unbalanced Grid Operating Conditions of Three-Phase Active Front-End Rectifiers}{85}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Introduction to Unbalanced Grid Operating Conditions}{85}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Mathematical Representation of Unbalanced Three-Phase Voltages}{86}{section.4.2}%
+\contentsline {section}{\numberline {4.2}Mathematical Representation of Unbalanced Three-Phase Voltages}{85}{section.4.2}%
 \contentsline {section}{\numberline {4.3}Representation in the Stationary $\alpha \beta $ Reference Frame}{86}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Clarke transformation and space vectors}{86}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Quadrature signals and the stationary-frame form used by Li et al.}{87}{subsection.4.3.2}%
-\contentsline {section}{\numberline {4.4}Representation in the Positive and Negative Synchronous $dq$ Frames}{88}{section.4.4}%
+\contentsline {subsection}{\numberline {4.3.1}Clarke Transformation and Space Vectors}{86}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Quadrature Signals}{87}{subsection.4.3.2}%
+\contentsline {section}{\numberline {4.4}Representation in the Positive and Negative Synchronous $dq$ Frames}{87}{section.4.4}%
 \contentsline {section}{\numberline {4.5}Mathematical Model of the AFE Rectifier Under Grid Unbalance}{88}{section.4.5}%
-\contentsline {section}{\numberline {4.6}Circuit equations and sign convention}{89}{section.4.6}%
-\contentsline {section}{\numberline {4.7}Sequence-frame dynamics}{90}{section.4.7}%
-\contentsline {section}{\numberline {4.8}DC-link dynamics and power balance}{91}{section.4.8}%
-\contentsline {section}{\numberline {4.9}Instantaneous Active and Reactive Power Under Unbalanced Conditions}{91}{section.4.9}%
-\contentsline {subsection}{\numberline {4.9.1}Derivation of the coefficients}{91}{subsection.4.9.1}%
-\contentsline {subsection}{\numberline {4.9.2}Matrix form and its use}{92}{subsection.4.9.2}%
-\contentsline {section}{\numberline {4.10}Average versus second-harmonic terms, and harmonics}{92}{section.4.10}%
-\contentsline {section}{\numberline {4.11}Stationary-frame form}{92}{section.4.11}%
-\contentsline {section}{\numberline {4.12}Effect of Unbalanced Grid Voltages on the DC-Link Voltage}{93}{section.4.12}%
-\contentsline {subsection}{\numberline {4.12.1}From rectifier power ripple to voltage ripple}{93}{subsection.4.12.1}%
-\contentsline {subsection}{\numberline {4.12.2}Why grid-side power control is not enough}{93}{subsection.4.12.2}%
-\contentsline {section}{\numberline {4.13}Modeling and Simulations}{95}{section.4.13}%
-\contentsline {subsubsection}{\numberline {4.13.0.1}Steady State Operation}{95}{subsubsection.4.13.0.1}%
-\contentsline {subsubsection}{\numberline {4.13.0.2}Low Speed Operation}{95}{subsubsection.4.13.0.2}%
-\contentsline {subsubsection}{\numberline {4.13.0.3}Dynamic Performance}{96}{subsubsection.4.13.0.3}%
-\contentsline {subsubsection}{\numberline {4.13.0.4}Parameter Variation}{97}{subsubsection.4.13.0.4}%
-\contentsline {subsubsection}{\numberline {4.13.0.5}Load Variation}{98}{subsubsection.4.13.0.5}%
-\contentsline {chapter}{\numberline {5}Proposed Input--Output Power Control Based Modulated Model Predictive Control Under Unbalanced Grid Conditions}{99}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Introduction}{99}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Power Control Objectives Under Unbalanced Grid Voltage}{100}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Notation and link with the previous chapters}{100}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Candidate control objectives}{101}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Degrees of freedom}{101}{subsection.5.2.3}%
-\contentsline {subsection}{\numberline {5.2.4}Active power reference from the DC-link voltage loop}{102}{subsection.5.2.4}%
-\contentsline {section}{\numberline {5.3}Review of Power Control Strategies for Unbalanced Operation}{102}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Classification}{102}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Balanced positive-sequence current control}{104}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}Input-power control (IPC)}{104}{subsection.5.3.3}%
-\contentsline {subsection}{\numberline {5.3.4}Output-power control (OPC)}{105}{subsection.5.3.4}%
-\contentsline {subsection}{\numberline {5.3.5}Input--output power control (IOPC)}{105}{subsection.5.3.5}%
-\contentsline {subsection}{\numberline {5.3.6}Current-control structures}{106}{subsection.5.3.6}%
-\contentsline {subsection}{\numberline {5.3.7}Comparative assessment}{107}{subsection.5.3.7}%
-\contentsline {subsection}{\numberline {5.3.8}Selection of IOPC for the proposed controller}{108}{subsection.5.3.8}%
-\contentsline {section}{\numberline {5.4}Instantaneous Power in the Stationary Frame Using Quadrature Signals}{109}{section.5.4}%
-\contentsline {section}{\numberline {5.5}IOPC Current Reference Generation in the Stationary Frame}{109}{section.5.5}%
-\contentsline {subsection}{\numberline {5.5.1}Power conditions as a linear system}{109}{subsection.5.5.1}%
-\contentsline {subsection}{\numberline {5.5.2}Closed-form solution}{110}{subsection.5.5.2}%
-\contentsline {subsection}{\numberline {5.5.3}Elimination of the delayed control variables}{111}{subsection.5.5.3}%
-\contentsline {subsection}{\numberline {5.5.4}Generation of the quadrature grid voltage}{111}{subsection.5.5.4}%
-\contentsline {subsection}{\numberline {5.5.5}Singularity protection, current limiting, and voltage feasibility}{112}{subsection.5.5.5}%
-\contentsline {paragraph}{Singularity.}{112}{section*.116}%
-\contentsline {paragraph}{Current limiting.}{112}{section*.116}%
-\contentsline {paragraph}{Voltage feasibility.}{113}{equation.5.5.28}%
-\contentsline {subsection}{\numberline {5.5.6}Prediction of the current reference}{113}{subsection.5.5.6}%
-\contentsline {section}{\numberline {5.6}Proposed IOPC-Based Modulated Model Predictive Control}{113}{section.5.6}%
-\contentsline {subsection}{\numberline {5.6.1}Methodology}{113}{subsection.5.6.1}%
-\contentsline {subsection}{\numberline {5.6.2}Prediction model in the stationary frame}{114}{subsection.5.6.2}%
-\contentsline {subsection}{\numberline {5.6.3}Grid-voltage prediction under unbalance}{115}{subsection.5.6.3}%
-\contentsline {subsection}{\numberline {5.6.4}Delay compensation and two-step prediction}{115}{subsection.5.6.4}%
-\contentsline {subsection}{\numberline {5.6.5}Voltage vectors}{115}{subsection.5.6.5}%
-\contentsline {subsection}{\numberline {5.6.6}Reference voltage and duty cycles}{115}{subsection.5.6.6}%
-\contentsline {subsection}{\numberline {5.6.7}Cost function and vector selection}{116}{subsection.5.6.7}%
-\contentsline {subsection}{\numberline {5.6.8}Modulation and update}{116}{subsection.5.6.8}%
-\contentsline {subsection}{\numberline {5.6.9}Relation to the controller of Chapter~3}{117}{subsection.5.6.9}%
-\contentsline {section}{\numberline {5.7}Analysis of the Proposed Controller}{117}{section.5.7}%
-\contentsline {subsection}{\numberline {5.7.1}DC-link voltage}{117}{subsection.5.7.1}%
-\contentsline {subsection}{\numberline {5.7.2}Grid-side power and current quality}{117}{subsection.5.7.2}%
-\contentsline {subsection}{\numberline {5.7.3}Sensitivity to parameters}{118}{subsection.5.7.3}%
-\contentsline {subsection}{\numberline {5.7.4}Computational burden}{118}{subsection.5.7.4}%
-\contentsline {section}{\numberline {5.8}Algorithm Summary}{119}{section.5.8}%
-\contentsline {section}{\numberline {5.9}Modeling and Simulations}{121}{section.5.9}%
-\contentsline {section}{\numberline {5.10}Chapter Summary}{121}{section.5.10}%
-\contentsline {chapter}{\numberline {6}Proposed Controller}{122}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Harmonic Extraction Methodology}{122}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Harmonic Sources in PMSM: Inverter Non-Linearities Effects}{123}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Hybrid Modulated Model Predictive Controller with Non-Linearities Harmonics Prediction}{125}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Control Algorithm Summary}{129}{section.6.4}%
-\contentsline {section}{\numberline {6.5}Simulation Modeling}{130}{section.6.5}%
-\contentsline {subsection}{\numberline {6.5.1}Steady State Operation}{130}{subsection.6.5.1}%
-\contentsline {subsection}{\numberline {6.5.2}Low Speed Operation}{131}{subsection.6.5.2}%
-\contentsline {subsection}{\numberline {6.5.3}Dynamic Performance}{131}{subsection.6.5.3}%
-\contentsline {subsection}{\numberline {6.5.4}Parameter Variation}{132}{subsection.6.5.4}%
-\contentsline {subsection}{\numberline {6.5.5}Load Variation}{132}{subsection.6.5.5}%
-\contentsline {section}{\numberline {6.6}Experimental Validation}{133}{section.6.6}%
-\contentsline {subsection}{\numberline {6.6.1}Steady-State Performance}{134}{subsection.6.6.1}%
-\contentsline {subsection}{\numberline {6.6.2}Dynamic Response}{136}{subsection.6.6.2}%
-\contentsline {subsection}{\numberline {6.6.3}Parameter Variation}{137}{subsection.6.6.3}%
-\contentsline {subsection}{\numberline {6.6.4}CPU Load Consumption}{138}{subsection.6.6.4}%
-\contentsline {chapter}{\numberline {7}Conclusion and Future Work}{140}{chapter.7}%
-\contentsline {chapter}{References}{142}{section*.134}%
+\contentsline {subsection}{\numberline {4.5.1}Circuit Equations and Sign Convention}{88}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Sequence-Frame Dynamics}{88}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Power Flow and Power Balance}{90}{subsection.4.5.3}%
+\contentsline {section}{\numberline {4.6}Instantaneous Active and Reactive Power Under Unbalanced Conditions}{92}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Power Coefficients}{92}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Powers at the Converter Terminals}{93}{subsection.4.6.2}%
+\contentsline {subsection}{\numberline {4.6.3}Matrix Form and Controllability}{93}{subsection.4.6.3}%
+\contentsline {subsection}{\numberline {4.6.4}Average and Oscillating Terms}{94}{subsection.4.6.4}%
+\contentsline {subsection}{\numberline {4.6.5}Stationary-Frame Form}{94}{subsection.4.6.5}%
+\contentsline {section}{\numberline {4.7}Effect of Unbalanced Grid Voltages on the DC-Link \mbox {Voltage}}{94}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}From Converter Power Ripple to DC-Link Voltage Ripple}{94}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}Why Grid-Side Power Control Is Not Enough}{95}{subsection.4.7.2}%
+\contentsline {section}{\numberline {4.8}Simulation Results}{96}{section.4.8}%
+\contentsline {subsection}{\numberline {4.8.1}Unbalance in Phase A Using the PI-Based VOC}{96}{subsection.4.8.1}%
+\contentsline {subsubsection}{\numberline {4.8.1.1}Grid Currents}{96}{subsubsection.4.8.1.1}%
+\contentsline {subsubsection}{\numberline {4.8.1.2}Instantaneous Power}{102}{subsubsection.4.8.1.2}%
+\contentsline {subsubsection}{\numberline {4.8.1.3}DC Link}{102}{subsubsection.4.8.1.3}%
+\contentsline {subsubsection}{\numberline {4.8.1.4}Efficiency and Power Factor}{102}{subsubsection.4.8.1.4}%
+\contentsline {subsection}{\numberline {4.8.2}Unbalance in Phase B and Phase C Using the PI-Based VOC}{110}{subsection.4.8.2}%
+\contentsline {subsubsection}{\numberline {4.8.2.1}Grid Currents}{110}{subsubsection.4.8.2.1}%
+\contentsline {subsubsection}{\numberline {4.8.2.2}Instantaneous Power}{115}{subsubsection.4.8.2.2}%
+\contentsline {subsubsection}{\numberline {4.8.2.3}DC Link}{115}{subsubsection.4.8.2.3}%
+\contentsline {subsubsection}{\numberline {4.8.2.4}Efficiency and Power Factor}{115}{subsubsection.4.8.2.4}%
+\contentsline {subsection}{\numberline {4.8.3}Unbalance in Phase A Using M\textsuperscript {2}PC}{123}{subsection.4.8.3}%
+\contentsline {subsubsection}{\numberline {4.8.3.1}Grid Currents}{123}{subsubsection.4.8.3.1}%
+\contentsline {subsubsection}{\numberline {4.8.3.2}Instantaneous Power}{129}{subsubsection.4.8.3.2}%
+\contentsline {subsubsection}{\numberline {4.8.3.3}DC Link}{129}{subsubsection.4.8.3.3}%
+\contentsline {subsubsection}{\numberline {4.8.3.4}Efficiency and Power Factor}{129}{subsubsection.4.8.3.4}%
+\contentsline {subsection}{\numberline {4.8.4}Unbalance in Phase B and Phase C Using M\textsuperscript {2}PC}{137}{subsection.4.8.4}%
+\contentsline {subsubsection}{\numberline {4.8.4.1}Grid Currents}{140}{subsubsection.4.8.4.1}%
+\contentsline {subsubsection}{\numberline {4.8.4.2}Instantaneous Power}{141}{subsubsection.4.8.4.2}%
+\contentsline {subsubsection}{\numberline {4.8.4.3}DC Link}{147}{subsubsection.4.8.4.3}%
+\contentsline {subsubsection}{\numberline {4.8.4.4}Efficiency and Power Factor}{147}{subsubsection.4.8.4.4}%
+\contentsline {chapter}{\numberline {5}Proposed Input--Output Power Control Based Modulated Model Predictive Control Under Unbalanced Grid Conditions}{150}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{150}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Power Control Objectives Under Unbalanced Grid Voltage}{151}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Notation and Link With the Previous Chapters}{151}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Candidate Control Objectives}{152}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Degrees of Freedom}{152}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Active Power Reference From the DC-Link Voltage Loop}{153}{subsection.5.2.4}%
+\contentsline {section}{\numberline {5.3}Review of Power Control Strategies for Unbalanced Operation}{153}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Classification}{153}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Balanced Positive-Sequence Current Control}{154}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Input-Power Control (IPC)}{154}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Output-Power Control (OPC)}{156}{subsection.5.3.4}%
+\contentsline {subsection}{\numberline {5.3.5}Input--Output Power Control (IOPC)}{157}{subsection.5.3.5}%
+\contentsline {subsection}{\numberline {5.3.6}Current-Control Structures}{157}{subsection.5.3.6}%
+\contentsline {subsection}{\numberline {5.3.7}Comparative Assessment}{158}{subsection.5.3.7}%
+\contentsline {subsection}{\numberline {5.3.8}Selection of IOPC for the Proposed Controller}{160}{subsection.5.3.8}%
+\contentsline {section}{\numberline {5.4}Instantaneous Power in the Stationary Frame Using Quadrature Signals}{160}{section.5.4}%
+\contentsline {section}{\numberline {5.5}IOPC Current Reference Generation in the Stationary Frame}{161}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Power Conditions as a Linear System}{161}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Closed-Form Solution}{161}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}Elimination of the Delayed Control Variables}{163}{subsection.5.5.3}%
+\contentsline {subsection}{\numberline {5.5.4}Generation of the Quadrature Grid Voltage}{163}{subsection.5.5.4}%
+\contentsline {subsection}{\numberline {5.5.5}Prediction of the Current Reference}{164}{subsection.5.5.5}%
+\contentsline {section}{\numberline {5.6}Proposed IOPC-Based Modulated Model Predictive Control}{164}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Methodology}{164}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Prediction Model}{165}{subsection.5.6.2}%
+\contentsline {subsection}{\numberline {5.6.3}Grid-Voltage Prediction Under Unbalance}{165}{subsection.5.6.3}%
+\contentsline {subsection}{\numberline {5.6.4}Delay Compensation and Two-Step Prediction}{166}{subsection.5.6.4}%
+\contentsline {subsection}{\numberline {5.6.5}Voltage Vectors}{166}{subsection.5.6.5}%
+\contentsline {subsection}{\numberline {5.6.6}Reference Voltage and Duty Cycles}{166}{subsection.5.6.6}%
+\contentsline {subsection}{\numberline {5.6.7}Cost Function and Vector Selection}{167}{subsection.5.6.7}%
+\contentsline {subsection}{\numberline {5.6.8}Modulation and Update}{167}{subsection.5.6.8}%
+\contentsline {section}{\numberline {5.7}Analysis of the Proposed Controller}{167}{section.5.7}%
+\contentsline {subsection}{\numberline {5.7.1}DC-Link Voltage}{167}{subsection.5.7.1}%
+\contentsline {subsection}{\numberline {5.7.2}Grid-Side Power and Current Quality}{168}{subsection.5.7.2}%
+\contentsline {section}{\numberline {5.8}Algorithm Summary}{168}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Simulation Results}{171}{section.5.9}%
+\contentsline {subsection}{\numberline {5.9.1}Steady-State Operation}{171}{subsection.5.9.1}%
+\contentsline {subsection}{\numberline {5.9.2}Unbalanced Grid Operation}{175}{subsection.5.9.2}%
+\contentsline {subsubsection}{\numberline {5.9.2.1}Unbalance in Phase A Using the Proposed IOPC-M\textsuperscript {2}PC}{175}{subsubsection.5.9.2.1}%
+\contentsline {paragraph}{Grid currents.}{178}{table.caption.196}%
+\contentsline {paragraph}{Input and output powers.}{181}{figure.caption.199}%
+\contentsline {paragraph}{DC link.}{181}{figure.caption.204}%
+\contentsline {paragraph}{Efficiency and power factor.}{181}{figure.caption.207}%
+\contentsline {subsubsection}{\numberline {5.9.2.2}Unbalance in Phase B and Phase C Using the Proposed IOPC-M\textsuperscript {2}PC}{189}{subsubsection.5.9.2.2}%
+\contentsline {paragraph}{Grid currents.}{189}{table.caption.214}%
+\contentsline {paragraph}{Input and output powers.}{195}{figure.caption.217}%
+\contentsline {paragraph}{DC link.}{195}{figure.caption.222}%
+\contentsline {paragraph}{Efficiency and power factor.}{195}{figure.caption.225}%
+\contentsline {subsection}{\numberline {5.9.3}Load Variation}{203}{subsection.5.9.3}%
+\contentsline {subsubsection}{\numberline {5.9.3.1}Load Decrease (Underloading)}{203}{subsubsection.5.9.3.1}%
+\contentsline {subsubsection}{\numberline {5.9.3.2}Load Increase (Overloading)}{209}{subsubsection.5.9.3.2}%
+\contentsline {subsection}{\numberline {5.9.4}Parameter Variation}{215}{subsection.5.9.4}%
+\contentsline {subsubsection}{\numberline {5.9.4.1}Circuit Parameters Decreased by 50\%}{215}{subsubsection.5.9.4.1}%
+\contentsline {subsubsection}{\numberline {5.9.4.2}Circuit Parameters Increased by 50\%}{220}{subsubsection.5.9.4.2}%
+\contentsline {section}{\numberline {5.10}Chapter Summary}{225}{section.5.10}%
+\contentsline {chapter}{\numberline {6}Proposed Controller}{226}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Harmonic Extraction Methodology}{226}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Harmonic Sources in PMSM: Inverter Non-Linearities Effects}{227}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Hybrid Modulated Model Predictive Controller with Non-Linearities Harmonics Prediction}{229}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Control Algorithm Summary}{233}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Simulation Modeling}{234}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}Steady State Operation}{234}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}Low Speed Operation}{235}{subsection.6.5.2}%
+\contentsline {subsection}{\numberline {6.5.3}Dynamic Performance}{236}{subsection.6.5.3}%
+\contentsline {subsection}{\numberline {6.5.4}Parameter Variation}{236}{subsection.6.5.4}%
+\contentsline {subsection}{\numberline {6.5.5}Load Variation}{237}{subsection.6.5.5}%
+\contentsline {section}{\numberline {6.6}Experimental Validation}{238}{section.6.6}%
+\contentsline {subsection}{\numberline {6.6.1}Steady-State Performance}{238}{subsection.6.6.1}%
+\contentsline {subsection}{\numberline {6.6.2}Dynamic Response}{240}{subsection.6.6.2}%
+\contentsline {subsection}{\numberline {6.6.3}Parameter Variation}{242}{subsection.6.6.3}%
+\contentsline {subsection}{\numberline {6.6.4}CPU Load Consumption}{242}{subsection.6.6.4}%
+\contentsline {chapter}{\numberline {7}Conclusion and Future Work}{244}{chapter.7}%
+\contentsline {chapter}{References}{246}{section*.279}%

@@ -1,0 +1,254 @@
+% =====================================================================
+% Power control strategies on the power path (Fig. "c5-strategies", Chapter 5).
+% Same visual language as Fig. powerflow (AFE_PowerFlow_TikZ.tex): zones,
+% measurement planes, active-power band.
+% Requires: tikz (arrows.meta, backgrounds, calc, positioning), circuitikz,
+%           amssymb, \sv and \Pref from CH4.tex / CH5.tex
+% One lane per strategy: conditions are pinned to the plane where they hold
+% (one dot per scalar quantity); a qualitative DC-link voltage sketch and
+% the main advantages and drawbacks close each lane. No numerical results.
+% =====================================================================
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    american, thick,
+    font=\large,
+    line cap=round,
+    line join=round,
+    region/.style={draw=#1!55!black, dashed, line width=0.6pt, rounded corners=4pt, fill=#1!35},
+    regtitle/.style={font=\large\itshape, text=black!70, inner sep=4pt},
+    plane/.style={black!65, dash pattern=on 5pt off 3pt, line width=0.9pt},
+    tag/.style={draw=black!75, fill=black!75, text=white, rounded corners=2pt, font=\large\bfseries, align=center, inner sep=3pt},
+    pband/.style={line width=0.34cm, draw=pcol, -{Triangle[length=0.55cm, width=0.75cm]}, line cap=butt},
+    plab/.style={font=\Large, inner sep=2pt},
+    chip/.style={draw=acc, fill=acc!12, text=black, rounded corners=3pt, line width=0.8pt,
+                 inner xsep=4pt, inner ysep=2.5pt, minimum height=0.56cm},
+    wchip/.style={draw=wcol, dash pattern=on 3pt off 1.5pt, fill=wcol!10, text=wcol!75!black,
+                  rounded corners=3pt, line width=0.8pt, inner xsep=4pt, inner ysep=2.5pt, minimum height=0.56cm},
+    pole/.style={draw=acc, line width=2.4pt, line cap=round},
+    pin/.style={circle, fill=acc, draw=white, line width=0.6pt, inner sep=0pt, minimum size=0.2cm},
+    note/.style={text=scol, font=\large},
+    dofbox/.style={draw=acc, line width=0.9pt, minimum size=0.4cm, inner sep=0pt, rounded corners=1pt},
+    pc/.style={anchor=west, inner sep=1pt},
+]
+
+% ---------------------------------------------------------------------
+% Colours: power and zones as in Fig. powerflow; one accent per strategy,
+% IOPC in the accent of Fig. c5-taxonomy
+% ---------------------------------------------------------------------
+\definecolor{pcol}{rgb}{0.80,0.16,0.10}   % active power
+\definecolor{scol}{rgb}{0.00,0.50,0.45}   % stored-energy exchange (filter)
+\definecolor{vcol}{rgb}{0.05,0.42,0.18}   % dc-link voltage
+\definecolor{wcol}{rgb}{0.88,0.45,0.00}   % side effect
+\definecolor{okcol}{rgb}{0.05,0.55,0.20}  % advantage
+\definecolor{badcol}{rgb}{0.80,0.12,0.12} % drawback
+\definecolor{sBPSC}{RGB}{105,105,105}
+\definecolor{sIPC}{RGB}{0,122,165}
+\definecolor{sOPC}{RGB}{140,62,140}
+\definecolor{sIOPC}{RGB}{34,66,96}
+\definecolor{gold}{RGB}{214,160,0}
+\colorlet{zGrid}{cyan!22}
+\colorlet{zFilt}{orange!22}
+\colorlet{zConv}{violet!18}
+\colorlet{zDC}{green!22}
+\colorlet{acc}{black}
+
+% ---------------------------------------------------------------------
+% Geometry
+% ---------------------------------------------------------------------
+\def\xL{-0.2}\def\xPCC{3.0}\def\xAC{9.3}\def\xDC{11.9}\def\xEnd{15.2}
+\def\xMid{6.15}      % middle of the filter zone
+\def\xSl{-0.35}\def\xSr{15.35}  % lane strips
+\def\xCon{7.15}      % drawbacks column
+\def\yZb{-6.1}\def\yZt{14.15}
+\def\yRt{13.15}\def\yRb{11.65}\def\yCk{12.4}   % circuit
+\def\yP{14.7}        % active-power band
+\def\yTag{15.35}
+
+% dots, one per scalar quantity fixed by a condition
+\newcommand{\cfD}[1]{\,\textcolor{acc}{\ifcase#1\or$\bullet$\or$\bullet\mkern-3mu\bullet$\fi}}
+% the three chip rows of the lane whose body top is \T
+\newcommand{\rA}{\T-0.42}\newcommand{\rB}{\T-1.04}\newcommand{\rC}{\T-1.66}
+\newcommand{\pro}[1]{\textcolor{okcol}{\checkmark}\ #1}
+\newcommand{\con}[1]{\textcolor{badcol}{$\boldsymbol{\times}$}\ #1}
+
+% lane: #1 acronym, #2 name, #3 emphasis (0/1), #4 extra title content,
+% #5-#8 fills of the four DOF boxes (acc = PCC, acc!30 = AC terminals, white = on the current)
+\newcommand{\cfLane}[8]{%
+    \begin{scope}[on background layer]
+        \ifnum#3=1
+            \path[fill=acc!8, fill opacity=0.9] (\xSl,\T+0.85) rectangle (\xSr,\T-3.25);
+        \else
+            \path[fill=white, fill opacity=0.62] (\xSl,\T+0.85) rectangle (\xSr,\T-3.25);
+        \fi
+    \end{scope}
+    \begin{scope}
+        \clip[rounded corners=5pt] (\xSl,\T+0.85) rectangle (\xSr,\T-3.25);
+        \fill[acc!16] (\xSl,\T+0.85) rectangle (\xSr,\T);
+        \fill[white] (\xSl,\T-2.05) rectangle (\xSr,\T-3.25);
+        \fill[acc!5] (\xSl,\T-2.05) rectangle (\xSr,\T-3.25);
+    \end{scope}
+    \draw[acc!55, line width=0.6pt] (\xSl,\T) -- (\xSr,\T);
+    \draw[acc!40, line width=0.6pt, densely dashed] (\xSl,\T-2.05) -- (\xSr,\T-2.05);
+    \ifnum#3=1
+        \draw[acc, line width=1.8pt, rounded corners=5pt] (\xSl,\T+0.85) rectangle (\xSr,\T-3.25);
+    \else
+        \draw[acc!70, line width=0.8pt, rounded corners=5pt] (\xSl,\T+0.85) rectangle (\xSr,\T-3.25);
+    \fi
+    \node[fill=acc, text=white, rounded corners=3pt, font=\Large\bfseries, anchor=west,
+          minimum width=2.4cm, minimum height=0.62cm] at (\xSl+0.15,\T+0.425) {#1};
+    \node[anchor=west, font=\large\itshape, text=acc!85!black] at (\xSl+2.75,\T+0.425) {#2};
+    #4%
+    \foreach \f [count=\i] in {#5,#6,#7,#8}
+        \node[dofbox, fill=\f] at (\xSr-0.35-4*0.52+\i*0.52,\T+0.425) {};}
+% advantages (left column) and drawbacks (right column)
+\newcommand{\cfPC}[4]{%
+    \node[pc] at (\xSl+0.2,\T-2.36) {\pro{#1}};
+    \node[pc] at (\xSl+0.2,\T-2.94) {\pro{#2}};
+    \node[pc] at (\xCon,\T-2.36) {\con{#3}};
+    \node[pc] at (\xCon,\T-2.94) {\con{#4}};}
+
+% qualitative dc-link voltage sketch: #1 relative ripple (0 to 1)
+\newcommand{\cfVdc}[1]{%
+    \begin{scope}[shift={(\xDC+0.45,\T-1.85)}]
+        \draw[black!45, line width=0.4pt, fill=white, rounded corners=1.5pt] (0,0) rectangle (2.4,1.5);
+        \draw[black!40, line width=0.4pt, densely dotted] (0.07,0.65) -- (2.33,0.65);
+        \draw[vcol, line width=1.1pt, domain=0.1:2.3, samples=80, smooth, variable=\t]
+            plot (\t, {0.65 + (#1*0.45)*sin(3*360*(\t-0.1)/2.2)});
+        \node[anchor=north west, font=\normalsize, text=black!60, inner sep=2pt] at (0,1.5) {$V_{dc}$};
+    \end{scope}}
+
+% =====================================================================
+% Zones
+% =====================================================================
+\begin{scope}[on background layer]
+    \path[region=zGrid] (\xL,\yZb)  rectangle (\xPCC,\yZt);
+    \path[region=zFilt] (\xPCC,\yZb) rectangle (\xAC,\yZt);
+    \path[region=zConv] (\xAC,\yZb)  rectangle (\xDC,\yZt);
+    \path[region=zDC]   (\xDC,\yZb)  rectangle (\xEnd,\yZt);
+\end{scope}
+\node[regtitle, anchor=north west, align=left] at (\xL,\yZt) {Unbalanced\\[-3pt]grid};
+\node[regtitle, anchor=north west] at (\xPCC,\yZt) {Boost filter};
+\node[regtitle, anchor=north west] at (\xAC,\yZt)  {AFE bridge};
+\node[regtitle, anchor=north west] at (\xDC,\yZt)  {DC link};
+
+% =====================================================================
+% Single-line power circuit
+% =====================================================================
+\draw[line width=1.8pt] (0.3,\yCk-0.5) -- (0.3,\yCk+0.5);
+\draw (0.3,\yCk) to[sV] (2.2,\yCk) -- (4.2,\yCk)
+      to[R, l=$R$] (5.7,\yCk) -- (5.9,\yCk) to[L, l=$L$] (7.7,\yCk) -- (9.95,\yCk);
+\node at (1.3,\yCk-0.78) {$\sv{v}=\sv{v}^{+}+\sv{v}^{-}$};
+\draw[-latex, line width=1.1pt] (3.2,\yCk+0.25) -- (3.9,\yCk+0.25) node[midway, above] {$\sv{i}$};
+\draw[line width=1pt] (8.25,\yCk-0.25) -- (8.5,\yCk+0.25);
+\node at (8.7,\yCk-0.42) {3};
+% bridge
+\draw[line width=1.2pt, fill=white] (9.95,11.45) rectangle (11.25,13.35);
+\draw[line width=0.8pt] (9.95,11.45) -- (11.25,13.35);
+\node at (10.3,12.95) {\Large$\sim$};
+\node at (10.9,11.85) {\Large$=$};
+% dc link and load
+\draw (11.25,\yRt) -- (14.6,\yRt);
+\draw (11.25,\yRb) -- (14.6,\yRb);
+\draw (12.7,\yRt) to[C, l=$C$] (12.7,\yRb);
+\draw (14.6,\yRt) to[R, l_=$R_l$] (14.6,\yRb);
+\foreach \y in {\yRt,\yRb} \node[circ] at (12.7,\y) {};
+
+% =====================================================================
+% Measurement planes and active-power band
+% =====================================================================
+\foreach \x in {\xPCC, \xAC, \xDC}
+    \draw[plane] (\x,\yZb) -- (\x,\yTag);
+\node[tag, anchor=south] at (\xPCC,\yTag) {PCC\\[-1pt]{\large$\sv{v},\ \sv{i}$}};
+\node[tag, anchor=south] at (\xAC,\yTag)  {AC terminals\\[-1pt]{\large$\sv{v}_{\mathrm{conv}},\ \sv{i}$}};
+\node[tag, anchor=south west] at (\xDC-0.35,\yTag) {DC terminals\\[-1pt]{\large$V_{dc},\ i_{dc}$}};
+
+\draw[pband] (0.5,\yP) -- (14.9,\yP);
+\node[plab, text=pcol, anchor=south east] at (\xPCC-0.1,\yP+0.15) {$p_{\mathrm{in}}$};
+\node[plab, text=pcol, anchor=south east] at (\xAC-0.1,\yP+0.15)  {$p_{\mathrm{out}}$};
+\node[plab, text=pcol, anchor=south east] at (\xDC-0.1,\yP+0.15)  {$p_{dc}$};
+
+% =====================================================================
+% Lane 1: BPSC
+% =====================================================================
+\def\T{10.35}\colorlet{acc}{sBPSC}
+\cfLane{BPSC}{balanced positive-sequence current}{0}{}{acc}{acc}{white}{white}
+\draw[pole] (\xPCC,\rA) -- (\xPCC,\rC);
+\draw[acc, line width=1.4pt] (\xPCC,\rC) -- (\xAC,\rC);
+\node[chip] at (\xPCC,\rA) {$\bar p_{\mathrm{in}}=\Pref$\cfD1};
+\node[chip] at (\xPCC,\rB) {$\bar q_{\mathrm{in}}=0$\cfD1};
+\node[pin] at (\xPCC,\rC) {};
+\node[pin] at (\xAC,\rC) {};
+\node[chip] at (\xMid,\rC) {$\sv{I}^{-}=0$\cfD2};
+\node[note] at (\xMid,\rA) {$p_L=0$};
+\cfVdc{1}
+\cfPC{balanced grid currents}{simplest reference calculation}
+     {$2\omega$ ripple in $p_{\mathrm{in}}$ and $p_{\mathrm{out}}$}{largest DC-link voltage ripple}
+
+% =====================================================================
+% Lane 2: IPC
+% =====================================================================
+\def\T{6.05}\colorlet{acc}{sIPC}
+\cfLane{IPC}{input-power control}{0}{}{acc}{acc}{acc}{acc}
+\draw[pole] (\xPCC,\rA) -- (\xPCC,\rC);
+\node[chip] at (\xPCC,\rA) {$\bar p_{\mathrm{in}}=\Pref$\cfD1};
+\node[chip] at (\xPCC,\rB) {$\bar q_{\mathrm{in}}=0$\cfD1};
+\node[chip] at (\xPCC,\rC) {$\tilde p_{\mathrm{in}}=0$\cfD2};
+\node[note] at (\xMid+0.3,\rB) {$\tilde p_{\mathrm{out}}=-\tilde p_L$};
+\cfVdc{0.3}
+\cfPC{constant grid active power}{unity average power factor}
+     {DC-link ripple from the filter power}{singular when $|\sv{V}^{+}|=|\sv{V}^{-}|$}
+
+% =====================================================================
+% Lane 3: OPC
+% =====================================================================
+\def\T{1.75}\colorlet{acc}{sOPC}
+\cfLane{OPC}{output-power control}{0}{}{acc!30}{acc!30}{acc!30}{acc!30}
+\draw[pole] (\xAC,\rA) -- (\xAC,\rC);
+\node[chip] at (\xAC,\rA) {$\bar p_{\mathrm{out}}=\Pref$\cfD1};
+\node[chip] at (\xAC,\rB) {$\bar q_{\mathrm{out}}=0$\cfD1};
+\node[chip] at (\xAC,\rC) {$\tilde p_{\mathrm{out}}=0$\cfD2};
+\node[wchip] at (\xPCC,\rA) {$\bar q_{\mathrm{in}}\neq0$};
+\node[note] at (\xMid-0.6,\rB) {$\tilde p_{\mathrm{in}}=\tilde p_L$};
+\cfVdc{0}
+\cfPC{ripple-free DC-link voltage}{simple reference calculation}
+     {reactive power drawn from the grid}{grid power keeps a $2\omega$ ripple}
+
+% =====================================================================
+% Lane 4: IOPC (adopted)
+% =====================================================================
+\def\T{-2.55}\colorlet{acc}{sIOPC}
+\cfLane{IOPC\,\textcolor{gold}{$\bigstar$}}{input--output power control}{1}%
+    {\node[anchor=west, draw=gold, fill=gold!15, rounded corners=3pt, line width=0.8pt, font=\large\bfseries,
+           text=acc, inner sep=2.5pt] at (8.6,\T+0.425) {\textcolor{gold}{$\bigstar$}\ adopted};}%
+    {acc}{acc}{acc!30}{acc!30}
+\draw[pole] (\xPCC,\rA) -- (\xPCC,\rB);
+\node[chip] (iopcA) at (\xPCC,\rA) {$\bar p_{\mathrm{in}}=\Pref$\cfD1};
+\node[chip] at (\xPCC,\rB) {$\bar q_{\mathrm{in}}=0$\cfD1};
+\node[chip] (iopcB) at (\xAC,\rA) {$\tilde p_{\mathrm{out}}=0$\cfD2};
+\draw[acc, line width=1.1pt, dash pattern=on 4pt off 2.5pt] (iopcA.east) -- (iopcB.west);
+\node[circle, draw=acc, fill=white, line width=1.1pt, inner sep=0pt, minimum size=0.5cm,
+      font=\large\bfseries, text=acc] at ($(iopcA.east)!0.5!(iopcB.west)$) {$+$};
+\node[note] at (\xMid+0.3,\rC) {$\tilde p_{\mathrm{in}}=\tilde p_L$};
+\cfVdc{0}
+\cfPC{ripple-free DC-link voltage}{unity average power factor}
+     {grid power keeps a $2\omega$ ripple}{more involved reference calculation}
+
+% =====================================================================
+% Legend
+% =====================================================================
+\colorlet{acc}{black!60}
+\begin{scope}[shift={(-0.2,-6.75)}, node distance=0.12cm]
+    \node[chip, anchor=west] (l1) at (0,0) {$\bar p=\Pref$\cfD1};
+    \node[right=of l1] (l2) {condition at a plane, one dot per scalar quantity};
+    \begin{scope}[shift={(0,-0.75)}]
+        \node[anchor=west, inner xsep=0pt] (d0) at (0,0) {current DOF $I_d^{\pm},\,I_q^{\pm}$ fixed:};
+        \node[dofbox, fill=black!60, right=0.4cm of d0] (b1) {};
+        \node[right=0.08cm of b1] (d1) {at the PCC};
+        \node[dofbox, fill=black!18, right=0.45cm of d1] (b2) {};
+        \node[right=0.08cm of b2] (d2) {at the AC terminals};
+        \node[dofbox, fill=white, right=0.45cm of d2] (b3) {};
+        \node[right=0.08cm of b3] {on $\sv{i}$};
+    \end{scope}
+\end{scope}
+
+\end{tikzpicture}

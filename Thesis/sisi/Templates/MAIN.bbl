@@ -242,5 +242,908 @@
     \field{journaltitle}{IEEE Transactions on Power Electronics}
     \field{year}{2015}
   \endentry
+
+  \entry{li2010tpel}{article}{}
+    \name{author}{6}{}{%
+      {{hash=LZ}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Z.},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=LY}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Y.},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=WP}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=ZH}{%
+         family={Zhu},
+         familyi={Z\bibinitperiod},
+         given={H.},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=LC}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={C.},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=XW}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={W.},
+         giveni={W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LZ+1}
+    \strng{fullhash}{LZLYWPZHLCXW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/TPEL.2010.2049030
+    \endverb
+    \field{number}{10}
+    \field{pages}{2521\bibrangedash 2530}
+    \field{title}{Control of Three-Phase Boost-Type {PWM} Rectifier in
+  Stationary Frame Under Unbalanced Input Voltage}
+    \field{volume}{25}
+    \field{journaltitle}{IEEE Transactions on Power Electronics}
+    \field{year}{2010}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{IEEE1459}{standard}{}
+    \list{organization}{1}{%
+      {IEEE}%
+    }
+    \field{labeltitlesource}{title}
+    \field{number}{1459-2010}
+    \field{title}{IEEE Standard Definitions for the Measurement of Electric
+  Power Quantities Under Sinusoidal, Nonsinusoidal, Balanced, or Unbalanced
+  Conditions}
+    \field{year}{2010}
+  \endentry
+
+  \entry{rioual1996}{article}{}
+    \name{author}{3}{}{%
+      {{hash=RP}{%
+         family={Rioual},
+         familyi={R\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=PH}{%
+         family={Pouliquen},
+         familyi={P\bibinitperiod},
+         given={H.},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=LJP}{%
+         family={Louis},
+         familyi={L\bibinitperiod},
+         given={J.-P.},
+         giveni={J\bibinithyphendelim P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RPPHLJP1}
+    \strng{fullhash}{RPPHLJP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/63.491644
+    \endverb
+    \field{number}{3}
+    \field{pages}{495\bibrangedash 502}
+    \field{title}{Regulation of a {PWM} Rectifier in the Unbalanced Network
+  State Using a Generalized Model}
+    \field{volume}{11}
+    \field{journaltitle}{IEEE Transactions on Power Electronics}
+    \field{year}{1996}
+  \endentry
+
+  \entry{song1999}{article}{}
+    \name{author}{2}{}{%
+      {{hash=SHS}{%
+         family={Song},
+         familyi={S\bibinitperiod},
+         given={H.-S.},
+         giveni={H\bibinithyphendelim S\bibinitperiod},
+      }}%
+      {{hash=NK}{%
+         family={Nam},
+         familyi={N\bibinitperiod},
+         given={K.},
+         giveni={K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SHSNK1}
+    \strng{fullhash}{SHSNK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/41.793344
+    \endverb
+    \field{number}{5}
+    \field{pages}{953\bibrangedash 959}
+    \field{title}{Dual Current Control Scheme for {PWM} Converter Under
+  Unbalanced Input Voltage Conditions}
+    \field{volume}{46}
+    \field{journaltitle}{IEEE Transactions on Industrial Electronics}
+    \field{year}{1999}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{suh2002pesc}{inproceedings}{}
+    \name{author}{3}{}{%
+      {{hash=SY}{%
+         family={Suh},
+         familyi={S\bibinitperiod},
+         given={Y.},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=TV}{%
+         family={Tijeras},
+         familyi={T\bibinitperiod},
+         given={V.},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=LTA}{%
+         family={Lipo},
+         familyi={L\bibinitperiod},
+         given={T.\bibnamedelima A.},
+         giveni={T\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SYTVLTA1}
+    \strng{fullhash}{SYTVLTA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE Power Electronics Specialists Conference
+  (PESC)}
+    \field{pages}{1425\bibrangedash 1430}
+    \field{title}{A Control Method in dq Synchronous Frame for {PWM} Boost
+  Rectifier Under Generalized Unbalanced Operating Conditions}
+    \field{year}{2002}
+  \endentry
+
+  \entry{suh2002ias}{inproceedings}{}
+    \name{author}{3}{}{%
+      {{hash=SY}{%
+         family={Suh},
+         familyi={S\bibinitperiod},
+         given={Y.},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=TV}{%
+         family={Tijeras},
+         familyi={T\bibinitperiod},
+         given={V.},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=LTA}{%
+         family={Lipo},
+         familyi={L\bibinitperiod},
+         given={T.\bibnamedelima A.},
+         giveni={T\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SYTVLTA1}
+    \strng{fullhash}{SYTVLTA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Conf. Rec. IEEE Industry Applications Society Annual
+  Meeting}
+    \verb{doi}
+    \verb 10.1109/IAS.2002.1042709
+    \endverb
+    \field{pages}{1189\bibrangedash 1196}
+    \field{title}{A Nonlinear Control of the Instantaneous Power in dq
+  Synchronous Frame for {PWM} {AC/DC} Converter Under Generalized Unbalanced
+  Operating Conditions}
+    \field{volume}{2}
+    \field{year}{2002}
+  \endentry
+
+  \entry{suh2006tia}{article}{}
+    \name{author}{2}{}{%
+      {{hash=SY}{%
+         family={Suh},
+         familyi={S\bibinitperiod},
+         given={Y.},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=LTA}{%
+         family={Lipo},
+         familyi={L\bibinitperiod},
+         given={T.\bibnamedelima A.},
+         giveni={T\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SYLTA1}
+    \strng{fullhash}{SYLTA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/TIA.2006.873673
+    \endverb
+    \field{number}{3}
+    \field{pages}{825\bibrangedash 835}
+    \field{title}{Control Scheme in Hybrid Synchronous Stationary Frame for
+  {PWM} {AC/DC} Converter Under Generalized Unbalanced Operating Conditions}
+    \field{volume}{42}
+    \field{journaltitle}{IEEE Transactions on Industry Applications}
+    \field{year}{2006}
+  \endentry
+
+  \entry{suh2006tpwrd}{article}{}
+    \name{author}{2}{}{%
+      {{hash=SY}{%
+         family={Suh},
+         familyi={S\bibinitperiod},
+         given={Y.},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=LTA}{%
+         family={Lipo},
+         familyi={L\bibinitperiod},
+         given={T.\bibnamedelima A.},
+         giveni={T\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SYLTA1}
+    \strng{fullhash}{SYLTA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{3}
+    \field{pages}{1530\bibrangedash 1540}
+    \field{title}{Modeling and Analysis of Instantaneous Active and Reactive
+  Power for {PWM} {AC/DC} Converter Under Generalized Unbalanced Network}
+    \field{volume}{21}
+    \field{journaltitle}{IEEE Transactions on Power Delivery}
+    \field{year}{2006}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{wu2008analysis}{article}{}
+    \name{author}{3}{}{%
+      {{hash=WXH}{%
+         family={Wu},
+         familyi={W\bibinitperiod},
+         given={X.\bibnamedelima H.},
+         giveni={X\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=PSK}{%
+         family={Panda},
+         familyi={P\bibinitperiod},
+         given={S.\bibnamedelima K.},
+         giveni={S\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=XJX}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={J.\bibnamedelima X.},
+         giveni={J\bibinitperiod\bibinitdelim X\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WXHPSKXJX1}
+    \strng{fullhash}{WXHPSKXJX1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{4}
+    \field{pages}{1679\bibrangedash 1691}
+    \field{title}{Analysis of the Instantaneous Power Flow for Three-Phase
+  {PWM} Boost Rectifier Under Unbalanced Supply Voltage Conditions}
+    \field{volume}{23}
+    \field{journaltitle}{IEEE Transactions on Power Electronics}
+    \field{year}{2008}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{wu2008repetitive}{article}{}
+    \name{author}{3}{}{%
+      {{hash=WXH}{%
+         family={Wu},
+         familyi={W\bibinitperiod},
+         given={X.\bibnamedelima H.},
+         giveni={X\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=PSK}{%
+         family={Panda},
+         familyi={P\bibinitperiod},
+         given={S.\bibnamedelima K.},
+         giveni={S\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=XJX}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={J.\bibnamedelima X.},
+         giveni={J\bibinitperiod\bibinitdelim X\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WXHPSKXJX1}
+    \strng{fullhash}{WXHPSKXJX1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{4}
+    \field{pages}{1987\bibrangedash 1997}
+    \field{title}{{DC} Link Voltage and Supply-Side Current Harmonics
+  Minimization of Three Phase {PWM} Boost Rectifiers Using Frequency Domain
+  Based Repetitive Current Controllers}
+    \field{volume}{23}
+    \field{journaltitle}{IEEE Transactions on Power Electronics}
+    \field{year}{2008}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{stankovic2001}{article}{}
+    \name{author}{2}{}{%
+      {{hash=SAV}{%
+         family={Stankovic},
+         familyi={S\bibinitperiod},
+         given={A.\bibnamedelima V.},
+         giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+      {{hash=LTA}{%
+         family={Lipo},
+         familyi={L\bibinitperiod},
+         given={T.\bibnamedelima A.},
+         giveni={T\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SAVLTA1}
+    \strng{fullhash}{SAVLTA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/63.949493
+    \endverb
+    \field{number}{5}
+    \field{pages}{603\bibrangedash 611}
+    \field{title}{A Novel Control Method for Input Output Harmonic Elimination
+  of the {PWM} Boost Type Rectifier Under Unbalanced Operating Conditions}
+    \field{volume}{16}
+    \field{journaltitle}{IEEE Transactions on Power Electronics}
+    \field{year}{2001}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{yin2008}{article}{}
+    \name{author}{4}{}{%
+      {{hash=YB}{%
+         family={Yin},
+         familyi={Y\bibinitperiod},
+         given={B.},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=OR}{%
+         family={Oruganti},
+         familyi={O\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=PSK}{%
+         family={Panda},
+         familyi={P\bibinitperiod},
+         given={S.\bibnamedelima K.},
+         giveni={S\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=BAKS}{%
+         family={Bhat},
+         familyi={B\bibinitperiod},
+         given={A.\bibnamedelima K.\bibnamedelima S.},
+         giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod\bibinitdelim
+  S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{YB+1}
+    \strng{fullhash}{YBORPSKBAKS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/TIE.2008.918643
+    \endverb
+    \field{number}{5}
+    \field{pages}{2140\bibrangedash 2151}
+    \field{title}{An Output-Power-Control Strategy for a Three-Phase {PWM}
+  Rectifier Under Unbalanced Supply Conditions}
+    \field{volume}{55}
+    \field{journaltitle}{IEEE Transactions on Industrial Electronics}
+    \field{year}{2008}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{timbus2006}{inproceedings}{}
+    \name{author}{5}{}{%
+      {{hash=TAV}{%
+         family={Timbus},
+         familyi={T\bibinitperiod},
+         given={A.\bibnamedelima V.},
+         giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+      {{hash=RP}{%
+         family={Rodriguez},
+         familyi={R\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=TR}{%
+         family={Teodorescu},
+         familyi={T\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=LM}{%
+         family={Liserre},
+         familyi={L\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=BF}{%
+         family={Blaabjerg},
+         familyi={B\bibinitperiod},
+         given={F.},
+         giveni={F\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{TAV+1}
+    \strng{fullhash}{TAVRPTRLMBF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE International Symposium on Industrial
+  Electronics (ISIE)}
+    \verb{doi}
+    \verb 10.1109/ISIE.2006.295711
+    \endverb
+    \field{pages}{1601\bibrangedash 1607}
+    \field{title}{Control Strategies for Distributed Power Generation Systems
+  Operating on Faulty Grid}
+    \field{volume}{2}
+    \list{location}{1}{%
+      {Montreal, Canada}%
+    }
+    \field{year}{2006}
+  \endentry
+
+  \entry{xu2008}{article}{}
+    \name{author}{1}{}{%
+      {{hash=XL}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={L.},
+         giveni={L\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{XL1}
+    \strng{fullhash}{XL1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/TPEL.2008.921157
+    \endverb
+    \field{number}{3}
+    \field{pages}{1041\bibrangedash 1049}
+    \field{title}{Coordinated Control of {DFIG}'s Rotor and Grid Side
+  Converters During Network Unbalance}
+    \field{volume}{23}
+    \field{journaltitle}{IEEE Transactions on Power Electronics}
+    \field{year}{2008}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{zmood2001}{article}{}
+    \name{author}{3}{}{%
+      {{hash=ZDN}{%
+         family={Zmood},
+         familyi={Z\bibinitperiod},
+         given={D.\bibnamedelima N.},
+         giveni={D\bibinitperiod\bibinitdelim N\bibinitperiod},
+      }}%
+      {{hash=HDG}{%
+         family={Holmes},
+         familyi={H\bibinitperiod},
+         given={D.\bibnamedelima G.},
+         giveni={D\bibinitperiod\bibinitdelim G\bibinitperiod},
+      }}%
+      {{hash=BGH}{%
+         family={Bode},
+         familyi={B\bibinitperiod},
+         given={G.\bibnamedelima H.},
+         giveni={G\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ZDNHDGBGH1}
+    \strng{fullhash}{ZDNHDGBGH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/28.913727
+    \endverb
+    \field{number}{2}
+    \field{pages}{601\bibrangedash 610}
+    \field{title}{Frequency-Domain Analysis of Three-Phase Linear Current
+  Regulators}
+    \field{volume}{37}
+    \field{journaltitle}{IEEE Transactions on Industry Applications}
+    \field{year}{2001}
+  \endentry
+
+  \entry{zmood2003}{article}{}
+    \name{author}{2}{}{%
+      {{hash=ZDN}{%
+         family={Zmood},
+         familyi={Z\bibinitperiod},
+         given={D.\bibnamedelima N.},
+         giveni={D\bibinitperiod\bibinitdelim N\bibinitperiod},
+      }}%
+      {{hash=HDG}{%
+         family={Holmes},
+         familyi={H\bibinitperiod},
+         given={D.\bibnamedelima G.},
+         giveni={D\bibinitperiod\bibinitdelim G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ZDNHDG1}
+    \strng{fullhash}{ZDNHDG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/TPEL.2003.810852
+    \endverb
+    \field{number}{3}
+    \field{pages}{814\bibrangedash 822}
+    \field{title}{Stationary Frame Current Regulation of {PWM} Inverters With
+  Zero Steady-State Error}
+    \field{volume}{18}
+    \field{journaltitle}{IEEE Transactions on Power Electronics}
+    \field{year}{2003}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{roiu2008}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=RD}{%
+         family={Roiu},
+         familyi={R\bibinitperiod},
+         given={D.},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=BRI}{%
+         family={Bojoi},
+         familyi={B\bibinitperiod},
+         given={R.\bibnamedelima I.},
+         giveni={R\bibinitperiod\bibinitdelim I\bibinitperiod},
+      }}%
+      {{hash=LLR}{%
+         family={Limongi},
+         familyi={L\bibinitperiod},
+         given={L.\bibnamedelima R.},
+         giveni={L\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=TA}{%
+         family={Tenconi},
+         familyi={T\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RD+1}
+    \strng{fullhash}{RDBRILLRTA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Conf. Rec. IEEE Industry Applications Society Annual
+  Meeting}
+    \verb{doi}
+    \verb 10.1109/08IAS.2008.320
+    \endverb
+    \field{pages}{1\bibrangedash 7}
+    \field{title}{New Stationary Frame Control Scheme for Three Phase {PWM}
+  Rectifiers Under Unbalanced Voltage Dips Conditions}
+    \list{location}{1}{%
+      {Edmonton, Canada}%
+    }
+    \field{year}{2008}
+  \endentry
+
+  \entry{etxeberria2007}{article}{}
+    \name{author}{5}{}{%
+      {{hash=EOI}{%
+         family={Etxeberria-Otadui},
+         familyi={E\bibinithyphendelim O\bibinitperiod},
+         given={I.},
+         giveni={I\bibinitperiod},
+      }}%
+      {{hash=VU}{%
+         family={Viscarret},
+         familyi={V\bibinitperiod},
+         given={U.},
+         giveni={U\bibinitperiod},
+      }}%
+      {{hash=CM}{%
+         family={Caballero},
+         familyi={C\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=RA}{%
+         family={Rufer},
+         familyi={R\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=BS}{%
+         family={Bacha},
+         familyi={B\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{EOI+1}
+    \strng{fullhash}{EOIVUCMRABS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/TIE.2007.901373
+    \endverb
+    \field{number}{5}
+    \field{pages}{2902\bibrangedash 2914}
+    \field{title}{New Optimized {PWM} {VSC} Control Structures and Strategies
+  Under Unbalanced Voltage Transients}
+    \field{volume}{54}
+    \field{journaltitle}{IEEE Transactions on Industrial Electronics}
+    \field{year}{2007}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{liserre2006}{article}{}
+    \name{author}{3}{}{%
+      {{hash=LM}{%
+         family={Liserre},
+         familyi={L\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=TR}{%
+         family={Teodorescu},
+         familyi={T\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=BF}{%
+         family={Blaabjerg},
+         familyi={B\bibinitperiod},
+         given={F.},
+         giveni={F\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LMTRBF1}
+    \strng{fullhash}{LMTRBF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{3}
+    \field{pages}{836\bibrangedash 841}
+    \field{title}{Multiple Harmonics Control for Three-Phase Grid Converter
+  Systems With the Use of {PI-RES} Current Controller in a Rotating Frame}
+    \field{volume}{21}
+    \field{journaltitle}{IEEE Transactions on Power Electronics}
+    \field{year}{2006}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{hu2009}{article}{}
+    \name{author}{4}{}{%
+      {{hash=HJ}{%
+         family={Hu},
+         familyi={H\bibinitperiod},
+         given={J.},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=HY}{%
+         family={He},
+         familyi={H\bibinitperiod},
+         given={Y.},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=XL}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={L.},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=WBW}{%
+         family={Williams},
+         familyi={W\bibinitperiod},
+         given={B.\bibnamedelima W.},
+         giveni={B\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HJ+1}
+    \strng{fullhash}{HJHYXLWBW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/TIE.2008.2006952
+    \endverb
+    \field{number}{2}
+    \field{pages}{439\bibrangedash 451}
+    \field{title}{Improved Control of {DFIG} Systems During Network Unbalance
+  Using {PI--R} Current Regulators}
+    \field{volume}{56}
+    \field{journaltitle}{IEEE Transactions on Industrial Electronics}
+    \field{year}{2009}
+  \endentry
+
+  \entry{bojoi2005}{article}{}
+    \name{author}{6}{}{%
+      {{hash=BRI}{%
+         family={Bojoi},
+         familyi={B\bibinitperiod},
+         given={R.\bibnamedelima I.},
+         giveni={R\bibinitperiod\bibinitdelim I\bibinitperiod},
+      }}%
+      {{hash=GG}{%
+         family={Griva},
+         familyi={G\bibinitperiod},
+         given={G.},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=BV}{%
+         family={Bostan},
+         familyi={B\bibinitperiod},
+         given={V.},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=GM}{%
+         family={Guerriero},
+         familyi={G\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=FF}{%
+         family={Farina},
+         familyi={F\bibinitperiod},
+         given={F.},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=PF}{%
+         family={Profumo},
+         familyi={P\bibinitperiod},
+         given={F.},
+         giveni={F\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BRI+1}
+    \strng{fullhash}{BRIGGBVGMFFPF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{6}
+    \field{pages}{1402\bibrangedash 1412}
+    \field{title}{Current Control Strategy for Power Conditioners Using
+  Sinusoidal Signal Integrators in Synchronous Reference Frame}
+    \field{volume}{20}
+    \field{journaltitle}{IEEE Transactions on Power Electronics}
+    \field{year}{2005}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{santos2009}{article}{}
+    \name{author}{3}{}{%
+      {{hash=SMD}{%
+         family={Santos-Martin},
+         familyi={S\bibinithyphendelim M\bibinitperiod},
+         given={D.},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=RAJL}{%
+         family={Rodriguez-Amenedo},
+         familyi={R\bibinithyphendelim A\bibinitperiod},
+         given={J.\bibnamedelima L.},
+         giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=AS}{%
+         family={Arnaltes},
+         familyi={A\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SMDRAJLAS1}
+    \strng{fullhash}{SMDRAJLAS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/TPEL.2009.2016965
+    \endverb
+    \field{number}{7}
+    \field{pages}{1747\bibrangedash 1757}
+    \field{title}{Providing Ride-Through Capability to a Doubly Fed Induction
+  Generator Under Unbalanced Voltage Dips}
+    \field{volume}{24}
+    \field{journaltitle}{IEEE Transactions on Power Electronics}
+    \field{year}{2009}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{yazdani2009}{article}{}
+    \name{author}{4}{}{%
+      {{hash=YD}{%
+         family={Yazdani},
+         familyi={Y\bibinitperiod},
+         given={D.},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=MM}{%
+         family={Mojiri},
+         familyi={M\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=BA}{%
+         family={Bakhshai},
+         familyi={B\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=JG}{%
+         family={Joos},
+         familyi={J\bibinitperiod},
+         given={G.},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{YD+1}
+    \strng{fullhash}{YDMMBAJG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/TPEL.2008.2010321
+    \endverb
+    \field{number}{3}
+    \field{pages}{674\bibrangedash 684}
+    \field{title}{A Fast and Accurate Synchronization Technique for Extraction
+  of Symmetrical Components}
+    \field{volume}{24}
+    \field{journaltitle}{IEEE Transactions on Power Electronics}
+    \field{year}{2009}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{stankovic2009}{article}{}
+    \name{author}{2}{}{%
+      {{hash=SAV}{%
+         family={Stankovic},
+         familyi={S\bibinitperiod},
+         given={A.\bibnamedelima V.},
+         giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+      {{hash=CK}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={K.},
+         giveni={K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SAVCK1}
+    \strng{fullhash}{SAVCK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/TIE.2009.2017550
+    \endverb
+    \field{number}{7}
+    \field{pages}{2420\bibrangedash 2430}
+    \field{title}{A New Control Method for Input--Output Harmonic Elimination
+  of the {PWM} Boost-Type Rectifier Under Extreme Unbalanced Operating
+  Conditions}
+    \field{volume}{56}
+    \field{journaltitle}{IEEE Transactions on Industrial Electronics}
+    \field{year}{2009}
+  \endentry
 \enddatalist
 \endinput

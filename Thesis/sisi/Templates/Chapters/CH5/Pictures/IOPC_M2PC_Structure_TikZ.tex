@@ -1,0 +1,156 @@
+% =====================================================================
+% Block diagram of the proposed IOPC-M2PC (Fig. "c5-blockdiagram", Chapter 5).
+% Same summarized style as Fig. VOCDiagram (CH2/Pictures/AFE_VOC_TikZ.tex):
+% single-line power stage, plain blocks, shaded functional regions.
+% Requires: tikz (arrows.meta, backgrounds, calc), circuitikz; \sv, \Pref from CH5.tex
+% =====================================================================
+\begin{tikzpicture}[
+    x=1.15cm, y=1.12cm,
+    font=\large,
+    >={Latex[length=2.6mm, width=1.9mm]},
+    line cap=round,
+    line join=round,
+    sig/.style={->, line width=1.0pt},
+    wire/.style={line width=1.2pt},
+    shadow/.style={preaction={fill=black!22, transform canvas={xshift=1.6pt, yshift=-1.6pt}}},
+    blk/.style={draw=#1, line width=1.1pt, fill=white, rounded corners=3pt, shadow,
+                minimum width=1.5cm, minimum height=1.0cm, align=center, inner sep=4pt},
+    blk/.default=black!80,
+    tf/.style={draw=black!80, line width=1.1pt, fill=white, shadow, minimum width=1.35cm, minimum height=1.35cm, inner sep=0pt},
+    sum/.style={circle, draw=black!80, line width=1.1pt, fill=white, minimum size=0.6cm, inner sep=0pt},
+    jdot/.style={circle, fill, inner sep=1.6pt},
+    sgn/.style={font=\normalsize, inner sep=0.5pt},
+    lbl/.style={font=\large, inner sep=2pt},
+    region/.style={draw=#1!60!black, dashed, line width=0.8pt, rounded corners=6pt, fill=#1!45},
+    regtitle/.style={font=\large\bfseries\itshape, text=black!70, inner sep=4pt},
+]
+
+\ctikzset{bipoles/length=1.0cm}
+
+\colorlet{regV}{violet!22}
+\colorlet{regI}{cyan!22}
+\colorlet{regS}{green!22}
+\colorlet{regP}{orange!22}
+
+% Transformation block: diagonal from SW to NE, frame names in the corners
+\def\tfmark#1#2#3{%
+    \draw[line width=0.6pt] (#1.south west) -- (#1.north east);
+    \node[font=\normalsize, anchor=north west, inner sep=2pt] at (#1.north west) {#2};
+    \node[font=\normalsize, anchor=south east, inner sep=2pt] at (#1.south east) {#3};
+}
+
+% =====================================================================
+% Power stage (single-line representation of the three-phase circuit)
+% =====================================================================
+% grid
+\node[circle, draw, line width=0.8pt, minimum size=0.95cm] (grid) at (0.5,6.6) {};
+\draw[line width=0.7pt] ($(grid.center)+(-0.26,0)$)
+    sin ++(0.13,0.17) cos ++(0.13,-0.17) sin ++(0.13,-0.17) cos ++(0.13,0.17);
+\node[font=\large, align=center, above=2pt of grid] {Three-phase\\grid};
+
+% AFE rectifier (AC/DC converter symbol)
+\node[draw, line width=0.8pt, fill=white, minimum width=1.6cm, minimum height=1.6cm] (afe) at (7.0,6.6) {};
+\draw[line width=0.6pt] (afe.south west) -- (afe.north east);
+\draw[line width=0.7pt] ($(afe.north west)+(0.18,-0.40)$)
+    sin ++(0.1,0.12) cos ++(0.1,-0.12) sin ++(0.1,-0.12) cos ++(0.1,0.12);
+\draw[line width=0.7pt] ($(afe.south east)+(-0.60,0.42)$) -- ++(0.40,0);
+\draw[line width=0.7pt] ($(afe.south east)+(-0.60,0.30)$) -- ++(0.40,0);
+\node[font=\large, above=2pt of afe] {AFE rectifier};
+
+% AC side: grid -- current sensor -- PCC voltage tap -- R -- L -- AFE
+\draw[wire] (grid.east) -- (3.45,6.6)
+    to[R, l=$R$] (4.45,6.6) -- (4.8,6.6)
+    to[cute inductor, l=$L$] (5.8,6.6) -- (afe.west);
+\draw[line width=0.7pt] (2.95,6.43) -- (3.13,6.77);
+\node[font=\normalsize] at (3.04,6.98) {3};
+\draw[line width=0.8pt, fill=white] (1.6,6.6) circle (0.17);
+\draw[wire] (1.43,6.6) -- (1.77,6.6);
+\node[jdot] at (2.6,6.6) {};
+
+% DC side: dc-link capacitor and load
+\draw[wire] ($(afe.east)+(0,0.6)$) -- (13.6,7.2);
+\draw[wire] ($(afe.east)+(0,-0.6)$) -- (13.6,6.0);
+\draw[wire] (9.4,7.2) to[C, l=$C$] (9.4,6.0);
+\node[jdot] at (9.4,7.2) {};
+\node[jdot] at (9.4,6.0) {};
+\draw (11.3,7.2) to[open, v^>=$V_{dc}$] (11.3,6.0);
+\draw[wire] (13.6,7.2) to[R, l=$R_l$] (13.6,6.0);
+
+% =====================================================================
+% Control layout (stacked below the power stage)
+% =====================================================================
+% outer dc-link voltage loop, under the dc link
+\node[sum] (sv)  at (10.0,4.9) {};
+\node[blk=violet!55!black, minimum width=1.3cm] (pv) at (11.45,4.9) {PI};
+\node[sum, font=\normalsize] (mul) at (13.2,4.9) {$\times$};
+
+% reference generation (right column) and predictive current control
+\node[blk=cyan!45!black, minimum width=2.6cm, minimum height=1.6cm, font=\large\bfseries] (iopc) at (13.2,2.4) {IOPC\\reference};
+\node[blk=cyan!45!black, minimum width=2.6cm, minimum height=1.5cm] (pred) at (13.2,0.0) {Reference\\prediction};
+\node[blk=orange!55!black, minimum width=2.6cm, minimum height=1.6cm, font=\Large\bfseries] (m2pc) at (7.0,0.25) {M\textsuperscript{2}PC};
+\node[blk=orange!55!black, minimum width=1.1cm, minimum height=0.9cm] (zd) at (10.45,0.85) {$z^{-1}$};
+\node[blk, minimum width=1.9cm, minimum height=1.2cm, font=\large\bfseries] (svm) at (7.0,3.4) {SVM};
+
+% measurements and quadrature signals
+\node[tf]  (abv) at (2.6,-2.6) {};
+\tfmark{abv}{$abc$}{$\alpha\beta$}
+\node[blk=green!40!black, minimum height=1.1cm] (qsg) at (5.3,-2.6) {SOGI-QSG};
+\node[tf]  (abi) at (1.6,-5.0) {};
+\tfmark{abi}{$abc$}{$\alpha\beta$}
+
+% =====================================================================
+% Signals
+% =====================================================================
+% dc-link voltage loop
+\node[jdot] at (10.0,6.0) {};
+\draw[sig] (10.0,6.0) -- node[pos=0.45, right, lbl] {$V_{dc}$} (sv.north);
+\draw[sig] (8.95,4.9) node[left, lbl] {$V_{dc}^{\ast}$} -- (sv.west);
+\node[sgn] at ($(sv)+(-135:0.48)$) {$+$};
+\node[sgn] at ($(sv)+(135:0.48)$) {$-$};
+\draw[sig] (sv.east) -- (pv.west);
+\draw[sig] (pv.east) -- node[above, lbl] {$i_{dc}^{\ast}$} (mul.west);
+\draw[sig] (14.4,4.9) node[right, lbl] {$V_{dc}^{\ast}$} -- (mul.east);
+\draw[sig] (mul.south) -- node[right, lbl] {$\Pref$} (iopc.north);
+
+% reference chain and modulation
+\draw[sig] (iopc.south) -- node[right, lbl] {$\sv{i}^{\ast},\sv{i}^{\ast\prime}$} (pred.north);
+\draw[sig] ($(pred.west)+(0,-0.4)$) -- node[above, lbl, pos=0.5] {$\sv{i}^{\ast}[k{+}2]$} (m2pc.east |- 0,-0.4);
+\draw[sig] ($(m2pc.north)+(-0.45,0)$) -- node[left, lbl] {$\sv{v}_{i^\star},\sv{v}_{j^\star}$} ($(svm.south)+(-0.45,0)$);
+\draw[sig] ($(m2pc.north)+(0.45,0)$) -- node[right, lbl] {$d_0,d_1,d_2$} ($(svm.south)+(0.45,0)$);
+\draw[sig] (svm.north) -- node[left, lbl] {$S_1,\dots,S_6$} (afe.south);
+
+% applied converter voltage
+\draw[sig] (m2pc.east |- zd.west) -- node[above, font=\normalsize, inner sep=1.5pt] {$\sv{v}_{\mathrm{conv}}[k{+}1]$} (zd.west);
+\draw[sig] (zd.south) |- node[pos=0.75, above, lbl] {$\sv{v}_{\mathrm{conv}}[k]$} ($(m2pc.east)+(0,-0.05)$);
+
+% measurements
+\draw[sig] (2.6,6.6) -- node[pos=0.1, right, lbl] {$v_a, v_b, v_c$} (abv.north);
+\draw[sig] (1.6,6.43) -- node[pos=0.1, left, lbl] {$i_a, i_b, i_c$} (abi.north);
+\draw[sig] ($(abv.east)+(0,0.25)$) -- node[above, lbl] {$v_\alpha$} ($(qsg.west)+(0,0.25)$);
+\draw[sig] ($(abv.east)+(0,-0.25)$) -- node[below, lbl] {$v_\beta$} ($(qsg.west)+(0,-0.25)$);
+
+% quadrature voltages to the M2PC and the IOPC block
+\draw[sig] (qsg.east) -- node[above, lbl, pos=0.6] {$\hat{\sv{v}},\,\sv{v}'$} (15.1,-2.6) |- ($(iopc.east)+(0,-0.35)$);
+\node[jdot] at (6.9,-2.6) {};
+\draw[sig] (6.9,-2.6) -- (6.9,0 |- m2pc.south);
+
+% current feedback (hop over the voltage line)
+\draw[sig] (abi.east) -- node[above, lbl, pos=0.3] {$\sv{i}$} (15.7,-5.0) |- ($(iopc.east)+(0,0.35)$);
+\node[jdot] at (7.6,-5.0) {};
+\draw[sig] (7.6,-5.0) -- (7.6,-2.78) arc[start angle=-90, end angle=90, radius=0.18] -- (7.6,0 |- m2pc.south);
+
+% =====================================================================
+% Functional regions
+% =====================================================================
+\begin{scope}[on background layer]
+    \path[region=regV] (8.75,3.65) rectangle (14.05,5.8);
+    \path[region=regI] (11.75,-1.85) rectangle (14.8,3.5);
+    \path[region=regP] (4.75,-1.4) rectangle (11.6,2.55);
+    \path[region=regS] (1.75,-4.25) rectangle (6.7,-1.6);
+\end{scope}
+\node[regtitle, anchor=south west] at (8.75,3.65)                 {Voltage control};
+\node[regtitle, anchor=south west, align=left] at (11.75,-1.85)   {Reference\\[-2pt]generation};
+\node[regtitle, anchor=south east] at (11.6,-1.4)               {Current control};
+\node[regtitle, anchor=south east] at (6.7,-4.25)                {Quadrature signals};
+
+\end{tikzpicture}
