@@ -443,7 +443,7 @@ The AFE was simulated on two unbalanced grids with both controllers of the previ
 \subsection{Unbalance in Phase A Using the PI-Based VOC}
 \label{subsec:unb-pi-a}
 
-Phase~\(a\) is reduced from \(110\)~V to \(70\)~V, while phases~\(b\) and~\(c\) stay at \(110\)~V. With \(h=0.636\), \eqref{eq:single_phase_sag} gives \(|V^{+}|=96.67\)~V, \(|V^{-}|=|V^{0}|=13.33\)~V and \(u=13.79\%\), the values found in Fig.~\ref{fig:PI_PhaseA_SeqV}. Without a neutral connection, no zero-sequence current flows. The DSOGI-PLL aligns the \(d\)-axis with \(\sv{V}^{+}\), and the positive-sequence current, \(|I^{+}|=4.27\)~A, is in phase with it to within \(0.4^{\circ}\). The negative-sequence current reaches \(2.02\)~A, so \(u_i=47.4\%\), more than three times \(u\) (Fig.~\ref{fig:PI_PhaseA_SeqI}). In the positive frame, \(\sv{I}^{-}\) is a \(100\)~Hz disturbance, and the PI loops, whose bandwidth is also \(100\)~Hz, reject it only in part: the converter produces \(12.1\)~V of negative-sequence voltage against the \(13.3\)~V of the grid. Without this voltage, the filter impedance alone would let about \(4.4\)~A flow.
+Phase~\(a\) is reduced from \(110\)~V to \(70\)~V, while phases~\(b\) and~\(c\) stay at \(110\)~V. With \(h=0.636\), \eqref{eq:single_phase_sag} gives \(|\sv{V}^{+}|=96.67\)~V, \(|\sv{V}^{-}|=|\sv{V}^{0}|=13.33\)~V and \(u=13.79\%\), the values found in Fig.~\ref{fig:PI_PhaseA_SeqV}. Without a neutral connection, no zero-sequence current flows. The DSOGI-PLL aligns the \(d\)-axis with \(\sv{V}^{+}\), and the positive-sequence current, \(|\sv{I}^{+}|=4.27\)~A, is in phase with it to within \(0.4^{\circ}\). The negative-sequence current reaches \(2.02\)~A, so \(u_i=47.4\%\), more than three times \(u\) (Fig.~\ref{fig:PI_PhaseA_SeqI}). In the positive frame, \(\sv{I}^{-}\) is a \(100\)~Hz disturbance, and the PI loops, whose bandwidth is also \(100\)~Hz, reject it only in part: the converter produces \(12.1\)~V of negative-sequence voltage against the \(13.3\)~V of the grid. Without this voltage, the filter impedance alone would let about \(4.4\)~A flow.
 
 \begin{pcfigure}
   \includegraphics[width=\linewidth]{PI_PhaseA_SeqV}
@@ -494,7 +494,7 @@ The fundamental current amplitudes are \(2.45\)~A, \(5.95\)~A and \(5.06\)~A in 
   \label{fig:PI_PhaseA_Iabc_FFT}
 \end{pcfigure}
 
-In the positive frame (Fig.~\ref{fig:PI_PhaseA_Idq}), \(\sv{I}^{-}\) appears as a \(2\omega\) oscillation of amplitude \(|I^{-}|\), as \eqref{eq:dq_content} predicts. The averages follow their references (\(i_d=4.26\)~A, \(i_q=0\)), but \(i_d\) swings between \(2.12\)~A and \(6.37\)~A and \(i_q\) by about \(\pm2.0\)~A. The mean \(i_d\) is \(0.31\)~A above its balanced value because \(|V^{+}|\) is \(12\%\) lower.
+In the positive frame (Fig.~\ref{fig:PI_PhaseA_Idq}), \(\sv{I}^{-}\) appears as a \(2\omega\) oscillation of amplitude \(|\sv{I}^{-}|\), as \eqref{eq:dq_content} predicts. The averages follow their references (\(i_d=4.26\)~A, \(i_q=0\)), but \(i_d\) swings between \(2.12\)~A and \(6.37\)~A and \(i_q\) by about \(\pm2.0\)~A. The mean \(i_d\) is \(0.31\)~A above its balanced value because \(|\sv{V}^{+}|\) is \(12\%\) lower.
 
 \begin{pcfigure}
   \includegraphics[width=\linewidth]{PI_PhaseA_Idq}
@@ -582,7 +582,7 @@ Under this unbalance, the PI-based VOC keeps the average quantities regulated, w
 \subsection{Unbalance in Phase B and Phase C Using the PI-Based VOC}
 \label{subsec:unb-pi-bc}
 
-Phase~\(b\) is lowered by \(20\)~V to \(90\)~V and phase~\(c\) raised by \(20\)~V to \(130\)~V, while phase~\(a\) stays at \(110\)~V. Since the phase angles are unchanged and the amplitudes still average \(110\)~V, \eqref{eq:fortescue} gives \(|V^{+}|=110\)~V and \(|V^{-}|=|V^{0}|=20/\sqrt{3}=11.55\)~V, so \(u=10.50\%\) (Fig.~\ref{fig:PI_PhaseBC_SeqV}). The positive-sequence current, \(|I^{+}|=3.79\)~A, is again in phase with \(\sv{V}^{+}\) to within \(0.4^{\circ}\). The negative-sequence current is \(1.81\)~A, so \(u_i=47.7\%\), four and a half times \(u\) (Fig.~\ref{fig:PI_PhaseBC_SeqI}). The converter produces \(10.3\)~V of the \(11.5\)~V negative-sequence grid voltage; without it, about \(3.8\)~A would flow. Although \(u\) is lower than in Section~\ref{subsec:unb-pi-a}, \(u_i\) is almost the same, because the unchanged \(|V^{+}|\) needs a smaller positive-sequence current for the same load.
+Phase~\(b\) is lowered by \(20\)~V to \(90\)~V and phase~\(c\) raised by \(20\)~V to \(130\)~V, while phase~\(a\) stays at \(110\)~V. Since the phase angles are unchanged and the amplitudes still average \(110\)~V, \eqref{eq:fortescue} gives \(|\sv{V}^{+}|=110\)~V and \(|\sv{V}^{-}|=|\sv{V}^{0}|=20/\sqrt{3}=11.55\)~V, so \(u=10.50\%\) (Fig.~\ref{fig:PI_PhaseBC_SeqV}). The positive-sequence current, \(|\sv{I}^{+}|=3.79\)~A, is again in phase with \(\sv{V}^{+}\) to within \(0.4^{\circ}\). The negative-sequence current is \(1.81\)~A, so \(u_i=47.7\%\), four and a half times \(u\) (Fig.~\ref{fig:PI_PhaseBC_SeqI}). The converter produces \(10.3\)~V of the \(11.5\)~V negative-sequence grid voltage; without it, about \(3.8\)~A would flow. Although \(u\) is lower than in Section~\ref{subsec:unb-pi-a}, \(u_i\) is almost the same, because the unchanged \(|\sv{V}^{+}|\) needs a smaller positive-sequence current for the same load.
 
 \begin{pcfigure}
   \includegraphics[width=\linewidth]{PI_PhaseBC_SeqV}
@@ -633,7 +633,7 @@ The fundamental current amplitudes are \(3.57\)~A, \(3.00\)~A and \(5.58\)~A in 
   \label{fig:PI_PhaseBC_Iabc_FFT}
 \end{pcfigure}
 
-In the positive frame (Fig.~\ref{fig:PI_PhaseBC_Idq}), the averages again follow their references (\(i_d=3.78\)~A, \(i_q=0\)), while \(i_d\) swings between \(1.91\)~A and \(5.71\)~A and \(i_q\) by about \(\pm1.8\)~A. The mean \(i_d\) is \(0.17\)~A below its balanced value, since \(|V^{+}|\) is unchanged and part of the power now flows through the negative sequence.
+In the positive frame (Fig.~\ref{fig:PI_PhaseBC_Idq}), the averages again follow their references (\(i_d=3.78\)~A, \(i_q=0\)), while \(i_d\) swings between \(1.91\)~A and \(5.71\)~A and \(i_q\) by about \(\pm1.8\)~A. The mean \(i_d\) is \(0.17\)~A below its balanced value, since \(|\sv{V}^{+}|\) is unchanged and part of the power now flows through the negative sequence.
 
 \begin{pcfigure}
   \includegraphics[width=\linewidth]{PI_PhaseBC_Idq}
@@ -721,7 +721,7 @@ In this case too, the inductor power and the DC-link ripple agree with the analy
 \subsection{Unbalance in Phase A Using \texorpdfstring{M\textsuperscript{2}PC}{M2PC}}
 \label{subsec:unb-m2pc-a}
 
-The grid of Section~\ref{subsec:unb-pi-a} is now applied with the M\textsuperscript{2}PC, so the voltage sequences are unchanged: \(|V^{+}|=96.67\)~V, \(|V^{-}|=|V^{0}|=13.33\)~V and \(u=13.79\%\) (Fig.~\ref{fig:M2PC_PhaseA_SeqV}). The currents, however, stay balanced (Fig.~\ref{fig:M2PC_PhaseA_SeqI}): \(|I^{+}|=4.52\)~A and \(|I^{-}|=0.03\)~A, so \(u_i=0.65\%\), against \(47.4\%\) with the PI-based VOC. The M\textsuperscript{2}PC predicts the current two samples ahead and selects the converter voltage that brings it onto its balanced reference, so the \(100\)~Hz disturbance is corrected like any other error. The converter therefore produces \(13.4\)~V of negative-sequence voltage, practically the \(13.3\)~V of the grid, and nothing is left to drive \(\sv{I}^{-}\) through the filter. In the terms of Section~\ref{sec:power_unbalanced}, the M\textsuperscript{2}PC acts as a balanced-current strategy.
+The grid of Section~\ref{subsec:unb-pi-a} is now applied with the M\textsuperscript{2}PC, so the voltage sequences are unchanged: \(|\sv{V}^{+}|=96.67\)~V, \(|\sv{V}^{-}|=|\sv{V}^{0}|=13.33\)~V and \(u=13.79\%\) (Fig.~\ref{fig:M2PC_PhaseA_SeqV}). The currents, however, stay balanced (Fig.~\ref{fig:M2PC_PhaseA_SeqI}): \(|\sv{I}^{+}|=4.52\)~A and \(|\sv{I}^{-}|=0.03\)~A, so \(u_i=0.65\%\), against \(47.4\%\) with the PI-based VOC. The M\textsuperscript{2}PC predicts the current two samples ahead and selects the converter voltage that brings it onto its balanced reference, so the \(100\)~Hz disturbance is corrected like any other error. The converter therefore produces \(13.4\)~V of negative-sequence voltage, practically the \(13.3\)~V of the grid, and nothing is left to drive \(\sv{I}^{-}\) through the filter. In the terms of Section~\ref{sec:power_unbalanced}, the M\textsuperscript{2}PC acts as a balanced-current strategy.
 
 \begin{pcfigure}
   \includegraphics[width=\linewidth]{M2PC_PhaseA_SeqV}
@@ -758,7 +758,7 @@ The current unbalance factor stays between \(0.61\%\) and \(0.72\%\) (Fig.~\ref{
 
 \subsubsection{Grid Currents}
 
-The three phase currents have nearly equal amplitudes, \(4.51\)~A, \(4.51\)~A and \(4.55\)~A (Fig.~\ref{fig:M2PC_PhaseA_VIabc}), with peaks of \(4.66\)~A, \(4.62\)~A and \(4.74\)~A. The peaks are \(13\)--\(15\%\) above the \(4.11\)~A of balanced operation (Table~\ref{tab:M2PC_SS}), because \(|V^{+}|\) is \(12\%\) lower and all the power flows through the positive sequence, but the highest one is still \(23\%\) below the \(6.15\)~A of the PI case. The displacement angles are \(-1.1^{\circ}\), \(-1.8^{\circ}\) and \(-1.5^{\circ}\). The THD is \(0.70\%\), \(0.76\%\) and \(0.79\%\) (Fig.~\ref{fig:M2PC_PhaseA_Iabc_FFT}), higher than the \(0.23\)--\(0.41\%\) of balanced operation because of a third harmonic of \(0.6\)--\(0.7\%\) caused by the \(100\)~Hz ripple of \(V_{dc}\).
+The three phase currents have nearly equal amplitudes, \(4.51\)~A, \(4.51\)~A and \(4.55\)~A (Fig.~\ref{fig:M2PC_PhaseA_VIabc}), with peaks of \(4.66\)~A, \(4.62\)~A and \(4.74\)~A. The peaks are \(13\)--\(15\%\) above the \(4.11\)~A of balanced operation (Table~\ref{tab:M2PC_SS}), because \(|\sv{V}^{+}|\) is \(12\%\) lower and all the power flows through the positive sequence, but the highest one is still \(23\%\) below the \(6.15\)~A of the PI case. The displacement angles are \(-1.1^{\circ}\), \(-1.8^{\circ}\) and \(-1.5^{\circ}\). The THD is \(0.70\%\), \(0.76\%\) and \(0.79\%\) (Fig.~\ref{fig:M2PC_PhaseA_Iabc_FFT}), higher than the \(0.23\)--\(0.41\%\) of balanced operation because of a third harmonic of \(0.6\)--\(0.7\%\) caused by the \(100\)~Hz ripple of \(V_{dc}\).
 
 \begin{pcfigure}
   \includegraphics[width=\linewidth]{M2PC_PhaseA_VIabc}
@@ -772,7 +772,7 @@ The three phase currents have nearly equal amplitudes, \(4.51\)~A, \(4.51\)~A an
   \label{fig:M2PC_PhaseA_Iabc_FFT}
 \end{pcfigure}
 
-With no negative-sequence current, the \(dq\) currents do not oscillate at \(2\omega\) (Fig.~\ref{fig:M2PC_PhaseA_Idq}). The \(d\)-axis current averages \(4.51\)~A, between \(4.42\)~A and \(4.61\)~A, \(0.56\)~A above its balanced value because \(|V^{+}|\) is lower. The \(q\)-axis current averages \(0.088\)~A, the small offset already seen in balanced operation (Section~\ref{sec:m2pc-sim}).
+With no negative-sequence current, the \(dq\) currents do not oscillate at \(2\omega\) (Fig.~\ref{fig:M2PC_PhaseA_Idq}). The \(d\)-axis current averages \(4.51\)~A, between \(4.42\)~A and \(4.61\)~A, \(0.56\)~A above its balanced value because \(|\sv{V}^{+}|\) is lower. The \(q\)-axis current averages \(0.088\)~A, the small offset already seen in balanced operation (Section~\ref{sec:m2pc-sim}).
 
 \begin{pcfigure}
   \includegraphics[width=\linewidth]{M2PC_PhaseA_Idq}
@@ -782,7 +782,7 @@ With no negative-sequence current, the \(dq\) currents do not oscillate at \(2\o
 
 \subsubsection{Instantaneous Power}
 
-With balanced currents, the terms of \eqref{eq:S_expand} that contain \(\sv{I}^{-}\) disappear, and only \(\sv{V}^{-}\sv{I}^{+*}\) is left to oscillate, with an amplitude \(\tfrac32|V^{-}||I^{+}|=90.4\)~W by \eqref{eq:ripple_balanced}. The grid-side active power (Fig.~\ref{fig:M2PC_PhaseA_Pin}) averages \(655.9\)~W and oscillates by \(94.0\)~W, \(14\%\) of the average and a quarter of the PI case. The reactive power (Fig.~\ref{fig:M2PC_PhaseA_Qin}) averages \(-16.2\)~var, mainly because of the \(i_q\) offset, and oscillates by \(90.2\)~var. As shown in Section~\ref{sec:power_unbalanced}, these ripples cannot be removed while the currents stay balanced.
+With balanced currents, the terms of \eqref{eq:S_expand} that contain \(\sv{I}^{-}\) disappear, and only \(\sv{V}^{-}\sv{I}^{+*}\) is left to oscillate, with an amplitude \(\tfrac32|\sv{V}^{-}||\sv{I}^{+}|=90.4\)~W by \eqref{eq:ripple_balanced}. The grid-side active power (Fig.~\ref{fig:M2PC_PhaseA_Pin}) averages \(655.9\)~W and oscillates by \(94.0\)~W, \(14\%\) of the average and a quarter of the PI case. The reactive power (Fig.~\ref{fig:M2PC_PhaseA_Qin}) averages \(-16.2\)~var, mainly because of the \(i_q\) offset, and oscillates by \(90.2\)~var. As shown in Section~\ref{sec:power_unbalanced}, these ripples cannot be removed while the currents stay balanced.
 
 \begin{pcfigure}
   \includegraphics[width=\linewidth]{M2PC_PhaseA_Pin}
@@ -860,7 +860,7 @@ On the same grid as in Section~\ref{subsec:unb-pi-a}, the M\textsuperscript{2}PC
 \subsection{Unbalance in Phase B and Phase C Using \texorpdfstring{M\textsuperscript{2}PC}{M2PC}}
 \label{subsec:unb-m2pc-bc}
 
-On the grid of Section~\ref{subsec:unb-pi-bc}, with \(|V^{+}|=110\)~V, \(|V^{-}|=|V^{0}|=11.55\)~V and \(u=10.50\%\) (Fig.~\ref{fig:M2PC_PhaseBC_SeqV}), the M\textsuperscript{2}PC again keeps the currents balanced (Fig.~\ref{fig:M2PC_PhaseBC_SeqI}). The positive-sequence current is \(|I^{+}|=3.96\)~A and the negative-sequence current \(0.02\)~A, so \(u_i=0.60\%\), against \(47.7\%\) with the PI-based VOC. The converter produces \(11.6\)~V of negative-sequence voltage, practically the \(11.5\)~V of the grid.
+On the grid of Section~\ref{subsec:unb-pi-bc}, with \(|\sv{V}^{+}|=110\)~V, \(|\sv{V}^{-}|=|\sv{V}^{0}|=11.55\)~V and \(u=10.50\%\) (Fig.~\ref{fig:M2PC_PhaseBC_SeqV}), the M\textsuperscript{2}PC again keeps the currents balanced (Fig.~\ref{fig:M2PC_PhaseBC_SeqI}). The positive-sequence current is \(|\sv{I}^{+}|=3.96\)~A and the negative-sequence current \(0.02\)~A, so \(u_i=0.60\%\), against \(47.7\%\) with the PI-based VOC. The converter produces \(11.6\)~V of negative-sequence voltage, practically the \(11.5\)~V of the grid.
 
 \begin{pcfigure}
   \includegraphics[width=\linewidth]{M2PC_PhaseBC_SeqV}
@@ -897,7 +897,7 @@ The current unbalance factor stays between \(0.51\%\) and \(0.66\%\) (Fig.~\ref{
 
 \subsubsection{Grid Currents}
 
-The phase currents have amplitudes of \(3.98\)~A, \(3.94\)~A and \(3.96\)~A (Fig.~\ref{fig:M2PC_PhaseBC_VIabc}) and peaks of \(4.15\)~A, \(4.07\)~A and \(4.11\)~A. Since \(|V^{+}|\) is unchanged, these are the values of balanced operation (\(4.11\)~A peak, Table~\ref{tab:M2PC_SS}), and the highest peak is \(29\%\) below the \(5.81\)~A of the PI case. The displacement angles are \(-1.4^{\circ}\), \(-1.3^{\circ}\) and \(-1.9^{\circ}\). The THD is \(0.60\%\), \(0.74\%\) and \(0.66\%\) (Fig.~\ref{fig:M2PC_PhaseBC_Iabc_FFT}), again led by a third harmonic of \(0.55\)--\(0.62\%\) from the \(100\)~Hz ripple of \(V_{dc}\).
+The phase currents have amplitudes of \(3.98\)~A, \(3.94\)~A and \(3.96\)~A (Fig.~\ref{fig:M2PC_PhaseBC_VIabc}) and peaks of \(4.15\)~A, \(4.07\)~A and \(4.11\)~A. Since \(|\sv{V}^{+}|\) is unchanged, these are the values of balanced operation (\(4.11\)~A peak, Table~\ref{tab:M2PC_SS}), and the highest peak is \(29\%\) below the \(5.81\)~A of the PI case. The displacement angles are \(-1.4^{\circ}\), \(-1.3^{\circ}\) and \(-1.9^{\circ}\). The THD is \(0.60\%\), \(0.74\%\) and \(0.66\%\) (Fig.~\ref{fig:M2PC_PhaseBC_Iabc_FFT}), again led by a third harmonic of \(0.55\)--\(0.62\%\) from the \(100\)~Hz ripple of \(V_{dc}\).
 
 \begin{pcfigure}
   \includegraphics[width=\linewidth]{M2PC_PhaseBC_VIabc}
@@ -921,7 +921,7 @@ The \(dq\) currents (Fig.~\ref{fig:M2PC_PhaseBC_Idq}) show no \(2\omega\) oscill
 
 \subsubsection{Instantaneous Power}
 
-Only \(\sv{V}^{-}\sv{I}^{+*}\) is left to oscillate, with an amplitude \(\tfrac32|V^{-}||I^{+}|=68.6\)~W by \eqref{eq:ripple_balanced}. The grid-side active power (Fig.~\ref{fig:M2PC_PhaseBC_Pin}) averages \(653.4\)~W and oscillates by \(71.6\)~W, \(11\%\) of the average and about a fifth of the PI case. The reactive power (Fig.~\ref{fig:M2PC_PhaseBC_Qin}) averages \(-17.0\)~var, mainly because of the \(i_q\) offset, and oscillates by \(68.6\)~var.
+Only \(\sv{V}^{-}\sv{I}^{+*}\) is left to oscillate, with an amplitude \(\tfrac32|\sv{V}^{-}||\sv{I}^{+}|=68.6\)~W by \eqref{eq:ripple_balanced}. The grid-side active power (Fig.~\ref{fig:M2PC_PhaseBC_Pin}) averages \(653.4\)~W and oscillates by \(71.6\)~W, \(11\%\) of the average and about a fifth of the PI case. The reactive power (Fig.~\ref{fig:M2PC_PhaseBC_Qin}) averages \(-17.0\)~var, mainly because of the \(i_q\) offset, and oscillates by \(68.6\)~var.
 
 \begin{pcfigure}
   \includegraphics[width=\linewidth]{M2PC_PhaseBC_Pin}
@@ -979,7 +979,7 @@ The DC-link voltage (Fig.~\ref{fig:M2PC_PhaseBC_Vdc}) averages \(299.99\)~V and 
 
 \subsubsection{Efficiency and Power Factor}
 
-The efficiency (Fig.~\ref{fig:M2PC_PhaseBC_Eff}) is \(98.37\%\), as in balanced operation, with \(10.7\)~W of losses, \(8.0\)~W of them filter copper loss. The power factor stays at \(0.9993\), or about \(0.994\) with the effective apparent power of IEEE Std~1459, and \(\cos\varphi_1\) at \(0.9996\) (Fig.~\ref{fig:M2PC_PhaseBC_PF}). With \(|V^{+}|\) unchanged and the currents balanced, the M\textsuperscript{2}PC therefore stays at its balanced operating point, and the unbalance shows only as a DC-link ripple of \(1.75\)~V.
+The efficiency (Fig.~\ref{fig:M2PC_PhaseBC_Eff}) is \(98.37\%\), as in balanced operation, with \(10.7\)~W of losses, \(8.0\)~W of them filter copper loss. The power factor stays at \(0.9993\), or about \(0.994\) with the effective apparent power of IEEE Std~1459, and \(\cos\varphi_1\) at \(0.9996\) (Fig.~\ref{fig:M2PC_PhaseBC_PF}). With \(|\sv{V}^{+}|\) unchanged and the currents balanced, the M\textsuperscript{2}PC therefore stays at its balanced operating point, and the unbalance shows only as a DC-link ripple of \(1.75\)~V.
 
 \begin{pcfigure}
   \includegraphics[width=\linewidth]{M2PC_PhaseBC_Eff}

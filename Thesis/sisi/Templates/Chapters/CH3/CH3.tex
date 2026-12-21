@@ -78,7 +78,7 @@ In every control loop, the grid voltages, the grid currents and the DC-link volt
 \label{eq:fcs-known}
 \mathbf i[k]=\begin{bmatrix}i_\alpha[k]\\ i_\beta[k]\end{bmatrix},\quad
 \mathbf v[k]=\begin{bmatrix}v_\alpha[k]\\ v_\beta[k]\end{bmatrix},\quad
-\theta[k],\ \omega[k],\ v_{\mathrm{dc}}[k],\ \mathbf S[k{-}1],\ \mathbf i^{\ast}[k{+}2],
+\theta[k],\ \omega[k],\ v_{dc}[k],\ \mathbf S[k{-}1],\ \mathbf i^{\ast}[k{+}2],
 \end{equation}
 where \(\mathbf v\) is the grid voltage vector, as in Table~\ref{tab:afe-notation}.
 
@@ -99,13 +99,13 @@ This gives six active states and two zero states, as shown in Fig.~\ref{fig:Inve
 For a candidate $\mathbf S_{i}$, the converter voltage in the stationary frame follows from the Clarke transform of the leg voltages, with the common-mode part removed:
 \begin{equation}
 \label{eq:fcs-valpha}
-v_{\mathrm{conv}\alpha}(\mathbf S_{i}) \;=\; V_{\mathrm{dc}}\!\left(\tfrac{2}{3}S^{i}_a-\tfrac{1}{3}S^{i}_b-\tfrac{1}{3}S^{i}_c\right),
+v_{\mathrm{conv}\alpha}(\mathbf S_{i}) \;=\; V_{dc}\!\left(\tfrac{2}{3}S^{i}_a-\tfrac{1}{3}S^{i}_b-\tfrac{1}{3}S^{i}_c\right),
 \end{equation}
 \begin{equation}
 \label{eq:fcs-vbeta}
-v_{\mathrm{conv}\beta}(\mathbf S_{i}) \;=\; \frac{V_{\mathrm{dc}}}{\sqrt{3}}\,(S^{i}_b-S^{i}_c).
+v_{\mathrm{conv}\beta}(\mathbf S_{i}) \;=\; \frac{V_{dc}}{\sqrt{3}}\,(S^{i}_b-S^{i}_c).
 \end{equation}
-Table~\ref{tab:fcs-vectors} lists the eight resulting vectors. Their positions in the \(\alpha\beta\) plane are fixed and only scale with \(V_{\mathrm{dc}}\), so they can be stored once and do not have to be rotated with the grid angle in every sample, as a \(dq\) formulation would require.
+Table~\ref{tab:fcs-vectors} lists the eight resulting vectors. Their positions in the \(\alpha\beta\) plane are fixed and only scale with \(V_{dc}\), so they can be stored once and do not have to be rotated with the grid angle in every sample, as a \(dq\) formulation would require.
 
 \begin{table}[H]
   \centering
@@ -116,12 +116,12 @@ Table~\ref{tab:fcs-vectors} lists the eight resulting vectors. Their positions i
     Vector & \(S_a\) & \(S_b\) & \(S_c\) & \(v_{\mathrm{conv}\alpha}\) & \(v_{\mathrm{conv}\beta}\) \\
     \midrule
     \(\mathbf v_0\) & 0 & 0 & 0 & \(0\) & \(0\) \\
-    \(\mathbf v_1\) & 1 & 0 & 0 & \(\tfrac{2}{3}V_{\mathrm{dc}}\) & \(0\) \\
-    \(\mathbf v_2\) & 1 & 1 & 0 & \(\tfrac{1}{3}V_{\mathrm{dc}}\) & \(\tfrac{1}{\sqrt3}V_{\mathrm{dc}}\) \\
-    \(\mathbf v_3\) & 0 & 1 & 0 & \(-\tfrac{1}{3}V_{\mathrm{dc}}\) & \(\tfrac{1}{\sqrt3}V_{\mathrm{dc}}\) \\
-    \(\mathbf v_4\) & 0 & 1 & 1 & \(-\tfrac{2}{3}V_{\mathrm{dc}}\) & \(0\) \\
-    \(\mathbf v_5\) & 0 & 0 & 1 & \(-\tfrac{1}{3}V_{\mathrm{dc}}\) & \(-\tfrac{1}{\sqrt3}V_{\mathrm{dc}}\) \\
-    \(\mathbf v_6\) & 1 & 0 & 1 & \(\tfrac{1}{3}V_{\mathrm{dc}}\) & \(-\tfrac{1}{\sqrt3}V_{\mathrm{dc}}\) \\
+    \(\mathbf v_1\) & 1 & 0 & 0 & \(\tfrac{2}{3}V_{dc}\) & \(0\) \\
+    \(\mathbf v_2\) & 1 & 1 & 0 & \(\tfrac{1}{3}V_{dc}\) & \(\tfrac{1}{\sqrt3}V_{dc}\) \\
+    \(\mathbf v_3\) & 0 & 1 & 0 & \(-\tfrac{1}{3}V_{dc}\) & \(\tfrac{1}{\sqrt3}V_{dc}\) \\
+    \(\mathbf v_4\) & 0 & 1 & 1 & \(-\tfrac{2}{3}V_{dc}\) & \(0\) \\
+    \(\mathbf v_5\) & 0 & 0 & 1 & \(-\tfrac{1}{3}V_{dc}\) & \(-\tfrac{1}{\sqrt3}V_{dc}\) \\
+    \(\mathbf v_6\) & 1 & 0 & 1 & \(\tfrac{1}{3}V_{dc}\) & \(-\tfrac{1}{\sqrt3}V_{dc}\) \\
     \(\mathbf v_7\) & 1 & 1 & 1 & \(0\) & \(0\) \\
     \bottomrule
   \end{tabular}
@@ -221,10 +221,10 @@ The state with the smallest cost is passed to the gate driver:
 \subsection{Algorithm Summary}
 \begin{enumerate}
   \item Define the controller data: \(T_s\), the AFE rectifier parameters and the switching-penalty weight \(\lambda_{\Delta u}\).
-  \item Acquire the signals every \(T_s\): \(i_{abc}\), \(v_{abc}\) and \(v_{\mathrm{dc}}\). Transform them to \(i_\alpha,i_\beta,v_\alpha,v_\beta\) with the Clarke transform, and obtain \(\theta,\omega\) from the PLL.
+  \item Acquire the signals every \(T_s\): \(i_{abc}\), \(v_{abc}\) and \(v_{dc}\). Transform them to \(i_\alpha,i_\beta,v_\alpha,v_\beta\) with the Clarke transform, and obtain \(\theta,\omega\) from the PLL.
   \item Take the references \(i_d^\ast, i_q^\ast\) from the outer loops and rotate them to \(i_\alpha^\ast[k{+}2], i_\beta^\ast[k{+}2]\) with the angle \(\theta[k]+2\omega T_s\).
   \item Predict \(\hat i_\alpha[k{+}1], \hat i_\beta[k{+}1]\) with the applied state \(\mathbf S[k{-}1]\), and advance the grid voltage to \(v_\alpha[k{+}1], v_\beta[k{+}1]\).
-  \item List the feasible rectifier switching states (8 for a two-level AFE rectifier) and take their \(\alpha\beta\) voltage vectors from Table~\ref{tab:fcs-vectors}, scaled by \(V_{\mathrm{dc}}\).
+  \item List the feasible rectifier switching states (8 for a two-level AFE rectifier) and take their \(\alpha\beta\) voltage vectors from Table~\ref{tab:fcs-vectors}, scaled by \(V_{dc}\).
   \item For each candidate, predict \(\hat i_\alpha^{i}[k{+}2], \hat i_\beta^{i}[k{+}2]\) with the discrete model.
   \item Evaluate the cost function of each candidate: the current-tracking error with respect to \(i_\alpha^\ast,i_\beta^\ast\) plus the switching effort.
   \item Select the candidate with the lowest cost.
@@ -254,11 +254,11 @@ Section~\ref{sec:fcsmpc} showed the main weakness of FCS-MPC: when only one volt
   \label{fig:m2pc-diagram}
 \end{figure}
 
-The switching states are mapped to stationary voltage vectors. For a two-level AFE rectifier with state $\mathbf S=[S_a\ S_b\ S_c]^T\in\{0,1\}^3$ and DC-link voltage $V_{\mathrm{dc}}$, the vectors are
+The switching states are mapped to stationary voltage vectors. For a two-level AFE rectifier with state $\mathbf S=[S_a\ S_b\ S_c]^T\in\{0,1\}^3$ and DC-link voltage $V_{dc}$, the vectors are
 \begin{equation}
 \label{eq:m2pc-valphabeta}
-v_{\mathrm{conv}\alpha}(\mathbf S)\;=\;V_{\mathrm{dc}}\!\left(\tfrac{2}{3}S_a-\tfrac{1}{3}S_b-\tfrac{1}{3}S_c\right),\qquad
-v_{\mathrm{conv}\beta}(\mathbf S)\;=\;\tfrac{V_{\mathrm{dc}}}{\sqrt{3}}\,(S_b-S_c),
+v_{\mathrm{conv}\alpha}(\mathbf S)\;=\;V_{dc}\!\left(\tfrac{2}{3}S_a-\tfrac{1}{3}S_b-\tfrac{1}{3}S_c\right),\qquad
+v_{\mathrm{conv}\beta}(\mathbf S)\;=\;\tfrac{V_{dc}}{\sqrt{3}}\,(S_b-S_c),
 \end{equation}
 as listed in Table~\ref{tab:fcs-vectors}. They are used directly in the \(\alpha\beta\) frame, so no rotation with the grid angle is needed inside the predictive loop.
 
@@ -361,7 +361,7 @@ The zero vector fills the rest of the period:
 	d_0 = 1 - d_1 - d_2 .
 	\label{eq:dutyd0}
 \end{equation}
-In the \(\alpha\beta\) frame, the denominators of Equations~\eqref{eq:dutyd1} and~\eqref{eq:dutyd2} are constant for each pair and equal to \(\pm\tfrac{2}{3\sqrt3}V_{\mathrm{dc}}^2\), because the active vectors do not move. The duty cycles are calculated for all six pairs, just as the current predictions are. For the pair whose sector contains the reference voltage, both duty cycles are non-negative, and Equations~\eqref{eq:dutyd1}--\eqref{eq:dutyd0} give the deadbeat solution: the average voltage that places the predicted current on its reference at \(k{+}2\). For the other pairs, at least one duty cycle is negative. These pairs are not discarded in advance; they enter the comparison through the magnitudes of their duty cycles in the global cost function below.
+In the \(\alpha\beta\) frame, the denominators of Equations~\eqref{eq:dutyd1} and~\eqref{eq:dutyd2} are constant for each pair and equal to \(\pm\tfrac{2}{3\sqrt3}V_{dc}^2\), because the active vectors do not move. The duty cycles are calculated for all six pairs, just as the current predictions are. For the pair whose sector contains the reference voltage, both duty cycles are non-negative, and Equations~\eqref{eq:dutyd1}--\eqref{eq:dutyd0} give the deadbeat solution: the average voltage that places the predicted current on its reference at \(k{+}2\). For the other pairs, at least one duty cycle is negative. These pairs are not discarded in advance; they enter the comparison through the magnitudes of their duty cycles in the global cost function below.
 
 For every pair, each of the two active vectors receives its own local cost, built from its predicted current~\cite{11240060}:
 \begin{equation}
@@ -398,7 +398,7 @@ The pair with the smallest \(J\) is selected. Its duty cycles are applied in the
 A pair can synthesize the reference only if \(d_1\ge0\), \(d_2\ge0\) and \(d_1+d_2\le1\), that is, if the reference voltage lies inside the hexagon spanned by the active vectors. For a sinusoidal reference over a whole grid cycle, the linear range of SVM is the circle inscribed in the hexagon:
 \begin{equation}
 \label{eq:m2pc-vlimit}
-\sqrt{\big(v_{\mathrm{conv}\alpha}^\ast[k{+}1]\big)^2+\big(v_{\mathrm{conv}\beta}^\ast[k{+}1]\big)^2}\ \le\ \frac{V_{\mathrm{dc}}}{\sqrt3}.
+\sqrt{\big(v_{\mathrm{conv}\alpha}^\ast[k{+}1]\big)^2+\big(v_{\mathrm{conv}\beta}^\ast[k{+}1]\big)^2}\ \le\ \frac{V_{dc}}{\sqrt3}.
 \end{equation}
 In the implementation, the phase duty cycles obtained from the selected pair are finally limited to the range \([0,1]\) before they reach the modulator.
 
@@ -407,7 +407,7 @@ In summary, the modulated model predictive controller evaluates the tracking err
 \newpage
 \subsection{Algorithm Summary}
 \begin{enumerate}
-  \item Acquire the three-phase grid currents $i_{abc}[k]$, grid voltages $v_{abc}[k]$ and DC-link voltage $v_{\mathrm{dc}}[k]$, and transform the currents and voltages to the $\alpha\beta$ frame.
+  \item Acquire the three-phase grid currents $i_{abc}[k]$, grid voltages $v_{abc}[k]$ and DC-link voltage $v_{dc}[k]$, and transform the currents and voltages to the $\alpha\beta$ frame.
   \item Obtain $\theta[k]$ and $\omega[k]$ from the PLL, and calculate $\hat i_\alpha[k{+}1]$, $\hat i_\beta[k{+}1]$ with the applied voltage $\mathbf v_{\mathrm{conv}}[k]$, together with $v_\alpha[k{+}1]$, $v_\beta[k{+}1]$.
   \item Calculate the references $i^{\ast}_\alpha[k{+}2]$ and $i^{\ast}_\beta[k{+}2]$ from $i_d^{\ast}$ and $i_q^{\ast}$.
   \item Calculate $\hat i^{0}_{\alpha}[k{+}2]$, $\hat i^{0}_{\beta}[k{+}2]$ and the reference voltages $v^{*}_{\mathrm{conv}\alpha}[k{+}1]$, $v^{*}_{\mathrm{conv}\beta}[k{+}1]$.
@@ -450,7 +450,7 @@ In summary, the modulated model predictive controller evaluates the tracking err
 
     % Measurement and one-step calculations
     \node[highlighted] (measure) at (0,0)
-        {Measure \(i_{abc}[k]\), \(v_{abc}[k]\), and \(v_{\mathrm{dc}}[k]\);\\
+        {Measure \(i_{abc}[k]\), \(v_{abc}[k]\), and \(v_{dc}[k]\);\\
          transform to the \(\alpha\beta\) frame};
     \node[process] (initial) at (0,-1.34)
         {Calculate \(\hat i_\alpha[k+1]\), \(\hat i_\beta[k+1]\),\\
@@ -620,10 +620,10 @@ Table~\ref{tab:M2PC_SS} summarizes the steady state: a current THD below \(0.5\%
     Output Power (W) & $P_{\mathrm{out}}$ & 642.8 \\
     Three-Phase Grid Active Power (W) & $P$ & 653.4 \\
     Efficiency (\%) & $\eta$ & 98.37 \\
-    DC Bus Voltage (V) & $V_{\mathrm{dc}}$ & 299.98 \\
-    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{\mathrm{dc}}$ & 0.118 \\
+    DC Bus Voltage (V) & $V_{dc}$ & 299.98 \\
+    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{dc}$ & 0.118 \\
     DC Bus Voltage THD (\%) & $\mathrm{THD}_{v_{dc}}$ & 0.009 \\
-    Load Current (A) & $I_{\mathrm{dc}}$ & 2.143 \\
+    Load Current (A) & $I_{dc}$ & 2.143 \\
     Synchronous $d$-Axis Grid Current (A) & $I_d$ & 3.950 \\
     Synchronous $q$-Axis Grid Current (A) & $I_q$ & 0.081 \\
     Peak Grid Current per Phase (A) & $\hat{I}$ & 4.108 \\
@@ -823,10 +823,10 @@ The power factor even improves, from \(0.9994\) to \(0.9997\), with \(\cos\varph
     Output Power (W) & $P_{\mathrm{out}}$ & 642.8 & 642.9 \\
     Three-Phase Grid Active Power (W) & $P$ & 653.4 & 653.6 \\
     Efficiency (\%) & $\eta$ & 98.37 & 98.35 \\
-    DC Bus Voltage (V) & $V_{\mathrm{dc}}$ & 299.98 & 300.00 \\
-    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{\mathrm{dc}}$ & 0.118 & 0.171 \\
+    DC Bus Voltage (V) & $V_{dc}$ & 299.98 & 300.00 \\
+    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{dc}$ & 0.118 & 0.171 \\
     DC Bus Voltage THD (\%) & $\mathrm{THD}_{v_{dc}}$ & 0.009 & 0.018 \\
-    Load Current (A) & $I_{\mathrm{dc}}$ & 2.143 & 2.143 \\
+    Load Current (A) & $I_{dc}$ & 2.143 & 2.143 \\
     Synchronous $d$-Axis Grid Current (A) & $I_d$ & 3.950 & 3.950 \\
     Synchronous $q$-Axis Grid Current (A) & $I_q$ & 0.081 & $-0.025$ \\
     Peak Grid Current per Phase (A) & $\hat{I}$ & 4.108 & 4.131 \\
@@ -910,10 +910,10 @@ The cost of the over-correction is in the displacement. The current now leads it
     Output Power (W) & $P_{\mathrm{out}}$ & 642.8 & 642.8 \\
     Three-Phase Grid Active Power (W) & $P$ & 653.4 & 653.6 \\
     Efficiency (\%) & $\eta$ & 98.37 & 98.36 \\
-    DC Bus Voltage (V) & $V_{\mathrm{dc}}$ & 299.98 & 300.00 \\
-    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{\mathrm{dc}}$ & 0.118 & 0.115 \\
+    DC Bus Voltage (V) & $V_{dc}$ & 299.98 & 300.00 \\
+    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{dc}$ & 0.118 & 0.115 \\
     DC Bus Voltage THD (\%) & $\mathrm{THD}_{v_{dc}}$ & 0.009 & 0.007 \\
-    Load Current (A) & $I_{\mathrm{dc}}$ & 2.143 & 2.143 \\
+    Load Current (A) & $I_{dc}$ & 2.143 & 2.143 \\
     Synchronous $d$-Axis Grid Current (A) & $I_d$ & 3.950 & 3.951 \\
     Synchronous $q$-Axis Grid Current (A) & $I_q$ & 0.081 & 0.116 \\
     Peak Grid Current per Phase (A) & $\hat{I}$ & 4.108 & 4.117 \\

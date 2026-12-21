@@ -86,7 +86,6 @@
 
 % reference generation (right column) and predictive current control
 \node[blk=cyan!45!black, minimum width=2.6cm, minimum height=1.6cm, font=\large\bfseries] (iopc) at (13.2,2.4) {IOPC\\reference};
-\node[blk=cyan!45!black, minimum width=2.6cm, minimum height=1.5cm] (pred) at (13.2,0.0) {Reference\\prediction};
 \node[blk=orange!55!black, minimum width=2.6cm, minimum height=1.6cm, font=\Large\bfseries] (m2pc) at (7.0,0.25) {M\textsuperscript{2}PC};
 \node[blk=orange!55!black, minimum width=1.1cm, minimum height=0.9cm] (zd) at (10.45,0.85) {$z^{-1}$};
 \node[blk, minimum width=1.9cm, minimum height=1.2cm, font=\large\bfseries] (svm) at (7.0,3.4) {SVM};
@@ -113,8 +112,7 @@
 \draw[sig] (mul.south) -- node[right, lbl] {$\Pref$} (iopc.north);
 
 % reference chain and modulation
-\draw[sig] (iopc.south) -- node[right, lbl] {$\sv{i}^{\ast},\sv{i}^{\ast\prime}$} (pred.north);
-\draw[sig] ($(pred.west)+(0,-0.4)$) -- node[above, lbl, pos=0.5] {$\sv{i}^{\ast}[k{+}2]$} (m2pc.east |- 0,-0.4);
+\draw[sig] (iopc.south) |- node[pos=0.75, above, lbl] {$\sv{i}^{\ast}[k]$} (m2pc.east |- 0,-0.4);
 \draw[sig] ($(m2pc.north)+(-0.45,0)$) -- node[left, lbl] {$\sv{v}_{i^\star},\sv{v}_{j^\star}$} ($(svm.south)+(-0.45,0)$);
 \draw[sig] ($(m2pc.north)+(0.45,0)$) -- node[right, lbl] {$d_0,d_1,d_2$} ($(svm.south)+(0.45,0)$);
 \draw[sig] (svm.north) -- node[left, lbl] {$S_1,\dots,S_6$} (afe.south);
@@ -129,10 +127,10 @@
 \draw[sig] ($(abv.east)+(0,0.25)$) -- node[above, lbl] {$v_\alpha$} ($(qsg.west)+(0,0.25)$);
 \draw[sig] ($(abv.east)+(0,-0.25)$) -- node[below, lbl] {$v_\beta$} ($(qsg.west)+(0,-0.25)$);
 
-% quadrature voltages to the M2PC and the IOPC block
+% quadrature voltages to the IOPC block; measured voltage to the M2PC (held over the horizon)
 \draw[sig] (qsg.east) -- node[above, lbl, pos=0.6] {$\hat{\sv{v}},\,\sv{v}'$} (15.1,-2.6) |- ($(iopc.east)+(0,-0.35)$);
-\node[jdot] at (6.9,-2.6) {};
-\draw[sig] (6.9,-2.6) -- (6.9,0 |- m2pc.south);
+\draw[sig] (abv.south) |- (6.9,-3.3) -- (6.9,-2.78) arc[start angle=-90, end angle=90, radius=0.18] -- (6.9,0 |- m2pc.south);
+\node[lbl, left] at (6.9,-1.05) {$\sv{v}$};
 
 % current feedback (hop over the voltage line)
 \draw[sig] (abi.east) -- node[above, lbl, pos=0.3] {$\sv{i}$} (15.7,-5.0) |- ($(iopc.east)+(0,0.35)$);

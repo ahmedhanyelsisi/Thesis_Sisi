@@ -656,10 +656,10 @@ function writeTable(file, ev, Hpre, Hpost, PFpre, PFpost, Mpre, Mpost, c)
     row('Output Power (W)',                    '$P_{\mathrm{out}}$',     '%.1f', Mpre.Pdc, Mpost.Pdc);
     row('Three-Phase Grid Active Power (W)',   '$P$',                    '%.1f', PFpre.P, PFpost.P);
     row('Efficiency (\%)',                     '$\eta$',                 '%.2f', Mpre.eta, Mpost.eta);
-    row('DC Bus Voltage (V)',                  '$V_{\mathrm{dc}}$',      '%.2f', Mpre.Vdc, Mpost.Vdc);
-    row('DC Bus Voltage Ripple, pk--pk (\%)',  '$\Delta V_{\mathrm{dc}}$', '%.3f', Mpre.VdcPkPk, Mpost.VdcPkPk);
+    row('DC Bus Voltage (V)',                  '$V_{dc}$',      '%.2f', Mpre.Vdc, Mpost.Vdc);
+    row('DC Bus Voltage Ripple, pk--pk (\%)',  '$\Delta V_{dc}$', '%.3f', Mpre.VdcPkPk, Mpost.VdcPkPk);
     row('DC Bus Voltage THD (\%)',             '$\mathrm{THD}_{v_{dc}}$', '%.3f', Hpre.Vdc.thd, Hpost.Vdc.thd);
-    row('Load Current (A)',                    '$I_{\mathrm{dc}}$',      '%.3f', Mpre.Idc, Mpost.Idc);
+    row('Load Current (A)',                    '$I_{dc}$',      '%.3f', Mpre.Idc, Mpost.Idc);
     row('Synchronous $d$-Axis Grid Current (A)', '$I_d$',                  '%.3f', Mpre.Id, Mpost.Id);
     z0 = @(x) x*(abs(x) >= 5e-4) + 0;           % print 0.000, never -0.000
     row('Synchronous $q$-Axis Grid Current (A)', '$I_q$',                  '%.3f', z0(Mpre.Iq), z0(Mpost.Iq));

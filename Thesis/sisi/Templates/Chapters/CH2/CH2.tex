@@ -427,7 +427,7 @@ Table~\ref{tab:afe-params} lists the parameters used throughout the modeling, th
 		\textbf{Parameter} & \textbf{Symbol} & \textbf{Value} \\
 		\midrule
 		Grid Phase Voltage Amplitude (V) & $V_{\mathrm{grid}}$ & 110 \\
-		DC Bus Voltage (V) & $V_{\mathrm{dc}}$ & 300 \\
+		DC Bus Voltage (V) & $V_{dc}$ & 300 \\
 		Switching Frequency (kHz) & $f_{\mathrm{sw}}$ & 10 \\
 		Dead Time$^{\dagger}$ ($\mu$s) & $T_{\mathrm{dead}}$ & 0.5 \\
 		Switch Threshold Voltage$^{\dagger}$ (V) & $V_{\mathrm{ce0}}$ & 0.4 \\
@@ -627,7 +627,7 @@ The voltage vector is limited to the range available from the DC link,
 	\label{eq:cur-sat}
 	\begin{bmatrix} v_d^{\ast\,\mathrm{sat}} \\[2pt] v_q^{\ast\,\mathrm{sat}} \end{bmatrix}
 	= \operatorname{sat}_{V_{\max}}\!\left( \begin{bmatrix} v_d^{\ast} \\ v_q^{\ast} \end{bmatrix} \right) ,
-	\qquad V_{\max} \approx \frac{V_{\mathrm{dc}}}{\sqrt{3}} .
+	\qquad V_{\max} \approx \frac{V_{dc}}{\sqrt{3}} .
 \end{equation}
 and back-calculation anti-windup is applied on each axis:
 \begin{equation}
@@ -905,10 +905,10 @@ Table~\ref{tab:PI_SS} summarizes the steady state: practically unity power facto
     Output Power (W) & $P_{\mathrm{out}}$ & 642.7 \\
     Three-Phase Grid Active Power (W) & $P$ & 653.2 \\
     Efficiency (\%) & $\eta$ & 98.39 \\
-    DC Bus Voltage (V) & $V_{\mathrm{dc}}$ & 299.96 \\
-    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{\mathrm{dc}}$ & 0.360 \\
+    DC Bus Voltage (V) & $V_{dc}$ & 299.96 \\
+    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{dc}$ & 0.360 \\
     DC Bus Voltage THD (\%) & $\mathrm{THD}_{v_{dc}}$ & 0.055 \\
-    Load Current (A) & $I_{\mathrm{dc}}$ & 2.143 \\
+    Load Current (A) & $I_{dc}$ & 2.143 \\
     Synchronous $d$-Axis Grid Current (A) & $I_d$ & 3.948 \\
     Synchronous $q$-Axis Grid Current (A) & $I_q$ & 0.000 \\
     Peak Grid Current per Phase (A) & $\hat{I}$ & 4.154 \\
@@ -1126,8 +1126,8 @@ Figs.~\ref{fig:PI_PV1_VIabc}--\ref{fig:PI_PV1_PF} show that the converter still 
     Output Power (W) & $P_{\mathrm{out}}$ & 642.7 & 643.0 \\
     Three-Phase Grid Active Power (W) & $P$ & 653.2 & 653.5 \\
     Efficiency (\%) & $\eta$ & 98.39 & 98.40 \\
-    DC Bus Voltage (V) & $V_{\mathrm{dc}}$ & 299.96 & 300.04 \\
-    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{\mathrm{dc}}$ & 0.360 & 0.432 \\
+    DC Bus Voltage (V) & $V_{dc}$ & 299.96 & 300.04 \\
+    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{dc}$ & 0.360 & 0.432 \\
     DC Bus Voltage THD (\%) & $\mathrm{THD}_{v_{dc}}$ & 0.055 & 0.085 \\
     Synchronous $d$-Axis Grid Current (A) & $I_d$ & 3.948 & 3.938 \\
     Synchronous $q$-Axis Grid Current (A) & $I_q$ & 0.000 & 0.000 \\
@@ -1221,8 +1221,8 @@ Figs.~\ref{fig:PI_PV2_VIabc}--\ref{fig:PI_PV2_PF} show that the steady state act
     Output Power (W) & $P_{\mathrm{out}}$ & 642.7 & 642.8 \\
     Three-Phase Grid Active Power (W) & $P$ & 653.2 & 653.6 \\
     Efficiency (\%) & $\eta$ & 98.39 & 98.33 \\
-    DC Bus Voltage (V) & $V_{\mathrm{dc}}$ & 299.96 & 299.98 \\
-    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{\mathrm{dc}}$ & 0.360 & 0.294 \\
+    DC Bus Voltage (V) & $V_{dc}$ & 299.96 & 299.98 \\
+    DC Bus Voltage Ripple, pk--pk (\%) & $\Delta V_{dc}$ & 0.360 & 0.294 \\
     DC Bus Voltage THD (\%) & $\mathrm{THD}_{v_{dc}}$ & 0.055 & 0.048 \\
     Synchronous $d$-Axis Grid Current (A) & $I_d$ & 3.948 & 3.954 \\
     Synchronous $q$-Axis Grid Current (A) & $I_q$ & 0.000 & $-0.001$ \\

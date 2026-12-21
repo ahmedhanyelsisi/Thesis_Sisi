@@ -833,9 +833,9 @@ function writeTable(U, H, file)
         'Quantity & Simulation \\', '\midrule');
     row('Voltage unbalance factor $u$ (\%)', f(100*U.u));
     row('Current unbalance factor $u_i$ (\%)', f(100*U.ui));
-    row('$|V^{+}|$, $|V^{-}|$ (V)', [f(abs(U.Ep)) ', ' f(abs(U.En))]);
-    row('$|I^{+}|$, $|I^{-}|$ (A)', [f(abs(U.Ip)) ', ' f(abs(U.In))]);
-    row('$|V^{0}|$, $|I^{0}|$ (V, A)', [f(abs(U.seq.V(1))) ', ' f(abs(U.seq.I(1)))]);
+    row('$|\sv{V}^{+}|$, $|\sv{V}^{-}|$ (V)', [f(abs(U.Ep)) ', ' f(abs(U.En))]);
+    row('$|\sv{I}^{+}|$, $|\sv{I}^{-}|$ (A)', [f(abs(U.Ip)) ', ' f(abs(U.In))]);
+    row('$|\sv{V}^{0}|$, $|\sv{I}^{0}|$ (V, A)', [f(abs(U.seq.V(1))) ', ' f(abs(U.seq.I(1)))]);
     row('$I_{a,b,c}$ rms (A)', sprintf('%.2f, %.2f, %.2f', U.Irms.a, U.Irms.b, U.Irms.c));
     row('Current imbalance (\%)', f(100*U.Iimb));
     row('THD $i_{a,b,c}$ (\%)', sprintf('%.2f, %.2f, %.2f', H.Ia.thd, H.Ib.thd, H.Ic.thd));
