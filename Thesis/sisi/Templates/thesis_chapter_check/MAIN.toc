@@ -1,0 +1,92 @@
+\contentsline {chapter}{List of Tables}{iv}{Doc-Start}%
+\contentsline {chapter}{List of Figures}{viii}{Doc-Start}%
+\contentsline {chapter}{List of Abbreviations}{ix}{Doc-Start}%
+\contentsline {chapter}{List of Symbols}{ix}{Doc-Start}%
+\contentsline {chapter}{Abstract}{ix}{Doc-Start}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Motivation and context}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Problem statement}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Technical challenges}{1}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Approach and scope}{2}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Research questions}{2}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Methodology overview}{3}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Contributions}{3}{section.1.7}%
+\contentsline {section}{\numberline {1.8}Scope and limitations}{4}{section.1.8}%
+\contentsline {section}{\numberline {1.9}Organization of the thesis}{4}{section.1.9}%
+\contentsline {section}{\numberline {1.10}Expected impact}{4}{section.1.10}%
+\contentsline {chapter}{\numberline {2}Ideal System Modeling and Simulation}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Active Front End Rectifier Modeling}{5}{section.2.1}%
+\contentsline {section}{\numberline {2.2}System Characterestics}{8}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Vector Oriented Control (VOC)}{8}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Second-Order Generalized Integrator (SOGI) PLL}{9}{subsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.1.1}Three-Phase Application: The DSOGI-PLL}{10}{subsubsection.2.3.1.1}%
+\contentsline {subsubsection}{\numberline {2.3.1.2}System Block Diagram}{11}{subsubsection.2.3.1.2}%
+\contentsline {section}{\numberline {2.4}Transfer functions and System Parameters}{11}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Series PI Current Controller by Pole Cancellation}{11}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Series PI DC-Link Voltage Controller by Pole Cancellation}{14}{subsection.2.4.2}%
+\contentsline {section}{\numberline {2.5}Modeling and Simulations}{15}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Steady State Operation}{16}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Unbalanced Grid Operation}{17}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Dynamic Performance}{19}{subsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.5.4}Parameter Variation}{20}{subsection.2.5.4}%
+\contentsline {subsection}{\numberline {2.5.5}Load Variation}{21}{subsection.2.5.5}%
+\contentsline {chapter}{\numberline {3}Model Predictive Control in Grid~Connected~Systems}{22}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Overview and Categorization}{22}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Overview}{22}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Categorization of MPC Approaches}{22}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}Finite-Control-Set MPC for Active Front-End Rectifier}{24}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Methodology}{24}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Algorithm Summary}{26}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Modeling and Simulations}{27}{subsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.3.1}Steady State Operation}{27}{subsubsection.3.2.3.1}%
+\contentsline {subsubsection}{\numberline {3.2.3.2}Low Speed Operation}{27}{subsubsection.3.2.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.3.3}Dynamic Performance}{28}{subsubsection.3.2.3.3}%
+\contentsline {subsubsection}{\numberline {3.2.3.4}Parameter Variation}{29}{subsubsection.3.2.3.4}%
+\contentsline {subsubsection}{\numberline {3.2.3.5}Load Variation}{29}{subsubsection.3.2.3.5}%
+\contentsline {section}{\numberline {3.3}Modulated Model Predictive Control}{30}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Methodology}{30}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Algorithm Summary}{35}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Modeling and Simulations}{37}{subsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.3.1}Steady State Operation}{37}{subsubsection.3.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.3.2}Low Speed Operation}{37}{subsubsection.3.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3.3}Dynamic Performance}{38}{subsubsection.3.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.3.4}Parameter Variation}{38}{subsubsection.3.3.3.4}%
+\contentsline {subsubsection}{\numberline {3.3.3.5}Load Variation}{39}{subsubsection.3.3.3.5}%
+\contentsline {chapter}{\numberline {4}Unbalanced Grid Operating Conditions of Three-Phase Active Front-End Rectifiers}{41}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{41}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Transformations and sequence components}{42}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Model of AFE Rectifier and DC-link}{42}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Instantaneous active and reactive powers}{43}{section.4.4}%
+\contentsline {section}{\numberline {4.5}DC-link ripple under unbalanced conditions}{44}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Current-reference control objectives}{44}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Continuous-time power-flow analysis in stationary and \(dq\) frames}{45}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Three-phase and stationary-frame converter equations}{45}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}Positive- and negative-sequence in \(dq\) frame}{46}{subsection.4.7.2}%
+\contentsline {subsection}{\numberline {4.7.3}Grid active and reactive powers in \(dq\) frame}{46}{subsection.4.7.3}%
+\contentsline {subsection}{\numberline {4.7.4}Converter-terminal power components in \(dq\) frame}{47}{subsection.4.7.4}%
+\contentsline {subsection}{\numberline {4.7.5}Harmonic response of DC-link voltage}{48}{subsection.4.7.5}%
+\contentsline {subsection}{\numberline {4.7.6}AC current harmonics and their coupling to power components}{49}{subsection.4.7.6}%
+\contentsline {subsection}{\numberline {4.7.7}Modeling and Simulations}{50}{subsection.4.7.7}%
+\contentsline {subsubsection}{\numberline {4.7.7.1}Steady State Operation}{50}{subsubsection.4.7.7.1}%
+\contentsline {subsubsection}{\numberline {4.7.7.2}Low Speed Operation}{50}{subsubsection.4.7.7.2}%
+\contentsline {subsubsection}{\numberline {4.7.7.3}Dynamic Performance}{51}{subsubsection.4.7.7.3}%
+\contentsline {subsubsection}{\numberline {4.7.7.4}Parameter Variation}{51}{subsubsection.4.7.7.4}%
+\contentsline {subsubsection}{\numberline {4.7.7.5}Load Variation}{52}{subsubsection.4.7.7.5}%
+\contentsline {chapter}{\numberline {5}Proposed Controller}{54}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Harmonic Extraction Methodology}{54}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Harmonic Sources in PMSM: Inverter Non-Linearities Effects}{55}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Hybrid Modulated Model Predictive Controller with Non-Linearities Harmonics Prediction}{57}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Control Algorithm Summary}{61}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Simulation Modeling}{62}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Steady State Operation}{62}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Low Speed Operation}{63}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}Dynamic Performance}{63}{subsection.5.5.3}%
+\contentsline {subsection}{\numberline {5.5.4}Parameter Variation}{64}{subsection.5.5.4}%
+\contentsline {subsection}{\numberline {5.5.5}Load Variation}{64}{subsection.5.5.5}%
+\contentsline {section}{\numberline {5.6}Experimental Validation}{65}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Steady-State Performance}{66}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Dynamic Response}{68}{subsection.5.6.2}%
+\contentsline {subsection}{\numberline {5.6.3}Parameter Variation}{69}{subsection.5.6.3}%
+\contentsline {subsection}{\numberline {5.6.4}CPU Load Consumption}{70}{subsection.5.6.4}%
+\contentsline {chapter}{\numberline {6}Conclusion and Future Work}{72}{chapter.6}%
+\contentsline {chapter}{References}{74}{section*.50}%

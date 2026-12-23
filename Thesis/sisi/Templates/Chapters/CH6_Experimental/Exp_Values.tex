@@ -1,0 +1,109 @@
+% =====================================================================
+% ALL measured numbers of Chapter 6 are entered here and nowhere else.
+%   \setrow{quantity}{PI}{M2PC}{IOPC}   an empty {} prints a red [TBD]
+% Copy the values from the figure boxes and the *_Table.tex files written by
+% the scripts in "Experimental Results scripts".
+% "Highest" = the largest of phases a, b and c.
+% =====================================================================
+
+% --- Steady state, 140 ohm (extract_Exp_NormalOperation) --------------
+% From Results/<C>/NormalOperation/Out_*/Exp_*_SteadyState_SteadyState.mat (2026-12-22, IOPC = SolM2PC).
+% Not entered: pk-pk V_dc ripple (1.56/1.85/3.62 %, last 5 cycles, set by probe spikes and 4 V steps).
+\setrow{SS/Vdc}{322.1}{323.0}{320.7}       % mean DC-link voltage on the oscilloscope (V)
+\setrow{SS/THDv}{0.416}{0.467}{0.304} % THD of V_dc (%)
+\setrow{SS/Idc}{2.11}{2.16}{2.10}     % mean load current (A)
+\setrow{SS/Id}{4.06}{4.08}{4.46}      % logged i_d, mean (A)
+\setrow{SS/Iq}{1.10}{1.13}{0.32}      % logged i_q, mean (A)
+\setrow{SS/eff}{93.04}{92.54}{92.76} % efficiency (%), P_dc = V_dc^2/140 ohm, V_dc scaled to 300 V (scope about 7 % high), see the text
+% (with the scope V_dc and the measured I_dc instead: 98.34/100.37/97.22 %, EFF.etaMeas in the .mat)
+\setrow{SS/V100}{0.48}{0.73}{0.29}    % 100 Hz bar of the V_dc spectrum (V)
+\setrow{SS/Ipk}{4.34}{4.22}{4.46}       % highest peak phase current (A)
+\setrow{SS/THDa}{0.93}{1.58}{1.86}      % current THD, phase a (%)
+\setrow{SS/THDb}{1.05}{1.64}{2.37}
+\setrow{SS/THDc}{0.96}{1.61}{2.46}
+\setrow{SS/THD}{1.05}{1.64}{2.46}     % highest of the three (%)
+\setrow{SS/I2}{0.65}{1.17}{1.93}      % second harmonic of the current, highest phase (%)
+\setrow{SS/I5}{0.51}{0.96}{0.97}      % fifth harmonic of the current, highest phase (%)
+\setrow{SS/V5}{1.17}{2.43}{1.94}      % fifth harmonic of the grid voltage, highest phase (%), FFT of R0.Va..Vc
+\setrow{SS/PF}{0.9997}{0.9995}{0.9994}
+
+% --- Load decrease 140 -> 280 ohm (Exp_*_LS1_Table.tex) ----------------
+% IOPC: ALL0001.CSV and the i_d/i_q logs of Results/M2PC_Modified/LoadStep300 are byte-identical
+% to those of M2PC and the originals are lost, so nothing taken from V_dc, I_dc, i_d, i_q is entered.
+\setrow{LS1/dV}{\(+24.8\)}{\(+25.5\)}{--} % maximum V_dc deviation, % of the mean before the step
+\setrow{LS1/tV}{45.6}{50.6}{--}      % time of the maximum deviation (ms)
+\setrow{LS1/ts}{242.5}{259.5}{--}    % V_dc settling time, 2 % band (ms)
+\setrow{LS1/diq}{0.06}{0.03}{--}     % maximum i_q deviation (A)
+\setrow{LS1/THD}{1.90}{2.98}{3.56}   % highest current THD after the step (%)
+\setrow{LS1/eff}{92.0/90.7}{90.8/94.5}{90.6/94.6} % efficiency before/after (%)
+
+% --- Load increase 140 -> 122.5 ohm (Exp_*_LS2_Table.tex) --------------
+\setrow{LS2/dV}{\(-11.7\)}{\(-11.2\)}{\(-10.2\)}
+\setrow{LS2/tV}{32.6}{44.3}{33.9}
+\setrow{LS2/ts}{313.8}{317.3}{183.2}
+\setrow{LS2/diq}{0.04}{0.03}{0.07}
+\setrow{LS2/THD}{1.31}{1.65}{2.56}
+\setrow{LS2/eff}{96.7/95.8}{95.0/95.2}{92.6/95.6}
+
+% --- Controller inductance -50 % (PV1) and +50 % (PV2) -----------------
+\setrow{PV1/THD}{1.84}{2.02}{2.84}   % highest current THD (%)
+\setrow{PV1/THDv}{0.428}{0.428}{0.817} % THD of V_dc (%)
+\setrow{PV1/PF}{0.9998}{0.9995}{0.9995}
+\setrow{PV1/eff}{94.19}{93.08}{93.62}
+\setrow{PV2/THD}{2.13}{1.37}{2.24}
+\setrow{PV2/THDv}{0.493}{0.505}{0.513}
+\setrow{PV2/PF}{0.9989}{0.9993}{0.9993}
+\setrow{PV2/eff}{94.08}{91.72}{94.09}
+
+% --- Phase a lowered (*_PhaseA_Unbalance.mat / _Table.tex) -------------
+\setrow{UA/volt}{57/111/110}{56/112/109}{88/112/106} % phase amplitudes a/b/c (V)
+\setrow{UA/u}{19.48}{19.87}{7.43}    % voltage unbalance factor (%)
+\setrow{UA/ui}{5.21}{2.61}{8.56}     % current unbalance factor (%)
+\setrow{UA/Ipk}{5.21}{5.21}{5.18}    % highest peak phase current (A)
+\setrow{UA/IpkN}{1.05}{1.04}{1.14}   % the same divided by |I+|
+\setrow{UA/THD}{1.21}{1.39}{2.70}    % highest current THD (%)
+\setrow{UA/pbal}{134.1}{137.9}{51.9} % 1.5 |V-||I+| (W)
+\setrow{UA/pin}{170.1}{145.6}{8.6}   % 100 Hz amplitude of p_in (W)
+\setrow{UA/pout}{171.5}{150.5}{17.5} % 100 Hz amplitude of p_out (W)
+\setrow{UA/qin}{99.8}{131.8}{111.2}  % 100 Hz amplitude of q_in (var)
+\setrow{UA/poutN}{1.28}{1.09}{0.34}  % p_out / pbal
+\setrow{UA/qinN}{0.74}{0.96}{2.14}   % q_in / pbal
+\setrow{UA/V100}{4.38}{3.71}{1.02}   % 100 Hz amplitude of V_dc (V)
+\setrow{UA/mod}{3.83}{3.40}{0.40}    % the same from the sequence model (V)
+\setrow{UA/VN}{3.27}{2.69}{1.97}     % V100 per 100 W of pbal (V)
+\setrow{UA/PF}{0.9989}{0.9994}{0.9972}
+\setrow{UA/eff}{92.49}{92.48}{92.69} % efficiency (%)
+
+% --- Phase b lowered, phase c raised (*BC_Unbalance.mat / _Table.tex) --
+\setrow{UB/volt}{110/85/142}{111/84/141}{112/89/125}
+\setrow{UB/u}{14.79}{14.90}{9.87}
+\setrow{UB/ui}{4.01}{0.89}{11.31}
+\setrow{UB/Ipk}{4.28}{4.31}{4.83}
+\setrow{UB/IpkN}{1.06}{1.06}{1.14}
+\setrow{UB/THD}{1.33}{1.72}{2.27}
+\setrow{UB/pbal}{100.5}{101.2}{67.9}
+\setrow{UB/pin}{128.4}{102.2}{19.2}
+\setrow{UB/pout}{127.1}{103.5}{34.7}
+\setrow{UB/qin}{75.4}{103.1}{145.0}
+\setrow{UB/poutN}{1.26}{1.02}{0.51}
+\setrow{UB/qinN}{0.75}{1.02}{2.14}
+\setrow{UB/V100}{2.70}{2.33}{1.03}
+\setrow{UB/mod}{2.83}{2.30}{0.78}
+\setrow{UB/VN}{2.69}{2.30}{1.52}
+\setrow{UB/PF}{0.9994}{0.9995}{0.9958}
+\setrow{UB/eff}{94.05}{94.66}{94.37}
+
+% --- Execution time (extract_Exp_ExecutionTime), from the existing figures
+\setrow{ET/adc}{23.85}{23.55}{24.65}    % ADC + PLL (us), whole program minus current loop
+\setrow{ET/loop}{15.02}{16.96}{24.08}   % current loop (us)
+\setrow{ET/all}{38.87}{40.51}{48.73}    % whole program (us), equal to the CPU1 load in %
+\setrow{ET/max}{38.95}{44.14}{48.73}    % longest pulse of the record (us)
+\setrow{ET/n}{5}{5}{1}                  % complete pulses in the record
+
+% --- Derived, IOPC against M2PC ----------------------------------------
+% The grids differed (u = 7.43 against 19.87 %, 9.87 against 14.90 %), so the raw reductions of V_dc
+% (73 and 56 %) are NOT used as results. These come from the normalized rows poutN and VN.
+\setexp{CMP/PredA}{69}   % p_out per unit of balanced-current oscillation, phase a lowered (%)
+\setexp{CMP/PredB}{50}   % the same, phases b and c
+\setexp{CMP/VredA}{27}   % 100 Hz V_dc per unit of balanced-current oscillation, phase a lowered (%)
+\setexp{CMP/VredB}{34}   % the same, phases b and c

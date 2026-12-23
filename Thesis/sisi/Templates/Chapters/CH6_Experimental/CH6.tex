@@ -1,0 +1,516 @@
+% =====================================================================
+% Chapter 6: Experimental validation of the PI-based VOC, the M2PC and the
+%            proposed IOPC-M2PC
+%   Measured numbers : Exp_Values.tex
+%   Figures          : Pictures/ (written by "Experimental Results scripts")
+%   Setup photograph : Setup_Labelled_TikZ.tex on Pictures/Setup_Photo.jpg (from IMG_9274.DNG)
+% Uses \sv (CH4), pcfigure (CH4), circuit data of Table 2.2.
+% =====================================================================
+\graphicspath{{./Chapters/CH6_Experimental/Pictures/}}
+\newcommand{\setexp}[2]{\expandafter\def\csname exp@#1\endcsname{#2}}
+\newcommand{\setrow}[4]{\setexp{#1@PI}{#2}\setexp{#1@M2PC}{#3}\setexp{#1@IOPC}{#4}}
+\newcommand{\expone}[1]{\ifcsname exp@#1\endcsname\csname exp@#1\endcsname\else\errmessage{Exp_Values: #1 missing}\fi}
+\newcommand{\ev}[2]{\expone{#2@#1}}                       % \ev{PI}{SS/THD}
+\newcommand{\er}[4]{\ev{PI}{#1} (#2) & \ev{M2PC}{#1} (#3) & \ev{IOPC}{#1} (#4)} % measured (simulated)
+\newcommand{\eo}[1]{\ev{PI}{#1} & \ev{M2PC}{#1} & \ev{IOPC}{#1}}                % measured only
+\newcommand{\expdir}{Chapters/CH6_Experimental/Pictures/}
+\newcommand{\mpc}{M\textsuperscript{2}PC}
+% One result figure of one controller: #1 maximum height, #2 file, #3 controller
+\newcommand{\expsub}[3]{\begin{subfigure}{\linewidth}\centering
+  \includegraphics[width=\linewidth,height=#1\textheight,keepaspectratio]{\expdir#2.pdf}\caption{#3}\end{subfigure}}
+% Three controllers, one above the other: #1 #2 #3 files, #4 caption, #5 label
+\newcommand{\trifig}[5]{\begin{pcfigure}
+  \expsub{0.262}{#1}{PI-based VOC}\par\smallskip
+  \expsub{0.262}{#2}{\mpc}\par\smallskip
+  \expsub{0.262}{#3}{Proposed IOPC-\mpc}
+  \caption{#4.}\label{#5}\end{pcfigure}}
+\newcommand{\exptri}[4]{\trifig{Exp_PI_#1}{Exp_M2PC_#1}{Exp_SolM2PC_#2}{#3}{#4}}
+\newcommand{\unbA}[3]{\trifig{PI_PhaseA_#1}{M2PC_PhaseA_#1}{SolM2PC_PhaseA_#1}{#2}{#3}}
+\newcommand{\unbB}[3]{\trifig{PI_PhaseBC_#1}{M2PC_UnbalanceBC_#1}{SolM2PC_UnbalanceBC_#1}{#2}{#3}}
+% Two controllers only (no record of the proposed controller): #1 suffix, #2 caption, #3 label
+\newcommand{\expduo}[3]{\begin{pcfigure}
+  \expsub{0.3}{Exp_PI_#1}{PI-based VOC}\par\smallskip
+  \expsub{0.3}{Exp_M2PC_#1}{\mpc}
+  \caption{#2.}\label{#3}\end{pcfigure}}
+% Tall figures, two per page: #1 #2 #3 files, #4 caption, #5 label
+\newcommand{\tallfig}[5]{\begin{pcfigure}
+  \expsub{0.405}{#1}{PI-based VOC}\par\smallskip
+  \expsub{0.405}{#2}{\mpc}
+  \caption{#4.}\label{#5}\end{pcfigure}
+  \begin{pcfigure}\ContinuedFloat
+  \expsub{0.405}{#3}{Proposed IOPC-\mpc}
+  \caption[]{#4 (continued).}\end{pcfigure}}
+% Two tall quantities, one page per controller: #1 PI, #2 M2PC, #3 IOPC prefix, #4 #5 suffixes, #6 caption, #7 label
+\newcommand{\pairpage}[4]{\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{\expdir#1_#2.pdf}\par\smallskip
+  \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{\expdir#1_#3.pdf}\par\smallskip
+  \begin{subfigure}{\linewidth}\caption{#4}\end{subfigure}}
+\newcommand{\pairfig}[7]{\begin{pcfigure}\pairpage{#1}{#4}{#5}{PI-based VOC}\caption{#6.}\label{#7}\end{pcfigure}
+  \begin{pcfigure}\ContinuedFloat\pairpage{#2}{#4}{#5}{\mpc}\caption[]{#6 (continued).}\end{pcfigure}
+  \begin{pcfigure}\ContinuedFloat\pairpage{#3}{#4}{#5}{Proposed IOPC-\mpc}\caption[]{#6 (continued).}\end{pcfigure}}
+\input{Chapters/CH6_Experimental/Exp_Values}
+
+\chapter{Experimental Validation}
+\label{ch:experimental}
+
+\section{Introduction}
+\label{sec:c6-intro}
+
+The simulations of Chapters~\ref{chap:modeling} to~\ref{ch:proposed} used ideal switches, noise-free measurements and exact filter parameters. A laboratory converter has none of these, and its controller must also finish every calculation within the \(100~\mu\)s sampling period. This chapter runs the PI-based VOC, the \mpc{} and the proposed IOPC-\mpc{} on one rectifier and compares the measurements with the simulations. Table~\ref{tab:c6-tests} lists the tests. Only the control program changed between controllers.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Experimental tests applied to the three controllers.}
+  \label{tab:c6-tests}
+  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Test} & \textbf{Condition} & \textbf{What it examines} \\
+    \midrule
+    Steady state & Balanced grid, \(R_l=140~\Omega\) & Current THD, DC-link distortion \\
+    Unbalance, phase \(a\) & Phase \(a\) lowered & \(100\)~Hz power and DC-link ripple \\
+    Unbalance, phases \(b\), \(c\) & Phase \(b\) lowered, phase \(c\) raised & As above, with both phases changed \\
+    Load decrease & \(R_l\): \(140\rightarrow280~\Omega\) & DC-link overshoot and recovery \\
+    Load increase & \(R_l\): \(140\rightarrow122.5~\Omega\) & DC-link sag and recovery \\
+    Parameter variation & Controller inductance \(-50\%\) and \(+50\%\) & Tolerance to a wrong model \\
+    Execution time & Steady state, GPIO pulse & Processor load and time margin \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Laboratory Setup}
+\label{sec:c6-setup}
+
+\subsection{Test Bench and Controller Implementation}
+
+Fig.~\ref{fig:c6-photo} shows the bench, Fig.~\ref{fig:c6-bench} its signal flow and Table~\ref{tab:c6-hw} the hardware. Three variable autotransformers, one per phase, supply the rectifier through the boost inductors, so each phase voltage can be set separately to unbalance the grid. The converter is built from six IGBT modules, and the circuit parameters are those of Table~\ref{tab:afe-params}.
+
+The three controllers were written in Simulink and deployed to the first core of the TMS320F28379D. In each period, the ADC samples the voltages and currents at the peak of the carrier, away from the switching instants. The DSOGI-PLL and the current controller then run, and the new duty cycles are loaded at the next period. This is the one-sample delay that the predictive controllers compensate. The DC-link voltage loop runs every tenth period.
+
+The current loop of the PI-based VOC was retuned on the bench. The program used in the tests has a proportional gain of \(100~\Omega\), against the \(5.97~\Omega\) designed in Chapter~\ref{chap:modeling} for a bandwidth of \(100\)~Hz. The measured PI results therefore belong to a much faster current loop than the simulated ones, which matters in every comparison below.
+
+\begin{figure}[!htbp]
+  \centering
+  \input{Chapters/CH6_Experimental/Setup_Labelled_TikZ}
+  \caption{Laboratory test bench of the AFE rectifier.}
+  \label{fig:c6-photo}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[>=Stealth, font=\small,
+      pw/.style={draw, thick, minimum height=12mm, align=center, fill=gray!10},
+      ct/.style={draw, thick, minimum height=10mm, align=center, fill=blue!8},
+      sc/.style={draw, dashed, minimum height=9mm, align=center},
+      ms/.style={->, dashed}]
+    \node[pw, minimum width=26mm] (grid) at (0,0)    {Three-phase\\supply};
+    \node[pw, minimum width=26mm] (filt) at (4.2,0)  {Boost filter\\\(L,\,R\)};
+    \node[pw, minimum width=28mm] (conv) at (8.6,0)  {Two-level\\converter};
+    \node[pw, minimum width=20mm] (cap)  at (12.4,0) {DC link\\\(C\)};
+    \node[pw, minimum width=20mm] (load) at (15.6,0) {Load\\\(R_l\)};
+    \draw[very thick] (grid) -- (filt) (filt) -- (conv) (conv) -- (cap) (cap) -- (load);
+    % oscilloscopes
+    \node[sc] (rig) at (2.1,2.1)  {Rigol\\\(v_{abc}\)};
+    \node[sc] (uni) at (6.35,2.1) {UNI-T\\\(i_{abc}\)};
+    \node[sc] (gw)  at (14.0,2.1) {GW Instek\\\(V_{dc},\,I_{dc}\)};
+    \draw[ms] (2.1,0) -- (rig);  \draw[ms] (6.35,0) -- (uni);  \draw[ms] (14.0,0) -- (gw);
+    % controller
+    \node[ct, minimum width=20mm] (adc) at (3.2,-3.0)  {ADC};
+    \node[ct, minimum width=40mm] (law) at (6.9,-3.0)  {PI-VOC, M\textsuperscript{2}PC\\or IOPC-M\textsuperscript{2}PC};
+    \node[ct, minimum width=22mm] (pwm) at (10.6,-3.0) {ePWM\\\(10\)~kHz};
+    \draw[->, thick] (adc) -- (law);  \draw[->, thick] (law) -- (pwm);
+    \draw[thick, rounded corners] (1.8,-4.4) rectangle (12.1,-2.1);
+    \node[anchor=south west] at (1.8,-4.4) {TMS320F28379D, CPU1};
+    \node[sc] (pc) at (15.0,-3.0) {Host PC, Simulink\\log of \(i_d,\,i_q\)};
+    \draw[ms] (12.1,-3.0) -- (pc);
+    \draw[->, thick] (2.1,0) |- node[pos=0.25, left] {\(v_{abc}\)} (2.1,-1.5) -| ([xshift=-6mm]adc.north);
+    \draw[->, thick] (6.35,0) |- node[pos=0.25, right] {\(i_{abc}\)} (6.35,-1.2) -| (adc.north);
+    \draw[->, thick] (14.0,0) |- node[pos=0.25, right] {\(V_{dc}\)} (14.0,-1.8) -| ([xshift=6mm]adc.north);
+    \draw[->, thick] (pwm.north) |- node[pos=0.75, below] {gates} (8.6,-1.2) -- (conv.south);
+  \end{tikzpicture}}
+  \caption{Signal flow of the test bench. Dashed lines are used only for recording.}
+  \label{fig:c6-bench}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Hardware and measurement data of the test bench.}
+  \label{tab:c6-hw}
+  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Item} & \textbf{Data} \\
+    \midrule
+    Supply & Three single-phase variable autotransformers \\
+    Converter & Six PEModule IGBT modules, \(1200\)~V class \\
+    On-board sensors & PEModule current sensors (\(\pm10\)~A) and voltage sensors \\
+    Load & Resistive, \(140~\Omega\) nominal \\
+    Controller & TI TMS320F28379D LaunchPad, CPU1 at \(200\)~MHz \\
+    Modulation & Center-aligned SVM, \(10\)~kHz, dead time \(0.5~\mu\)s \\
+    Sampling & \(100~\mu\)s, ADC triggered at the peak of the carrier \\
+    \(v_{abc}\) & Rigol DHO804 oscilloscope \\
+    \(i_{abc}\) & UNI-T UPO2104 oscilloscope, Micsig CP2100A current probes \\
+    \(V_{dc}\), \(I_{dc}\) & GW Instek oscilloscope \\
+    \(i_d,\,i_q\) & Logged by the controller every \(100~\mu\)s \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Measurement Method and Its Limits}
+\label{subsec:c6-meas}
+
+The same scripts processed the records of all three controllers. Voltages and currents were low-pass filtered at \(1\)~kHz without phase shift, and the THD was calculated over five grid cycles, so it covers the harmonics up to about the twentieth. Four points limit what the records can show.
+
+\begin{itemize}
+  \item The oscilloscopes had no common trigger. The currents were aligned with the voltages by setting the fundamental displacement to zero, so the power factor shows only the effect of distortion and unbalance.
+  \item The oscilloscope read \(V_{dc}\) about \(7\%\) too high: \(300\)~V divided by the measured load current gives \(139\)--\(143~\Omega\), close to the \(140~\Omega\) load, while the oscilloscope voltage gives \(150\)--\(153~\Omega\). Deviations are therefore given in percent. For the efficiency, \(P_{dc}=V_{dc}^2/R\) was used with \(V_{dc}\) scaled to the \(300\)~V set point.
+  \item With the displacement set to zero and \(P_{dc}\) nearly the same in every test, the efficiency values differ only through the measured grid power. They show the level of the losses but cannot rank the controllers.
+  \item In the load-decrease test of the proposed controller, the records of \(V_{dc}\), \(I_{dc}\), \(i_d\) and \(i_q\) were lost. Only its grid voltages and currents are available, and no transient index is given for it.
+\end{itemize}
+
+Differences from the simulations are expected. The dead time and the device threshold voltage act like a \(1.9\)~V square wave at the grid frequency, which can drive a fifth harmonic of about \(0.8\%\) through the filter. The conduction losses alone lower the efficiency from \(98.4\%\) to about \(95.5\%\). An offset in the current sensors appears as a second harmonic in the phase currents and a \(50\)~Hz line in the DC-link voltage.
+
+\FloatBarrier
+\section{Steady-State Operation}
+\label{sec:c6-ss}
+
+Figs.~\ref{fig:c6-ss}--\ref{fig:c6-ss-eff} show the operation at the nominal load, and Table~\ref{tab:c6-ss} lists the measured values with the simulated ones in brackets.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Measured steady-state performance at the nominal load (simulated values in brackets).}
+  \label{tab:c6-ss}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{l c c c}
+    \toprule
+    \textbf{Quantity} & \textbf{PI-VOC} & \textbf{\mpc} & \textbf{IOPC-\mpc} \\
+    \midrule
+    THD of \(i_a\) (\%) & \er{SS/THDa}{1.50}{0.23}{0.27} \\
+    THD of \(i_b\) (\%) & \er{SS/THDb}{1.49}{0.41}{0.30} \\
+    THD of \(i_c\) (\%) & \er{SS/THDc}{1.43}{0.36}{0.27} \\
+    Highest second harmonic of \(i_{abc}\) (\%) & \eo{SS/I2} \\
+    Highest fifth harmonic of \(i_{abc}\) (\%) & \eo{SS/I5} \\
+    Highest fifth harmonic of \(v_{abc}\) (\%) & \eo{SS/V5} \\
+    Highest peak current (A) & \er{SS/Ipk}{4.15}{4.11}{4.12} \\
+    Mean logged \(i_d\) (A) & \er{SS/Id}{3.95}{3.95}{3.95} \\
+    Mean logged \(i_q\) (A) & \eo{SS/Iq} \\
+    Power factor (zero displacement set) & \er{SS/PF}{0.9996}{0.9994}{0.9997} \\
+    \midrule
+    THD of \(V_{dc}\) (\%) & \er{SS/THDv}{0.055}{0.009}{0.016} \\
+    \(100\)~Hz component of \(V_{dc}\) (V) & \eo{SS/V100} \\
+    Mean load current (A) & \er{SS/Idc}{2.14}{2.14}{2.14} \\
+    Efficiency (\%) & \er{SS/eff}{98.39}{98.37}{98.35} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The highest phase THD was \ev{PI}{SS/THD}\% with the PI-based VOC, \ev{M2PC}{SS/THD}\% with the \mpc{} and \ev{IOPC}{SS/THD}\% with the proposed controller. All are well below the \(5\%\) limit of IEEE~519~\cite{IEEE519}, but the order is the reverse of the simulated one. Two causes can be identified. The PI current loop was much faster than the simulated one, which explains why its THD fell below the simulated \(1.5\%\). The grid was also more distorted during the other two tests, with a fifth harmonic of \ev{M2PC}{SS/V5}\% and \ev{IOPC}{SS/V5}\% against \ev{PI}{SS/V5}\%. The fifth-harmonic current of the \mpc{} was \(20\%\) of what its grid voltage would drive through the inductors alone, against \(23\%\) for the PI-based VOC, so the two reject this harmonic about equally well.
+
+The largest harmonic in all three spectra is the second, which points to a DC offset in the sensors. It is strongest with the proposed controller, whose reference is calculated from the measured voltages and currents, so an offset passes through the SOGI~\eqref{eq:c5-sogi} into the reference. Without the second harmonic, the highest THDs would be \(0.84\%\), \(1.34\%\) and \(1.54\%\).
+
+The proposed controller gave the lowest THD of \(V_{dc}\), \ev{IOPC}{SS/THDv}\%, and the smallest \(100\)~Hz component, \ev{IOPC}{SS/V100}~V. The voltage unbalance factor of the laboratory grid was only \(0.4\)--\(0.7\%\) in these tests, so the \(100\)~Hz values of \(0.3\)--\(0.7\)~V are the background level for the unbalanced tests that follow. In the laboratory, \(i_q^{\ast}\) was set above zero, and the logged \(i_q\) in Table~\ref{tab:c6-ss} reflects this. The efficiency of about \(93\%\) is \(2.5\) to \(3\) points below the conduction-loss estimate, which leaves out the switching losses.
+
+\exptri{SteadyState_VIabc}{SteadyState_VIabc}{Measured grid voltages and currents in steady state}{fig:c6-ss}
+\exptri{SteadyState_Iabc_FFT}{SteadyState_Iabc_FFT}{Measured current spectra in steady state}{fig:c6-ss-fft}
+\exptri{SteadyState_Vdc}{SteadyState_Vdc}{Measured DC-link voltage in steady state (one-cycle moving average)}{fig:c6-ss-dc}
+\exptri{SteadyState_Vdc_FFT}{SteadyState_Vdc_FFT}{Measured DC-link voltage spectra in steady state}{fig:c6-ss-dcfft}
+\exptri{SteadyState_Idc}{SteadyState_Idc}{Measured DC current in steady state}{fig:c6-ss-idc}
+\exptri{SteadyState_Idq}{SteadyState_Idq}{Logged \(d\)- and \(q\)-axis grid currents in steady state}{fig:c6-ss-idq}
+\exptri{SteadyState_PF}{SteadyState_PF}{Power factor in steady state (zero displacement set)}{fig:c6-ss-pf}
+\exptri{SteadyState_Eff}{SteadyState_Eff}{Efficiency in steady state}{fig:c6-ss-eff}
+
+\FloatBarrier
+\section{Unbalanced Grid Operation}
+\label{sec:c6-unb}
+
+This is the condition for which the proposed controller was designed. Two unbalanced grids were applied, one with phase~\(a\) lowered and one with phase~\(b\) lowered and phase~\(c\) raised.
+
+\subsection{Basis of the Comparison}
+\label{subsec:c6-unb-basis}
+
+The grid was not equally unbalanced in all tests. The PI-based VOC and the \mpc{} ran at voltage unbalance factors of \(19\)--\(20\%\) and \(15\%\), while the proposed controller ran at \ev{IOPC}{UA/u}\% and \ev{IOPC}{UB/u}\%. A direct comparison of its ripple with theirs would credit the controller with the effect of a milder grid. Each result is therefore also related to the power oscillation that perfectly balanced currents would cause on the same grid. From the power equations of Chapter~\ref{ch:unbalanced}, its amplitude is
+\begin{equation}
+  \tilde p_{\mathrm{bal}}=\tfrac{3}{2}\,|\sv{V}^{-}|\,|\sv{I}^{+}| .
+  \label{eq:c6-pbal}
+\end{equation}
+The \mpc{}, whose currents are almost balanced, confirms this reference: its measured \(p_{\mathrm{out}}\) oscillation is \ev{M2PC}{UA/poutN} and \ev{M2PC}{UB/poutN} times \(\tilde p_{\mathrm{bal}}\). Table~\ref{tab:c6-unb} gives the measured values and the normalized ones.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Measured performance on the two unbalanced grids (simulated values in brackets). The normalized rows remove the effect of the different grid voltages.}
+  \label{tab:c6-unb}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{l c c c}
+    \toprule
+    \textbf{Quantity} & \textbf{PI-VOC} & \textbf{\mpc} & \textbf{IOPC-\mpc} \\
+    \midrule
+    \multicolumn{4}{l}{\textit{Phase \(a\) lowered}} \\
+    Phase amplitudes \(a/b/c\) (V) & \er{UA/volt}{70/110/110}{70/110/110}{70/110/110} \\
+    Voltage unbalance factor \(u\) (\%) & \er{UA/u}{13.79}{13.79}{13.79} \\
+    Current unbalance factor \(u_i\) (\%) & \er{UA/ui}{47.44}{0.65}{13.35} \\
+    Highest current THD (\%) & \er{UA/THD}{5.57}{0.79}{0.30} \\
+    \(100\)~Hz amplitude of \(p_{\mathrm{in}}\) (W) & \eo{UA/pin} \\
+    \(100\)~Hz amplitude of \(p_{\mathrm{out}}\) (W) & \er{UA/pout}{384.2}{96.1}{4.1} \\
+    \(100\)~Hz amplitude of \(V_{dc}\) (V) & \er{UA/V100}{9.22}{2.30}{0.10} \\
+    \quad from the sequence model (V) & \er{UA/mod}{8.86}{2.24}{0.10} \\
+    Power factor / efficiency (\%) & \ev{PI}{UA/PF} / \ev{PI}{UA/eff} & \ev{M2PC}{UA/PF} / \ev{M2PC}{UA/eff} & \ev{IOPC}{UA/PF} / \ev{IOPC}{UA/eff} \\
+    \addlinespace
+    Normalized \(p_{\mathrm{out}}\) oscillation, \(|\tilde p_{\mathrm{out}}|/\tilde p_{\mathrm{bal}}\) & \er{UA/poutN}{4.50}{1.06}{0.04} \\
+    Normalized \(q_{\mathrm{in}}\) oscillation, \(|\tilde q_{\mathrm{in}}|/\tilde p_{\mathrm{bal}}\) & \er{UA/qinN}{2.35}{1.00}{1.95} \\
+    Normalized \(V_{dc}\) ripple (V per \(100\)~W of \(\tilde p_{\mathrm{bal}}\)) & \er{UA/VN}{10.80}{2.54}{0.11} \\
+    Highest peak current / \(|\sv{I}^{+}|\) & \er{UA/IpkN}{1.44}{1.05}{1.16} \\
+    \midrule
+    \multicolumn{4}{l}{\textit{Phase \(b\) lowered, phase \(c\) raised}} \\
+    Phase amplitudes \(a/b/c\) (V) & \er{UB/volt}{110/90/130}{110/90/130}{110/90/130} \\
+    Voltage unbalance factor \(u\) (\%) & \er{UB/u}{10.50}{10.50}{10.50} \\
+    Current unbalance factor \(u_i\) (\%) & \er{UB/ui}{47.65}{0.60}{10.25} \\
+    Highest current THD (\%) & \er{UB/THD}{2.55}{0.74}{0.24} \\
+    \(100\)~Hz amplitude of \(p_{\mathrm{in}}\) (W) & \eo{UB/pin} \\
+    \(100\)~Hz amplitude of \(p_{\mathrm{out}}\) (W) & \er{UB/pout}{362.7}{73.0}{3.9} \\
+    \(100\)~Hz amplitude of \(V_{dc}\) (V) & \er{UB/V100}{8.71}{1.75}{0.09} \\
+    \quad from the sequence model (V) & \er{UB/mod}{8.51}{1.70}{0.09} \\
+    Power factor / efficiency (\%) & \ev{PI}{UB/PF} / \ev{PI}{UB/eff} & \ev{M2PC}{UB/PF} / \ev{M2PC}{UB/eff} & \ev{IOPC}{UB/PF} / \ev{IOPC}{UB/eff} \\
+    \addlinespace
+    Normalized \(p_{\mathrm{out}}\) oscillation, \(|\tilde p_{\mathrm{out}}|/\tilde p_{\mathrm{bal}}\) & \er{UB/poutN}{5.52}{1.06}{0.06} \\
+    Normalized \(q_{\mathrm{in}}\) oscillation, \(|\tilde q_{\mathrm{in}}|/\tilde p_{\mathrm{bal}}\) & \er{UB/qinN}{3.50}{1.00}{1.96} \\
+    Normalized \(V_{dc}\) ripple (V per \(100\)~W of \(\tilde p_{\mathrm{bal}}\)) & \er{UB/VN}{13.26}{2.55}{0.13} \\
+    Highest peak current / \(|\sv{I}^{+}|\) & \er{UB/IpkN}{1.53}{1.05}{1.13} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Phase A Lowered}
+\label{subsec:c6-ua}
+
+Figs.~\ref{fig:c6-ua-vi}--\ref{fig:c6-ua-eff} show the results. The \mpc{} kept its currents balanced, with \(u_i=\ev{M2PC}{UA/ui}\%\), and the negative-sequence voltage made \(p_{\mathrm{out}}\) oscillate by \ev{M2PC}{UA/pout}~W. The proposed controller drew a larger current from the lowered phase, with a current unbalance factor of \ev{IOPC}{UA/ui}\%, close to the voltage unbalance factor of \ev{IOPC}{UA/u}\%, as the IOPC reference requires. Its \(p_{\mathrm{out}}\) oscillation was \ev{IOPC}{UA/pout}~W, where balanced currents would have given \ev{IOPC}{UA/pbal}~W on the same grid. In normalized terms, this is \expone{CMP/PredA}\% less than with the \mpc{}. The \(100\)~Hz ripple of \(V_{dc}\) was \ev{IOPC}{UA/V100}~V, or \expone{CMP/VredA}\% less than with the \mpc{} after normalization.
+
+The DC-link voltage improved less than the converter power. The sequence model of Chapter~\ref{ch:unbalanced} gives only \ev{IOPC}{UA/mod}~V for the measured currents. The rest is comparable with the background of \(0.3\)--\(0.7\)~V found on the balanced grid (Table~\ref{tab:c6-ss}). For the other two controllers, whose ripple is well above this background, the model came within \(13\%\) of the measured amplitude.
+
+The \(p_{\mathrm{in}}\) and \(p_{\mathrm{out}}\) curves also show what was not achieved. IOPC should leave an oscillation in \(p_{\mathrm{in}}\) that supplies the inductors and keep \(p_{\mathrm{out}}\) constant. The measured order is the opposite: \(p_{\mathrm{in}}\) oscillated by \ev{IOPC}{UA/pin}~W and \(p_{\mathrm{out}}\) by \ev{IOPC}{UA/pout}~W, close to the \(16.0\)~W exchanged with the inductors. This is what input-power control gives (Section~\ref{subsec:c5-ipc}). The controller therefore cancelled the large term caused by the negative-sequence voltage, but the smaller correction for the inductor power was not effective. An error in \(L\), in the sensor gains or in the quadrature signals could each cause this, and the tests do not separate them.
+
+The PI-based VOC had a current unbalance of only \ev{PI}{UA/ui}\%, against \(47.44\%\) in simulation, which agrees with its much higher current-loop gain. Its DC-link ripple was still the largest, because nearly balanced currents do not remove the oscillation caused by the negative-sequence voltage.
+
+\unbA{VIabc}{Measured grid voltages and currents with phase~\(a\) lowered}{fig:c6-ua-vi}
+\unbA{Unbalance}{Measured voltage and current unbalance factors with phase~\(a\) lowered}{fig:c6-ua-u}
+\pairfig{PI_PhaseA}{M2PC_PhaseA}{SolM2PC_PhaseA}{SeqV}{SeqI}{Sequence components of the grid voltages (top) and currents (bottom) with phase~\(a\) lowered}{fig:c6-ua-seq}
+\unbA{AlphaBeta}{Stationary-frame voltages and currents with phase~\(a\) lowered}{fig:c6-ua-ab}
+\unbA{Iabc_FFT}{Measured current spectra with phase~\(a\) lowered}{fig:c6-ua-ifft}
+\unbA{Idq}{Logged \(d\)- and \(q\)-axis grid currents with phase~\(a\) lowered}{fig:c6-ua-idq}
+\tallfig{PI_PhaseA_PQ}{M2PC_PhaseA_PQ}{SolM2PC_PhaseA_PQ}{Instantaneous active and reactive power with phase~\(a\) lowered}{fig:c6-ua-pq}
+\pairfig{PI_PhaseA}{M2PC_PhaseA}{SolM2PC_PhaseA}{Pin}{Pout}{Active power at the grid \(p_{\mathrm{in}}\) (top) and at the converter \(p_{\mathrm{out}}\) (bottom) with phase~\(a\) lowered}{fig:c6-ua-p}
+\pairfig{PI_PhaseA}{M2PC_PhaseA}{SolM2PC_PhaseA}{Qin}{Qout}{Reactive power at the grid \(q_{\mathrm{in}}\) (top) and at the converter \(q_{\mathrm{out}}\) (bottom) with phase~\(a\) lowered}{fig:c6-ua-q}
+\unbA{Vdc}{Measured DC-link voltage with phase~\(a\) lowered}{fig:c6-ua-vdc}
+\unbA{Vdc_FFT}{Measured DC-link voltage spectra with phase~\(a\) lowered}{fig:c6-ua-vfft}
+\unbA{Idc}{Measured DC current with phase~\(a\) lowered}{fig:c6-ua-idc}
+\unbA{PF}{Power factor with phase~\(a\) lowered (zero displacement set)}{fig:c6-ua-pf}
+\unbA{Eff}{Efficiency with phase~\(a\) lowered}{fig:c6-ua-eff}
+
+\FloatBarrier
+\subsection{Phase B Lowered and Phase C Raised}
+\label{subsec:c6-ubc}
+
+Figs.~\ref{fig:c6-ub-vi}--\ref{fig:c6-ub-eff} show the second grid, and the controllers rank as they did on the first. The proposed controller now drew its largest current from phase~\(b\), the lowered one, without being told which phases had changed. Its \(p_{\mathrm{out}}\) oscillation was \ev{IOPC}{UB/pout}~W, where balanced currents would have given \ev{IOPC}{UB/pbal}~W. After normalization, the oscillation was \expone{CMP/PredB}\% and the \(V_{dc}\) ripple \expone{CMP/VredB}\% lower than with the \mpc{}. Again \(p_{\mathrm{in}}\) was smoother than \(p_{\mathrm{out}}\), so the result of the first grid was not accidental.
+
+The costs predicted in Chapter~\ref{ch:proposed} are visible on both grids. The normalized reactive-power oscillation was \ev{IOPC}{UB/qinN}, about twice that of the \mpc{}, against \(1.95\)--\(1.96\) in simulation. The highest peak current was \(1.14\) times the positive-sequence amplitude, against \(1.04\)--\(1.06\) with the \mpc{}. The current THD rose to \ev{IOPC}{UA/THD}\% and \ev{IOPC}{UB/THD}\%, mainly through the second harmonic already seen on the balanced grid.
+
+\unbB{VIabc}{Measured grid voltages and currents with phase~\(b\) lowered and phase~\(c\) raised}{fig:c6-ub-vi}
+\unbB{Unbalance}{Measured voltage and current unbalance factors with phase~\(b\) lowered and phase~\(c\) raised}{fig:c6-ub-u}
+\pairfig{PI_PhaseBC}{M2PC_UnbalanceBC}{SolM2PC_UnbalanceBC}{SeqV}{SeqI}{Sequence components of the grid voltages (top) and currents (bottom) with phase~\(b\) lowered and phase~\(c\) raised}{fig:c6-ub-seq}
+\unbB{AlphaBeta}{Stationary-frame voltages and currents with phase~\(b\) lowered and phase~\(c\) raised}{fig:c6-ub-ab}
+\unbB{Iabc_FFT}{Measured current spectra with phase~\(b\) lowered and phase~\(c\) raised}{fig:c6-ub-ifft}
+\unbB{Idq}{Logged \(d\)- and \(q\)-axis grid currents with phase~\(b\) lowered and phase~\(c\) raised}{fig:c6-ub-idq}
+\tallfig{PI_PhaseBC_PQ}{M2PC_UnbalanceBC_PQ}{SolM2PC_UnbalanceBC_PQ}{Instantaneous active and reactive power with phase~\(b\) lowered and phase~\(c\) raised}{fig:c6-ub-pq}
+\pairfig{PI_PhaseBC}{M2PC_UnbalanceBC}{SolM2PC_UnbalanceBC}{Pin}{Pout}{Active power at the grid \(p_{\mathrm{in}}\) (top) and at the converter \(p_{\mathrm{out}}\) (bottom) with phase~\(b\) lowered and phase~\(c\) raised}{fig:c6-ub-p}
+\pairfig{PI_PhaseBC}{M2PC_UnbalanceBC}{SolM2PC_UnbalanceBC}{Qin}{Qout}{Reactive power at the grid \(q_{\mathrm{in}}\) (top) and at the converter \(q_{\mathrm{out}}\) (bottom) with phase~\(b\) lowered and phase~\(c\) raised}{fig:c6-ub-q}
+\unbB{Vdc}{Measured DC-link voltage with phase~\(b\) lowered and phase~\(c\) raised}{fig:c6-ub-vdc}
+\unbB{Vdc_FFT}{Measured DC-link voltage spectra with phase~\(b\) lowered and phase~\(c\) raised}{fig:c6-ub-vfft}
+\unbB{Idc}{Measured DC current with phase~\(b\) lowered and phase~\(c\) raised}{fig:c6-ub-idc}
+\unbB{PF}{Power factor with phase~\(b\) lowered and phase~\(c\) raised (zero displacement set)}{fig:c6-ub-pf}
+\unbB{Eff}{Efficiency with phase~\(b\) lowered and phase~\(c\) raised}{fig:c6-ub-eff}
+
+\FloatBarrier
+\section{Load Variation}
+\label{sec:c6-ls}
+
+The load was stepped from \(140~\Omega\) to \(280~\Omega\) and, in a separate test, to \(122.5~\Omega\). Table~\ref{tab:c6-ls} gives the transient indices. The settling band is \(\pm2\%\), wider than the \(\pm0.1\%\) of the simulations because of the measurement noise, so no simulated settling times are quoted. In the load-increase tests, the load current before the step was \(1.74\)--\(1.77\)~A instead of \(2.14\)~A, which corresponds to about \(170~\Omega\). The cause was not identified. The step was therefore larger than the nominal one, for all three controllers alike.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Measured indices of the load steps (simulated values in brackets). The DC-side and \(dq\) records of the proposed controller were lost for the load decrease.}
+  \label{tab:c6-ls}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{l c c c}
+    \toprule
+    \textbf{Quantity} & \textbf{PI-VOC} & \textbf{\mpc} & \textbf{IOPC-\mpc} \\
+    \midrule
+    \multicolumn{4}{l}{\textit{Load decrease, \(140\rightarrow280~\Omega\)}} \\
+    Maximum \(V_{dc}\) deviation (\%) & \er{LS1/dV}{\(+12.5\)}{\(+11.5\)}{\(+8.1\)} \\
+    Time of the maximum (ms) & \er{LS1/tV}{17.1}{17.4}{12.2} \\
+    \(V_{dc}\) settling time, \(\pm2\%\) (ms) & \eo{LS1/ts} \\
+    Maximum \(i_q\) deviation (A) & \er{LS1/diq}{0.55}{0.04}{0.07} \\
+    Highest THD after the step (\%) & \er{LS1/THD}{3.61}{0.58}{0.42} \\
+    Efficiency before/after (\%) & \eo{LS1/eff} \\
+    \midrule
+    \multicolumn{4}{l}{\textit{Load increase, \(140\rightarrow122.5~\Omega\)}} \\
+    Maximum \(V_{dc}\) deviation (\%) & \er{LS2/dV}{\(-3.4\)}{\(-2.7\)}{\(-2.1\)} \\
+    Time of the maximum (ms) & \er{LS2/tV}{18.0}{15.2}{11.2} \\
+    \(V_{dc}\) settling time, \(\pm2\%\) (ms) & \eo{LS2/ts} \\
+    Maximum \(i_q\) deviation (A) & \er{LS2/diq}{0.17}{0.01}{0.02} \\
+    Highest THD after the step (\%) & \er{LS2/THD}{1.30}{0.37}{0.24} \\
+    Efficiency before/after (\%) & \eo{LS2/eff} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Load Decrease}
+\label{subsec:c6-ls1}
+
+Figs.~\ref{fig:c6-ls1-vi}--\ref{fig:c6-ls1-eff} show the load decrease. With the PI-based VOC and the \mpc{}, \(V_{dc}\) rose by \(24.8\%\) and \(25.5\%\) and returned to the \(\pm2\%\) band in \ev{PI}{LS1/ts}~ms and \ev{M2PC}{LS1/ts}~ms. The two responses are almost the same, because the outer voltage loop governs the recovery and is common to both. The peak was twice the simulated one and came about \(30\)~ms later, so the voltage loop on the bench was slower than in simulation. The currents of the proposed controller settled at the new level without losing control, but its DC-link response cannot be reported.
+
+\tallfig{Exp_PI_LS1_Step_VIabc}{Exp_M2PC_LS1_Step_VIabc}{Exp_SolM2PC_LS1_Step_VIabc}{Measured grid voltages and currents at the load decrease}{fig:c6-ls1-vi}
+\expduo{LS1_Full_Vdc}{Measured DC-link voltage at the load decrease}{fig:c6-ls1-vdc}
+\expduo{LS1_Full_Idc}{Measured DC current at the load decrease}{fig:c6-ls1-idc}
+\expduo{LS1_Full_Idq}{Logged \(d\)- and \(q\)-axis grid currents at the load decrease}{fig:c6-ls1-idq}
+\exptri{LS1_Post_Iabc_FFT}{LS1_Post_Iabc_FFT}{Measured current spectra after the load decrease}{fig:c6-ls1-ifft}
+\expduo{LS1_Post_Vdc_FFT}{Measured DC-link voltage spectra after the load decrease}{fig:c6-ls1-vfft}
+\exptri{LS1_Full_PF}{LS1_Full_PF}{Power factor at the load decrease}{fig:c6-ls1-pf}
+\exptri{LS1_Full_Eff}{LS1_Full_Eff}{Efficiency at the load decrease}{fig:c6-ls1-eff}
+
+\FloatBarrier
+\subsection{Load Increase}
+\label{subsec:c6-ls2}
+
+All three controllers were recorded for the load increase (Figs.~\ref{fig:c6-ls2-vi}--\ref{fig:c6-ls2-eff}). \(V_{dc}\) sagged by \(11.7\%\), \(11.2\%\) and \(10.2\%\) with the PI-based VOC, the \mpc{} and the proposed controller, and recovered in \ev{PI}{LS2/ts}~ms, \ev{M2PC}{LS2/ts}~ms and \ev{IOPC}{LS2/ts}~ms. The proposed controller was thus \(42\%\) faster than the \mpc{}. The simulations showed the same advantage and traced it to the outer loop, whose output is a power reference~\eqref{eq:c5-outer} with a higher effective gain. It should not be credited to IOPC itself. The \(i_q\) deviation stayed below \(0.1\)~A in all cases.
+
+\tallfig{Exp_PI_LS2_Step_VIabc}{Exp_M2PC_LS2_Step_VIabc}{Exp_SolM2PC_LS2_Step_VIabc}{Measured grid voltages and currents at the load increase}{fig:c6-ls2-vi}
+\exptri{LS2_Full_Vdc}{LS2_Full_Vdc}{Measured DC-link voltage at the load increase}{fig:c6-ls2-vdc}
+\exptri{LS2_Full_Idc}{LS2_Full_Idc}{Measured DC current at the load increase}{fig:c6-ls2-idc}
+\exptri{LS2_Full_Idq}{LS2_Full_Idq}{Logged \(d\)- and \(q\)-axis grid currents at the load increase}{fig:c6-ls2-idq}
+\exptri{LS2_Post_Iabc_FFT}{LS2_Post_Iabc_FFT}{Measured current spectra after the load increase}{fig:c6-ls2-ifft}
+\exptri{LS2_Post_Vdc_FFT}{LS2_Post_Vdc_FFT}{Measured DC-link voltage spectra after the load increase}{fig:c6-ls2-vfft}
+\exptri{LS2_Full_PF}{LS2_Full_PF}{Power factor at the load increase}{fig:c6-ls2-pf}
+\exptri{LS2_Full_Eff}{LS2_Full_Eff}{Efficiency at the load increase}{fig:c6-ls2-eff}
+
+\FloatBarrier
+\section{Parameter Variation}
+\label{sec:c6-pv}
+
+The mismatch was created in software: the inductance used by the controller was changed by \(\pm50\%\) while the boost inductors stayed the same. For the predictive controllers, this is the test made in simulation. For the PI-based VOC, it scales the controller gains, whereas Chapter~\ref{chap:modeling} changed the plant and kept the gains, so its simulated values are only indicative. Table~\ref{tab:c6-pv} and Figs.~\ref{fig:c6-pv1-vi}--\ref{fig:c6-pv2-eff} give the results.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Measured effect of the controller inductance in steady state (simulated values in brackets).}
+  \label{tab:c6-pv}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{l l c c c}
+    \toprule
+    \textbf{Quantity} & \(\boldsymbol{L}\) & \textbf{PI-VOC} & \textbf{\mpc} & \textbf{IOPC-\mpc} \\
+    \midrule
+    Highest THD (\%) & \(-50\%\) & \er{PV1/THD}{1.98}{0.64}{0.55} \\
+     & nominal & \er{SS/THD}{1.50}{0.41}{0.30} \\
+     & \(+50\%\) & \er{PV2/THD}{1.15}{0.38}{0.23} \\
+    \addlinespace
+    THD of \(V_{dc}\) (\%) & \(-50\%\) & \er{PV1/THDv}{0.085}{0.018}{0.024} \\
+     & nominal & \er{SS/THDv}{0.055}{0.009}{0.016} \\
+     & \(+50\%\) & \er{PV2/THDv}{0.048}{0.007}{0.013} \\
+    \addlinespace
+    Power factor & \(-50\%\) & \er{PV1/PF}{0.9988}{0.9997}{0.9995} \\
+     & \(+50\%\) & \er{PV2/PF}{0.9998}{0.9991}{0.9996} \\
+    \addlinespace
+    Efficiency (\%) & \(-50\%\) & \eo{PV1/eff} \\
+     & \(+50\%\) & \eo{PV2/eff} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The two predictive controllers followed the simulated trend. With the inductance \(50\%\) too low, the highest THD rose from \ev{M2PC}{SS/THD}\% to \ev{M2PC}{PV1/THD}\% with the \mpc{} and from \ev{IOPC}{SS/THD}\% to \ev{IOPC}{PV1/THD}\% with the proposed controller, because the current correction is then too weak and the fifth harmonic returns. With the inductance \(50\%\) too high, it fell to \ev{M2PC}{PV2/THD}\% and \ev{IOPC}{PV2/THD}\%. The PI-based VOC became worse in both directions, up to \ev{PI}{PV2/THD}\%. All controllers stayed stable and below \(3\%\) THD. These tests used the balanced grid, so they do not show how a wrong inductance affects the IOPC reference under unbalance.
+
+\exptri{PV1_VIabc}{PV1_VIabc}{Measured grid voltages and currents with the controller inductance decreased by \(50\%\)}{fig:c6-pv1-vi}
+\exptri{PV1_Iabc_FFT}{PV1_Iabc_FFT}{Measured current spectra with the controller inductance decreased by \(50\%\)}{fig:c6-pv1-ifft}
+\exptri{PV1_Vdc}{PV1_Vdc}{Measured DC-link voltage with the controller inductance decreased by \(50\%\)}{fig:c6-pv1-vdc}
+\exptri{PV1_Vdc_FFT}{PV1_Vdc_FFT}{Measured DC-link voltage spectra with the controller inductance decreased by \(50\%\)}{fig:c6-pv1-vfft}
+\exptri{PV1_Idc}{PV1_Idc}{Measured DC current with the controller inductance decreased by \(50\%\)}{fig:c6-pv1-idc}
+\exptri{PV1_Idq}{PV1_Idq}{Logged \(d\)- and \(q\)-axis grid currents with the controller inductance decreased by \(50\%\)}{fig:c6-pv1-idq}
+\exptri{PV1_PF}{PV1_PF}{Power factor with the controller inductance decreased by \(50\%\)}{fig:c6-pv1-pf}
+\exptri{PV1_Eff}{PV1_Eff}{Efficiency with the controller inductance decreased by \(50\%\)}{fig:c6-pv1-eff}
+\FloatBarrier
+\exptri{PV2_VIabc}{PV2_VIabc}{Measured grid voltages and currents with the controller inductance increased by \(50\%\)}{fig:c6-pv2-vi}
+\exptri{PV2_Iabc_FFT}{PV2_Iabc_FFT}{Measured current spectra with the controller inductance increased by \(50\%\)}{fig:c6-pv2-ifft}
+\exptri{PV2_Vdc}{PV2_Vdc}{Measured DC-link voltage with the controller inductance increased by \(50\%\)}{fig:c6-pv2-vdc}
+\exptri{PV2_Vdc_FFT}{PV2_Vdc_FFT}{Measured DC-link voltage spectra with the controller inductance increased by \(50\%\)}{fig:c6-pv2-vfft}
+\exptri{PV2_Idc}{PV2_Idc}{Measured DC current with the controller inductance increased by \(50\%\)}{fig:c6-pv2-idc}
+\exptri{PV2_Idq}{PV2_Idq}{Logged \(d\)- and \(q\)-axis grid currents with the controller inductance increased by \(50\%\)}{fig:c6-pv2-idq}
+\exptri{PV2_PF}{PV2_PF}{Power factor with the controller inductance increased by \(50\%\)}{fig:c6-pv2-pf}
+\exptri{PV2_Eff}{PV2_Eff}{Efficiency with the controller inductance increased by \(50\%\)}{fig:c6-pv2-eff}
+
+\FloatBarrier
+\section{Execution Time}
+\label{sec:c6-et}
+
+A digital output was set high at the start of the control program and low at its end. A second record measured the current controller alone, and the time of the ADC and PLL is the difference between the two. Fig.~\ref{fig:c6-et} and Table~\ref{tab:c6-et} give the results. With a period of \(100~\mu\)s, a time in microseconds is also the load of the processor core in percent.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Measured execution time in the \(100~\mu\)s control period.}
+  \label{tab:c6-et}
+  \begin{tabular}{l c c c}
+    \toprule
+    \textbf{Quantity} & \textbf{PI-VOC} & \textbf{\mpc} & \textbf{IOPC-\mpc} \\
+    \midrule
+    ADC and PLL (\(\mu\)s) & \eo{ET/adc} \\
+    Current controller (\(\mu\)s) & \eo{ET/loop} \\
+    Whole program (\(\mu\)s) & \eo{ET/all} \\
+    Longest pulse in the record (\(\mu\)s) & \eo{ET/max} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The \mpc{} evaluates six vector pairs in every period, yet its current controller takes only \(1.9~\mu\)s longer than the PI version. The proposed controller adds \(7.1~\mu\)s for the quadrature signals and the IOPC reference. Its whole program takes \ev{IOPC}{ET/all}~\(\mu\)s and leaves about half of the period free. The records cover at most five periods, and the voltage loop runs once every ten, so the longest possible period may not have been captured.
+
+\tallfig{PI_ExecutionTime_ExecutionTime_Analysis}{M2PC_ExecutionTime_ExecutionTime_Analysis}{SolM2PC_ExecutionTime_ExecutionTime_Analysis}{Measured execution time on CPU1 of the TMS320F28379D}{fig:c6-et}
+
+\FloatBarrier
+\section{Comparison of the Controllers}
+\label{sec:c6-comparison}
+
+Table~\ref{tab:c6-comparison} sets the main measurements beside the structural differences of the three controllers.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Comparison of the three controllers: structure and measured performance (simulated values in brackets).}
+  \label{tab:c6-comparison}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{l c c c}
+    \toprule
+    \textbf{Property} & \textbf{PI-VOC} & \textbf{\mpc} & \textbf{IOPC-\mpc} \\
+    \midrule
+    Reference frame of the current control & \(dq\) & \(\alpha\beta\) & \(\alpha\beta\) \\
+    Current controller gains to tune & Two & None & None \\
+    Grid angle from the PLL & Needed & Needed & Not needed \\
+    Voltage-loop output & \(i_d^{\ast}\) & \(i_d^{\ast}\) & Power reference \\
+    Negative-sequence current reference & No & No & Yes \\
+    Switching frequency & Fixed, \(10\)~kHz & Fixed, \(10\)~kHz & Fixed, \(10\)~kHz \\
+    \midrule
+    Highest current THD, balanced grid (\%) & \er{SS/THD}{1.50}{0.41}{0.30} \\
+    Normalized \(p_{\mathrm{out}}\) oscillation, phase \(a\) lowered & \er{UA/poutN}{4.50}{1.06}{0.04} \\
+    Normalized \(p_{\mathrm{out}}\) oscillation, phases \(b\), \(c\) & \er{UB/poutN}{5.52}{1.06}{0.06} \\
+    Normalized \(V_{dc}\) ripple, phase \(a\) lowered (V/\(100\)~W) & \er{UA/VN}{10.80}{2.54}{0.11} \\
+    Normalized \(V_{dc}\) ripple, phases \(b\), \(c\) (V/\(100\)~W) & \er{UB/VN}{13.26}{2.55}{0.13} \\
+    \(V_{dc}\) settling time, load increase, \(\pm2\%\) (ms) & \eo{LS2/ts} \\
+    Execution time (\(\mu\)s) & \eo{ET/all} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\paragraph{PI-based VOC and \mpc{}.} The cleaner currents that the \mpc{} gave in simulation did not appear in the laboratory, where the retuned PI loop was much faster and the grid less distorted during its tests. The \mpc{} reached a similar quality without current-loop gains to tune, kept the currents closer to balanced on both unbalanced grids and needed only \(1.6~\mu\)s more. The DC-link transients of the two were the same.
+
+\paragraph{What the proposed controller adds.} Changing only the reference of the \mpc{} removed \(66\%\) and \(49\%\) of the converter power oscillation that balanced currents would cause on the same grid. The normalized \(100\)~Hz ripple of \(V_{dc}\) was \expone{CMP/VredA}\% and \expone{CMP/VredB}\% below that of the \mpc{}. No grid angle, sequence separation or resonant controller was needed. In the load-increase test, the DC-link voltage also recovered in \(42\%\) less time.
+
+\paragraph{What it costs.} The reactive-power oscillation doubled, the peak current rose to \(1.14\) times the positive-sequence amplitude, the THD on the balanced grid was \ev{IOPC}{SS/THD}\% against \ev{M2PC}{SS/THD}\% with the \mpc{}, and the program was \(8.2~\mu\)s longer. The method also needs sensors with little offset. If the DC link can accept some ripple and the converter works close to its current limit, the \mpc{} remains the better choice.
+
+\section{Chapter Summary}
+\label{sec:c6-summary}
+
+The three controllers ran in real time on one laboratory rectifier and stayed stable under unbalance, load steps and a \(\pm50\%\) change of the controller inductance. Under unbalance, the measurements confirm the principle of the proposed controller. At equal grid conditions, it lowered the converter power oscillation of the \mpc{} by \expone{CMP/PredA}\% and \expone{CMP/PredB}\% and the \(100\)~Hz DC-link ripple by \expone{CMP/VredA}\% and \expone{CMP/VredB}\%, and the reactive-power oscillation doubled as predicted. The reduction is smaller than the \(95\%\) of the simulations, because the correction for the inductor power was not effective and the ripple came close to the background level of the bench. On the balanced grid, all current THDs were below \(2.5\%\), but the advantage of the predictive controllers in simulation was not reproduced.
+
+The proposed program takes \ev{IOPC}{ET/all}~\(\mu\)s of the \(100~\mu\)s period, against \ev{M2PC}{ET/all}~\(\mu\)s for the \mpc{} and \ev{PI}{ET/all}~\(\mu\)s for the PI-based VOC. The main limits of the campaign are the different unbalance levels of the tests, the missing common trigger, the varying grid distortion and the lost DC-side record of one load step. Chapter~\ref{chap:conclusion} draws the conclusions of the thesis.

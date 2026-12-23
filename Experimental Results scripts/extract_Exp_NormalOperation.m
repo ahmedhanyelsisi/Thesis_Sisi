@@ -1,9 +1,11 @@
 % Experimental steady state of the AFE in normal operation, for any controller
 % (PI, M2PC, IOPC-M2PC): the same analysis and figures as
 % extract_PI_NormalOperation.m, built from the lab records instead of a
-% simulation model. Dialogs ask for every record (the next ones open in the
-% folder of the first), the prefix of the output files (tag, e.g. Exp_PI,
-% Exp_M2PC) and the output folder (default: the folder of ALL0001.CSV).
+% simulation model. Dialogs ask for the data folder, the prefix of the output
+% files (tag, e.g. Exp_PI, Exp_M2PC) and the output folder; every record is
+% found automatically and all figures go to the output folder. The data folder
+% is one test (the one holding ALL0001.CSV) or a controller folder such as
+% Results\PI, where NormalOperation and ParameterUncertainty* are all done.
 % Expected layout of a test folder (names as in PI\NormalOperation):
 %   Vdc, Idc   ALL0001.CSV                GW Instek, CH1 = Vdc, CH2 = Idc (time column given)
 %   Id, Iq     IDIQ\matlab.mat            Simulink "out", signals(1) = i_d, signals(2) = i_q,
@@ -14,9 +16,8 @@
 %
 % Parameter-variation tests (as the SolM2PC simulation scripts): a test folder
 % whose name ends in <n>down gets the prefix <tag>_PV1 (L -50 %), one ending in
-% <n>up gets <tag>_PV2 (L +50 %), e.g. PI\ParameterUncertainty\
-% ParameterUncertainty50down -> Exp_PI_PV1_VIabc.pdf. The prefix dialog shows it
-% and it can be changed there.
+% <n>up gets <tag>_PV2 (L +50 %), e.g. PI\ParameterUncertainty50down ->
+% Exp_PI_PV1_VIabc.pdf. The suffix is added to the prefix automatically.
 %
 % Synchronisation of v_abc and i_abc: the two scopes have no common time
 % base (each triggered on its own phase-a rising edge), so i_abc is shifted
@@ -48,6 +49,8 @@
 %                 the PF and efficiency boxes say so.
 %   i_d, i_q      no repair: the window is the steadiest N cycles (smallest
 %                 peak-to-peak of i_d plus i_q) in the last dqSearch s of the record.
+% A v_abc or i_abc record of only N cycles is used up to its ends (as in
+% extract_Exp_UnbalanceOperation.m), without leaving out the filter edges.
 % The V_dc/I_dc and i_d/i_q records are separate captures of the same steady
 % state: their last samples (minus edge) are placed at the end of the window.
 
@@ -60,6 +63,11 @@ acCyc  = 5;              % PF and P curves: centred window (grid cycles), shifte
 phi1Set = 0;             % displacement angle imposed by the synchronisation (deg, > 0 lagging)
 vdcGain = 10;            % CH1 probe is 10:1 but the scope ratio was left at 1x (PI screen: 32.2 V
                          % for 322 V); set 1 if the scope ratio was set to 10x
+Rload = 140;             % load resistance for P_dc = V_dc^2/R (Ohm), the same for every controller. The zero of
+                         % the DC current clamp drifts between captures (I_dc 2.16 A instead of 2.10 A at the
+                         % same V_dc), which gave efficiencies above 100 %
+Vset  = 300;             % V_dc set point (V). The scope reads V_dc about 7 % high (321-323 V), so for P_dc its
+                         % mean is scaled to Vset; the V_dc figures and values stay as measured
 fsAC = 250e3;            % v_abc, i_abc analysis rate after block averaging (Hz)
 fcAC = 1000;             % v_abc, i_abc low-pass (Hz): above it only probe noise and 8-bit steps
 fcDC = 1000;             % V_dc, I_dc low-pass (Hz), keeps the 100/300 Hz ripple
@@ -78,22 +86,41 @@ fBarDc  = 50;            % V_dc : width of one bar (Hz)
 nMark  = 2;              % dominant components marked with arrows
 specY  = [];             % y-limit of the spectra in %, [] = automatic
 
-here = fileparts(fileparts(mfilename('fullpath')));    % Simulation_Results
-fDC = pickFile(here, 'ALL0001.CSV', '*.csv', 'V_dc, I_dc (GW Instek)');
-caseDir = fileparts(fDC);                % test folder: the other records are below it
-fDQ = pickFile(caseDir, 'IDIQ\matlab.mat', '*.mat', 'i_d, i_q (Simulink out)');
-fV  = pickFile(caseDir, 'Rigol\RigolDS0.csv', '*.csv', 'v_abc (Rigol)');
-fI  = pickFile(caseDir, {'UNIT\UNIT001\UNIT001.csv', 'UNIT\Wave\UNIT001.zip'}, ...
-    '*.csv;*.zip', 'i_abc (UNI-T)');
+here = fileparts(fileparts(mfilename('fullpath')));
+root = uigetdir(fullfile(here, 'Results'), ...
+    'Select the data folder (one test, or a controller folder such as Results\PI)');
+if isequal(root, 0), error('No folder selected.'); end
+if isfile(fullfile(root, 'ALL0001.CSV'))
+    cases = {root};
+else
+    d = dir(fullfile(root, '*', 'ALL0001.CSV'));
+    d = d(~cellfun(@isempty, regexp({d.folder}, '[\\/](NormalOperation|ParameterUncertainty\d+(down|up))$', 'once')));
+    cases = {d.folder};
+end
+if isempty(cases), error('No normal-operation test (ALL0001.CSV) in %s.', root); end
+outName = inputdlg(['Prefix of the output files (e.g. Exp_PI, Exp_M2PC, Exp_IOPC); ' ...
+    '_PV1 (L -50 %) and _PV2 (L +50 %) are added automatically'], 'Output', 1, {tag});
+if isempty(outName) || isempty(strtrim(outName{1})), error('No output prefix given.'); end
+outName = strtrim(outName{1});
+outDir = uigetdir(root, 'Select the output folder');
+if isequal(outDir, 0), outDir = root; end
+cd(outDir);              % figures and .mat are written here
+effSet = effCyc;  acSet = acCyc;         % shortened per test when a record is short
+
+failed = {};
+for ci = 1:numel(cases)
+caseDir = cases{ci};
+try                      % a bad record must not stop the other tests
+effCyc = effSet;  acCyc = acSet;
+tag = outName;
 pv = regexp(caseDir, '\d+(down|up)$', 'tokens', 'once');   % parameter-variation test
 if ~isempty(pv), tag = [tag '_PV' char('1' + strcmp(pv{1}, 'up'))]; end
-tag = inputdlg(['Prefix of the output files (e.g. Exp_PI, Exp_M2PC, Exp_IOPC; ' ...
-    '_PV1 = L -50 %, _PV2 = L +50 %)'], 'Output', 1, {tag});
-if isempty(tag) || isempty(strtrim(tag{1})), error('No output prefix given.'); end
-tag = strtrim(tag{1});
-outDir = uigetdir(caseDir, 'Select the output folder');
-if isequal(outDir, 0), outDir = caseDir; end
-cd(outDir);              % figures and .mat are written here
+fDC = fullfile(caseDir, 'ALL0001.CSV');
+fDQ = findRec(caseDir, {'IDIQFinalfinal/matlab.mat', 'matlab.mat'});   % chosen log of M2PC_Modified first
+fV  = findRec(caseDir, {'RigolDS0.csv'});
+fI  = findRec(caseDir, {'UNIT001.csv', 'UNIT001.zip'});
+fprintf('\n######## %s -> %s_*\nFiles used:\n', caseDir, tag);
+fprintf('  %s\n', fDC, fDQ, fV, fI);
 
 %% Read the records
 % v_abc (Rigol): header "CH1V,CH2V,CH3V,t0 =..., tInc = ...,"
@@ -129,7 +156,10 @@ tI0 = str2double(regexp(h, 'Time Start:([-\d.]+)ps', 'tokens', 'once'))*1e-12;
 
 % V_dc, I_dc (GW Instek): 26 header lines, rows "t,Vdc,t,Idc,"
 X  = readmatrix(fDC, 'NumHeaderLines', 26);
-tdc = X(:,1);  Vdc = vdcGain*X(:,2);  Idc = X(:,4);
+X  = X(all(isfinite(X(:, [1 2 4])), 2), :);   % incomplete rows
+% the samples are stored with the vertical position of the channel added
+pos = str2double(regexp(fileread(fDC), 'Vertical Position,([^,]+),Vertical Position,([^,]+),', 'tokens', 'once'));
+tdc = X(:,1);  Vdc = vdcGain*(X(:,2) - pos(1));  Idc = X(:,4) - pos(2);
 
 % i_d, i_q: first variable of "out" that holds a "signals" struct
 o = load(fDQ).out;
@@ -162,7 +192,14 @@ fprintf('i_abc shifted by %.3f ms (%.2f deg) to impose phi_1 = %g deg\n', ...
 tc0 = max(tv(1), ti(1)) + edge;          % common span of v_abc and i_abc
 t1  = min(tv(end), ti(end)) - edge;
 t0  = t1 - N/f0;
-if t0 < tc0
+if t0 < tc0                              % short record (100 ms = 5 cycles): no filter edge left out
+    hv = median(diff(tv))/2;  hi = median(diff(ti))/2;       % samples are block centres
+    tc0 = max(tv(1) - hv, ti(1) - hi);
+    t1  = min(tv(end) + hv, ti(end) + hi);
+    t0  = t1 - N/f0;
+    fprintf('Short v_abc / i_abc record: window up to the record ends, no filter edge left out\n');
+end
+if t0 < tc0 - 1e-6
     error('v_abc and i_abc overlap for %.1f ms only, %d cycles need %.1f ms.', ...
         (t1 - tc0)*1e3, N, N/f0*1e3);
 end
@@ -279,8 +316,18 @@ fprintf(['PF = %.15g (%s), cos(phi_1) = %.15g (%s), phi_1 = %.15g deg, ' ...
 
 % Efficiency over the same window: DC load power / grid active power
 vdc = resampleOn(R.Vdc, tu);  idc = resampleOn(R.Idc, tu);
-EFF.Pdc = mean(vdc.*idc);
-EFF.P   = PF.P;
+EFF = struct('P',PF.P, 'PdcMeas',mean(vdc.*idc));
+EFF.etaMeas = 100*EFF.PdcMeas/EFF.P;     % with the measured I_dc, for reference
+kV = Vset/mean(vdc);  Rm = Vset/mean(idc);  EFF.kV = kV;
+fprintf(['Load: %g V / I_dc = %.1f Ohm, V_dc scaled by %.4f for P_dc, efficiency with the unscaled ' ...
+    'V_dc and the measured I_dc = %.3f %%\n'], Vset, Rm, kV, EFF.etaMeas);
+if abs(Rm/Rload - 1) < 0.05
+    EFF.Pdc = kV^2*mean(vdc.^2)/Rload;
+    Raw.Idc = struct('t',Raw.Vdc.t, 'y',kV^2*Raw.Vdc.y/Rload);   % for the efficiency curve only
+else
+    warning('Another load than Rload = %.1f Ohm is connected: P_dc from the measured I_dc.', Rload);
+    EFF.Pdc = kV*EFF.PdcMeas;  Raw.Idc.y = kV*Raw.Idc.y;
+end
 EFF.eta = 100*EFF.Pdc/EFF.P;
 fprintf('Efficiency: eta = %.3f %%  (P_dc = %.2f W, P = %.2f W, losses = %.2f W)\n', ...
     EFF.eta, EFF.Pdc, EFF.P, EFF.P - EFF.Pdc);
@@ -361,7 +408,8 @@ save([tag '_SteadyState.mat'], 'H', '-append');
 txt = {sprintf('THD: %.3f%%', H.Vdc.thd), sprintf('V_{dc} (0 Hz): %.1f V', H.Vdc.dc)};
 drawSpectrum(fig, ax, fb, Pb, col.Vdc, {}, ...
     {'Magnitude', '(% of V_{dc})'}, 'Frequency (Hz)', 0:2*fBarDc:fShowDc, txt, ...
-    @(x, v) sprintf('%.2f(%g Hz)', v, x), nMark, specY);
+    @(x, v) sprintf('%.2f(%g Hz)', v, x), nMark, specY, 2*f0);
+mark2f0(fig, ax, 2*f0, Pb(fb == 2*f0), H.Vdc.dc);
 exportFig(fig, [tag '_Vdc_FFT']);
 
 % 5) Efficiency and 6) power factor, separate figures (one-cycle trailing window)
@@ -376,16 +424,26 @@ powerFigure(E, 'pf', [0 10*tDiv], tDiv, [tag '_PF'], { ...
     sprintf('Mean over %d cycles:  PF = %.4f (%s)', N, PF.pf, PF.type), ...
     sprintf('cos\\phi_1 = %.4f,    \\phi_1 = %.3f\\circ', dpf4, rad2deg(PF.phi1)), ...
     sprintf('Curve: %d-cycle centred window', acCyc), repNote{:}});
+catch err
+    warning('%s skipped: %s', caseDir, err.message);
+    failed{end+1} = caseDir;                                     %#ok<SAGROW>
+end
+end
+if numel(failed) < numel(cases), fprintf('\nFigures and .mat files written to %s\n', outDir); end
+if ~isempty(failed), fprintf('NOT done: %s\n', failed{:}); end
 
 %% Local functions
-function f = pickFile(here, rel, spec, what)
-    % rel: default file, or a list of candidates (the first that exists)
-    rel = cellstr(rel);
-    k = find(cellfun(@(r) isfile(fullfile(here, r)), rel), 1);
-    if isempty(k), k = 1; end
-    [n, p] = uigetfile(spec, ['Select the ' what ' record'], fullfile(here, rel{k}));
-    if isequal(n, 0), error('No file selected for %s.', what); end
-    f = fullfile(p, n);
+function f = findRec(caseDir, files)
+    % First of files found below caseDir, in the shortest folder (IDIQ before IDIQ2)
+    for n = files
+        d = dir(fullfile(caseDir, '**', n{1}));
+        if ~isempty(d)
+            [~, k] = min(cellfun(@numel, {d.folder}));
+            f = fullfile(d(k).folder, d(k).name);
+            return
+        end
+    end
+    error('No %s below %s.', strjoin(files, ' or '), caseDir);
 end
 
 function y = filtZero(t, y, fc, order, f0)
@@ -445,6 +503,7 @@ function exportFig(fig, base)
     % Vector export of one figure as PDF (pdfLaTeX) and EPS (latex/journals)
     exportgraphics(fig, [base '.pdf'], 'ContentType','vector');
     exportgraphics(fig, [base '.eps'], 'ContentType','vector');
+    close(fig);
 end
 
 function S = spectrumOf(t, y, T, fMax)
@@ -512,7 +571,7 @@ function [fig, ax] = spectrumAxes(height)
     ax  = axes(fig, 'Units','normalized', 'Position',[0.11 0.19 0.80 0.75]);
 end
 
-function drawSpectrum(fig, ax, x, P, colours, names, ylab, xlab, xt, txt, fmt, nMark, yTop)
+function drawSpectrum(fig, ax, x, P, colours, names, ylab, xlab, xt, txt, fmt, nMark, yTop, skip)
     % Bar spectrum in the style of Figure 2.6. P is numel(x) x nSeries (in %).
     % The first bin is the fundamental (100 %): it is clipped so the small
     % components stay readable, as in the thesis figure.
@@ -564,6 +623,7 @@ function drawSpectrum(fig, ax, x, P, colours, names, ylab, xlab, xt, txt, fmt, n
     % Red arrows with "value(order or frequency)" on the dominant peaks
     % (local maxima only, so the neighbouring bins of one peak are skipped)
     pk = harm > 0 & harm >= [0; harm(1:end-1)] & harm >= [harm(2:end); 0];
+    if nargin > 13, pk(x == skip) = false; end   % this bar has its own arrow
     k  = find(pk);
     [~, o] = sort(harm(k), 'descend');
     for hk = k(o(1:min(nMark, numel(o))))'
@@ -573,8 +633,25 @@ function drawSpectrum(fig, ax, x, P, colours, names, ylab, xlab, xt, txt, fmt, n
         xr  = (x(hk) - ax.XLim(1))/diff(ax.XLim);    % right part: under the box/table
         if xr > 0.55, ly = min(ly, max(0.50*yTop, yt)); end
         if ly - yt < 0.12*yTop, ly = yt; end     % no room above: label only
-        arrowDown(fig, ax, x(hk), ly, yt, lbl);
+        xl = x(hk);
+        if nargin > 13                           % label clear of the DC bar and of the skip arrow
+            if xl < skip, xl = max(xl, 1.8*dx); else, xl = max(xl, 5.6*dx); end
+        end
+        arrowDown(fig, ax, x(hk), ly, yt, lbl, xl);
     end
+end
+
+function mark2f0(fig, ax, f, pct, dc)
+    % Arrow to the 2 f0 (100 Hz) bar of the V_dc spectrum with its value, always
+    % shown (as in extract_Exp_UnbalanceOperation.m). pct: bar in %, dc: V_dc (V)
+    pos = ax.Position;
+    fx = @(x) pos(1) + (x - ax.XLim(1))/diff(ax.XLim)*pos(3);
+    fy = @(y) pos(2) + y/ax.YLim(2)*pos(4);
+    annotation(fig, 'textarrow', fx([f + 130, f]), fy([0.85*ax.YLim(2), min(pct, ax.YLim(2))]), ...
+        'String',sprintf('%g Hz: %.2f%% (%.2f V)', f, pct, pct/100*dc), ...
+        'Color','k', 'TextColor',[0.85 0 0], 'FontWeight','bold', 'LineWidth',1.2, ...
+        'HeadStyle','vback2', 'HeadLength',8, 'HeadWidth',8, 'HorizontalAlignment','left', ...
+        'FontName','Times New Roman', 'FontSize',13);
 end
 
 function thdTable(fig, ax, thd, names, colours)
@@ -603,12 +680,12 @@ function thdTable(fig, ax, thd, names, colours)
     end
 end
 
-function arrowDown(fig, ax, x, yLabel, yTip, lbl)
+function arrowDown(fig, ax, x, yLabel, yTip, lbl, xLabel)
     xl = ax.XLim;  yl = ax.YLim;  pos = ax.Position;
     fx = @(x) pos(1) + (x - xl(1))/diff(xl)*pos(3);
     fy = @(y) pos(2) + (y - yl(1))/diff(yl)*pos(4);
     if yLabel > yTip
-        annotation(fig, 'textarrow', fx([x x]), fy([yLabel yTip]), 'String',lbl, ...
+        annotation(fig, 'textarrow', fx([xLabel x]), fy([yLabel yTip]), 'String',lbl, ...
             'Color','k', 'TextColor',[0.85 0 0], 'FontWeight','bold', ...
             'LineWidth',0.8, 'HeadStyle','vback2', 'HeadLength',6, 'HeadWidth',6, ...
             'VerticalAlignment','bottom', 'FontName','Times New Roman', 'FontSize',9);
@@ -727,8 +804,10 @@ function powerFigure(E, what, xl, tDiv, file, txt)
     % Efficiency (what = 'eta') or power factor (what = 'pf') as its own
     % figure: legend above, values box below, larger fonts
     fs  = [12 13 12 13];                       % ticks, axis labels, legend, box
-    fig = figure('Units','centimeters', 'Position',[2 2 16 11.5], 'Color','w');
-    pos = [0.14 0.36 0.77 0.46];          % room left for the y-label
+    ex  = 0.65*max(0, numel(txt) - 3);         % cm, more room below for a box of over 3 lines
+    H   = 11.5 + ex;
+    fig = figure('Units','centimeters', 'Position',[2 2 16 H], 'Color','w');
+    pos = [0.14 (4.14 + ex)/H 0.77 5.29/H];    % room left for the y-label
     ax  = scopeAxAt(fig, pos, xl, tDiv, true);
     ax.FontSize = fs(1);  ax.XLabel.FontSize = fs(2);
     show = E.t >= xl(1) & E.t <= xl(2);

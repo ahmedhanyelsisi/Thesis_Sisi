@@ -1294,4 +1294,8 @@ Increasing the inductance by \(50\%\) thus slows the current loops but improves 
   \label{fig:PI_PV2_PF}
 \end{figure}
 
+\FloatBarrier
+\section{Chapter Summary}
+\label{sec:c2-summary}
 
+This chapter modeled the AFE rectifier and designed its voltage-oriented control by pole cancellation, with bandwidths of \(100\)~Hz for the current loops and \(10\)~Hz for the voltage loop. In simulation, the PI-based VOC held the DC link at \(300\)~V with a current THD of about \(1.5\%\) and remained stable under load steps and a \(\pm50\%\) change of the boost inductance. Its limited current-loop bandwidth leaves low-order harmonics in the grid current. The next chapter replaces the current loops with a predictive controller and uses these results as the benchmark.

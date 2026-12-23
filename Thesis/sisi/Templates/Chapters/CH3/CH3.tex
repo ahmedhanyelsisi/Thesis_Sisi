@@ -976,3 +976,9 @@ The cost of the over-correction is in the displacement. The current now leads it
 \end{figure}
 
 The prediction-model mismatch therefore acts mainly on the strength of the current correction. A model inductance that is too small weakens the correction and lets the fifth and seventh harmonics return, while one that is too large over-corrects and shifts the current phase slightly. In both cases, the current THD stays below \(0.7\%\), the power factor above \(0.999\) and the efficiency at \(98.35\%\), so M\textsuperscript{2}PC tolerates a model inductance between \(-50\%\) and \(+50\%\) of the plant value in steady state.
+
+\FloatBarrier
+\section{Chapter Summary}
+\label{sec:c3-summary}
+
+This chapter replaced the PI current loops with a stationary-frame M\textsuperscript{2}PC, which applies the best pair of active vectors through space-vector modulation at a fixed \(10\)~kHz. Compared with the PI-based VOC in simulation, it lowered the current THD from about \(1.5\%\) to \(0.23\)--\(0.41\%\), recovered faster from the load steps and tolerated a \(\pm50\%\) error in the model inductance. These results assume a balanced grid. Chapter~\ref{ch:unbalanced} examines what happens to both controllers when the grid is unbalanced.

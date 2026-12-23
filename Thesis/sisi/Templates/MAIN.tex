@@ -192,25 +192,17 @@
 	%\addcontentsline{toc}{chapter}{Table of Contents}
 	
 	\clearpage
-	\listoftables
-	%\cleardoublepage
-	%\phantomsection
+	\phantomsection
 	\addcontentsline{toc}{chapter}{List of Tables}
+	\listoftables
 	%\let\cleardoublepage\clearpage
 	\clearpage
-	\listoffigures
-	%\cleardoublepage
-	%\phantomsection
+	\phantomsection
 	\addcontentsline{toc}{chapter}{List of Figures}
+	\listoffigures
 	
-	%	\input{Chapters/FrontPages/Nomenclature}
-	\clearpage
-	%\includepdf[pages={1},pagecommand={\thispagestyle{plain}}]{Chapters/FrontPages/LOA.pdf}
-	\addcontentsline{toc}{chapter}{List of Abbreviations}
-	
-	\clearpage
-	%\includepdf[pages={1-2},pagecommand={\thispagestyle{plain}}]{Chapters/FrontPages/LOS.pdf}
-	\addcontentsline{toc}{chapter}{List of Symbols}
+	\input{Chapters/FrontPages/LOA}
+	\input{Chapters/FrontPages/LOS}
 	% include abstract directly 
 	\newpage
 	%\chapter*{Abstract}
@@ -228,9 +220,8 @@
 \input{Chapters/CH3/CH3} 
 \input{Chapters/CH4/CH4}
 \input{Chapters/CH5/CH5}
-% CH6 (PMSM harmonic-extraction controller) is outside the AFE thesis; the proposed controller is Chapter 5 (CH5.tex)
-%\chapter{Proposed Controller} \label{chap:proposed}
-%\input{Chapters/CH6/CH6}
+\input{Chapters/CH6_Experimental/CH6}
+% Chapters/CH6 (PMSM harmonic-extraction controller) is outside the AFE thesis and is not used
 \chapter{Conclusion and Future Work} \label{chap:conclusion}
 \input{Chapters/Conclusion/Conclusion}
 
@@ -238,7 +229,7 @@
 \renewcommand\bibname{References} 
 %%\bibliography{Thesis}
 %%\bibliographystyle{IEEEtran}
-%\cleardoublepage
+\clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{References}
 \printbibliography

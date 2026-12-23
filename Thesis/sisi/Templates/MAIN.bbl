@@ -17,19 +17,6 @@
 \endgroup
 
 \datalist[entry]{none/global//global/global}
-  \entry{IEEE519}{standard}{}
-    \list{organization}{1}{%
-      {IEEE}%
-    }
-    \field{labeltitlesource}{title}
-    \verb{doi}
-    \verb 10.1109/IEEESTD.2022.9848440
-    \endverb
-    \field{number}{519-2022}
-    \field{title}{IEEE Standard for Harmonic Control in Electric Power Systems}
-    \field{year}{2022}
-  \endentry
-
   \entry{Kouro2009}{article}{}
     \name{author}{5}{}{%
       {{hash=KS}{%
@@ -111,38 +98,6 @@
     \field{year}{2012}
   \endentry
 
-  \entry{Nguyen2017}{article}{}
-    \name{author}{2}{}{%
-      {{hash=NTH}{%
-         family={Nguyen},
-         familyi={N\bibinitperiod},
-         given={Tien\bibnamedelima Hai},
-         giveni={T\bibinitperiod\bibinitdelim H\bibinitperiod},
-      }}%
-      {{hash=KKH}{%
-         family={Kim},
-         familyi={K\bibinitperiod},
-         given={Kyeong-Hwa},
-         giveni={K\bibinithyphendelim H\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{NTHKKH1}
-    \strng{fullhash}{NTHKKH1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \verb{doi}
-    \verb 10.3390/en10070907
-    \endverb
-    \field{number}{7}
-    \field{pages}{907}
-    \field{title}{Finite Control Set--Model Predictive Control with Modulation
-  to Mitigate Harmonic Component in Output Current for a Grid-Connected
-  Inverter under Distorted Grid Conditions}
-    \field{volume}{10}
-    \field{journaltitle}{Energies}
-    \field{year}{2017}
-  \endentry
-
   \entry{11240060}{inproceedings}{}
     \name{author}{3}{}{%
       {{hash=EAH}{%
@@ -182,6 +137,107 @@
     \field{title}{Modulated Model Predictive Control M2PC for Active Front-End
   Rectifier Under Unbalanced Grid Voltages}
     \field{year}{2025}
+  \endentry
+
+  \entry{Nguyen2017}{article}{}
+    \name{author}{2}{}{%
+      {{hash=NTH}{%
+         family={Nguyen},
+         familyi={N\bibinitperiod},
+         given={Tien\bibnamedelima Hai},
+         giveni={T\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=KKH}{%
+         family={Kim},
+         familyi={K\bibinitperiod},
+         given={Kyeong-Hwa},
+         giveni={K\bibinithyphendelim H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{NTHKKH1}
+    \strng{fullhash}{NTHKKH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.3390/en10070907
+    \endverb
+    \field{number}{7}
+    \field{pages}{907}
+    \field{title}{Finite Control Set--Model Predictive Control with Modulation
+  to Mitigate Harmonic Component in Output Current for a Grid-Connected
+  Inverter under Distorted Grid Conditions}
+    \field{volume}{10}
+    \field{journaltitle}{Energies}
+    \field{year}{2017}
+  \endentry
+
+  \entry{li2010tpel}{article}{}
+    \name{author}{6}{}{%
+      {{hash=LZ}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Z.},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=LY}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Y.},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=WP}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=ZH}{%
+         family={Zhu},
+         familyi={Z\bibinitperiod},
+         given={H.},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=LC}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={C.},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=XW}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={W.},
+         giveni={W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LZ+1}
+    \strng{fullhash}{LZLYWPZHLCXW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/TPEL.2010.2049030
+    \endverb
+    \field{number}{10}
+    \field{pages}{2521\bibrangedash 2530}
+    \field{title}{Control of Three-Phase Boost-Type {PWM} Rectifier in
+  Stationary Frame Under Unbalanced Input Voltage}
+    \field{volume}{25}
+    \field{journaltitle}{IEEE Transactions on Power Electronics}
+    \field{year}{2010}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{IEEE519}{standard}{}
+    \list{organization}{1}{%
+      {IEEE}%
+    }
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/IEEESTD.2022.9848440
+    \endverb
+    \field{number}{519-2022}
+    \field{title}{IEEE Standard for Harmonic Control in Electric Power Systems}
+    \field{year}{2022}
   \endentry
 
   \entry{IEC:61000-3-2}{misc}{}
@@ -241,62 +297,6 @@
     \field{volume}{30}
     \field{journaltitle}{IEEE Transactions on Power Electronics}
     \field{year}{2015}
-  \endentry
-
-  \entry{li2010tpel}{article}{}
-    \name{author}{6}{}{%
-      {{hash=LZ}{%
-         family={Li},
-         familyi={L\bibinitperiod},
-         given={Z.},
-         giveni={Z\bibinitperiod},
-      }}%
-      {{hash=LY}{%
-         family={Li},
-         familyi={L\bibinitperiod},
-         given={Y.},
-         giveni={Y\bibinitperiod},
-      }}%
-      {{hash=WP}{%
-         family={Wang},
-         familyi={W\bibinitperiod},
-         given={P.},
-         giveni={P\bibinitperiod},
-      }}%
-      {{hash=ZH}{%
-         family={Zhu},
-         familyi={Z\bibinitperiod},
-         given={H.},
-         giveni={H\bibinitperiod},
-      }}%
-      {{hash=LC}{%
-         family={Liu},
-         familyi={L\bibinitperiod},
-         given={C.},
-         giveni={C\bibinitperiod},
-      }}%
-      {{hash=XW}{%
-         family={Xu},
-         familyi={X\bibinitperiod},
-         given={W.},
-         giveni={W\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{LZ+1}
-    \strng{fullhash}{LZLYWPZHLCXW1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \verb{doi}
-    \verb 10.1109/TPEL.2010.2049030
-    \endverb
-    \field{number}{10}
-    \field{pages}{2521\bibrangedash 2530}
-    \field{title}{Control of Three-Phase Boost-Type {PWM} Rectifier in
-  Stationary Frame Under Unbalanced Input Voltage}
-    \field{volume}{25}
-    \field{journaltitle}{IEEE Transactions on Power Electronics}
-    \field{year}{2010}
-    \warn{\item Invalid format of field 'month'}
   \endentry
 
   \entry{IEEE1459}{standard}{}

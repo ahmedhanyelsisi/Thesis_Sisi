@@ -1,0 +1,175 @@
+\graphicspath{{./Chapters/CH6/Pictures/}}
+\let\cleardoublepage\clearpage
+
+
+\section{Overview}
+This section presents the experimental validation of the proposed (MMPC-HE) for mitigating inverter non-linearities in a motor drive system. The experiments assess steady-state and dynamic performance under low-load conditions at a low speed and a higher speed. The MMPC-HE is compared against (MMPC), and a conventional proportional-integral (PI) controller at the higher speed, as the PI controller was unstable at the low speed due to its sensitivity to non-linearities. Performance is evaluated using phase current waveforms, d-q axis currents ($i_d$ and $i_q$), and total harmonic distortion (THD) to quantify harmonic suppression and control accuracy.
+
+The experiments were conducted on a \SI{1}{kW} PMSM test bench, powered by a three-phase voltage source inverter (VSI) operating at a switching frequency of \SI{10}{kHz}. A generator was coupled to the motor to apply controlled load conditions, emphasizing inverter-induced non-linearities. The control algorithms were implemented on a Texas Instruments C2000 digital signal processor (DSP) with a control cycle update of \SI{100}{\micro\second}. Phase current measurements were obtained using two high-precision Hall-effect sensors.
+
+Performance metrics include phase current waveforms, d-q axis currents ($i_d$ and $i_q$), and total harmonic distortion (THD).
+\section{Steady-State Test at 600 RPM and light load}
+
+To evaluate the steady-state performance of the proposed controller, a test was conducted at a rotor speed of \SI{600}{rpm} under a light load condition corresponding to 10\% of the rated torque. This operating point was selected to assess the controller’s ability to maintain stability and current quality under light-load conditions, where nonlinear effects and inverter-induced distortions are typically more pronounced.
+
+The proposed Modified Model Predictive Controller with Harmonic Extraction (MMPC+HE) was compared against a conventional PI controller and the baseline MMPC algorithm. The test results demonstrated that the proposed MMPC+HE maintained smooth and stable operation without oscillations or instability throughout the test period, confirming the robustness of the controller at higher speeds and light load levels.
+
+Figure~\ref{fig:steady_state_600rpm} presents the measured stator current waveforms and their corresponding harmonic spectra for the three control schemes. It is observed that the MMPC significantly improves the current waveform smoothness compared to the PI controller, while the MMPC+HE further suppresses harmonic components.
+
+In terms of current waveform quality, a notable improvement was observed in the Total Harmonic Distortion (THD) of the stator current. The conventional PI controller exhibited a THD of 13.8\%, whereas the MMPC reduced it significantly to 2.9\%. Further enhancement was achieved with the inclusion of the harmonic extraction stage in MMPC+HE, achieving a THD of 2.1\%. These results confirm that the proposed control strategy effectively suppresses current harmonics, improves steady-state current quality, and ensures strong stability immunity even at higher operating speeds.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{./SteadyState600Rpm}
+    \caption{Measured stator current waveforms and harmonic spectra at 600~RPM and 10\% load for (a) PI controller, (b) MMPC, and (c) MMPC+HE.}
+    \label{fig:steady_state_600rpm}
+\end{figure}
+
+
+
+\section{Low-Speed Performance}
+% Outlining the steady-state test design and evaluation metrics
+Steady-State tests were conducted at the low and higher speeds to evaluate harmonic suppression and control accuracy at light loads, 10\% of the rated load. At the low speed, MMPC-HE and MMPC were compared, while at the higher speed, the PI controller was included as a baseline. The evaluation metrics included phase current waveforms to visually inspect harmonic distortions, d-q axis currents to assess control accuracy in the synchronous reference frame, and THD, defined as the percentage ratio of harmonic amplitudes to the fundamental component. 
+
+% Presenting and analyzing steady-state results
+The low-speed steady-state results are summarized in Table~\ref{tab:steady_state_results} and illustrated in Figures~\ref{fig:steady_state_100rpm}and~\ref{fig:steady_state_200rpm}. At the low speed, MMPC-HE exhibited significantly lower THD compared to MMPC, indicating effective harmonic suppression. At the higher speed, MMPC-HE outperformed both MMPC and the PI controller in THD reduction. Phase current waveforms for MMPC-HE showed smoother profiles with minimal distortions, and d-q axis currents displayed reduced oscillations, confirming superior tracking accuracy. The THD improvement of MMPC-HE was statistically significant, MMPC-HE demonstrated enhanced harmonic suppression under similar conditions.
+
+\begin{table}[h]
+\centering
+\caption{Steady-State THD Comparison at light load}
+\label{tab:steady_state_results}
+\begin{tabular}{l c c}
+\hline
+Method & THD (100 RPM) & THD (200 RPM) \\
+\hline
+PI Controller & -- & 12.3\% \\
+MMPC & 5.2\% & 3.1\% \\
+MMPC-HE (Proposed) & 4.2\% & 2.3\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{./SteadyState100Rpm.pdf}
+\caption{Experimental results of stator currents, $dz-qz$ axes currents, THD in low-speed (100 RPM) light load condition. (a) MMPC, (b) MMPC-HE.}
+\label{fig:steady_state_100rpm}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.6\textwidth]{./SteadyState200Rpm.pdf}
+\caption{Experimental results of stator currents, $dz-qz$ axes currents, THD in low-speed (200 RPM) light load condition. (a) PI-Controller (b) MMPC, (c) MMPC-HE.}
+\label{fig:steady_state_200rpm}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=8cm]{./hardware_setup}
+\caption{Hardware setup}
+\label{fig:hardware_setup}
+\end{figure}
+
+\section{Dynamic Response}
+Dynamic response tests assessed the transient performance of the control methods under two speed step conditions. The first test evaluated MMPC-HE alone for a speed step from \SI{100}{rpm} to \SI{500}{rpm} to assess its transient response at higher speeds. The second test evaluated MMPC-HE, MMPC, and the PI controller for a speed step from \SI{500}{rpm} to \SI{100}{rpm} to compare their performance at lower speeds. The metrics included speed response, defined as the time taken for the motor speed to stabilize within a small percentage of the target speed, overshoot in the quadrature-axis current ($i_q$), and stator current waveforms to assess transient harmonic content.
+
+The dynamic response results are presented in Figures~\ref{fig:DynamicHE_response}, and \ref{fig:DynamicAll_response}. For the speed step from \SI{100}{rpm} to \SI{500}{rpm}, MMPC-HE exhibited rapid speed response, minimal $i_q$ overshoot, and stator current waveforms with low harmonic distortion, demonstrating robust transient performance. For the speed step from \SI{500}{rpm} to \SI{100}{rpm}, MMPC-HE achieved a speed response comparable to MMPC-NHE but with significantly reduced $i_q$ undershoot, indicating stable control and rapid response unaffected by the harmonic extraction and elimination correction factor. while the PI controller exhibited an unstable response due to its inability to mitigate non-linearities at low speeds, resulting in pronounced stator current distortions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{./DynamicResponseHE.pdf}
+\caption{Experimental results of stator currents, $qz$ axis current, and the speed response.}
+\label{fig:DynamicHE_response}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{./DynamicResponseAll.pdf}
+\caption{Experimental results of stator currents, $qz$ axis current, and the speed response. (a) PI-Controller (b) MMPC, (c) MMPC-HE.}
+\label{fig:DynamicAll_response}
+\end{figure}
+
+
+\section{Parameter Variation}
+To evaluate the robustness of the proposed controller, a motor parameter variation test was conducted. In this test, key parameters of the PMSM—such as stator resistance, and inductance—were intentionally varied within a predefined range to emulate real-world operating conditions, including temperature fluctuations, aging effects, and manufacturing tolerances. The controller’s performance was assessed under these parameter deviations by monitoring current regulation, and overall stability. This procedure allowed for quantifying the sensitivity of the control algorithm to parameter uncertainties and verifying its capability to maintain reliable operation despite motor model mismatches.
+
+The results of the motor parameter variation test, illustrated in Figure \ref{fig:ParameterVariation}, highlight the superior performance of the proposed hybrid modulated model predictive current controller in terms of current quality. When subjected to parameter deviations, the conventional PI current controller exhibited a significant degradation in performance, with the total harmonic distortion (THD) increasing by approximately 7\%. In comparison, the modulated model predictive current controller demonstrated improved robustness, showing only a 0.6\% increase in THD under the same conditions. The proposed hybrid approach achieved the best performance, limiting the THD increase to just 0.2\%, thereby confirming its enhanced capability to handle parameter variations while maintaining high-quality current waveforms
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{./ParameterVariation.pdf}
+\caption{Experimental results of stator currents, $dz-qz$ axes currents, THD in low-speed (200 RPM) light load condition with motor parameters Variation. (a) PI-Controller (b) MMPC, (c) MMPC-HE.}
+\label{fig:ParameterVariation}
+\end{figure}
+
+\section{Loading Test at Different Speeds}
+
+To further verify the robustness and stability of the proposed controller under dynamic loading conditions, a loading test was conducted at two different rotor speeds: \SI{100}{rpm} and \SI{500}{rpm}. In this experiment, the load torque was progressively increased from 10\% to 100\% of the rated load, corresponding to a phase current reaching the rated value of \SI{4}{A}. The test aimed to evaluate the controller's ability to maintain stable speed tracking and current regulation under varying torque demands.
+
+At both speeds, the proposed Modified Model Predictive Controller with Harmonic Extraction (MMPC+HE) demonstrated stable and reliable performance throughout the entire loading range. No overshoot, oscillation, or speed drop was observed during the transient or steady-state phases, confirming the effectiveness of the control algorithm in maintaining robustness under load variations. The controller successfully handled the torque increments while preserving smooth current transitions and accurate torque response.
+
+Figures~\ref{fig:loading_100rpm} and~\ref{fig:loading_500rpm} illustrate the measured system responses for the tests performed at \SI{100}{rpm} and \SI{500}{rpm}, respectively. Each figure presents the rotor speed, the $i_q$ current (torque-producing component), and the phase current waveforms. The results clearly show that the proposed MMPC+HE maintains accurate speed regulation and consistent current control across the full loading range. Moreover, the absence of speed dips or current oscillations highlights the algorithm’s stability and immunity to loading disturbances, even at low-speed operation where model uncertainties and inverter nonlinearities typically have stronger effects.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./LoadingDynamicResponseHE100rpm}
+    \caption{Experimental results of the loading test at 100~RPM showing (a) rotor speed, (b) $i_q$ current, and (c) phase current response during load variation from 10\% to 100\%.}
+    \label{fig:loading_100rpm}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./LoadingDynamicResponseHE500rpm.eps}
+    \caption{Experimental results of the loading test at 500~RPM showing (a) rotor speed, (b) $i_q$ current, and (c) phase current response during load variation from 10\% to 100\%.}
+    \label{fig:loading_500rpm}
+\end{figure}
+
+\section{CPU Load Consumption}
+% Outlining the CPU load test design and evaluation metrics
+CPU load consumption tests were conducted to evaluate the computational burden of the control methods, particularly due to the extensive use of sine and cosine operations in MMPC-HE. The tests measured the execution time of each control algorithm on the C2000 DSP under steady-state conditions at the low and higher speeds. The evaluation metric was the percentage of the \SI{100}{\micro\second} control cycle consumed by the algorithm, reflecting the computational load relative to the available processing time.
+
+% Presenting and analyzing CPU load consumption results
+The CPU load consumption results are summarized in Table~\ref{tab:cpu_load_results}. At both the low and higher steady state speeds, MMPC-HE exhibited a higher computational load compared to MMPC and the PI controller, attributed to the additional sine and cosine operations required for harmonic extraction and elimination. However, the execution time of MMPC-HE remained within the \SI{100}{\micro\second} control cycle, indicating feasibility for real-time implementation on the C2000 DSP. In contrast, MMPC and the PI controller required less computational time, with the PI controller showing the lowest CPU load due to its simpler control structure. These results highlight a trade-off between the enhanced harmonic suppression of MMPC-HE and its increased computational demand, which warrants further optimization in future work.
+
+\begin{table}[h]
+\centering
+\caption{CPU Load Consumption Comparison}
+\label{tab:cpu_load_results}
+\begin{tabular}{l c}
+\hline
+Method & CPU Load (\%) \\
+\hline
+PI Controller & 3.5  \\
+MMPC & 34\\
+MMPC-HE (Proposed) & 45 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{minipage}[b]{0.6\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./CPU_Load_PI}
+        \subcaption{PI Controller}
+    \end{minipage}
+    \vspace{0.8em} % vertical spacing between figures
+
+    \begin{minipage}[b]{0.6\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./CPU_Load_MPC_NHE}
+        \subcaption{MMPC}
+    \end{minipage}
+    \vspace{0.8em}
+
+    \begin{minipage}[b]{0.6\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./CPU_Load_MPC_HE}
+        \subcaption{MMPC-HE}
+    \end{minipage}
+
+    \caption{Experimental results for each controller execution time: (a) PI Controller, (b) MMPC, and (c) MMPC-HE.}
+    \label{fig:minipage_example}
+\end{figure}
+

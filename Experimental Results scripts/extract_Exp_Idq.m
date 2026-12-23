@@ -1,7 +1,9 @@
 % Experimental d-q currents (i_d, i_q) at steady state -> one thesis figure,
 % in the style of PI_Idq from extract_PI_NormalOperation.m (oscilloscope
 % look, 10 time divisions, 8 vertical divisions, same colours, vector
-% PDF + EPS). The .mat file is chosen with a file dialog.
+% PDF + EPS). Dialogs ask for the data folder (a test folder, or a controller
+% folder such as Results\PI, then NormalOperation is used), the prefix of the
+% output files and the output folder. matlab.mat is found automatically.
 %
 % Data layout (as in IdIqFinal.m): the .mat file holds the Simulink output
 % "out", and somewhere on it (e.g. out.ID) a scope struct with
@@ -21,7 +23,7 @@
 %      are plotted.
 %
 % Window: the last N grid cycles of the record (steady state), time counted
-% from the window start. Output <tag>_Idq.pdf/.eps next to the .mat file.
+% from the window start. Output <tag>_Idq.pdf/.eps in the output folder.
 
 clear; close all;
 
@@ -35,10 +37,18 @@ Fc      = 500;           % low-pass cut-off (Hz)
 hampK   = 10;            % Hampel half window (samples)
 hampSig = 4;             % Hampel threshold (scaled MAD)
 
-%% Choose and load the file
-[f, p] = uigetfile('*.mat', 'Select the experimental i_d / i_q .mat file');
-if isequal(f, 0), disp('No file selected.'); return, end
-matFile = fullfile(p, f);
+%% Choose the folders and load the file
+here = fileparts(fileparts(mfilename('fullpath')));
+caseDir = uigetdir(fullfile(here, 'Results'), ...
+    'Select the data folder (a test, or a controller folder such as Results\PI)');
+if isequal(caseDir, 0), error('No folder selected.'); end
+if isfolder(fullfile(caseDir, 'NormalOperation')), caseDir = fullfile(caseDir, 'NormalOperation'); end
+matFile = findRec(caseDir, {'IDIQFinalfinal/matlab.mat', 'matlab.mat'});   % chosen log of M2PC_Modified first
+tag = inputdlg('Prefix of the output files', 'Output', 1, {tag});
+if isempty(tag) || isempty(strtrim(tag{1})), error('No output prefix given.'); end
+tag = strtrim(tag{1});
+outDir = uigetdir(caseDir, 'Select the output folder');
+if isequal(outDir, 0), outDir = caseDir; end
 fprintf('Loading %s\n', matFile);
 S = findSignals(load(matFile), 'file');
 if isempty(S)
@@ -77,10 +87,23 @@ col.Id = [0.49 0.18 0.56];  col.Iq = [0.20 0.62 0.20];
 tDiv = N/f0*1e3/10;                          % ms per division
 [fig, ax] = scopeAxes(6.5, tDiv);
 drawGroup(fig, ax, R, {'Id','Iq'}, {'i_d','i_q'}, 'i_{dq} (A)', 'A', col, tDiv);
-exportFig(fig, fullfile(p, [tag '_Idq']));
-fprintf('Saved %s.pdf / .eps\n', fullfile(p, [tag '_Idq']));
+exportFig(fig, fullfile(outDir, [tag '_Idq']));
+fprintf('Saved %s.pdf / .eps\n', fullfile(outDir, [tag '_Idq']));
 
 %% Local functions
+function f = findRec(caseDir, files)
+    % First of files found below caseDir, in the shortest folder (IDIQ before IDIQ2)
+    for n = files
+        d = dir(fullfile(caseDir, '**', n{1}));
+        if ~isempty(d)
+            [~, k] = min(cellfun(@numel, {d.folder}));
+            f = fullfile(d(k).folder, d(k).name);
+            return
+        end
+    end
+    error('No %s below %s.', strjoin(files, ' or '), caseDir);
+end
+
 function S = findSignals(v, path)
     % First struct (depth first) with a "signals" field of >= 2 elements,
     % searched through structs and Simulink.SimulationOutput objects

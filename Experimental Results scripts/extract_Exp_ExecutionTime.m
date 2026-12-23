@@ -1,9 +1,12 @@
 function M = extract_Exp_ExecutionTime(csvWhole, csvLoop)
 % Execution time of the control program on the TMS320F28379D (CPU1), measured on
 % a GPIO pin that is high while the code runs (GW Instek CSV files).
-%   extract_Exp_ExecutionTime                      dialogs ask for the two CSV files
+%   extract_Exp_ExecutionTime                      dialogs ask for the data folder (a
+%       controller folder such as Results\PI, with ExecutionTime* (whole program)
+%       and ExecutionTime*CurrentLoop inside), the prefix and the output folder
 %   extract_Exp_ExecutionTime(csvWhole, csvLoop)   no dialogs
-% Output: Exp_<controller>_ExecutionTime_Analysis (PDF, EPS) next to the first CSV:
+% Output: <prefix>_ExecutionTime_Analysis (PDF, EPS) in the output folder (without
+% dialogs: Exp_<controller>_..., next to the first CSV):
 %   (a) whole program   t_exec / T_s = CPU1 load
 %   (b) current loop    t_exec / T_s = its share of CPU1
 %   (c) breakdown of one control period
@@ -30,10 +33,22 @@ fCPU  = 200e6;           % CPU1 clock (Hz), cpuClockRateMHz of the deployed mode
 
 if nargin < 2
     here = fileparts(fileparts(mfilename('fullpath')));
-    csvWhole = pickCSV(here, '1/2  WHOLE PROGRAM execution time (CSV)');
-    if isempty(csvWhole), return, end
-    csvLoop = pickCSV(fileparts(fileparts(csvWhole)), '2/2  CURRENT LOOP execution time (CSV)');
-    if isempty(csvLoop), return, end
+    root = uigetdir(fullfile(here, 'Results'), ...
+        'Select the data folder (a controller folder such as Results\PI)');
+    if isequal(root, 0), error('No folder selected.'); end
+    d = dir(fullfile(root, 'ExecutionTime*', 'ALL*.CSV'));
+    isLoop = contains({d.folder}, 'CurrentLoop');
+    if nnz(isLoop) ~= 1 || nnz(~isLoop) ~= 1
+        error(['%s must hold one ExecutionTime* and one ExecutionTime*CurrentLoop ' ...
+            'folder, each with one ALL*.CSV.'], root);
+    end
+    csvWhole = fullfile(d(~isLoop).folder, d(~isLoop).name);
+    csvLoop  = fullfile(d(isLoop).folder,  d(isLoop).name);
+    [~, ctrl] = fileparts(root);
+    prefix = inputdlg('Prefix of the output files', 'Output', 1, {['Exp_' ctrl]});
+    if isempty(prefix) || isempty(strtrim(prefix{1})), error('No output prefix given.'); end
+    outDir = uigetdir(root, 'Select the output folder');
+    if isequal(outDir, 0), outDir = root; end
 end
 
 M    = measurePulse(csvWhole, TsSet);
@@ -42,6 +57,9 @@ if M(2).tExec >= M(1).tExec
     error('The current loop takes longer than the whole program: are the two files swapped?');
 elseif ~strcmp(M(1).ctrl, M(2).ctrl)
     error('The files belong to different controllers: %s and %s.', M(1).ctrl, M(2).ctrl);
+end
+if nargin < 2
+    M(1).base = fullfile(outDir, [strtrim(prefix{1}) '_ExecutionTime_Analysis']);
 end
 analysisFigure(M(1), M(2), nVdc, fCPU);
 end
@@ -246,11 +264,6 @@ function valuesBox(fig, lines, H)
     annotation(fig, 'textbox', [0.01 0.1/H 0.98 1.45/H], 'String',lines, ...
         'HorizontalAlignment','center', 'VerticalAlignment','middle', 'BackgroundColor','w', ...
         'EdgeColor',[0.2 0.2 0.2], 'LineWidth',1, 'FontName','Times New Roman', 'FontSize',14);
-end
-
-function f = pickCSV(folder, what)
-    [n, p] = uigetfile({'*.csv', 'Oscilloscope record (*.csv)'}, what, folder);
-    if isequal(n, 0), f = ''; else, f = fullfile(p, n); end
 end
 
 function exportFig(fig, base)

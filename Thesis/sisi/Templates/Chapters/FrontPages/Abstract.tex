@@ -1,29 +1,16 @@
-% Nomenclature 
-%\newpage
-%\addcontentsline{toc}{chapter}{Nomenclature}
-%\begin{center}
-%	\textbf{\large Nomenclature}
-%\end{center} 
-%You may include a list of alphabetically ordered symbols and abbreviations here.
-
-% Abstract 
+% Abstract
 \newpage
+\phantomsection
 \addcontentsline{toc}{chapter}{Abstract}
 \begin{center}
 	\textbf{\large Abstract}
-\end{center} 
+\end{center}
 
-% =======================
-% Abstract (revised)
-% =======================
-Three-phase active front-end (AFE) rectifiers are expected to draw sinusoidal grid currents at unity power factor and to hold a constant DC-link voltage. Voltage-oriented control (VOC) with PI regulators meets these goals on a balanced grid, but its limited bandwidth leaves low-order current harmonics, and on an unbalanced grid the negative-sequence voltage makes the power oscillate at twice the grid frequency, which appears as a $100$~Hz ripple on the DC link. This thesis develops a predictive alternative. A PI-based VOC with a double second-order generalized integrator PLL (DSOGI-PLL) is first designed by pole cancellation as the benchmark. Finite-control-set model predictive control is then set aside, because its single-vector actuation gives a variable switching frequency and a spread current spectrum, and a modulated model predictive controller (M\textsuperscript{2}PC) is developed instead. It predicts the currents two steps ahead in the stationary frame, computes the duty cycles of the best pair of active vectors and applies them through space-vector modulation at a fixed $10$~kHz. Finally, the M\textsuperscript{2}PC is combined with a stationary-frame input--output power control (IOPC) reference, computed in closed form from quadrature signals, with the grid voltage advanced by a predictor that is exact in steady state for both sequences, so that the converter power stays constant under unbalance without a grid angle, sequence extraction or resonant regulators.
+Three-phase active front-end (AFE) rectifiers should draw sinusoidal grid currents and hold a constant DC-link voltage. On an unbalanced grid, the negative-sequence voltage makes the power oscillate at twice the grid frequency, and a $100$~Hz ripple appears on the DC link. This thesis develops a predictive controller that reduces this ripple at a fixed switching frequency. It starts from a voltage-oriented control (VOC) benchmark with PI regulators and a DSOGI-PLL. The current loop is then replaced by a modulated model predictive controller (M\textsuperscript{2}PC), which predicts the currents two steps ahead in the stationary frame and applies the best pair of active vectors through space-vector modulation at $10$~kHz. Finally, the reference of the M\textsuperscript{2}PC is replaced by an input--output power control (IOPC) reference, calculated in closed form from quadrature signals. The proposed controller needs no grid angle, sequence extraction or resonant regulator.
 
-All controllers were simulated on the same $1$~kW AFE rectifier, at $300$~V and about two thirds of rated load, under steady state, load steps, a $\pm50\%$ mismatch of the boost inductance and two unbalanced grids. On the balanced grid, the M\textsuperscript{2}PC lowered the current THD from about $1.5\%$ with the PI-based VOC to $0.23$--$0.41\%$ and the DC-link ripple from $0.36\%$ to $0.12\%$, recovered faster from load steps, and kept the THD below $0.7\%$ under the inductance mismatch. Under a sag of phase~$a$ to $70$~V, the PI-based VOC drew unequal currents with a $48\%$ higher peak and a DC-link ripple of $6.4\%$. The M\textsuperscript{2}PC kept the currents balanced but still left a ripple of $1.65\%$. The proposed IOPC-based M\textsuperscript{2}PC held the ripple at $0.22\%$ and $0.19\%$ on the two grids, cutting the $100$~Hz DC-link component from $2.30$~V to $0.10$~V and from $1.75$~V to $0.09$~V, and lowered the current THD to about a third of the M\textsuperscript{2}PC value. The price was an $11$--$13\%$ higher peak current, a larger reactive-power oscillation and an efficiency $0.06$--$0.10$ percentage points lower. On the balanced grid, it matched the M\textsuperscript{2}PC, with a THD of $0.27$--$0.30\%$.
+In simulation on a balanced grid, the M\textsuperscript{2}PC lowered the current total harmonic distortion (THD) from about $1.5\%$ to $0.23$--$0.41\%$, and the proposed controller kept it at $0.27$--$0.30\%$. On two unbalanced grids, the proposed controller cut the $100$~Hz DC-link ripple of the M\textsuperscript{2}PC by about $95\%$, from $2.30$~V to $0.10$~V and from $1.75$~V to $0.09$~V. In exchange, the peak current rose by $10$--$13\%$ and the reactive-power oscillation doubled.
 
-Overall, the results show that a fixed-frequency modulated predictive controller gives cleaner currents and a steadier DC link than PI-based VOC, and that grid unbalance can be handled by changing its reference generator, with the grid voltage simply held over the prediction horizon, while keeping its prediction model, cost function and modulator. The sequence and power analysis predicted the simulated power oscillations and DC-link ripple to within a few percent, which supports its use for choosing the power control strategy.
+The three controllers were also tested on a laboratory rectifier with a TMS320F28379D processor. The grids of the unbalanced tests were not identical, so the results were normalized by the power oscillation that balanced currents would cause on the same grid. On this basis, the proposed controller lowered the converter power oscillation of the M\textsuperscript{2}PC by $69\%$ and $50\%$ and the DC-link ripple by $27\%$ and $34\%$, and the reactive-power oscillation doubled as predicted. The reduction was smaller than in simulation because the correction for the inductor power was not effective in the laboratory. On the balanced grid, the highest THD was $1.05\%$ with the PI-based VOC, $1.64\%$ with the M\textsuperscript{2}PC and $2.46\%$ with the proposed controller, so the lower distortion of the predictive controllers was not reproduced. The proposed program takes $48.73~\mu$s of the $100~\mu$s control period.
 \medskip
 
-\noindent\textbf{Keywords:} active front-end rectifier; model predictive control; modulated model predictive control; space-vector modulation; voltage-oriented control; unbalanced grid; input--output power control; DC-link voltage ripple; DSOGI-PLL; THD.
-
-
-
+\noindent\textbf{Keywords:} active front-end rectifier; modulated model predictive control; space-vector modulation; voltage-oriented control; unbalanced grid; input--output power control; DC-link voltage ripple.

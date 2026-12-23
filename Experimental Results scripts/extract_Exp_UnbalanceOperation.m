@@ -58,6 +58,9 @@ effCyc = 10;             % efficiency curve: P_dc trailing window (cycles, the D
 acCyc  = 4;              % PF and P curves: centred window (grid cycles, at most N: a constant line)
 phi1Set = 0;             % angle imposed by the synchronisation (deg, > 0 lagging)
 vdcGain = 10;            % CH1 probe 10:1 with the scope ratio left at 1x
+Rnom = 140;              % load resistance (Ohm) and V_dc set point (V) for the efficiency, as in
+Vset = 300;              % extract_Exp_NormalOperation.m: P_dc = V_dc^2/R with the mean V_dc scaled to Vset
+                         % (the scope reads about 7 % high). All other results use V_dc as measured
 fsAC = 250e3;            % v_abc, i_abc rate after block averaging (Hz)
 fcAC = 1000;             % v_abc, i_abc low-pass (Hz)
 fcDC = 1000;             % V_dc, I_dc low-pass (Hz), keeps the 100/300 Hz ripple
@@ -252,8 +255,18 @@ fprintf(['PF = %.15g (%s), cos(phi_1) = %.15g (%s), phi_1 = %.15g deg, ' ...
 
 % Efficiency over the same window: DC load power / grid active power
 vdc = resampleOn(R.Vdc, tu);  idc = resampleOn(R.Idc, tu);
-EFF.Pdc = mean(vdc.*idc);
-EFF.P   = PF.P;
+EFF = struct('P',PF.P, 'PdcMeas',mean(vdc.*idc), 'kV',Vset/mean(vdc));
+EFF.etaMeas = 100*EFF.PdcMeas/EFF.P;     % with V_dc, I_dc as measured, for reference
+Rm = Vset/mean(idc);
+fprintf(['Load: %g V / I_dc = %.1f Ohm, V_dc scaled by %.4f for P_dc, efficiency with the unscaled ' ...
+    'V_dc and the measured I_dc = %.3f %%\n'], Vset, Rm, EFF.kV, EFF.etaMeas);
+if abs(Rm/Rnom - 1) < 0.05
+    EFF.Pdc = EFF.kV^2*mean(vdc.^2)/Rnom;
+    Raw.Idc = struct('t',Raw.Vdc.t, 'y',EFF.kV^2*Raw.Vdc.y/Rnom);   % for the efficiency curve only
+else
+    warning('Another load than Rnom = %g Ohm is connected: P_dc from the measured I_dc.', Rnom);
+    EFF.Pdc = EFF.kV*EFF.PdcMeas;  Raw.Idc.y = EFF.kV*Raw.Idc.y;
+end
 EFF.eta = 100*EFF.Pdc/EFF.P;
 fprintf('Efficiency: eta = %.3f %%  (P_dc = %.2f W, P = %.2f W, losses = %.2f W)\n', ...
     EFF.eta, EFF.Pdc, EFF.P, EFF.P - EFF.Pdc);

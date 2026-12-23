@@ -429,7 +429,7 @@ Conversely, if the converter power is held constant, \(\tilde p_{\mathrm{out}}=0
 \section{Simulation Results}
 \label{sec:unb-sim}
 \raggedbottom
-% pcfigure: a float centred on the paper, not on the text block. The twoside
+% pcfigure: a float centered on the paper, not on the text block. The twoside
 % margins (35.4 mm inner, 25.4 mm outer) move the text block 5 mm between odd
 % and even pages; the body is shifted back by that amount (needs two runs).
 \newsavebox{\pcbox}
@@ -998,9 +998,10 @@ The efficiency (Fig.~\ref{fig:M2PC_PhaseBC_Eff}) is \(98.37\%\), as in balanced 
   \label{fig:M2PC_PhaseBC_PF}
   \end{minipage}\end{lrbox}\checkoddpage
   \makebox[\linewidth][l]{\hspace*{\ifoddpage-5mm\else5mm\fi}\usebox{\pcbox}}
-  \par\bigskip
-  \setlength{\parindent}{12pt}\indent
-Across the four tests, the simulations confirm the analysis of this chapter: every \(2\omega\) power oscillation comes from the cross-sequence products of \eqref{eq:S_expand}, and the resulting DC-link ripple agrees with \eqref{eq:dcripple} to within \(5\%\). The two controllers differ in how they handle the negative-sequence current. The PI current loops, with a \(100\)~Hz bandwidth, see it exactly at \(100\)~Hz and reject it only in part (\(u_i\approx47\%\)), whereas the M\textsuperscript{2}PC, which corrects the predicted current error at every sample, keeps \(u_i\) below \(0.7\%\). With balanced currents, the M\textsuperscript{2}PC lowers the peak current by \(23\)--\(29\%\), keeps the power factor at \(0.999\) (\(0.990\)--\(0.994\) with the effective apparent power of IEEE Std~1459) and reduces the DC-link ripple by a factor of four to five. The product \(\sv{V}^{-}\sv{I}^{+*}\) still leaves a \(2\omega\) ripple in \(p_{\mathrm{in}}\) and \(p_{\mathrm{out}}\), which, as shown in Section~\ref{sec:power_unbalanced}, only a controlled negative-sequence current can remove. Chapter~\ref{ch:proposed} uses the fast current tracking of the M\textsuperscript{2}PC to regulate these powers directly.
 \end{figure}
 
-% bridge to proposed controller
+\FloatBarrier
+\section{Chapter Summary}
+\label{sec:c4-summary}
+
+Across the four tests, the simulations confirm the analysis of this chapter: every \(2\omega\) power oscillation comes from the cross-sequence products of \eqref{eq:S_expand}, and the resulting DC-link ripple agrees with \eqref{eq:dcripple} to within \(5\%\). The two controllers differ in how they handle the negative-sequence current. The PI current loops, with a \(100\)~Hz bandwidth, see it exactly at \(100\)~Hz and reject it only in part (\(u_i\approx47\%\)), whereas the M\textsuperscript{2}PC, which corrects the predicted current error at every sample, keeps \(u_i\) below \(0.7\%\). With balanced currents, the M\textsuperscript{2}PC lowers the peak current by \(23\)--\(29\%\), keeps the power factor at \(0.999\) (\(0.990\)--\(0.994\) with the effective apparent power of IEEE Std~1459) and reduces the DC-link ripple by a factor of four to five. The product \(\sv{V}^{-}\sv{I}^{+*}\) still leaves a \(2\omega\) ripple in \(p_{\mathrm{in}}\) and \(p_{\mathrm{out}}\), which, as shown in Section~\ref{sec:power_unbalanced}, only a controlled negative-sequence current can remove. Chapter~\ref{ch:proposed} gives the M\textsuperscript{2}PC such a reference.

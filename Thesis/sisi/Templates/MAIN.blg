@@ -22,14 +22,12 @@ Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Database file #1: MAIN-blx.bib
 Database file #2: BIB_AD.bib
-Warning--I didn't find a database entry for "harmonics_MSRF"
-Warning--I didn't find a database entry for "MSRF_2016"
 Biblatex version: 3.19
 Reallocating 'wiz_functions' (item size: 4) to 9000 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 You've used 32 entries,
             6399 wiz_defined-function locations,
-            1404 strings with 15734 characters,
+            1400 strings with 15688 characters,
 and the built_in function-call counts, 269206 in all, are:
 = -- 22628
 > -- 3321
@@ -68,4 +66,3 @@ warning$ -- 0
 while$ -- 3866
 width$ -- 0
 write$ -- 1073
-(There were 2 warnings)

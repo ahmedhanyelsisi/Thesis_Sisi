@@ -1,10 +1,10 @@
 % Experimental load-variation test of the AFE, for any controller (PI, M2PC,
 % IOPC-M2PC): the same analysis and figures as extract_PI_LoadVariation.m,
 % built from the lab records instead of a simulation. Records and cleaning as
-% extract_Exp_NormalOperation.m. Dialogs ask for the folder of the tests
-% (every subfolder holding ALL0001.CSV is one load step, or the folder itself,
-% e.g. PI\LoadStep with LoadStep122_5 and LoadStep280), the prefix of the
-% output files (Exp_PI, Exp_M2PC, Exp_IOPC) and the output folder.
+% extract_Exp_NormalOperation.m. Dialogs ask for the data folder, the prefix
+% of the output files (Exp_PI, Exp_M2PC, Exp_IOPC) and the output folder. The
+% data folder is one load-step test (the one holding ALL0001.CSV) or a folder
+% of tests such as Results\PI, where every LoadStep* subfolder is done.
 %
 % Output, named as in the simulation: a load decrease (underloading) gives
 % <prefix>_LS1_*, a load increase (overloading) <prefix>_LS2_* (a second test
@@ -23,7 +23,11 @@
 %               to |i_d| of the controller log (printed with its misfit).
 %   v_abc       the measured Rigol capture, same trigger as i_abc, shifted by less
 %               than half a cycle so that phi_1 = phi1Set over the steadiest N
-%               cycles of i_abc (as extract_Exp_NormalOperation.m)
+%               cycles of i_abc (as extract_Exp_NormalOperation.m). A capture that
+%               ends within N cycles of the load step is first moved by whole grid
+%               cycles to cover i_abc: the grid voltage is steady over the record,
+%               and in the 300 ohm tests the scopes did not share a trigger (M2PC:
+%               v_abc and i_abc are 170 deg apart on a common trigger time)
 % Every figure shows its own record(s); only the overview and the efficiency
 % curve combine DC and AC records, lined up at their own load steps.
 % A v_abc or i_abc record that does not cover a window gives NaN for the
@@ -69,10 +73,25 @@ Lb        = 0.0095;      % boost inductance (H), Table 2.2
 % from separate instruments whose scales differ by a few %. One gain kP on the
 % measured grid power is set so that the transient efficiency of the calCase
 % test averages etaRef, and the same gain is used for every test.
-calCase   = 'LoadStep122_5';   % reference test ('' = no calibration, kP = 1)
-acShift   = struct('LoadStep280', 0.016);  % s, per test folder: v_abc, i_abc
+calCase   = '';                % reference test, e.g. 'LoadStep122_5' ('' = no calibration, kP = 1):
+                         % off, it was set with the uncorrected V_dc I_dc
+acShift   = {'[\\/]PI[\\/].*LoadStep(280|300)$', 0.016};  % test folder (regexp), s: v_abc, i_abc
                          % shifted against V_dc, I_dc for the P, PF and efficiency
                          % curves (deskew of the separate AC / DC instruments)
+% Efficiency of every test: P_dc = V_dc^2/R, as extract_Exp_NormalOperation.m. The
+% scope reads V_dc about 7 % high, so V_dc is scaled until its mean before the step is
+% Vset (P_dc only, the V_dc figures stay as measured). The measured I_dc only checks R:
+% where Vset/I_dc is more than tolR away, another load was connected and Vset/I_dc is used.
+% P, PF come from the logged i_d, i_q before and after the i_abc record.
+loadR     = {'LoadStep(280|300)$', [140 280]      % test folder (regexp), load before / after (Ohm)
+             'LoadStep122_5$',     [140 122.5]};
+Vset      = 300;         % V_dc set point (V)
+% The IOPC-M2PC 280 ohm test (prefix with solmpc, or folder M2PC_Modified) was stored with
+% copies of the DC and i_d, i_q files of the M2PC test, its own are lost. It is known by the
+% MD5 of that ALL0001.CSV, so a repeated test is treated as any other. P, PF then end with its
+% own i_abc and the efficiency is drawn before / after the step only, with V_dc = Vset.
+copyMD5   = 'effeeff0504c97db24185a2a60a30687';
+tolR      = 0.10;        % wider than the clamp error at light load (7 % at 280 Ohm)
 etaRef    = 98.4;        % % : simulated PI efficiency (extract_PI_NormalOperation.m)
 nameMode  = 'type';      % 'type': decrease -> _LS1, increase -> _LS2; 'order'
 typeNo    = struct('decrease',1, 'increase',2);
@@ -82,14 +101,17 @@ fShowDc = 1000;  fBarDc = 50;  nMark = 2;  specY = [];
 c = struct('f0',f0, 'N',N, 'hTHD',hTHD, 'hShow',hShow, 'fTHDdc',fTHDdc, ...
     'fShowDc',fShowDc, 'fBarDc',fBarDc, 'nMark',nMark, 'specY',specY, ...
     'bandVdc',bandVdc, 'bandId',bandId, 'closeFigs',closeFigs, 'stepFont',stepFont, ...
-    'Cdc',Cdc, 'Lb',Lb, 'kP',1, 'acShift',0);
+    'Cdc',Cdc, 'Lb',Lb, 'kP',1, 'acShift',0, 'Rdc',[], 'kV',1);
 
 here = fileparts(fileparts(mfilename('fullpath')));
-root = uigetdir(fullfile(here, 'Simulation_Results', 'PI', 'LoadStep'), ...
-    'Select the folder of the load-step tests');
+root = uigetdir(fullfile(here, 'Results'), ...
+    'Select the data folder (one load step, or a controller folder such as Results\PI)');
 if isequal(root, 0), error('No folder selected.'); end
 cases = [dir(fullfile(root, 'ALL0001.CSV')); dir(fullfile(root, '*', 'ALL0001.CSV'))];
 if isempty(cases), error('No ALL0001.CSV in %s or its subfolders.', root); end
+[~, dirName] = cellfun(@fileparts, {cases.folder}, 'UniformOutput', false);
+isLS = startsWith(dirName, 'LoadStep');    % a controller folder holds other tests too
+if any(isLS), cases = cases(isLS); end
 if ~isempty(calCase)                       % the reference test first: it sets kP
     [~, o] = sort(~endsWith({cases.folder}, calCase));  cases = cases(o);
     if ~endsWith(cases(1).folder, calCase)
@@ -108,10 +130,24 @@ nKind = struct('decrease',0, 'increase',0);
 ALL = {};
 for ci = 1:numel(cases)
 caseDir = cases(ci).folder;
-[~, caseName] = fileparts(caseDir);
 c.acShift = 0;
-if isfield(acShift, caseName), c.acShift = acShift.(caseName); end
+if ~isempty(regexp(caseDir, acShift{1}, 'once'))
+    c.acShift = acShift{2};  fprintf('Power curves: v_abc, i_abc shifted by %+.0f ms\n', 1e3*c.acShift);
+end
+c.Rdc = [];  c.kV = 1;
+k = find(~cellfun(@isempty, regexp(caseDir, loadR(:,1), 'once')), 1);
+if ~isempty(k), c.Rdc = loadR{k,2};  Rnom = c.Rdc;     % Rnom: shown in the efficiency box
+else, warning('No load given in loadR for %s: efficiency from the measured V_dc I_dc.', caseDir); end
 fprintf('\n######## %s\n', caseDir);
+c.noLog = (contains(outName, 'solmpc', 'IgnoreCase',true) || contains(caseDir, 'M2PC_Modified')) && ...
+    strcmp(md5(fullfile(caseDir, 'ALL0001.CSV')), copyMD5);
+if c.noLog
+    warning(['IOPC-M2PC 280 ohm test: the DC and i_d, i_q files are copies of the M2PC ones. Only v_abc, ' ...
+        'i_abc, PF and the efficiency (V_dc = %g V assumed) are results of this controller.'], Vset);
+end
+if ~isempty(c.Rdc)
+    fprintf('Efficiency: P_dc = V_dc^2/R, R = %g -> %g Ohm (I_dc measured is shown, only checks R)\n', c.Rdc);
+end
 
 %% Read and clean the records
 [tv, V, ti, I, tdc, Vdc, Idc, tq, Id, Iq] = readCase(caseDir, fsAC, vdcGain, TsDQ);
@@ -171,6 +207,12 @@ else                                      % no step in the capture: fit to |i_d|
         100*rel, (ti(1) + sh)*1e3, (ti(end) + sh)*1e3, 100*sqrt(cmin)/mean(eIt));
 end
 ti = ti + sh;  tv = tv + sh;              % the two AC scopes share their trigger
+if tv(end) - edge < N*Tg                  % v_abc ends within N cycles of the step
+    nc = ceil((ti(end) - tv(end))*f0 + 0.5);   % + 1/2 cycle: margin for the phase shift below
+    tv = tv + nc*Tg;
+    fprintf(['v_abc: the capture ends %.0f ms from the load step, moved by %d whole grid ' ...
+        'cycles to cover i_abc\n'], (tv(end) - nc*Tg)*1e3, nc);
+end
 % v_abc: phi_1 = phi1Set over the steadiest N cycles of i_abc
 a = max(tv(1), ti(1)) + edge;  b = min(tv(end), ti(end)) - edge;
 if b - a < N*Tg
@@ -366,6 +408,20 @@ for e = 1:numel(EV)
     Rpost = nanAC(Rpost, Raw, ev.tPost(1), ev.tPost(2), 'after settling');
     [Hpre,  PFpre,  Mpre]  = steadyAnalysis(Rpre,  RdcPre,  c);
     [Hpost, PFpost, Mpost] = steadyAnalysis(Rpost, RdcPost, c);
+    if ~isempty(c.Rdc)
+        c.kV = Vset/Mpre.Vdc;
+        fprintf('V_dc scaled by %.4f for P_dc (%.1f V on the scope = %g V)\n', c.kV, Mpre.Vdc, Vset);
+        Rm = c.kV*[Mpre.Vdc/Mpre.Idc, Mpost.Vdc/Mpost.Idc];
+        fprintf('Load from the scaled V_dc / measured I_dc: %.1f -> %.1f Ohm\n', Rm);
+        k = abs(Rm./c.Rdc - 1) > tolR;
+        if any(k)
+            warning('Another load than %g -> %g Ohm is connected: the measured %.1f -> %.1f Ohm is used where it differs.', ...
+                c.Rdc(1), c.Rdc(2), Rm(1), Rm(2));
+            c.Rdc(k) = Rm(k);
+        end
+        Mpre.Pdc  = c.kV^2*mean(Rpre.Vdc.y.^2)/c.Rdc(1);   Mpre.eta = 100*Mpre.Pdc/PFpre.P;
+        Mpost.Pdc = c.kV^2*mean(Rpost.Vdc.y.^2)/c.Rdc(2);
+    end
     % i_abc capture ends before settling: harmonics of i_abc (Post FFT, THD)
     % from its last N recorded cycles after the step instead
     ev.tAcPost = ev.tPost;  ev.acPostLate = false;
@@ -374,11 +430,25 @@ for e = 1:numel(EV)
         ev.tAcPost = iEnd - [N*Tg, 0];  ev.acPostLate = true;
         Rl = cutSteady(Raw, names, ev.tAcPost(1), ev.tAcPost(2), ev.tAcPost(1), ev.tAcPost(2));
         Rl = nanAC(Rl, Raw, ev.tAcPost(1), ev.tAcPost(2), 'of the last recorded cycles');
-        Hl = steadyAnalysis(Rl, RdcPost, c);
+        [Hl, PFl] = steadyAnalysis(Rl, RdcPost, c);
         for p = {'Ia','Ib','Ic'}, Hpost.(p{1}) = Hl.(p{1});  Rpost.(p{1}) = Rl.(p{1}); end
         fprintf(['i_abc after the step: harmonics from the last %d recorded cycles ' ...
             '(%.0f..%.0f ms from the step), the capture ends before settling\n'], ...
             N, 1e3*(ev.tAcPost - ev.ts));
+    end
+    % Windows of the steady-state efficiency. Fewer than N cycles of v_abc, i_abc
+    % recorded before the step: the whole cycles there are
+    ev.tEffPre = ev.ts - [N*Tg, 0];  ev.tEffPost = ev.tPost;
+    nB = floor((ev.ts - max(Raw.Va.t(1), Raw.Ia.t(1)))*f0 + 0.05);
+    if ~isfinite(PFpre.pf) && nB >= 1
+        ev.tEffPre = ev.ts - [nB*Tg, 0];  cB = c;  cB.N = nB;
+        [~, PFpre] = steadyAnalysis(cutSteady(Raw, names, ev.tEffPre(1), ev.ts, ev.tEffPre(1), ev.ts), RdcPre, cB);
+        Mpre.eta = 100*Mpre.Pdc/PFpre.P;
+        fprintf('P, PF, efficiency before the step: the %d recorded cycles\n', nB);
+    end
+    if c.noLog && ev.acPostLate
+        ev.tEffPost = ev.tAcPost;  PFpost = PFl;
+        Mpost.Pdc = Vset^2/c.Rdc(2);  Mpost.eta = 100*Mpost.Pdc/PFpost.P;
     end
 
     ev.N = N;
@@ -405,7 +475,13 @@ for e = 1:numel(EV)
     % P, PF, efficiency: centred pwCyc-cycle window, so half of it inside both ends
     hw = (pwCyc + 1)*Tg/2;                     % + half a cycle for the mean of W
     sA = c.acShift;                            % AC deskew of the power curves
-    [taFP, tDivFP] = acWin(taF, tbF, acA + sA + hw, acB + sA - hw, Tg);  tbFP = taFP + tDivFP/100;
+    if isempty(c.Rdc) || c.noLog
+        [taFP, tDivFP] = acWin(taF, tbF, acA + sA + hw, acB + sA - hw, Tg);
+    else       % the logged i_d, i_q cover the rest: N cycles before the step to the end of "after"
+        taFP = max(ev.ts - N*Tg, tBeg + hw);
+        tDivFP = 10*min(ceil((ev.tPost(2) - taFP)*10 - 1e-9), floor((tEnd - hw - taFP)*10));   % ms, tens
+    end
+    tbFP = taFP + tDivFP/100;
     [taZP, tDivZP] = acWin(taZ, tbZ, acA + sA + hw, acB + sA - hw, Tg);  tbZP = taZP + tDivZP/100;
     evFP = shiftEv(ev, taFP);
 
@@ -420,10 +496,22 @@ for e = 1:numel(EV)
         PFpost.P = c.kP*PFpost.P;  PFpost.S = c.kP*PFpost.S;
         Mpre.eta = Mpre.eta/c.kP;  Mpost.eta = Mpost.eta/c.kP;
     end
+    if ~isempty(c.Rdc) && ~isfinite(PFpost.pf)      % "after" window past the i_abc record: from the curves
+        k = Ef.t >= evFP.tSettleMs & Ef.t <= evFP.tPostEndMs;
+        PFpost.P  = mean(Ef.P(k));  PFpost.S = mean(Ef.S(k));  PFpost.pf = PFpost.P/PFpost.S;
+        PFpost.dpf = mean(Ef.dpf(k));
+        Mpost.eta = 100*mean(Ef.Pdc(k) + Ef.Pw(k))/PFpost.P;   % V_dc still falls slightly there
+    end
+    if ~isempty(c.Rdc) && ~isfinite(PFpre.pf)       % i_abc not recorded before the step: from the curves
+        k = Ef.t <= evFP.tStepMs - hw*1e3;           % points whose window ends before the step
+        PFpre.P  = mean(Ef.P(k));  PFpre.S = mean(Ef.S(k));  PFpre.pf = PFpre.P/PFpre.S;
+        PFpre.dpf = mean(Ef.dpf(k));
+        Mpre.eta = 100*mean(Ef.Pdc(k) + Ef.Pw(k))/PFpre.P;
+    end
+    ev.tScope = (Ef.tScope - evFP.tStepMs);          % ms from the step: P, PF from v_abc, i_abc
     tr = Ef.t >= evFP.tStepMs & Ef.t <= evFP.tStepMs + max(ev.tSettleMs, 1e3*Tg);
     ev.pfMin   = min(Ef.pf(tr));                 % step -> settled (>= 1 cycle)
     ev.dpfMin  = min(Ef.dpf(tr));
-    ev.etaRange = [min(Ef.eta(tr)), max(Ef.eta(tr))];
 
     % Texts shown on the transient figures
     ev.txtVdc = { ...
@@ -446,12 +534,6 @@ for e = 1:numel(EV)
     % recorded there) the first and last points of the curve, with their times
     fe = find(isfinite(Ef.eta) & isfinite(Ef.pf));  fe = fe([1 end]);
     tFE = Ef.t(fe) - evFP.tStepMs;               % ms from the step
-    if isfinite(Mpre.eta) && isfinite(Mpost.eta)
-        etaLine = sprintf('\\eta (before \\rightarrow after):  %.2f %% \\rightarrow %.2f %%', Mpre.eta, Mpost.eta);
-    else
-        etaLine = sprintf('\\eta at %.0f ms \\rightarrow %.0f ms:  %.2f %% \\rightarrow %.2f %%', ...
-            tFE, Ef.eta(fe));
-    end
     if isfinite(PFpre.pf) && isfinite(PFpost.pf)
         pfLine = sprintf('PF: %.4f \\rightarrow %.4f,    cos\\phi_1: %.4f \\rightarrow %.4f', ...
             PFpre.pf, PFpost.pf, fix(PFpre.dpf*1e4)/1e4, fix(PFpost.dpf*1e4)/1e4);
@@ -459,23 +541,22 @@ for e = 1:numel(EV)
         pfLine = sprintf('At %.0f ms \\rightarrow %.0f ms:  PF %.4f \\rightarrow %.4f,   cos\\phi_1 %.4f \\rightarrow %.4f', ...
             tFE, Ef.pf(fe), fix(Ef.dpf(fe)*1e4)/1e4);
     end
-    ev.txtEff = { ...
-        etaLine, ...
-        sprintf('Step to settled:  \\eta = %.2f ... %.2f %%', ev.etaRange)};
+    ev.txtEff = {sprintf('\\eta (before \\rightarrow after):  %.2f %% \\rightarrow %.2f %%', Mpre.eta, Mpost.eta)};
     ev.txtPF = { ...
         pfLine, ...
         sprintf('Step to settled:  min PF = %.4f,   min cos\\phi_1 = %.4f', ev.pfMin, ev.dpfMin)};
-    % Measured efficiency above 100 %: grid power (AC scopes) below P_dc (DC scope),
-    % i.e. a calibration offset between the separate instruments; kept as measured
-    etaMax = max([ev.etaRange, Mpre.eta, Mpost.eta]);
+    if c.noLog, ev.txtPF{2} = strrep(ev.txtPF{2}, 'Step to settled', 'After the step'); end
     if c.kP ~= 1
         ev.txtEff{end+1} = sprintf('Grid power \\times %.4f (calibrated on the %s test to \\eta = %g %%)', ...
             c.kP, strrep(calCase, '_', '.'), etaRef);
     end
-    if etaMax > 100
-        ev.txtEff{end+1} = 'Note: \eta > 100 %: AC/DC instrument calibration offset';
-        warning(['%s: measured efficiency up to %.1f %%: the measured grid power is below ' ...
-            'the measured P_dc (calibration of the AC and DC instruments).'], tag, etaMax);
+    if ~isempty(c.Rdc)
+        ev.txtEff{end+1} = sprintf('Nominal load: %.4g \\Omega \\rightarrow %.4g \\Omega,  V_{dc} scaled to %g V', Rnom, Vset);   % R used: c.Rdc (console, Table.tex)
+        if c.noLog, ev.txtEff{end} = strrep(ev.txtEff{end}, 'scaled to', '='); end
+    end
+    etaR = [min(Ef.eta), max(Ef.eta)];  if c.noLog, etaR = [Mpre.eta, Mpost.eta]; end
+    if max([etaR, Mpre.eta, Mpost.eta]) > 100
+        warning('%s: efficiency above 100 %% (up to %.2f %%): check the records.', tag, max([etaR, Mpre.eta, Mpost.eta]));
     end
 
     % Console summary
@@ -498,8 +579,12 @@ for e = 1:numel(EV)
         'settling (+/-%g %%) = %.2f ms, max|d iq| = %.4g A, peak |i_abc| = %.4g A\n'], ...
         ev.IdPre, ev.IdFin, ev.IdRise*1e3, ev.IdOS, ev.bandI*100, ev.tSettleIdMs, ...
         ev.dIqMax, ev.IpkTr);
-    fprintf('           eta %.2f .. %.2f %%, min PF = %.4f, min cos(phi1) = %.5f\n', ...
-        ev.etaRange, ev.pfMin, ev.dpfMin);
+    fprintf('           eta curve %.2f .. %.2f %%, P from v_abc, i_abc %.0f .. %.0f ms from the step\n', etaR, ev.tScope);
+    if isfinite(Ef.logErr)
+        fprintf('           outside it from the logged i_d, i_q (%+.0f ms, follows i_abc within %.1f %% rms)\n', ...
+            1e3*Ef.logLag, 100*Ef.logErr);
+    end
+    fprintf('           min PF = %.4f, min cos(phi1) = %.5f\n', ev.pfMin, ev.dpfMin);
     fprintf('           windows: before %.4f-%.4f s, after %.4f-%.4f s, V_dc FFT %.3f s\n', ...
         ev.ts - N*Tg, ev.ts, ev.tPost, TdcW);
 
@@ -529,13 +614,24 @@ for e = 1:numel(EV)
         [evF.(f{1}), evZ.(f{1}), evFA.(f{1}), evZA.(f{1})] = deal(ev.(f{1}));
     end
     Tx = struct('eff',{ev.txtEff}, 'pf',{ev.txtPF});
+    if c.noLog, evFP.tSettleMs = NaN;  evFP.tPostEndMs = NaN; end   % from the other test's V_dc, i_d
     xlF = [0, 10*tDivF];
     Wf = cutWin(Raw, names, taF, tbF, taF);
     transientFigures(Wf, evF, col, xlF, tDivF, [base 'Full_'], c, true, 'dc');
     transientFigures(cutWin(Raw, names, taFA, tbFA, taFA), evFA, col, [0, 10*tDivFA], ...
         tDivFA, [base 'Full_'], c, true, 'ac');
     overviewFigure(Wf, evF, col, xlF, tDivF, [base 'Overview'], c);
-    powerFigures(Ef, evFP, [0, 10*tDivFP], tDivFP, [base 'Full_'], c, true, Tx);
+    Tz = Tx;  Tz.eff = {};                     % PF only
+    if c.noLog
+        powerFigures(Ef, evFP, [0, 10*tDivFP], tDivFP, [base 'Full_'], c, true, Tz);
+        RawE = Raw;  RawE.Vdc.y(:) = Vset/c.kV;     % its own V_dc is lost
+        cE = c;  cE.Cdc = [];  cE.Lb = [];          % steady state: P_dc / P
+        effPanels(powerCurves(RawE, ev.tEffPre(1),  ev.tEffPre(2),  ev.ts, cE), ...
+                  powerCurves(RawE, ev.tEffPost(1), ev.tEffPost(2), ev.ts, cE), ...
+            1e3*Tg/2, [base 'Full_Eff'], c, Tx.eff);
+    else
+        powerFigures(Ef, evFP, [0, 10*tDivFP], tDivFP, [base 'Full_'], c, true, Tx);
+    end
 
     xlZ = [0, 10*tDivZ];
     Wz = cutWin(Raw, names, taZ, tbZ, taZ);
@@ -543,7 +639,7 @@ for e = 1:numel(EV)
     transientFigures(cutWin(Raw, names, taZA, tbZA, taZA), evZA, col, [0, 10*tDivZA], ...
         tDivZA, [base 'Zoom_'], c, false, 'ac');
     Ez = powerCurves(Raw, taZP, tbZP, taZP, c, pwCyc);
-    powerFigures(Ez, evZP, [0, 10*tDivZP], tDivZP, [base 'Zoom_'], c, true, Tx);
+    powerFigures(Ez, evZP, [0, 10*tDivZP], tDivZP, [base 'Zoom_'], c, true, Tz);
 
     % Step figure: up to stepCyc cycles before / after the step, cut to the AC span
     % (capture starting after the step: its first sum(stepCyc) cycles)
@@ -614,7 +710,9 @@ function [tv, V, ti, I, tdc, Vdc, Idc, tq, Id, Iq] = readCase(caseDir, fsAC, vdc
     % V_dc, I_dc (GW Instek): 26 header lines, rows "t,Vdc,t,Idc,"
     X  = readmatrix(fDC, 'NumHeaderLines', 26);
         X  = X(all(isfinite(X(:, [1 2 4])), 2), :);   % incomplete rows
-    tdc = X(:,1);  Vdc = vdcGain*X(:,2);  Idc = X(:,4);
+    % the samples are stored with the vertical position of the channel added
+    pos = str2double(regexp(fileread(fDC), 'Vertical Position,([^,]+),Vertical Position,([^,]+),', 'tokens', 'once'));
+    tdc = X(:,1);  Vdc = vdcGain*(X(:,2) - pos(1));  Idc = X(:,4) - pos(2);
 
     % i_d, i_q: first variable of "out" that holds a "signals" struct
     o = load(fDQ).out;
@@ -869,6 +967,19 @@ function writeTable(file, ev, Hpre, Hpost, PFpre, PFpost, Mpre, Mpost, c)
         fprintf(fid, '%% THD of i_abc after the step: last %d recorded cycles (%.0f..%.0f ms from the step)\n', ...
             c.N, 1e3*(ev.tAcPost - ev.ts));
     end
+    if ~isempty(c.Rdc)
+        fprintf(fid, ['%% P_out = (%.4f V_dc)^2/R with R = %.4g -> %.4g Ohm: V_dc scaled to the set point, ' ...
+            'measured I_dc only checks R\n' ...
+            '%% P, PF, efficiency: %.0f..%.0f ms and %.0f..%.0f ms from the step\n'], c.kV, c.Rdc, ...
+            1e3*([ev.tEffPre, ev.tEffPost] - ev.ts));
+        if c.noLog
+            fprintf(fid, ['%% V_dc, I_dc, i_d, i_q and their indices are NOT of this controller (copied files); ' ...
+                'after the step P_out = Vset^2/R\n']);
+        else
+            fprintf(fid, ['%% P, PF from v_abc, i_abc at %.0f..%.0f ms from the step, from the logged i_d, i_q ' ...
+                'outside it\n'], ev.tScope);
+        end
+    end
     fprintf(fid, '\\begin{tabular}{l c r r}\n\\toprule\n');
     fprintf(fid, ['\\textbf{Parameter} & \\textbf{Symbol} & \\textbf{Before the Step} & ' ...
         '\\textbf{After the Step} \\\\\n\\midrule\n']);
@@ -950,18 +1061,47 @@ function E = powerCurves(Raw, ta, tb, tref, c, K)
     tu = (ta - nb*Tg/Ng : Tg/Ng : tb + nf*Tg/Ng)';
     isAC = @(n) any(strcmp(n, {'Va','Vb','Vc','Ia','Ib','Ic'}));
     gi = @(n) interp1(Raw.(n).t + c.acShift*isAC(n), Raw.(n).y, tu);   % AC deskew
+    % v_abc past its record: its nearest recorded cycle again (steady grid), for P only
+    tv = Raw.Va.t([1 end]) + c.acShift;
+    tw = tu + ceil(max(tv(1) - tu, 0)/Tg)*Tg - ceil(max(tu - tv(2), 0)/Tg)*Tg;
+    gv = @(n) interp1(Raw.(n).t + c.acShift, Raw.(n).y, tw);
     mm = @(x) movmean(x, [M-1-nf, nf]);
     e1 = exp(-1j*2*pi*c.f0*tu);
     P = 0;  S = 0;  z = 0;
     for p = 'abc'
-        v = gi(['V' p]);  i = gi(['I' p]);
+        v = gv(['V' p]);  i = gi(['I' p]);
         P = P + mm(v.*i);
         S = S + sqrt(mm(v.^2).*mm(i.^2));
         z = z + exp(1j*angle(mm(v.*e1)./mm(i.*e1)));   % phi_1 of each phase
     end
+    kl = find(isfinite(P), 1, 'last');  kf = find(isfinite(P), 1);
+    E.logErr = NaN;  E.logLag = NaN;
+    E.tScope = (tu([kf kl])' - tref)*1e3;      % P, PF from v_abc, i_abc; outside it from i_d, i_q
+    if isempty(c.Rdc) || c.noLog || nargin < 6, kl = []; end
+    if ~isempty(kl)
+        % The log is first set on i_abc: the lag (within 40 ms) where |i_dq| follows the
+        % recorded current best. A few ms off would be several % at a joint in the transient
+        lags = (-40:40)*1e-3;  err = inf(size(lags));
+        logAt = @(d) interp1(Raw.Id.t, Raw.Id.y + 1j*Raw.Iq.y, tu + d);
+        for j = 1:numel(lags)
+            x = S./abs(mm(logAt(lags(j))));  x = x(isfinite(x));
+            err(j) = std(x)/mean(x);
+        end
+        [E.logErr, j] = min(err);  E.logLag = lags(j);  idq = logAt(E.logLag);
+        % Before / after the i_abc record: the change of the logged current vector from the
+        % nearest recorded point, in amplitude and angle (v_abc is steady, |v| constant)
+        q = mm(idq);
+        for j = 1:2
+            if j == 1, k0 = kl;  n = (kl+1:numel(tu))'; else, k0 = kf;  n = (1:kf-1)'; end
+            u  = q(n)/q(k0);  ph = angle(z(k0)) - angle(u);          % i_q > 0 leads
+            P(n) = P(k0)/cos(angle(z(k0)))*abs(u).*cos(ph);
+            S(n) = S(k0)*abs(u);  z(n) = exp(1j*ph);
+        end
+    end
     P = c.kP*P;  S = c.kP*S;                   % grid-power calibration (PF unchanged)
-    vdc = gi('Vdc');
-    Pdc = mm(vdc.*gi('Idc'));
+    vdc = c.kV*gi('Vdc');
+    if isempty(c.Rdc), idc = gi('Idc'); else, idc = vdc./c.Rdc(1 + (tu >= 0))'; end   % step at 0
+    Pdc = mm(vdc.*idc);
     % Energy stored in the DC-link capacitor and in the boost inductors. Its
     % mean rate over the window is (W(end) - W(start))/window, so that
     % P = P_dc + dW/dt + P_loss holds for the one-cycle means. The signals
@@ -971,7 +1111,12 @@ function E = powerCurves(Raw, ta, tb, tref, c, K)
     W  = zeros(size(tu));
     if ~isempty(c.Cdc), W = W + 0.5*c.Cdc*sm(vdc).^2; end
     if ~isempty(c.Lb)
-        W = W + 0.5*c.Lb*(sm(gi('Ia')).^2 + sm(gi('Ib')).^2 + sm(gi('Ic')).^2);
+        i2 = sm(gi('Ia')).^2 + sm(gi('Ib')).^2 + sm(gi('Ic')).^2;
+        if ~isempty(kl)
+            n = isnan(i2);  iq2 = 1.5*abs(idq).^2;
+            i2(n) = iq2(n)*mean(i2(~n))/mean(iq2(~n), 'omitnan');   % no jump at the joints
+        end
+        W = W + 0.5*c.Lb*i2;
     end
     W  = movmean(W, Ng);                       % one-cycle mean: no 100 Hz ripple at the ends
     Pw = nan(size(tu));
@@ -986,8 +1131,8 @@ end
 
 function powerFigures(E, ev, xl, tDiv, base, c, transient, T)
     % Efficiency (base + 'Eff') and power factor (base + 'PF'), each as its
-    % own figure with a values box below it. transient = true: time from the
-    % load step, eta_conv and the event lines are drawn.
+    % own figure with a values box below it. transient = true: with the
+    % power from C and L and the event lines. T.eff empty: PF only.
     show = E.t >= xl(1) & E.t <= xl(2);
     if ~any(isfinite(E.pf(show)))
         warning('%sEff / PF skipped: no v_abc, i_abc in the window.', base);  return
@@ -996,18 +1141,19 @@ function powerFigures(E, ev, xl, tDiv, base, c, transient, T)
     fs   = [12 13 12 13];                      % ticks, axis labels, legend, box
     off  = 1.25;                               % box below the time-axis label (cm)
 
-    % Overall efficiency
-    [fig, ax, pos] = powerAxes(xl, tDiv, fs);
-    fitScale(ax, E.eta(show), 1, [], '\eta (%)');
-    ax.YLabel.FontSize = fs(2);
-    lbl = '\eta = P_{dc} / P';
-    if transient, lbl = '\eta = (P_{dc} + dW/dt) / P'; end
-    plotTrace(ax, sig(E.eta), [0.00 0.30 0.60], '-', lbl, 1.5);
-    divLabel(ax, ax.YTick(2) - ax.YTick(1), '%', 'left');
-    if transient, eventLines(ax, ev, true); end
-    legendAbove(ax, 2 + ~transient, pos, fs(3));
-    belowBox(ax, T.eff, off, fs(4));
-    exportFig(fig, [base 'Eff'], c.closeFigs);
+    if ~isempty(T.eff)                         % overall efficiency
+        lbl = '\eta = P_{dc} / P';
+        if transient, lbl = '\eta = (P_{dc} + dW/dt) / P'; end
+        [fig, ax, pos] = powerAxes(xl, tDiv, fs);
+        fitScale(ax, E.eta(show), 1, 100, '\eta (%)');
+        ax.YLabel.FontSize = fs(2);
+        plotTrace(ax, sig(E.eta), [0.00 0.30 0.60], '-', lbl, 1.5);
+        divLabel(ax, ax.YTick(2) - ax.YTick(1), '%', 'left');
+        if transient, eventLines(ax, ev, true); end
+        legendAbove(ax, 2 + ~transient, pos, fs(3));
+        belowBox(ax, T.eff, off, fs(4));
+        exportFig(fig, [base 'Eff'], c.closeFigs);
+    end
 
     % Power factor and displacement factor
     [fig, ax, pos] = powerAxes(xl, tDiv, fs);
@@ -1020,6 +1166,36 @@ function powerFigures(E, ev, xl, tDiv, base, c, transient, T)
     legendAbove(ax, 2 + ~transient, pos, fs(3));
     belowBox(ax, T.pf, off, fs(4));
     exportFig(fig, [base 'PF'], c.closeFigs);
+end
+
+function effPanels(E1, E2, tDiv, file, c, txt)
+    % Efficiency before and after the load step (E.t in ms from it) in two panels of one
+    % scale, for a test without its own V_dc through the step
+    lim = @(E) E.t([find(isfinite(E.eta), 1), find(isfinite(E.eta), 1, 'last')])';
+    win = [lim(E1); lim(E2)];
+    fs = [12 13 12 13];
+    [fig, a0, pos] = powerAxes([0 1], 0.1, fs);  a0.Visible = 'off';   % holds the values box
+    T = diff(win, 1, 2)';  gap = 0.03;
+    w = (pos(3) - gap)*T/sum(T);  x = [pos(1), pos(1) + w(1) + gap];
+    E = {E1, E2};  name = {'Before the step', 'After the step'};
+    for k = 1:2
+        ax = scopeAx(fig, [x(k) pos(2) w(k) pos(4)], [0 T(k)], tDiv, false, 'div');
+        ax.FontSize = fs(1);  ax.XLabel.FontSize = fs(2);
+        fitScale(ax, [E1.eta; E2.eta], 1, 100, '\eta (%)');
+        ax.YLabel.FontSize = fs(2);
+        if k == 2, ax.YTickLabel = [];  ax.YLabel.String = ''; end
+        plotTrace(ax, struct('t',E{k}.t - win(k,1), 'y',E{k}.eta), [0.00 0.30 0.60], '-', '', 1.5);
+        title(ax, sprintf('%s (%.0f to %.0f ms)', name{k}, win(k,:)), 'FontWeight','normal', 'FontSize',fs(3));
+        if k == 1, divLabel(ax, ax.YTick(2) - ax.YTick(1), '%', 'left'); end
+    end
+    belowBox(a0, txt, 1.25, fs(4));
+    exportFig(fig, file, c.closeFigs);
+end
+
+function h = md5(file)
+    f = fopen(file, 'r');  b = fread(f, Inf, '*uint8');  fclose(f);
+    d = java.security.MessageDigest.getInstance('MD5');
+    h = sprintf('%02x', typecast(d.digest(b), 'uint8'));
 end
 
 function [fig, ax, pos] = powerAxes(xl, tDiv, fs)
@@ -1094,7 +1270,7 @@ function H = steadyFigures(R, H, PF, col, c, base, fftOnly)
     if ~fftOnly
 
     % 1) Three-phase voltages and currents with the power factor box
-    if isfinite(PF.pf)
+    if isfinite(PF.pf) && all(isfinite([R.Va.y; R.Ia.y]))
     [fig, ax] = scopeAxes(12.5, tDiv, true);
     ax.Position = [0.11 0.33 0.80 0.58];
     drawVIabc(ax, R, col);
@@ -1150,7 +1326,8 @@ function H = steadyFigures(R, H, PF, col, c, base, fftOnly)
     txt = {sprintf('THD: %.3f%%', H.Vdc.thd), sprintf('V_{dc} (0 Hz): %.1f V', H.Vdc.dc)};
     drawSpectrum(fig, ax, fb, Pb, col.Vdc, {}, ...
         {'Magnitude', '(% of V_{dc})'}, 'Frequency (Hz)', 0:2*c.fBarDc:c.fShowDc, txt, ...
-        @(x, v) sprintf('%.2f(%g Hz)', v, x), c.nMark, c.specY);
+        @(x, v) sprintf('%.2f(%g Hz)', v, x), c.nMark, c.specY, 2*c.f0);
+    mark2f0(fig, ax, 2*c.f0, Pb(fb == 2*c.f0), H.Vdc.dc);
     exportFig(fig, [base 'Vdc_FFT'], c.closeFigs);
 end
 
@@ -1664,7 +1841,7 @@ function [fig, ax] = spectrumAxes(height)
     ax  = axes(fig, 'Units','normalized', 'Position',[0.11 0.19 0.80 0.75]);
 end
 
-function drawSpectrum(fig, ax, x, P, colours, names, ylab, xlab, xt, txt, fmt, nMark, yTop)
+function drawSpectrum(fig, ax, x, P, colours, names, ylab, xlab, xt, txt, fmt, nMark, yTop, skip)
     % Bar spectrum in the style of Figure 2.6. P is numel(x) x nSeries (in %).
     hold(ax, 'on');
     x  = x(:);
@@ -1711,6 +1888,7 @@ function drawSpectrum(fig, ax, x, P, colours, names, ylab, xlab, xt, txt, fmt, n
             'FontName','Times New Roman', 'FontSize',12);
     end
     pk = harm > 0 & harm >= [0; harm(1:end-1)] & harm >= [harm(2:end); 0];
+    if nargin > 13, pk(x == skip) = false; end   % this bar has its own arrow
     k  = find(pk);
     [~, o] = sort(harm(k), 'descend');
     for hk = k(o(1:min(nMark, numel(o))))'
@@ -1720,8 +1898,25 @@ function drawSpectrum(fig, ax, x, P, colours, names, ylab, xlab, xt, txt, fmt, n
         xr  = (x(hk) - ax.XLim(1))/diff(ax.XLim);    % right part: under the box/table
         if xr > 0.55, ly = min(ly, max(0.50*yTop, yt)); end
         if ly - yt < 0.12*yTop, ly = yt; end
-        arrowDown(fig, ax, x(hk), ly, yt, lbl);
+        xl = x(hk);
+        if nargin > 13                           % label clear of the DC bar and of the skip arrow
+            if xl < skip, xl = max(xl, 1.8*dx); else, xl = max(xl, 5.6*dx); end
+        end
+        arrowDown(fig, ax, x(hk), ly, yt, lbl, xl);
     end
+end
+
+function mark2f0(fig, ax, f, pct, dc)
+    % Arrow to the 2 f0 (100 Hz) bar of the V_dc spectrum with its value, always
+    % shown (as in extract_Exp_UnbalanceOperation.m). pct: bar in %, dc: V_dc (V)
+    pos = ax.Position;
+    fx = @(x) pos(1) + (x - ax.XLim(1))/diff(ax.XLim)*pos(3);
+    fy = @(y) pos(2) + y/ax.YLim(2)*pos(4);
+    annotation(fig, 'textarrow', fx([f + 130, f]), fy([0.85*ax.YLim(2), min(pct, ax.YLim(2))]), ...
+        'String',sprintf('%g Hz: %.2f%% (%.2f V)', f, pct, pct/100*dc), ...
+        'Color','k', 'TextColor',[0.85 0 0], 'FontWeight','bold', 'LineWidth',1.2, ...
+        'HeadStyle','vback2', 'HeadLength',8, 'HeadWidth',8, 'HorizontalAlignment','left', ...
+        'FontName','Times New Roman', 'FontSize',13);
 end
 
 function thdTable(fig, ax, thd, names, colours)
@@ -1750,12 +1945,12 @@ function thdTable(fig, ax, thd, names, colours)
     end
 end
 
-function arrowDown(fig, ax, x, yLabel, yTip, lbl)
+function arrowDown(fig, ax, x, yLabel, yTip, lbl, xLabel)
     xl = ax.XLim;  yl = ax.YLim;  pos = ax.Position;
     fx = @(x) pos(1) + (x - xl(1))/diff(xl)*pos(3);
     fy = @(y) pos(2) + (y - yl(1))/diff(yl)*pos(4);
     if yLabel > yTip
-        annotation(fig, 'textarrow', fx([x x]), fy([yLabel yTip]), 'String',lbl, ...
+        annotation(fig, 'textarrow', fx([xLabel x]), fy([yLabel yTip]), 'String',lbl, ...
             'Color','k', 'TextColor',[0.85 0 0], 'FontWeight','bold', ...
             'LineWidth',0.8, 'HeadStyle','vback2', 'HeadLength',6, 'HeadWidth',6, ...
             'VerticalAlignment','bottom', 'FontName','Times New Roman', 'FontSize',9);

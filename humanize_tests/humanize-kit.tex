@@ -1,0 +1,17 @@
+% Output of humanize-kit:humanize on originals.tex (2026-12-19).
+% No voice profile found (~/.claude/voice-profile.md), so this is the generic voice.
+% Score on the input: about 20/57 (35%), MODERATE mode, Tier 4 gate PASS.
+% Left in on purpose despite the skill's "delete every hedge" rule: "assumed" (T1) and
+% "can" (T3, T4), because removing them changes the technical claim.
+
+% === T1: model description (CH2.tex, line 11) ===
+The grid is assumed to be a balanced three-phase source, with sinusoidal phase voltages displaced by \(120^{\circ}\). Fig.~\ref{fig:afe_schematic} shows the layout. Each phase reaches the rectifier through a boost inductor \(L\) with series resistance \(R\); the DC link is the capacitor \(C\) and the load resistance \(R_l\). The symbols are in Table~\ref{tab:afe-notation}.
+
+% === T2: simulation results, number-dense (CH2.tex, line 827) ===
+Current THD comes out at \(1.50\%\), \(1.49\%\) and \(1.43\%\) for phases \(a\), \(b\) and \(c\) (Fig.~\ref{fig:PI_Iabc_FFT}) — well below the \(5\%\) limit of IEEE~519. The fifth and seventh harmonics dominate, at \(0.88\)--\(0.96\%\) and \(0.66\)--\(0.89\%\). Then the eleventh, at about \(0.45\%\). With a \(100\)~Hz bandwidth, the current loop only partly attenuates these \(6k\pm1\) harmonics. In the \(dq\) frame they sit at \(300\)~Hz, and they show up in both the \(dq\) currents and the DC-link voltage.
+
+% === T3: literature overview, most AI-sounding (CH3.tex, line 8) ===
+Model predictive control (MPC) fits three-phase active front-end (AFE) rectifiers well. The idea is simple: a mathematical model of the rectifier and grid predicts how the system will respond to each control action, and the controller picks whichever action best meets its objectives. Those can cover tracking the current reference, regulating the DC-link voltage, cutting the switching frequency, and keeping voltages and currents inside their allowable limits.
+
+% === T4: literature overview with citation (CH3.tex, line 18) ===
+FCS-MPC evaluates the converter's available switching states and picks the one that best satisfies the control objectives. In a three-phase active front-end (AFE) rectifier, each switching state maps to its own converter voltage vector. No separate modulator — the chosen state can go straight to the converter. That keeps the implementation simple and lets switching transitions sit directly in the cost function. But conventional FCS-MPC can produce a variable switching frequency and current ripple~\cite{Nguyen2017}. Virtual voltage vectors, longer prediction horizons and switching penalties are ways to address these limitations.

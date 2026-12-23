@@ -1,0 +1,43 @@
+% Labelled photograph of the test bench. Coordinates: photo pixels on an 1800 x 1145 grid, origin top left.
+\begin{tikzpicture}[x=\linewidth/1800, y=-\linewidth/1800,
+    lab/.style={draw=black!70, fill=white, rounded corners=1pt, inner sep=2pt, align=center, font=\sffamily\scriptsize}]
+  \newcommand{\setuparrow}[2]{%
+    \draw[white, line width=2.4pt] (#1) -- (#2);
+    \draw[-{Stealth[length=2.4mm]}, line width=1pt, red!85!black] (#1) -- (#2);}
+  % labels on the wall
+  \node[lab] (rack) at (330,75)   {Rack-mounted unit};
+  \node[lab] (uni)  at (800,95)   {UNI-T UPO2104\\oscilloscope (\(i_{abc}\))};
+  \node[lab] (rig)  at (980,245)  {Rigol DHO804\\oscilloscope (\(v_{abc}\))};
+  \node[lab] (emi)  at (1180,90)  {Line filter\\board};
+  \node[lab] (ind)  at (1410,90)  {Boost inductors};
+  \node[lab] (var)  at (1660,190) {Variable\\autotransformers};
+  % labels below the photograph
+  \node[lab] (pc)   at (120,1215)  {Host PC\\(Simulink)};
+  \node[lab] (brk)  at (300,1320)  {Circuit breaker};
+  \node[lab] (sen)  at (500,1215)  {Current and DC-link\\voltage sensors};
+  \node[lab] (igbt) at (640,1320)  {IGBT modules};
+  \node[lab] (dsp)  at (830,1215)  {TMS320F28379D\\LaunchPad};
+  \node[lab] (cap)  at (960,1320)  {DC-link capacitor};
+  \node[lab] (vsen) at (1085,1215) {Voltage\\sensors};
+  \node[lab] (brkb) at (1230,1320) {Circuit breaker};
+  \node[lab] (prb)  at (1440,1215) {Current probes\\(Micsig CP2100A)};
+  % photograph, then arrows, behind the labels
+  \begin{scope}[on background layer]
+    \node[anchor=north west, inner sep=0] at (0,0) {\includegraphics[width=\linewidth]{\expdir Setup_Photo.jpg}};
+    \setuparrow{rack}{330,190}
+    \setuparrow{uni}{735,440}
+    \setuparrow{rig}{1030,560}
+    \setuparrow{emi}{1180,745}
+    \setuparrow{ind}{1300,540}\setuparrow{ind}{1385,705}\setuparrow{ind}{1440,885}
+    \setuparrow{var}{1540,540}\setuparrow{var}{1625,715}\setuparrow{var}{1710,900}
+    \setuparrow{pc}{200,620}
+    \setuparrow{brk}{450,895}
+    \setuparrow{sen}{522,840}\setuparrow{sen}{650,865}\setuparrow{sen}{722,875}
+    \setuparrow{igbt}{775,855}
+    \setuparrow{dsp}{815,1010}
+    \setuparrow{cap}{895,790}
+    \setuparrow{vsen}{1000,895}
+    \setuparrow{brkb}{1100,865}
+    \setuparrow{prb}{1245,1020}\setuparrow{prb}{1215,905}\setuparrow{prb}{1185,705}
+  \end{scope}
+\end{tikzpicture}
