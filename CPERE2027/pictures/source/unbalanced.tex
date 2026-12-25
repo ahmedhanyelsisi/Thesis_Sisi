@@ -1,0 +1,17 @@
+\input{style}
+\newcommand{\three}[2]{\foreach \p/\c in {a/pa,b/pb,c/pc}{\edef\x{\noexpand\addplot[\c,line width=#2] table[x=t,y=\p,col sep=comma]{data/#1.csv};}\x}}
+\newcommand{\lab}[1]{\node[lb,anchor=north east,fill=white,fill opacity=.85,text opacity=1,inner sep=1.5pt] at (rel axis cs:.995,.97){#1};}
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (-.50in,-1.95in) rectangle (6.66in,.93in);
+\begin{groupplot}[group style={group size=2 by 3,vertical sep=.09in,horizontal sep=.20in,xlabels at=edge bottom,xticklabels at=edge bottom,ylabels at=edge left,yticklabels at=edge left},width=3.17in,height=.66in,xmin=0,xmax=40,xtick={0,5,...,40},xlabel={Time (ms)},no markers]
+\nextgroupplot[ymin=-430,ymax=760,ytick={-300,0,300},ylabel={$e_{abc}$ (V)},ylabel style={yshift=-5pt},legend columns=3,legend style={at={(1.032,1.02)},anchor=south}] \three{e30}{.9pt}\legend{Phase $a$,Phase $b$,Phase $c$}\lab{Grid voltages}
+\nextgroupplot[ymin=-430,ymax=760,ytick={-300,0,300}] \three{e76}{.9pt}\lab{Grid voltages}
+\nextgroupplot[ymin=-3.5,ymax=5.3,ytick={-3,0,3},ylabel={$i_{abc}$ (A)}] \three{i30_pi}{.7pt}\lab{PI-VOC, THD 5.25\%}
+\nextgroupplot[ymin=-3.5,ymax=5.3,ytick={-3,0,3}] \three{i76_pi}{.7pt}\lab{PI-VOC, THD 5.57\%}
+\nextgroupplot[ymin=-3.5,ymax=5.3,ytick={-3,0,3},ylabel={$i_{abc}$ (A)}] \three{i30_db}{.7pt}\lab{Proposed, THD 4.15\%}
+\nextgroupplot[ymin=-3.5,ymax=5.3,ytick={-3,0,3}] \three{i76_db}{.7pt}\lab{Proposed, THD 4.59\%}
+\end{groupplot}
+\node[sub] at (1.585in,-1.90in){(a)}; \node[sub] at (4.95in,-1.90in){(b)};
+\end{tikzpicture}
+\end{document}

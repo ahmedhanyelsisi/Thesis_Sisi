@@ -1,0 +1,9 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (-.50in,-.34in) rectangle (3.00in,.83in);
+\begin{axis}[width=2.90in,height=.80in,xmin=0,xmax=16,ymin=1.1,ymax=2.0,ytick={1.2,1.4,1.6,1.8,2.0},xtick={0,2,...,16},xlabel={Time (ms)},ylabel={$P$ (kW)},legend columns=1,legend style={at={(.995,.97)},anchor=north east}]
+\addplot[gray,dashed,line width=.7pt] coordinates{(0,1.21)(1,1.21)(1,1.81)(9,1.81)(9,1.21)(16,1.21)}; \addplot[pi,line width=1.1pt] table[x=t,y=pi,col sep=comma]{data/step.csv}; \addplot[db,line width=1.1pt] table[x=t,y=db,col sep=comma]{data/step.csv}; \legend{Reference step,PI-VOC,Proposed}
+\end{axis}
+\end{tikzpicture}
+\end{document}

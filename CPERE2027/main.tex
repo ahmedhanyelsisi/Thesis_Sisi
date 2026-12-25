@@ -1,0 +1,326 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\graphicspath{{pictures/}}
+\newcommand{\MM}{M$^2$PC}
+\newcommand{\ev}{\bm{e}}
+\newcommand{\iv}{\bm{i}}
+\newcommand{\uv}{\bm{u}}
+\newcommand{\ea}{e_\alpha^+}
+\newcommand{\eb}{e_\beta^+}
+\hyphenation{dead-beat wave-form}
+\begin{document}
+
+\title{Dead-Beat Modulated Model Predictive Power Control for Active Front-End Rectifiers Under Unbalanced Grid Voltages}
+
+\author{\IEEEauthorblockN{Ahmed Hany Elsisi, Mohamed R. Amer, and Abdelmomen Mahgoub}}
+
+\maketitle
+
+\begin{abstract}
+An active front-end rectifier has to draw sinusoidal grid currents even when the grid voltages are unbalanced. With voltage-oriented control, the bandwidth of the PI current loops limits how well the current harmonics caused by the converter dead time are corrected. This paper proposes a simple modulated model predictive control that acts directly on the active and reactive power and is based on the dead-beat principle. First, the power two samples ahead is predicted for the zero vector with the positive-sequence grid voltage. Then, the converter voltage that removes the remaining power error is calculated and converted into the duty cycles of two active vectors and the zero vector. These duty cycles minimize the power cost function over the whole voltage hexagon, so the controller evaluates no cost function, searches no sectors, and needs no current reference. Simulations of a 1.2-kW rectifier switched at 10~kHz give a grid-current THD of 3.91\% with a balanced grid and 4.59\% with a $\pm$76-V unbalance, compared with 5.08\% and 5.57\% for PI control with a 100-Hz current loop. The harmonics up to order 50 are reduced by more than half, and a power step settles in 0.2~ms instead of 3.8~ms.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Active front-end rectifier, dead-beat control, direct power control, modulated model predictive control, total harmonic distortion, unbalanced grid voltages.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Motor drives, battery chargers, and energy storage are often connected to the grid through a three-phase active front-end (AFE) rectifier. It regulates the DC-link voltage, draws sinusoidal currents at unity power factor, and can return power to the grid \cite{kolar1}. The grid itself is rarely balanced, and EN~50160 accepts a negative-sequence voltage of up to 2\% in normal operation \cite{en50160}. The negative sequence makes the power pulsate at twice the grid frequency, and a controller that reacts to this pulsation distorts the current \cite{song99}. The current harmonics must still stay within limits such as those of IEEE~519 \cite{ieee519}.
+
+The standard controller is voltage-oriented control with PI current controllers (PI-VOC) \cite{kazm98}. Its bandwidth has to stay well below the switching frequency, so harmonic voltages above this bandwidth, such as those of the converter dead time, are hardly corrected and appear in the grid current. PI-VOC also needs decoupling terms and a grid angle.
+
+Model predictive control replaces the current loop with a discrete model and a cost function \cite{rodriguez13}. Modulated model predictive control (\MM) applies two active vectors and the zero vector in every sample, which gives a fixed switching frequency \cite{taris13,taris17}. The duty cycles can also be calculated without a cost function \cite{huang24} or with the dead-beat principle \cite{taris15}. In our earlier work \cite{elsisi25}, dead-beat duty cycles were used for the grid current of the AFE rectifier and kept its total harmonic distortion (THD) at 4\% under unbalanced voltages. The controller needs, however, a current reference in the $dq$ frame, and it evaluates a cost function for each of the six sectors. A dead-beat current response on unbalanced grids without testing all sectors was shown in \cite{andrew22}, and overmodulation was added to \MM{} in \cite{garcia19,sarajian21}.
+
+Direct power control removes the current reference, because the active and reactive power are controlled themselves \cite{noguchi98}. A dead-beat voltage was combined with space vector modulation (SVM) for this purpose in \cite{bouafia10} and used on unbalanced grids in \cite{yang19}. In \cite{vazquez15}, the switching times are solved for all six sectors and the best sector is selected. \MM{} with power tracking was presented for the AFE rectifier in \cite{pour24}. Unbalanced grids were also treated with predictive power control in \cite{zhang15,zhou18} and with \MM{} of modular multilevel rectifiers in \cite{gong19}.
+
+This paper considers the AFE rectifier of Fig.~\ref{fig:circuit}. It keeps the objective of \cite{elsisi25}, i.e., a fixed switching frequency and a low current THD under unbalanced voltages, and provides a simpler way to reach it. The dead-beat principle is applied to the power, which is calculated with the positive-sequence voltage, so no current reference is needed and the currents stay sinusoidal. The main contribution is a proof that the power cost function of \MM{} is the scaled squared distance between the applied voltage and one dead-beat voltage. The duty cycles calculated from this voltage therefore minimize the cost over the whole voltage hexagon, including overmodulation, without evaluating it. To the authors' knowledge, this has not been shown for \MM{} of the AFE rectifier. A simple expression for the dead-time harmonics explains why its THD is lower than with PI-VOC.
+
+The paper is organized as follows. Section~\ref{sec:sys} describes the rectifier and PI-VOC, and Section~\ref{sec:prop} presents the proposed controller. Section~\ref{sec:res} gives the simulation results, and Section~\ref{sec:con} concludes the paper.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{circuit.pdf}
+\caption{Three-phase active front-end rectifier.}
+\label{fig:circuit}
+\end{figure}
+
+\section{AFE Rectifier Model and PI-VOC}\label{sec:sys}
+\subsection{Model of the AFE Rectifier}
+Fig.~\ref{fig:circuit} shows the two-level AFE rectifier with the inductor $L$, its resistance $R$, the DC-link capacitor $C$, and the load $R_l$. In the stationary $\alpha\beta$ frame, the grid current $\iv$ is described by
+\begin{equation}
+L\frac{d\iv}{dt}=\ev-R\,\iv-\uv \label{eq:model}
+\end{equation}
+where $\ev$ is the grid voltage and $\uv$ is the converter voltage. Neglecting the losses, the power $P$ drawn from the grid charges the DC link and supplies the load:
+\begin{equation}
+C\frac{dV_{dc}}{dt}=\frac{P}{V_{dc}}-\frac{V_{dc}}{R_l}. \label{eq:dc}
+\end{equation}
+The active and reactive powers are
+\begin{equation}
+\begin{aligned}
+P&=\tfrac32\left(e_\alpha i_\alpha+e_\beta i_\beta\right)\\
+Q&=\tfrac32\left(e_\beta i_\alpha-e_\alpha i_\beta\right).
+\end{aligned}\label{eq:pq}
+\end{equation}
+With the sampling period $T_s$, the discrete form of (\ref{eq:model}) is
+\begin{equation}
+\iv(k+1)=\Bigl(1-\frac{RT_s}{L}\Bigr)\iv(k)+\frac{T_s}{L}\bigl[\ev(k)-\uv(k)\bigr]. \label{eq:pred}
+\end{equation}
+
+\subsection{PI-VOC}
+Fig.~\ref{fig:blocks}(a) shows the conventional controller. The current is transformed to a $dq$ frame aligned with the positive-sequence grid voltage, and each component is controlled by a PI controller with decoupling and voltage feedforward:
+\begin{equation}
+\begin{aligned}
+u_d^*&=e_d+\omega L i_q-k_p\,\varepsilon_d-k_i\!\int\!\varepsilon_d\,dt\\
+u_q^*&=e_q-\omega L i_d-k_p\,\varepsilon_q-k_i\!\int\!\varepsilon_q\,dt
+\end{aligned}\label{eq:pi}
+\end{equation}
+where $\omega$ is the grid angular frequency, $\varepsilon_d=i_d^*-i_d$, $\varepsilon_q=i_q^*-i_q$, and $i_q^*=0$. The gains $k_p=2\pi f_cL$ and $k_i=2\pi f_cR$ give the current loop a bandwidth of $f_c$.
+
+The outer loop regulates the DC-link voltage. Its output is the active power reference
+\begin{equation}
+P^*=K_p\,\varepsilon+K_i\!\int\!\varepsilon\,dt,\qquad \varepsilon=V_{dc}^*-V_{dc} \label{eq:vdc}
+\end{equation}
+with $K_p=2\pi f_vCV_{dc}^*$ and $K_i=4\pi f_vV_{dc}^*/R_l$ for a bandwidth of $f_v$. PI-VOC divides $P^*$ by $\tfrac32E$, where $E$ is the peak phase voltage, to obtain $i_d^*$. The proposed controller uses $P^*$ directly, so both controllers have the same voltage loop.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{blocks.pdf}
+\caption{Block diagrams of (a) PI-VOC and (b) the proposed dead-beat \MM-PQ. The numbers in brackets refer to the equations.}
+\label{fig:blocks}
+\end{figure*}
+
+\section{Proposed Controller}\label{sec:prop}
+Fig.~\ref{fig:blocks}(b) shows the proposed controller. A power prediction, a dead-beat voltage, and a duty-cycle calculation replace the current loop of PI-VOC.
+
+\subsection{Power Prediction With the Positive Sequence}
+The goal is to keep the currents sinusoidal when the grid voltages are not balanced. If the power in (\ref{eq:pq}) were kept constant, the current would have to follow the pulsation of the voltage and would be distorted. The power is therefore calculated with the positive-sequence voltage $\ev^+$, which has a constant amplitude. It follows from the present sample and the sample a quarter of a grid cycle earlier \cite{svensson07}:
+\begin{equation}
+\begin{aligned}
+\ea(k)&=\tfrac12\left[e_\alpha(k)-e_\beta(k-N)\right]\\
+\eb(k)&=\tfrac12\left[e_\beta(k)+e_\alpha(k-N)\right]
+\end{aligned}\label{eq:seq}
+\end{equation}
+where $N=50$ at 10~kHz and 50~Hz. A constant $P$ and a zero $Q$ then give a current proportional to $\ev^+$, which is sinusoidal and balanced. The pulsation that remains in the total power is absorbed by the DC-link capacitor.
+
+The voltage calculated in sample $k$ is applied from $k+1$ to $k+2$. The current $\iv(k+1)$ is first predicted by (\ref{eq:pred}) with the voltage $\uv(k)$ that is already being applied. Next, (\ref{eq:pred}) is repeated with the zero vector, which gives the current $\iv_0$ and the powers
+\begin{equation}
+\begin{aligned}
+P_0&=\tfrac32\left(\ea i_{0\alpha}+\eb i_{0\beta}\right)\\
+Q_0&=\tfrac32\left(\eb i_{0\alpha}-\ea i_{0\beta}\right)
+\end{aligned}\label{eq:p0}
+\end{equation}
+where $\ea$ and $\eb$ are the values at $k+2$. The coming grid voltages are found by rotating the positive and negative sequences in their own directions.
+
+\subsection{Dead-Beat Voltage}
+A converter voltage $\uv$ changes these powers in proportion:
+\begin{equation}
+\begin{aligned}
+P(k+2)&=P_0-c\left(\ea u_\alpha+\eb u_\beta\right)\\
+Q(k+2)&=Q_0-c\left(\eb u_\alpha-\ea u_\beta\right)
+\end{aligned}\qquad c=\frac{3T_s}{2L}. \label{eq:shift}
+\end{equation}
+With the power errors $\Delta P=P_0-P^*$ and $\Delta Q=Q_0-Q^*$, where $Q^*=0$, the voltage that removes both errors is
+\begin{equation}
+u_\alpha^*=\frac{\ea\Delta P+\eb\Delta Q}{c\,|\ev^+|^2},\qquad
+u_\beta^*=\frac{\eb\Delta P-\ea\Delta Q}{c\,|\ev^+|^2}. \label{eq:db}
+\end{equation}
+On a balanced grid, with $R=0$ and without the computation delay, (\ref{eq:db}) reduces to the law in \cite{bouafia10}.
+
+\subsection{Optimal Duty Cycles}
+\MM{} selects its duty cycles with a cost function. For power control, the cost is the sum of the squared errors. Inserting (\ref{eq:db}) into (\ref{eq:shift}) gives
+\begin{equation}
+J=(P^*-P)^2+(Q^*-Q)^2=c^2\,|\ev^+|^2\,|\uv-\uv^*|^2. \label{eq:J}
+\end{equation}
+The cost is thus the squared distance between the applied voltage and $\uv^*$, multiplied by a factor that is the same for all vectors. The lines of equal cost are circles around $\uv^*$, as shown in Fig.~\ref{fig:geometry}(a), and the best voltage is the point of the hexagon closest to $\uv^*$.
+
+If $\uv^*$ lies inside the hexagon, this point is $\uv^*$ itself and the cost is zero. With $\gamma$ the angle between $\uv^*$ and the first vector of its sector, the duty cycles are
+\begin{equation}
+d_1=\frac{\sqrt3\,|\uv^*|}{V_{dc}}\sin(60^\circ-\gamma),\quad
+d_2=\frac{\sqrt3\,|\uv^*|}{V_{dc}}\sin\gamma \label{eq:duty}
+\end{equation}
+and the zero vector fills the rest of the sample, $d_0=1-d_1-d_2$.
+
+If $\uv^*$ lies outside, $d_1+d_2$ exceeds one, and the closest point is on the edge between the two active vectors, as shown in Fig.~\ref{fig:geometry}(b). It is found by sharing the excess equally:
+\begin{equation}
+d_{1,2}\leftarrow d_{1,2}-\tfrac12\left(d_1+d_2-1\right),\qquad d_0=0. \label{eq:over}
+\end{equation}
+If one of the two becomes negative, it is set to zero and the other to one. The same limitation is used for predictive current control in \cite{garcia19}. By (\ref{eq:J}), it also gives the lowest power cost.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{geometry.pdf}
+\caption{Duty cycles in one sector. (a) $\uv^*$ inside the hexagon: it is applied exactly. (b) $\uv^*$ outside: the closest point of the hexagon is applied.}
+\label{fig:geometry}
+\end{figure}
+
+\subsection{Control Scheme}
+Fig.~\ref{fig:flow} summarizes the complete method. The six-sector loop of \cite{elsisi25} disappears, because the sector follows from the angle of $\uv^*$. No phase-locked loop is needed either, because all calculations are made in the $\alpha\beta$ frame.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{flow.pdf}
+\caption{Flowchart of the proposed dead-beat \MM-PQ.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Dead-Time Harmonics and Inductance Error}
+The dead time $t_d$ adds a square-wave voltage to each phase, which changes sign with the current \cite{holtz94}. Its harmonic of order $h$ has the amplitude
+\begin{equation}
+U_h=\frac{4}{\pi h}\,t_df_sV_{dc},\qquad h=5,7,11,\ldots \label{eq:uh}
+\end{equation}
+where $f_s$ is the switching frequency. In the $dq$ frame, the fifth and seventh harmonics both appear at $\omega_6=2\pi\cdot300$~rad/s. With the gains of (\ref{eq:pi}) and neglecting the delay, PI-VOC leaves the current harmonic on the left of (\ref{eq:ih}). The proposed controller sees the disturbance only after it has acted for two samples and then removes it, which leaves the harmonic on the right:
+\begin{equation}
+I_{h,\mathrm{PI}}\approx\frac{U_h}{L\sqrt{\omega_6^2+(2\pi f_c)^2}},\qquad
+I_{h,\mathrm{prop}}\approx\frac{2T_s}{L}\,U_h. \label{eq:ih}
+\end{equation}
+For $f_c=100$~Hz and $T_s=100$~\textmu s, the proposed controller reduces both harmonics by a factor of 2.5. A wider current loop would also reduce the harmonics of PI-VOC, at the cost of a smaller stability margin.
+
+With an estimated inductance $\hat L$ in the controller, the delay included, and $R$ neglected, the closed-loop poles are
+\begin{equation}
+z=\pm\sqrt{1-\hat L/L}. \label{eq:pole}
+\end{equation}
+They are zero for $\hat L=L$ (dead-beat response), and the loop is stable for $0<\hat L<2L$.
+
+\begin{table}[!t]
+\caption{Simulation Parameters}
+\label{tab:par}
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Symbol & Value\\
+\midrule
+Grid voltage, frequency & $e_{abc}$ & 380 V LL rms, 50 Hz\\
+Inductor, resistance & $L$, $R$ & 20 mH, 1 $\Omega$\\
+DC-link capacitor & $C$ & 1200 \textmu F\\
+DC-link voltage reference & $V_{dc}^*$ & 600 V\\
+Load resistance & $R_l$ & 300 $\Omega$ (1.2 kW)\\
+Switching, sampling frequency & $f_s=1/T_s$ & 10 kHz\\
+Dead time & $t_d$ & 2 \textmu s\\
+Voltage-loop, current-loop bandwidth & $f_v$, $f_c$ & 10 Hz, 100 Hz\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Simulation Results}\label{sec:res}
+The rectifier of Fig.~\ref{fig:circuit} was simulated with a switched model that includes the dead time and the one-sample computation delay. Its THD agrees with a second model in MATLAB/Simulink within 0.06 percentage points. Table~\ref{tab:par} gives the parameters. The power circuit, the load disturbance, and the 100-Hz current loop of PI-VOC are those of \cite{elsisi25}. The THD is evaluated over ten grid cycles in steady state, for the phase with the highest value, and up to 50~kHz, so it includes the switching ripple. The target is a THD below 5\%, as in \cite{elsisi25}.
+
+\subsection{Balanced Grid}
+Fig.~\ref{fig:start} shows the start with the proposed controller. The DC link is first charged by the diodes to 537~V, and the power reference is limited to 2.4~kW. The voltage is within 1\% of its reference after 268~ms, without overshoot. In steady state, the currents in Fig.~\ref{fig:balanced} are sinusoidal and in phase with the voltages. The THD is 3.91\% and the power factor is 0.999. PI-VOC gives a THD of 5.08\% at the same point.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{start.pdf}
+\caption{DC-link voltage at the start with the proposed controller.}
+\label{fig:start}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{balanced.pdf}
+\caption{Balanced grid voltages and currents with the proposed controller.}
+\label{fig:balanced}
+\end{figure}
+
+\subsection{Unbalanced Grid}
+The amplitude of phase $b$ is reduced by $\Delta V$ and that of phase $c$ is increased by $\Delta V$. Two cases are tested. The first is the $\pm$30-V unbalance of \cite{elsisi25}, with a negative sequence of 5.6\%. The second is $\pm$76~V, with 14.1\%, which is seven times the value in \cite{en50160}.
+
+Fig.~\ref{fig:unbalanced} shows both cases. With the proposed controller, the THD is 4.15\% and 4.59\%, so the target is met in both. PI-VOC gives 5.25\% and 5.57\% and misses the target. Its currents are visibly flattened after each zero crossing, which is the effect of the dead time. The currents of both controllers stay balanced, with a negative sequence below 0.8\%, because both use the positive-sequence voltage. The price is paid in the power, which pulsates at 100~Hz with an amplitude of about 180~W in the second case. The DC-link voltage then varies by less than $\pm$0.5~V.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{unbalanced.pdf}
+\caption{Grid voltages and grid currents with PI-VOC and the proposed controller under an unbalanced grid. (a) $\Delta V=30$~V. (b) $\Delta V=76$~V.}
+\label{fig:unbalanced}
+\end{figure*}
+
+Fig.~\ref{fig:spec} compares the harmonics for $\Delta V=30$~V. The fifth harmonic falls from 2.94\% to 1.06\% and the seventh from 1.95\% to 0.68\%. These values agree with (\ref{eq:uh}) and (\ref{eq:ih}), which give 2.96\% and 1.18\% for the fifth harmonic and 2.11\% and 0.84\% for the seventh. The harmonics up to order 50 together fall from 3.59\% to 1.39\%. Both controllers stay within the IEEE~519 limits for these orders \cite{ieee519}, the proposed one with a wider margin.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{spec.pdf}
+\caption{Harmonics of the grid current for $\Delta V=30$~V.}
+\label{fig:spec}
+\end{figure}
+
+\subsection{Load Disturbance}
+In Fig.~\ref{fig:load}, the load changes from 300~$\Omega$ to 450~$\Omega$, as in \cite{elsisi25}. The voltage rises by 7.28~V with the proposed controller and by 7.42~V with PI-VOC, and both return to within 1~V of the reference after 0.405~s. The curves nearly coincide, as expected, because (\ref{eq:vdc}) sets this response. The fundamental current falls by one third at the lighter load, so the THD rises to 5.81\% with the proposed controller and to 7.11\% with PI-VOC. Related to the rated current, these values are 3.86\% and 4.72\%.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{load.pdf}
+\caption{DC-link voltage under a load disturbance from 300~$\Omega$ to 450~$\Omega$.}
+\label{fig:load}
+\end{figure}
+
+\subsection{Power Step}
+In Fig.~\ref{fig:step}, the output of the voltage loop is held, and 600~W is added to the power reference and removed again. The proposed controller settles within 5\% of the step after 0.2~ms, which is the two samples expected from (\ref{eq:pole}). PI-VOC needs 3.8~ms. For the falling step, the values are 0.6~ms and 4.5~ms. Here $\uv^*$ leaves the hexagon, and (\ref{eq:over}) applies the closest possible voltage.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{step.pdf}
+\caption{Active power for a 600-W step added to the power reference.}
+\label{fig:step}
+\end{figure}
+
+\subsection{Sensitivity}
+Fig.~\ref{fig:sweeps} shows the THD for different values of the unbalance and, with $\Delta V=30$~V, of the dead time. In Fig.~\ref{fig:sweeps}(a), the proposed controller stays below 5\% up to $\Delta V=80$~V, while PI-VOC is above 5\% at every point. Beyond 80~V, the required voltage reaches the hexagon and both curves rise. In Fig.~\ref{fig:sweeps}(b), both controllers give 3.9\% without dead time, which is the contribution of the switching ripple. The THD of PI-VOC then grows to 6.52\% at 3~\textmu s, and that of the proposed controller only to 4.41\%. The advantage in steady state therefore comes from the better rejection of the dead-time voltage.
+
+With an error of $\pm$50\% in the inductance used by the controller, the THD of the proposed controller stays between 4.05\% and 4.50\%. The fast response, however, makes it more sensitive to measurement noise. With 50~mA rms of noise on the measured currents, about 3\% of the rated current, its THD rises from 4.15\% to 4.68\%, and that of PI-VOC from 5.25\% to 5.27\%.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{sweeps.pdf}
+\caption{THD of the grid current for different values of (a) the voltage unbalance and (b) the dead time.}
+\label{fig:sweeps}
+\end{figure}
+
+\subsection{Comparison}
+Table~\ref{tab:res} summarizes the results. The proposed controller has the lower THD and the faster power response in all tests. Its THD is close to the 3.92\% and 4\% reported in \cite{elsisi25} for the balanced grid and for $\Delta V=30$~V, so it reaches a comparable THD with a simpler algorithm. The 7.77\% reported there for PI-VOC is not directly comparable, since PI-VOC has a faster voltage loop here and includes decoupling and feedforward.
+
+\begin{table}[!t]
+\caption{Simulation Results for PI-VOC and the Proposed Controller}
+\label{tab:res}
+\centering
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Disturbance type & Quantity & PI-VOC & Proposed\\
+\midrule
+None (balanced grid) & THD & 5.08\% & \textbf{3.91\%}\\
+ & Orders 2--50 & 3.56\% & \textbf{1.36\%}\\
+\addlinespace[2pt]
+Unbalanced grid, & THD & 5.25\% & \textbf{4.15\%}\\
+$\Delta V=30$ V & Orders 2--50 & 3.59\% & \textbf{1.39\%}\\
+\addlinespace[2pt]
+Unbalanced grid, & THD & 5.57\% & \textbf{4.59\%}\\
+$\Delta V=76$ V & Orders 2--50 & 3.69\% & \textbf{1.61\%}\\
+\addlinespace[2pt]
+Load disturbance, & Overshoot & 7.42 V & 7.28 V\\
+300 $\Omega$ to 450 $\Omega$ & Recovery time & 0.405 s & 0.405 s\\
+\addlinespace[2pt]
+Power step, 600 W & Settling time & 3.8 ms & \textbf{0.2 ms}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}\label{sec:con}
+This paper proposed a dead-beat \MM{} that controls the active and reactive power of an AFE rectifier directly. The power cost function was shown to be the scaled squared distance to the dead-beat voltage, so the duty cycles are optimal over the whole voltage hexagon. The main advantages over PI-VOC are:
+\begin{enumerate}
+\item At rated load, the THD of the grid current stays below 5\% up to an unbalance of $\pm$80~V, whereas PI-VOC with a 100-Hz current loop exceeds 5\% in the same tests.
+\item The harmonics up to order 50 fall by more than half, since the dead-time voltage is corrected in two samples.
+\item A power step settles in 0.2~ms instead of 3.8~ms.
+\item No current reference, decoupling, or current-loop gains are needed, and the six-sector cost evaluation of \cite{elsisi25} is removed.
+\end{enumerate}
+The DC-link response to a load disturbance is nearly the same as with PI-VOC, since it depends on the voltage loop. The study is limited to simulation; experiments are future work.
+
+\section*{Acknowledgment}
+The authors used Claude (Anthropic) to draft and edit all sections, to write the controller and simulation code, and to prepare the figures from the simulation data. The authors reviewed the content and take full responsibility for the paper.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

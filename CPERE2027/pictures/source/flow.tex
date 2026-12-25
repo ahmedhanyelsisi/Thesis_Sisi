@@ -1,0 +1,18 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}[b/.style={bl,minimum width=2.0in,minimum height=.23in,inner sep=2pt}]
+\useasboundingbox (0,0) rectangle (3.5,2.86);
+\node[b,rounded corners=5pt,fill=cT](a) at (1.05,2.72){Measure $e_{abc}(k)$, $i_{abc}(k)$, $V_{dc}(k)$};
+\node[b,fill=cPI](b) at (1.05,2.40){Calculate $P^*$ (6), $Q^*=0$, and $\bm e^+$ (7)};
+\node[b,fill=cM](c) at (1.05,2.08){Predict $\bm i(k+1)$ with $\uu(k)$ (4)};
+\node[b,fill=cM](d) at (1.05,1.76){Predict $P_0$, $Q_0$ for the zero vector (8)};
+\node[b,fill=cM](e) at (1.05,1.44){Calculate dead-beat voltage $\uu^*$ (10)};
+\node[b,fill=cM](f) at (1.05,1.12){Calculate sector, $d_1$, $d_2$, and $d_0$ (12)};
+\node[bl,diamond,aspect=2.7,inner sep=0pt,minimum width=1.2in](g) at (1.05,.73){Is $d_1+d_2>1$?};
+\node[bl,fill=cM,minimum width=.92in,minimum height=.36in](h) at (2.76,.73){Share the\\excess (13)};
+\node[b,rounded corners=5pt,fill=cS](i) at (1.05,.15){Apply $d_1$, $d_2$, and $d_0$ with SVM};
+\node[bl,fill=cPI,minimum width=.92in,minimum height=.25in](j) at (2.76,.15){Update $\uu(k)$, $z^{-1}$};
+\foreach \p/\q in {a/b,b/c,c/d,d/e,e/f,f/g}{\draw[ar] (\p)--(\q);}
+\draw[ar] (g)--node[lb,left,pos=.4]{No}(i); \draw[ar] (g)--node[lb,above]{Yes}(h); \draw[ar] (h.south)--(2.76,.40)-|(1.25,.265); \draw[ar,dashed] (i)--(j); \draw[ar,dashed] (j.east)--(3.40,.15)|-(c.east);
+\end{tikzpicture}
+\end{document}

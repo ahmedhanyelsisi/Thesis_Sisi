@@ -1,0 +1,10 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (-.50in,-.34in) rectangle (3.00in,.80in);
+\begin{axis}[width=2.90in,height=.78in,ybar=.6pt,bar width=4.6pt,ymin=0,ymax=3.4,ytick={0,1,2,3},xtick={0,...,9},xticklabels={5,7,11,13,17,19,23,25,29,31},xmin=-.6,xmax=9.6,xmajorgrids=false,xlabel={Harmonic order},ylabel={\% of fundamental},
+ legend columns=2,legend style={at={(.98,.97)},anchor=north east},legend image code/.code={\fill[#1] (0,-.035in) rectangle (.10in,.035in);}]
+\addplot[fill=pi,draw=none] table[x=n,y=pi,col sep=comma]{data/specbar.csv}; \addplot[fill=db,draw=none] table[x=n,y=db,col sep=comma]{data/specbar.csv}; \legend{PI-VOC,Proposed}
+\end{axis}
+\end{tikzpicture}
+\end{document}

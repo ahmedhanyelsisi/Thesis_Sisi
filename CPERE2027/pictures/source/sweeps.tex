@@ -1,0 +1,12 @@
+\input{style}
+\newcommand{\two}[1]{\addplot[pi,line width=1.1pt,mark=square*,mark size=1.4pt,mark options={fill=pi,draw=white,line width=.3pt}] table[x=x,y=pi,col sep=comma]{data/#1.csv}; \addplot[db,line width=1.1pt,mark=*,mark size=1.6pt,mark options={fill=db,draw=white,line width=.3pt}] table[x=x,y=db,col sep=comma]{data/#1.csv};}
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (-.50in,-.50in) rectangle (3.00in,1.38in);
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=.18in,ylabels at=edge left,yticklabels at=edge left},width=1.36in,height=1.16in,ymin=3.5,ymax=8,ytick={4,5,6,7,8},ylabel={THD (\%)}]
+\nextgroupplot[xmin=0,xmax=90,xtick={0,30,60,90},xlabel={Unbalance $\Delta V$ (V)},legend columns=3,legend style={at={(1.066,1.02)},anchor=south}] \two{sw_dv} \addplot[ink,dashed,line width=.6pt,domain=0:90,samples=2]{5}; \legend{PI-VOC,Proposed,5\% target}
+\nextgroupplot[xmin=0,xmax=3,xtick={0,1,2,3},xlabel={Dead time ($\mu$s)}] \two{sw_td} \addplot[ink,dashed,line width=.6pt,domain=0:3,samples=2]{5};
+\end{groupplot}
+\foreach \x/\n in {.68/a,2.22/b}{\node[sub] at (\x in,-.45in){(\n)};}
+\end{tikzpicture}
+\end{document}

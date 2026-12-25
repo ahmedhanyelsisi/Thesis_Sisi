@@ -1,0 +1,10 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (-.50in,-.34in) rectangle (3.00in,.83in);
+\begin{axis}[width=2.90in,height=.80in,xmin=0,xmax=700,ymin=598,ymax=609,ytick={600,602,604,606,608},xtick={0,100,...,700},xlabel={Time (ms)},ylabel={$V_{dc}$ (V)},legend columns=1,legend style={at={(.98,.96)},anchor=north east}]
+\addplot[pi,line width=1.1pt] table[x expr=1000*\thisrow{t},y=pi,col sep=comma]{data/load.csv}; \addplot[db,line width=1.1pt] table[x expr=1000*\thisrow{t},y=db,col sep=comma]{data/load.csv}; \legend{PI-VOC,Proposed}
+\draw[ink,dashed,line width=.5pt] (axis cs:100,598)--(axis cs:100,609); \node[lb,anchor=west,align=left] at (axis cs:4,604.6){$300\,\Omega$}; \node[lb,anchor=west] at (axis cs:300,604.6){$R_l=450\,\Omega$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

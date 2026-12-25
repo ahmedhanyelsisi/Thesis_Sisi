@@ -1,0 +1,28 @@
+\input{style}
+\newcommand{\common}[2]{% DC-link voltage loop, SVM, rectifier and load; #2 is the depth of the feedback line
+ \node[lb](R) at (.17,#1){$V_{dc}^*$}; \node[draw=ink,circle,fill=white,line width=.6pt,inner sep=0pt,minimum size=.15in](S) at (.55,#1){}; \node[lb,font=\scriptsize] at (.43,#1+.09){$+$}; \node[lb,font=\scriptsize] at (.63,#1-.12){$-$};
+ \draw[line width=.5pt] (S.45)--(S.225) (S.135)--(S.315);
+ \node[bl,fill=cPI,minimum width=.76in,minimum height=.42in](V) at (1.10,#1){DC-link\\voltage PI (6)}; \node[bl,fill=cS,minimum width=.5in,minimum height=.42in](M) at (5.08,#1){SVM}; \node[bl,fill=cA,minimum width=.72in,minimum height=.42in](A) at (5.89,#1){Grid and\\AFE (Fig.~1)}; \node[bl,fill=cL,minimum width=.42in,minimum height=.42in](Z) at (6.90,#1){Load};
+ \draw[ar] (R)--(S); \draw[ar] (S)--(V); \draw[ar] (M)--(A); \draw[line width=.6pt] (A.east|-0,#1+.12)--(6.69,#1+.12) (A.east|-0,#1-.12)--(6.69,#1-.12); \node[lb] at (6.50,#1){$V_{dc}$}; \node[lb,font=\scriptsize] at (6.33,#1+.055){$+$}; \node[lb,font=\scriptsize] at (6.33,#1-.055){$-$};
+ \fill[ink] (6.50,#1-.12) circle[radius=.015]; \draw[ar] (6.50,#1-.12)--(6.50,#1-#2)-|(S.south);}
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (0,0) rectangle (7.16,3.00);
+% ---- (a) PI-VOC
+\def\y{2.42} \common{\y}{.84} \node[font=\footnotesize\bfseries,inner sep=0pt,anchor=west] at (.05,2.93){(a) PI-VOC};
+\node[draw=ink,circle,fill=white,line width=.6pt,inner sep=0pt,minimum size=.15in](T) at (1.98,\y){}; \draw[line width=.5pt] (T.45)--(T.225) (T.135)--(T.315); \node[lb,font=\scriptsize] at (2.06,\y-.12){$-$};
+\node[bl,minimum width=.80in,minimum height=.42in](P) at (2.60,\y){Current PI\\controllers (5)}; \node[bl,minimum width=.80in,minimum height=.42in](D) at (3.50,\y){Decoupling,\\feedforward}; \node[bl,fill=cT,minimum width=.50in,minimum height=.42in](K) at (4.27,\y){$dq$\\$\to\alpha\beta$};
+\draw[ar] (V)--node[lb,above,pos=.42]{$i_d^*$}(T); \draw[ar] (1.98,\y+.30)node[lb,above]{$i_q^*=0$}--(T); \draw[ar] (T)--(P); \draw[ar] (P)--(D); \draw[ar] (D)--(K); \draw[ar] (K)--node[lb,above]{$\uu^*$}(M);
+\node[bl,fill=cT,minimum width=.80in,minimum height=.25in](Q) at (2.60,\y-.52){$abc\to dq$}; \node[bl,fill=cT,minimum width=1.16in,minimum height=.25in](E) at (4.27,\y-.52){Positive sequence (7)};
+\draw[ar] (Q.west)-|node[lb,pos=.75,left]{$i_{dq}$}(T.south); \draw[ar] (E.north)--node[lb,right]{$\theta$}(K.south); \draw[ar] (E.west)--node[lb,above]{$\theta$}(Q.east);
+\draw[ar] (5.78,\y-.21)|-node[lb,pos=.75,above]{$e_{abc}$}(E.east); \draw[ar] (6.00,\y-.21)--(6.00,\y-.74)-|node[lb,pos=.06,above]{$i_{abc}$}(Q.south);
+% ---- (b) proposed
+\def\y{.95} \begin{scope}[on background layer]\fill[cM!50,rounded corners=2pt] (1.80,.15) rectangle (4.20,1.33);\end{scope} \draw[rt!70!black,dashed,rounded corners=2pt,line width=.5pt] (1.80,.15) rectangle (4.20,1.33);
+\common{\y}{.89} \node[font=\footnotesize\bfseries,inner sep=0pt,anchor=west] at (.05,1.43){(b) Proposed dead-beat \MM-PQ};
+\node[bl,fill=cM,minimum width=.92in,minimum height=.42in](B) at (2.52,\y){Dead-beat\\voltage (10)}; \node[bl,fill=cM,minimum width=.80in,minimum height=.42in](U) at (3.66,\y){Duty cycles\\(12), (13)};
+\node[bl,fill=cM,minimum width=.92in,minimum height=.32in](F) at (2.52,\y-.58){Power\\[-1pt]prediction (8)}; \node[bl,fill=white,inner sep=2pt](H) at (3.40,\y-.50){$z^{-1}$};
+\draw[ar] (V.east)--node[lb,above,pos=.22]{$P^*$}(B.west); \draw[ar] (1.66,\y+.30)node[lb,left]{$Q^*=0$}-|(2.52,\y+.21);
+\draw[ar] (F)--node[lb,right]{$P_0,\,Q_0$}(B); \draw[ar] (B)--node[lb,above]{$\uu^*$}(U); \draw[ar] (U)--node[lb,above,pos=.58]{$d_1,d_2,d_0$}(M); \draw[ar] (U.south)|-(H.east); \draw[ar] (H.west)--node[lb,above]{$\uu$}(2.98,\y-.50);
+\node[bl,fill=cT,minimum width=.98in,minimum height=.32in](E) at (4.82,\y-.64){$abc\to\alpha\beta$, positive\\[-1pt]sequence (7)}; \draw[ar] (5.92,\y-.21)|-node[lb,pos=.75,above]{$e_{abc},i_{abc}$}(E.east); \draw[ar] (E.west)--node[lb,above,pos=.42]{$\bm e^+,\bm e,\bm i$}(2.98,\y-.64);
+\end{tikzpicture}
+\end{document}

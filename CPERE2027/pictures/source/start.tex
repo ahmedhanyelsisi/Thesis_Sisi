@@ -1,0 +1,10 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (-.50in,-.34in) rectangle (3.00in,.76in);
+\begin{axis}[width=2.90in,height=.74in,xmin=0,xmax=600,ymin=530,ymax=624,ytick={540,560,580,600},xtick={0,100,...,600},xlabel={Time (ms)},ylabel={$V_{dc}$ (V)}]
+\addplot[gray,dashed,line width=.6pt,domain=0:600,samples=2]{600}; \addplot[db,line width=1.1pt] table[x=t,y=v,col sep=comma]{data/start.csv};
+\node[lb,anchor=south east] at (axis cs:590,600.5){$V_{dc}^*$};
+\end{axis}
+\end{tikzpicture}
+\end{document}
