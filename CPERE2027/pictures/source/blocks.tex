@@ -6,22 +6,12 @@
  \fill[ink] (6.52,#1-.12) circle[radius=.015]; \draw[ar] (6.52,#1-.12)--(6.52,#1-#2)-|(S.south);}
 \begin{document}
 \begin{tikzpicture}
-\useasboundingbox (0,0) rectangle (7.16,2.82);
-% ---- (a) PI-VOC
-\def\y{2.26} \begin{scope}[on background layer]\fill[pi!9,rounded corners=2pt] (1.68,1.43) rectangle (4.61,2.70);\draw[pi!80!black,dashed,rounded corners=2pt,line width=.5pt] (1.68,1.43) rectangle (4.61,2.70);\end{scope}
-\common{\y}{.90} \node[font=\footnotesize\bfseries,inner sep=0pt,anchor=west] at (.03,2.755){(a) PI-VOC};
-\node[sm](T) at (1.98,\y){}; \sumx{T} \node[lb,font=\scriptsize] at (2.06,\y-.12){$-$}; \node[lb,font=\scriptsize] at (1.85,\y-.09){$+$};
-\node[bl,minimum width=.80in,minimum height=.42in](P) at (2.61,\y){Current PI\\controllers (5)}; \node[bl,minimum width=.82in,minimum height=.42in](D) at (3.54,\y){Decoupling,\\feedforward (5)}; \node[bl,fill=cT,minimum width=.40in,minimum height=.42in](K) at (4.31,\y){$dq$\\$\to\alpha\beta$};
-\draw[ar] (V)--node[lb,above,pos=.32]{$i_d^*$}(T); \draw[ar] (1.98,\y+.33)node[lb,right]{$i_q^*=0$}--(T); \draw[ar] (T)--(P); \draw[ar] (P)--(D); \draw[ar] (D)--(K); \draw[ar] (K)--node[lb,above,pos=.70]{$\uu^*$}(M);
-\node[bl,fill=cT,minimum width=.80in,minimum height=.26in](Q) at (2.61,\y-.56){$abc\to dq$}; \node[bl,fill=cT,minimum width=.50in,minimum height=.26in](E) at (4.26,\y-.56){PLL};
-\draw[ar] (Q.west)-|node[lb,pos=.75,left]{$i_{dq}$}(T.south); \draw[ar] (K.south|-E.north)--node[lb,right]{$\theta$}(K.south); \draw[ar] (E.west|-0,\y-.62)--node[lb,below]{$\theta$}(Q.east|-0,\y-.62); \draw[ar] (Q.east|-0,\y-.50)-|node[lb,pos=.23,above]{$e_{dq},i_{dq}$}(D.south);
-\draw[ar] (5.78,\y-.21)|-node[lb,pos=.72,above]{$e_{abc}$}(E.east); \draw[ar] (6.02,\y-.21)--(6.02,\y-.80)-|node[lb,pos=.09,above]{$e_{abc},\,i_{abc}$}(Q.south);
-% ---- (b) proposed
-\def\y{.92} \begin{scope}[on background layer]\fill[cM!45,rounded corners=2pt] (1.68,.07) rectangle (4.61,1.27);\draw[green!45!black,dashed,rounded corners=2pt,line width=.5pt] (1.68,.07) rectangle (4.61,1.27);\end{scope}
-\common{\y}{.90} \node[font=\footnotesize\bfseries,inner sep=0pt,anchor=west] at (.03,1.275){(b) Proposed \MM-PQ};
+\useasboundingbox (0,0) rectangle (7.16,1.36);
+\def\y{.92} \begin{scope}[on background layer]\fill[cM!45,rounded corners=2pt] (1.68,.07) rectangle (4.61,1.33);\draw[green!45!black,dashed,rounded corners=2pt,line width=.5pt] (1.68,.07) rectangle (4.61,1.33);\end{scope}
+\common{\y}{.90}
 \node[bl,fill=cM,minimum width=.62in,minimum height=.42in](T) at (2.08,\y){Power\\target (11)}; \node[bl,fill=cM,minimum width=.70in,minimum height=.42in](B) at (3.02,\y){Dead-beat\\voltage (12)}; \node[bl,fill=cM,minimum width=.86in,minimum height=.42in](U) at (4.11,\y){Duty cycles (13),\\lowest cost (14)};
 \node[bl,fill=cM,minimum width=1.60in,minimum height=.30in](F) at (2.57,\y-.59){Power prediction (4), (8)}; \node[bl,fill=white,minimum width=.26in,minimum height=.18in,inner sep=1pt](H) at (4.11,\y-.50){$z^{-1}$};
-\draw[ar] (V)--node[lb,above,pos=.32]{$P^*$}(T); \draw[ar] (2.08,\y+.31)node[lb,right,yshift=-1pt]{$Q^*=0$}--(T);
+\draw[ar] (V)--node[lb,above,pos=.32]{$P^*$}(T); \draw[ar] (2.08,\y+.36)node[lb,right,yshift=-1pt]{$Q^*$}--(T);
 \draw[ar] (T)--node[lb,above]{$P_t$}node[lb,below]{$Q_t$}(B); \draw[ar] (B)--node[lb,above]{$\uu^*$}(U); \draw[ar] (U)--node[lb,above,pos=.50]{$d_{0,1,2}$}(M);
 \draw[ar] (2.08,\y-.44)--node[lb,right]{$\hat P,\hat Q$}(T.south); \draw[ar] (3.02,\y-.44)--node[lb,right]{$P_0,Q_0$}(B.south); \draw[ar] (U)--node[lb,right]{$\uu$}(H); \draw[ar] (H.west)--(F.east|-0,\y-.50);
 \node[bl,fill=cT,minimum width=.94in,minimum height=.34in](E) at (5.30,\y-.63){$abc\to\alpha\beta$, positive\\[-1pt]sequence (7)}; \draw[ar] (6.02,\y-.21)|-node[lb,pos=.25,right]{$e_{abc}$}node[lb,pos=.25,right,yshift=-10pt]{$i_{abc}$}(E.east); \draw[ar] (E.west|-0,\y-.67)--node[lb,below,pos=.55]{$\bm e,\ \bm e^+\!,\ \bm i$}(F.east|-0,\y-.67);

@@ -1,12 +1,10 @@
 \input{style}
 \begin{document}
 \begin{tikzpicture}
-\useasboundingbox (-.47in,-.95in) rectangle (3.03in,1.08in);
-\begin{groupplot}[group style={group size=1 by 2,vertical sep=.10in,xlabels at=edge bottom,xticklabels at=edge bottom},width=2.93in,height=.52in,xmin=-2,xmax=23,xtick={-2,3,...,23},xticklabels={0,5,10,15,20,25},xlabel={Time (ms)},no markers]
-\nextgroupplot[height=.87in,ymin=1.0,ymax=2.05,ytick={1.0,1.2,...,2.0},ylabel={$P$ (kW)},legend columns=3,legend style={at={(.5,1.01)},anchor=south}]
-\addplot[ink,dashed,line width=.8pt] table[x=t,y expr=\thisrow{ref}/1000,col sep=comma]{data/step.csv}; \addplot[pi,line width=1pt] table[x=t,y expr=\thisrow{pp}/1000,col sep=comma]{data/step.csv}; \addplot[db,line width=1pt] table[x=t,y expr=\thisrow{pm}/1000,col sep=comma]{data/step.csv}; \legend{Reference $P^*$,PI-VOC,Proposed}
-\nextgroupplot[ymin=-.35,ymax=.35,ytick={-.3,0,.3},ylabel={$Q$ (kvar)}]
-\addplot[pi,line width=1pt] table[x=t,y expr=\thisrow{qp}/1000,col sep=comma]{data/step.csv}; \addplot[db,line width=1pt] table[x=t,y expr=\thisrow{qm}/1000,col sep=comma]{data/step.csv};
-\end{groupplot}
+\useasboundingbox (-.47in,-.35in) rectangle (3.03in,1.38in);
+\begin{axis}[width=2.93in,height=1.18in,xmin=-4,xmax=12,ymin=-.15,ymax=1.55,xtick={-4,-2,...,12},xticklabels={0,2,4,...,16},ytick={0,.4,.8,1.2},yticklabel style={/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=1},xlabel={Time (ms)},ylabel={$P$ (kW)},no markers,legend columns=3,legend style={at={(.5,1.01)},anchor=south}]
+\addplot[ink,line width=1.1pt] table[x=t,y expr=\thisrow{ref}/1000,col sep=comma]{data/step.csv}; \addplot[pi,line width=1.2pt] table[x=t,y expr=\thisrow{pp}/1000,col sep=comma]{data/step.csv}; \addplot[db,line width=1.2pt] table[x=t,y expr=\thisrow{pm}/1000,col sep=comma]{data/step.csv}; \legend{Required power,PI-VOC,Proposed}
+\node[lb] at (axis cs:-2,1.42){No load}; \node[lb] at (axis cs:2,1.42){300 $\Omega$};
+\end{axis}
 \end{tikzpicture}
 \end{document}

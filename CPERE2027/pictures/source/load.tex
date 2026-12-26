@@ -1,10 +1,11 @@
 \input{style}
 \begin{document}
 \begin{tikzpicture}
-\useasboundingbox (-.47in,-.35in) rectangle (3.03in,.99in);
-\begin{axis}[width=2.93in,height=.95in,xmin=-50,xmax=300,ymin=598,ymax=610,xtick={-50,0,...,300},xticklabels={0,50,100,150,200,250,300,350},ytick={598,600,...,608},xlabel={Time (ms)},ylabel={$V_{dc}$ (V)},legend columns=2,legend style={at={(.98,.96)},anchor=north east}]
+\useasboundingbox (-.47in,-.35in) rectangle (3.03in,1.14in);
+\begin{axis}[width=2.93in,height=1.10in,xmin=-50,xmax=300,ymin=585,ymax=617,xtick={-50,0,...,300},xticklabels={0,50,100,150,200,250,300,350},ytick={588,594,600,606,612},xlabel={Time (ms)},ylabel={$V_{dc}$ (V)},no markers,legend columns=2,legend style={at={(.98,.03)},anchor=south east}]
+\fill[ink,opacity=.08] (axis cs:-50,588) rectangle (axis cs:300,612);
 \addplot[pi,line width=1.2pt] table[x=t,y=pi,col sep=comma]{data/load.csv}; \addplot[db,line width=1.2pt,dash pattern=on 5pt off 2pt] table[x=t,y=m,col sep=comma]{data/load.csv}; \legend{PI-VOC,Proposed}
-\draw[ink,densely dotted,line width=.7pt] (axis cs:0,598)--(axis cs:0,610); \node[lb] at (axis cs:-25,608.7){300 $\Omega$}; \node[lb,anchor=west] at (axis cs:2,608.7){450 $\Omega$};
+\draw[ink,densely dotted,line width=.7pt] (axis cs:0,585)--(axis cs:0,617); \node[lb] at (axis cs:-25,614.5){300 $\Omega$}; \node[lb,anchor=west] at (axis cs:2,614.5){400 $\Omega$}; \node[lb,anchor=east] at (axis cs:297,609.6){Band of $\pm$2\%};
 \end{axis}
 \end{tikzpicture}
 \end{document}

@@ -1,10 +1,23 @@
 \input{style}
 \begin{document}
 \begin{tikzpicture}
-\useasboundingbox (-.47in,-.34in) rectangle (3.03in,1.03in);
-\begin{axis}[width=2.93in,height=.83in,ybar=1pt,/pgf/bar width=5pt,xmin=-.6,xmax=11.6,ymin=0,ymax=3.3,ytick={0,1,2,3},xtick={0,...,11},xticklabels={3,5,7,9,11,13,15,17,19,21,23,25},xmajorgrids=false,xlabel={Harmonic order},ylabel={\% of fundamental},
-  legend columns=2,legend image code/.code={\fill[#1] (0,-.035in) rectangle (.09in,.045in);},legend style={at={(.5,1.01)},anchor=south}]
-\addplot[fill=pi,draw=none] table[x=n,y=p30,col sep=comma]{data/spec.csv}; \addplot[fill=db,draw=none] table[x=n,y=m30,col sep=comma]{data/spec.csv}; \legend{PI-VOC,Proposed}
+\useasboundingbox (-.47in,-.34in) rectangle (3.03in,1.55in);
+\pgfplotsset{spec/.style={width=2.93in,ybar=1pt,/pgf/bar width=5pt,xmin=-.7,xmax=13.7,xtick={0,...,13},xmajorgrids=false,legend image code/.code={\fill[##1] (0,-.035in) rectangle (.09in,.045in);}}}
+% lower part of the broken axis: harmonics and THD
+\begin{axis}[spec,height=.88in,ymin=0,ymax=6.9,ytick={0,2,4,6},xticklabels={1,3,5,7,9,11,13,15,17,19,21,23,25,THD},xlabel={Harmonic order (1 is the 50-Hz fundamental)},ylabel={\% of fundamental},ylabel style={xshift=.12in},axis x line*=bottom,clip=false,
+  legend columns=1,legend style={at={(.5,1.33)},anchor=south}]
+\addplot[fill=pi,draw=none,restrict x to domain=1:12] table[x=n,y=p30,col sep=comma]{data/spec.csv}; \addplot[fill=db,draw=none,restrict x to domain=1:12] table[x=n,y=m30,col sep=comma]{data/spec.csv};
+\legend{{PI-VOC: fundamental (50 Hz) \IAp~A, THD \THDup\%},{Proposed: fundamental (50 Hz) \IAm~A, THD \THDum\%}}
+\begin{scope}[every node/.style={font=\scriptsize,inner sep=1pt,above}]
+\fill[pi] ([xshift=-5.5pt]axis cs:0,0) rectangle ([xshift=-.5pt]axis cs:0,6.9); \fill[db] ([xshift=.5pt]axis cs:0,0) rectangle ([xshift=5.5pt]axis cs:0,6.9);
+\fill[pi] ([xshift=-5.5pt]axis cs:13,0) rectangle ([xshift=-.5pt]axis cs:13,\THDup); \fill[db] ([xshift=.5pt]axis cs:13,0) rectangle ([xshift=5.5pt]axis cs:13,\THDum);
+\end{scope}
+\draw[gray!60,densely dashed,line width=.4pt] (axis cs:12.5,0)--(axis cs:12.5,6.9);
 \end{axis}
+% upper part: fundamental
+\begin{axis}[spec,yshift=.93in,height=.20in,ymin=96,ymax=104,ytick={100},xticklabels={},xtick=\empty,axis x line*=top,clip=false]
+\fill[pi] ([xshift=-5.5pt]axis cs:0,96) rectangle ([xshift=-.5pt]axis cs:0,100); \fill[db] ([xshift=.5pt]axis cs:0,96) rectangle ([xshift=5.5pt]axis cs:0,100);
+\end{axis}
+\foreach \x in {0,2.93}\foreach \y in {.88,.93} \draw[ink,line width=.5pt] (\x-.035,\y-.018)--(\x+.035,\y+.018);
 \end{tikzpicture}
 \end{document}
