@@ -39,6 +39,31 @@ H.-S. Song and K.~Nam, ``Dual current control scheme for {PWM} converter under
 \emph{{IEEE} Standard for Harmonic Control in Electric Power Systems}, IEEE
   Std. 519-2022, 2022.
 
+\bibitem{iea26}
+{International Energy Agency}, ``Key questions on energy and {AI},'' IEA,
+  Paris, France, World Energy Outlook Special Rep., Apr. 2026.
+
+\bibitem{song26}
+Y.~Song, R.~Kong, T.~Umihara, P.~Davari, F.~Blaabjerg, and S.~Sahoo, ``From
+  grid to chip: Power architecture, stability, and flexibility of {AI} data
+  centers,'' \emph{IEEE Open J. Power Electron.}, vol.~7, pp. 3248--3281, 2026.
+
+\bibitem{chatterjee26}
+C.~Chatterjee, S.~S. Nag, and T.~Ebel, ``Design and control of an electrolytic
+  capacitorless three-phase on-board charger based on active third-harmonic
+  current injection,'' \emph{IEEE Trans. Power Electron.}, vol.~41, no.~6, pp.
+  10\,126--10\,138, Jun. 2026.
+
+\bibitem{eirgrid26}
+{EirGrid}, ``Fault ride through / active power recovery / rate of change of
+  frequency: {EirGrid} update including assessment of system service / grid
+  solution alternatives,'' EirGrid, Dublin, Ireland, Rep. CRU202705, Jun. 2026.
+
+\bibitem{nerc25}
+{North American Electric Reliability Corporation}, ``Considering simultaneous
+  voltage-sensitive load reductions,'' NERC, Atlanta, GA, USA, Incident Review,
+  Jan. 2025.
+
 \bibitem{kazm98}
 M.~P. Kazmierkowski and L.~Malesani, ``Current control techniques for
   three-phase voltage-source {PWM} converters: A survey,'' \emph{IEEE Trans.
