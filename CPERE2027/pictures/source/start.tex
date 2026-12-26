@@ -1,10 +1,10 @@
 \input{style}
 \begin{document}
 \begin{tikzpicture}
-\useasboundingbox (-.47in,-.35in) rectangle (3.03in,.96in);
-\begin{axis}[width=2.93in,height=.92in,xmin=0,xmax=400,ymin=530,ymax=608,xtick={0,50,...,400},ytick={540,560,580,600},xlabel={Time (ms)},ylabel={$V_{dc}$ (V)}]
+\useasboundingbox (-.47in,-.35in) rectangle (3.03in,.70in);
+\begin{axis}[width=2.93in,height=.66in,xmin=0,xmax=400,ymin=0,ymax=680,xtick={0,50,...,400},ytick={0,200,400,600},xlabel={Time (ms)},ylabel={$V_{dc}$ (V)}]
 \addplot[ink,dashed,line width=.7pt,domain=0:400,samples=2]{600}; \addplot[db,line width=1.2pt] table[x=t,y=v,col sep=comma]{data/start.csv};
-\node[lb,anchor=north east] at (axis cs:396,599){Reference $V_{dc}^*=600$ V}; \node[lb,text=db,anchor=west] at (axis cs:90,570){Proposed \MM-PQ};
+\node[lb,anchor=north east] at (axis cs:396,585){Reference $V_{dc}^*=600$ V}; \node[lb,text=db,anchor=west] at (axis cs:30,300){Proposed \MM-PQ};
 \end{axis}
 \end{tikzpicture}
 \end{document}

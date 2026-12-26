@@ -1,0 +1,11 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (-.47in,-.35in) rectangle (3.03in,1.05in);
+\begin{axis}[width=2.93in,height=.85in,xmin=-4,xmax=27,ymin=-.15,ymax=1.55,xtick={-4,1,...,26},xticklabels={0,5,10,15,20,25,30},ytick={0,.4,.8,1.2},yticklabel style={/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=1},xlabel={Time (ms)},ylabel={$P$ (kW)},no markers,legend columns=3,legend style={at={(.5,1.01)},anchor=south}]
+\addplot[ink,line width=1.1pt] table[x=t,y expr=\thisrow{ref}/1000,col sep=comma]{data/step.csv}; \addplot[pi,line width=1.2pt] table[x=t,y expr=\thisrow{pp}/1000,col sep=comma]{data/step.csv}; \addplot[db,line width=1.2pt] table[x=t,y expr=\thisrow{pm}/1000,col sep=comma]{data/step.csv}; \legend{Required power,PI-VOC,Proposed}
+\node[lb] at (axis cs:-1.7,1.42){No load}; \node[lb] at (axis cs:7.5,1.42){300 $\Omega$};
+\node[lb] at (axis cs:21,1.42){No load};
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}[b/.style={bl,minimum width=2.34in,minimum height=.185in,inner sep=2pt}]
+\useasboundingbox (0,0) rectangle (3.5,2.18);
+\begin{scope}[on background layer]\fill[cM!40,rounded corners=3pt] (.10,.55) rectangle (3.40,1.13);\end{scope}
+\node[b,rounded corners=6pt,fill=cT](a) at (1.45,2.08){Measure $e_{abc}(k)$, $i_{abc}(k)$, and $V_{dc}(k)$};
+\node[b,fill=cPI](b) at (1.45,1.825){Calculate $P^*$ (6), $\bm e^+$ (7), $\theta$, and $E$ (8)};
+\node[b,fill=cM](c) at (1.45,1.57){Predict $\hat P$, $\hat Q$ (3), (4) and $P_0$, $Q_0$ (9)};
+\node[b,fill=cM](e) at (1.45,1.315){Calculate $P_t$, $Q_t$ (12) and the voltage $\uu^*$ (13)};
+\node[b](f) at (1.45,.99){Duty cycles (15) and cost $J_n$ (16) of sector $n$};
+\node[bl,diamond,aspect=3.1,inner sep=0pt,minimum width=.88in,rounded corners=0pt](h) at (1.45,.715){Is $n=6$?};
+\node[bl,minimum height=.185in](n) at (2.98,.715){$n=n+1$};
+\node[b,fill=cS](i) at (1.45,.365){Select the sector with the lowest $J_n$};
+\node[b,rounded corners=6pt,fill=cS](j) at (1.45,.11){Apply $d_0$, $d_1$, and $d_2$ with SVM};
+\node[bl,fill=cPI,minimum height=.185in](k) at (3.06,.11){Store $\uu$};
+\foreach \p/\q in {a/b,b/c,c/e,f/h,i/j}{\draw[ar] (\p)--(\q);}
+\draw[ar] (e)--node[lb,right,pos=.42]{$n=1$}(f); \draw[ar] (h)--node[lb,right,pos=.62]{Yes}(i); \draw[ar] (h)--node[lb,above]{No}(n); \draw[ar] (n.north)|-(f.east);
+\draw[ar] (j)--(k); \draw[ar,dashed] (k.east)--(3.46,.11)|-(c.east);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\input{style}
+\newcommand{\common}[2]{% DC-link voltage loop, SVM, rectifier and load; #2 is the depth of the feedback line
+ \node[lb](R) at (.15,#1){$V_{dc}^*$}; \node[sm](S) at (.50,#1){}; \node[lb,font=\scriptsize] at (.38,#1+.09){$+$}; \node[lb,font=\scriptsize] at (.58,#1-.12){$-$}; \sumx{S}
+ \node[bl,fill=cPI,minimum width=.72in,minimum height=.42in](V) at (1.02,#1){DC-link\\voltage PI (6)}; \node[bl,fill=cS,minimum width=.44in,minimum height=.42in](M) at (5.10,#1){SVM}; \node[bl,fill=cA,minimum width=.70in,minimum height=.42in](A) at (5.90,#1){Grid and\\AFE (Fig.~1)}; \node[bl,fill=cL,minimum width=.40in,minimum height=.42in](Z) at (6.92,#1){Load};
+ \draw[ar] (R)--(S); \draw[ar] (S)--(V); \draw[ar] (M)--(A); \draw[ln] (A.east|-0,#1+.12)--(6.72,#1+.12) (A.east|-0,#1-.12)--(6.72,#1-.12); \node[lb] at (6.52,#1){$V_{dc}$}; \node[lb,font=\scriptsize] at (6.35,#1+.055){$+$}; \node[lb,font=\scriptsize] at (6.35,#1-.055){$-$};
+ \fill[ink] (6.52,#1-.12) circle[radius=.015]; \draw[ar] (6.52,#1-.12)--(6.52,#1-#2)-|(S.south);}
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (0,0) rectangle (7.16,1.36);
+\def\y{.92} \begin{scope}[on background layer]\fill[cM!45,rounded corners=2pt] (1.68,.07) rectangle (4.61,1.33);\draw[green!45!black,dashed,rounded corners=2pt,line width=.5pt] (1.68,.07) rectangle (4.61,1.33);\end{scope}
+\common{\y}{.90}
+\node[bl,fill=cM,minimum width=.62in,minimum height=.42in](T) at (2.08,\y){Power\\target (12)}; \node[bl,fill=cM,minimum width=.70in,minimum height=.42in](B) at (3.02,\y){Dead-beat\\voltage (13)}; \node[bl,fill=cM,minimum width=.86in,minimum height=.42in](U) at (4.11,\y){Duty cycles (15),\\lowest cost (16)};
+\node[bl,fill=cM,minimum width=1.60in,minimum height=.30in](F) at (2.57,\y-.59){Power prediction (4), (9)}; \node[bl,fill=white,minimum width=.26in,minimum height=.18in,inner sep=1pt](H) at (4.11,\y-.50){$z^{-1}$};
+\draw[ar] (V)--node[lb,above,pos=.32]{$P^*$}(T); \draw[ar] (2.08,\y+.36)node[lb,right,yshift=-1pt]{$Q^*$}--(T);
+\draw[ar] (T)--node[lb,above]{$P_t$}node[lb,below]{$Q_t$}(B); \draw[ar] (B)--node[lb,above]{$\uu^*$}(U); \draw[ar] (U)--node[lb,above,pos=.50]{$d_{0,1,2}$}(M);
+\draw[ar] (2.08,\y-.44)--node[lb,right]{$\hat P,\hat Q$}(T.south); \draw[ar] (3.02,\y-.44)--node[lb,right]{$P_0,Q_0$}(B.south); \draw[ar] (U)--node[lb,right]{$\uu$}(H); \draw[ar] (H.west)--(F.east|-0,\y-.50);
+\node[bl,fill=cT,minimum width=.94in,minimum height=.34in](E) at (5.30,\y-.63){Positive sequence\\[-1pt](7), $abc\to dq$ (8)}; \draw[ar] (6.02,\y-.21)|-node[lb,pos=.25,right]{$e_{abc}$}node[lb,pos=.25,right,yshift=-10pt]{$i_{abc}$}(E.east); \draw[ar] (E.west|-0,\y-.67)--node[lb,below,pos=.55]{$E,\ e_{dq},\ i_{dq}$}(F.east|-0,\y-.67); \draw[ar] (E.west|-0,\y-.55)-|node[lb,pos=.75,right]{$\theta$}(4.42,\y-.21);
+\end{tikzpicture}
+\end{document}

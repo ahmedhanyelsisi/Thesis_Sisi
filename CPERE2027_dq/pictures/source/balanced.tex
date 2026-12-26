@@ -1,0 +1,10 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (-.47in,-.96in) rectangle (3.03in,.75in);
+\begin{groupplot}[group style={group size=1 by 2,vertical sep=.10in,xlabels at=edge bottom,xticklabels at=edge bottom},width=2.93in,height=.53in,xmin=0,xmax=40,xtick={0,5,...,40},xlabel={Time (ms)},no markers]
+\nextgroupplot[ymin=-380,ymax=620,ytick={-300,0,300},ylabel={$e_{abc}$ (V)},ylabel style={yshift=-5pt},legend columns=3,legend style={at={(.5,1.01)},anchor=south}] \three{bal_v}{1pt}\legend{Phase $a$,Phase $b$,Phase $c$}\lab{Grid voltages}
+\nextgroupplot[ymin=-3.4,ymax=5.6,ytick={-3,0,3},ylabel={$i_{abc}$ (A)}] \three{bal20_m}{.8pt}\lab{Grid currents, THD \THDbm\%}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

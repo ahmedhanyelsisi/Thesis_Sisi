@@ -30,7 +30,6 @@ for k=1:numel(sc), try set_param(sc{k},'Commented','on'); catch, end, end
 isM = strcmp(m,'smpc');
 if isM, S = [m '/SWC_MPCC']; else, S = [m '/SWC_PI']; end
 R = [m '/Three Phase Rectifier'];
-set_param([R '/Cdc-Link'],'InitialVoltage','537');
 % 2 us turn-on delay on all six gates
   for g = 1:6
     lh = get_param(sprintf('%s/PWM%d',R,g),'LineHandles'); dst = get_param(lh.Outport,'DstPortHandle'); delete_line(lh.Outport);
@@ -80,19 +79,23 @@ for q = {'Vabc','Iabc','VDC'}
   add_block('simulink/Sinks/To Workspace',[m '/W_' q{1}],'VariableName',['w' q{1}],'SaveFormat','Array','Decimation',num2str(round(2/us)));
   add_line(m,['F_' q{1} '/1'],['W_' q{1} '/1']);
 end
-tests = {'bal',0,1.1; 'u30',30,0.5; 'u76',76,0.5; 'pstep',0,0.44};   % name, dV [V], length [s]; bal has the load step at 0.5 s
+tests = {'bal',0,1.1; 'mild',30,0.5; 'severe',76,0.5; 'pstep',0,0.445; 'l200',0,1.1; 'start',0,0.45};   % name, dV [V], length [s]; mild and severe unbalance; bal and l200 have a load step at 0.5 s
+if ~isM, tests = tests(1:5,:); end                               % the start from 0 V is shown for the proposed controller only
 if us ~= 1, tests = tests(1:3,:); tests{1,3} = 0.5; end
 if Lh ~= 20, tests = {'bal',0,0.5}; elseif ~isempty(only), tests = tests(ismember(tests(:,1),only),:); end
-if smoke, tests = {'u76',76,0.02}; end
+if smoke, tests = {'severe',76,0.02}; end
 for n = 1:size(tests,1)
   [name,dV,T] = tests{n,:};
+  V0 = '537'; if strcmp(name,'start'), V0 = '0'; end             % empty capacitor in the start test only
+  set_param([R '/Cdc-Link'],'InitialVoltage',V0);
   set_param([m '/vb'],'Amplitude',sprintf('220*sqrt(2)-%d',dV));
   set_param([m '/vc'],'Amplitude',sprintf('220*sqrt(2)+%d',dV));
   Rl = [0 300]; Pon = [0 0]; Pset = [0 0];
   if strcmp(name,'bal'), Rl = [0 300; 0.5 400]; end
-  if strcmp(name,'pstep')            % no load and P* = 0 for 80 ms, so that the integral parts of PI-VOC settle, then 300 ohm and P* = Pn for 20 ms
+  if strcmp(name,'l200'), Rl = [0 300; 0.5 200]; end
+  if strcmp(name,'pstep')            % no load and P* = 0 for 80 ms, so that the integral parts of PI-VOC settle, then 300 ohm and P* = Pn for 15 ms, then no load and P* = 0
     if isM, Pn = 1316; else, Pn = 1208; end                      % output of the voltage loop at 300 ohm in normal operation; both then draw 1220 W
-    t0 = 0.33; Pon = [0 0; t0 1; t0+0.1 0]; Pset = [0 0; t0 0; t0+0.08 Pn]; Rl = [0 300; t0 1e6; t0+0.08 300];
+    t0 = 0.33; Pon = [0 0; t0 1]; Pset = [0 0; t0 0; t0+0.08 Pn; t0+0.095 0]; Rl = [0 300; t0 1e6; t0+0.08 300; t0+0.095 1e6];
     if ~isM, Pset(:,2) = Pset(:,2)/(1.5*220*sqrt(2)); end        % PI-VOC uses id*
   end
   x = {Rl, Pon, Pset}; nm = {'Rl','Pon','Pset'};

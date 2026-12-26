@@ -45,8 +45,7 @@ M.~P. Kazmierkowski and L.~Malesani, ``Current control techniques for
   Ind. Electron.}, vol.~45, no.~5, pp. 691--703, Oct. 1998.
 
 \bibitem{rodriguez13}
-J.~Rodriguez, M.~P. Kazmierkowski, J.~R. Espinoza, P.~Zanchetta, H.~Abu-Rub,
-  H.~A. Young, and C.~A. Rojas, ``State of the art of finite control set model
+J.~Rodriguez \emph{et~al.}, ``State of the art of finite control set model
   predictive control in power electronics,'' \emph{IEEE Trans. Ind. Informat.},
   vol.~9, no.~2, pp. 1003--1016, May 2013.
 
@@ -57,10 +56,9 @@ L.~Tarisciotti, P.~Zanchetta, A.~Watson, J.~Clare, M.~Degano, and S.~Bifaretti,
   2013, pp. 1062--1069.
 
 \bibitem{taris17}
-L.~Tarisciotti, A.~Formentini, A.~Gaeta, M.~Degano, P.~Zanchetta, R.~Rabbeni,
-  and M.~Pucci, ``Model predictive control for shunt active filters with fixed
-  switching frequency,'' \emph{IEEE Trans. Ind. Appl.}, vol.~53, no.~1, pp.
-  296--304, Jan./Feb. 2017.
+L.~Tarisciotti \emph{et~al.}, ``Model predictive control for shunt active
+  filters with fixed switching frequency,'' \emph{IEEE Trans. Ind. Appl.},
+  vol.~53, no.~1, pp. 296--304, Jan./Feb. 2017.
 
 \bibitem{huang24}
 Z.~Huang, Q.~Wei, H.~Tao, T.~Wu, Y.~Xia, and M.~Rivera, ``A cost function-free
@@ -128,6 +126,12 @@ D.~Zhou, P.~Tu, and Y.~Tang, ``Multivector model predictive power control of
 Z.~Gong, X.~Wu, P.~Dai, and R.~Zhu, ``Modulated model predictive control for
   {MMC}-based active front-end rectifiers under unbalanced grid conditions,''
   \emph{IEEE Trans. Ind. Electron.}, vol.~66, no.~3, pp. 2398--2409, Mar. 2019.
+
+\bibitem{rodriguez06}
+P.~Rodr{\'\i}guez, R.~Teodorescu, I.~Candela, A.~V. Timbus, M.~Liserre, and
+  F.~Blaabjerg, ``New positive-sequence voltage detector for grid
+  synchronization of power converters under faulty grid conditions,'' in
+  \emph{Proc. IEEE Power Electron. Spec. Conf. (PESC)}, Jun. 2006, pp. 1--7.
 
 \bibitem{svensson07}
 J.~Svensson, M.~Bongiorno, and A.~Sannino, ``Practical implementation of

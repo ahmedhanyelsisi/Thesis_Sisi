@@ -1,0 +1,13 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (-.47in,-1.00in) rectangle (6.69in,.72in);
+\begin{groupplot}[group style={group size=2 by 2,vertical sep=.09in,horizontal sep=.24in,xlabels at=edge bottom,xticklabels at=edge bottom,ylabels at=edge left,yticklabels at=edge left},width=3.17in,height=.50in,xmin=0,xmax=40,xtick={0,5,...,40},xlabel={Time (ms)},no markers,ymin=-3.5,ymax=6.6,ytick={-3,0,3}]
+\nextgroupplot[ylabel={$i_{abc}$ (A)},legend columns=3,legend style={at={(1.038,1.02)},anchor=south}] \three{bal30_p}{.8pt}\legend{Phase $a$,Phase $b$,Phase $c$}\lab{PI-VOC, THD \THDlp\%}
+\nextgroupplot \three{bal10_p}{.8pt}\lab{PI-VOC, THD \THDkp\%}
+\nextgroupplot[ylabel={$i_{abc}$ (A)}] \three{bal30_m}{.8pt}\lab{Proposed, THD \THDlm\%}
+\nextgroupplot \three{bal10_m}{.8pt}\lab{Proposed, THD \THDkm\%}
+\end{groupplot}
+\node[sub] at (1.585in,-.95in){(a)}; \node[sub] at (4.995in,-.95in){(b)};
+\end{tikzpicture}
+\end{document}

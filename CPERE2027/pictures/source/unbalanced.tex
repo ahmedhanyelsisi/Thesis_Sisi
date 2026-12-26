@@ -1,15 +1,15 @@
 \input{style}
 \begin{document}
 \begin{tikzpicture}
-\useasboundingbox (-.47in,-2.03in) rectangle (6.69in,.92in);
-\begin{groupplot}[group style={group size=2 by 3,vertical sep=.09in,horizontal sep=.24in,xlabels at=edge bottom,xticklabels at=edge bottom,ylabels at=edge left,yticklabels at=edge left},width=3.17in,height=.72in,xmin=0,xmax=40,xtick={0,5,...,40},xlabel={Time (ms)},no markers]
-\nextgroupplot[ymin=-430,ymax=690,ytick={-300,0,300},ylabel={$e_{abc}$ (V)},ylabel style={yshift=-5pt},legend columns=3,legend style={at={(1.038,1.02)},anchor=south}] \three{u30_v}{1pt}\legend{Phase $a$,Phase $b$,Phase $c$}\lab{Grid voltages, $\Delta V=30$ V}
-\nextgroupplot[ymin=-430,ymax=690,ytick={-300,0,300}] \three{u76_v}{1pt}\lab{Grid voltages, $\Delta V=76$ V}
-\nextgroupplot[ymin=-3.5,ymax=5.3,ytick={-3,0,3},ylabel={$i_{abc}$ (A)}] \three{u3020_p}{.8pt}\lab{PI-VOC, THD \THDup\%}
-\nextgroupplot[ymin=-3.5,ymax=5.3,ytick={-3,0,3}] \three{u7620_p}{.8pt}\lab{PI-VOC, THD \THDsp\%}
-\nextgroupplot[ymin=-3.5,ymax=5.3,ytick={-3,0,3},ylabel={$i_{abc}$ (A)}] \three{u3020_m}{.8pt}\lab{Proposed, THD \THDum\%}
-\nextgroupplot[ymin=-3.5,ymax=5.3,ytick={-3,0,3}] \three{u7620_m}{.8pt}\lab{Proposed, THD \THDsm\%}
+\useasboundingbox (-.47in,-1.63in) rectangle (6.69in,.78in);
+\begin{groupplot}[group style={group size=2 by 3,vertical sep=.09in,horizontal sep=.24in,xlabels at=edge bottom,xticklabels at=edge bottom,ylabels at=edge left,yticklabels at=edge left},width=3.17in,height=.52in,xmin=0,xmax=40,xtick={0,5,...,40},xlabel={Time (ms)},no markers]
+\nextgroupplot[ymin=-430,ymax=740,ytick={-300,0,300},ylabel={$e_{abc}$ (V)},ylabel style={yshift=-5pt},legend columns=3,legend style={at={(1.038,1.02)},anchor=south}] \three{mild_v}{1pt}\legend{Phase $a$,Phase $b$,Phase $c$}\lab{Mild unbalance, $\Delta V=30$ V}
+\nextgroupplot[ymin=-430,ymax=740,ytick={-300,0,300}] \three{severe_v}{1pt}\lab{Severe unbalance, $\Delta V=76$ V}
+\nextgroupplot[ymin=-3.5,ymax=6.7,ytick={-3,0,3},ylabel={$i_{abc}$ (A)}] \three{mild20_p}{.8pt}\lab{PI-VOC, THD \THDup\%}
+\nextgroupplot[ymin=-3.5,ymax=6.7,ytick={-3,0,3}] \three{severe20_p}{.8pt}\lab{PI-VOC, THD \THDsp\%}
+\nextgroupplot[ymin=-3.5,ymax=6.7,ytick={-3,0,3},ylabel={$i_{abc}$ (A)}] \three{mild20_m}{.8pt}\lab{Proposed, THD \THDum\%}
+\nextgroupplot[ymin=-3.5,ymax=6.7,ytick={-3,0,3}] \three{severe20_m}{.8pt}\lab{Proposed, THD \THDsm\%}
 \end{groupplot}
-\node[sub] at (1.585in,-1.98in){(a)}; \node[sub] at (4.995in,-1.98in){(b)};
+\node[sub] at (1.585in,-1.58in){(a)}; \node[sub] at (4.995in,-1.58in){(b)};
 \end{tikzpicture}
 \end{document}

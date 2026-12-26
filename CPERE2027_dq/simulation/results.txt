@@ -1,0 +1,17 @@
+1 us  L=20 bal PI   THD 5.33  2-50 3.92  I1 2.610-2.625  neg 0.33%  pf 0.9986 (effective 0.9986)  I1(worst phase) 2.63  Q -6.2  P100 4 W  dVdc 0.13  h5 2.35 h7 2.91 h11 0.34 h13 0.60 h3 0.27
+1 us  L=20 bal M2PC THD 4.27  2-50 2.22  I1 2.615-2.618  neg 0.06%  pf 0.9991 (effective 0.9991)  I1(worst phase) 2.62  Q 3.5  P100 1 W  dVdc 0.06  h5 1.59 h7 1.25 h11 0.14 h13 0.56 h3 0.19
+1 us  L=20 mild PI   THD 5.62  2-50 4.01  I1 2.562-2.674  neg 2.47%  pf 0.9984 (effective 0.9958)  I1(worst phase) 2.56  Q -4.6  P100 89 W  dVdc 0.27  h5 2.62 h7 2.75 h11 0.36 h13 0.73 h3 0.23
+1 us  L=20 mild M2PC THD 4.43  2-50 2.16  I1 2.599-2.645  neg 1.13%  pf 0.9990 (effective 0.9960)  I1(worst phase) 2.60  Q 4.7  P100 70 W  dVdc 0.22  h5 1.58 h7 0.97 h11 0.09 h13 0.42 h3 0.09
+1 us  L=20 severe PI   THD 6.70  2-50 5.31  I1 2.457-2.687  neg 5.52%  pf 0.9972 (effective 0.9834)  I1(worst phase) 2.46  Q -0.8  P100 265 W  dVdc 0.74  h5 2.96 h7 2.36 h11 0.36 h13 0.13 h3 3.02
+1 us  L=20 severe M2PC THD 4.84  2-50 2.75  I1 2.554-2.684  neg 2.91%  pf 0.9988 (effective 0.9807)  I1(worst phase) 2.55  Q 5.3  P100 198 W  dVdc 0.54  h5 1.18 h7 0.93 h11 0.28 h13 0.35 h3 1.06
+1 us  L=30 bal PI   THD 5.49  2-50 4.12  I1 2.611-2.620  neg 0.21%  pf 0.9985 (effective 0.9985)  I1(worst phase) 2.62  Q -6.0  P100 7 W  dVdc 0.08  h5 2.39 h7 3.04 h11 0.31 h13 0.81 h3 0.75
+1 us  L=30 bal M2PC THD 3.95  2-50 1.51  I1 2.617-2.618  neg 0.02%  pf 0.9988 (effective 0.9988)  I1(worst phase) 2.62  Q -34.2  P100 0 W  dVdc 0.05  h5 1.01 h7 0.75 h11 0.18 h13 0.32 h3 0.04
+1 us  L=10 bal PI   THD 5.45  2-50 4.10  I1 2.591-2.635  neg 1.01%  pf 0.9985 (effective 0.9985)  I1(worst phase) 2.62  Q -6.2  P100 21 W  dVdc 0.17  h5 2.37 h7 2.90 h11 0.47 h13 0.49 h3 1.18
+1 us  L=10 bal M2PC THD 5.17  2-50 3.73  I1 2.624-2.631  neg 0.16%  pf 0.9949 (effective 0.9949)  I1(worst phase) 2.63  Q 107.2  P100 0 W  dVdc 0.13  h5 2.98 h7 1.70 h11 0.53 h13 0.81 h3 0.40
+start: within 1 % after 114 ms, max 600.0 V, 537 V after 19.2 ms, peak current 60.4 A
+load step to 400 ohm p largest deviation +5.02 V (0.84 % of 600 V) at 27 ms, within 1 V after 127 ms, never outside 2 %: True, std before the step 0.053 V; steady state: THD 6.93 (2-50 4.93), I1 1.98 A, THD of the 300-ohm current 5.22, P 916 W, largest phase current after the step 2.72 A
+load step to 400 ohm m largest deviation +4.83 V (0.80 % of 600 V) at 31 ms, within 1 V after 130 ms, never outside 2 %: True, std before the step 0.013 V; steady state: THD 5.49 (2-50 2.55), I1 1.97 A, THD of the 300-ohm current 4.13, P 917 W, largest phase current after the step 2.66 A
+load step to 200 ohm p largest deviation -9.32 V (1.55 % of 600 V) at 26 ms, within 1 V after 163 ms, never outside 2 %: True, std before the step 0.053 V; steady state: THD 3.71 (2-50 2.81), I1 3.94 A, THD of the 300-ohm current 5.57, P 1834 W, largest phase current after the step 4.14 A
+load step to 200 ohm m largest deviation -9.35 V (1.56 % of 600 V) at 31 ms, within 1 V after 169 ms, never outside 2 %: True, std before the step 0.013 V; steady state: THD 2.85 (2-50 1.49), I1 3.93 A, THD of the 300-ohm current 4.28, P 1834 W, largest phase current after the step 4.13 A
+power step p rise: 90% of 1220 W after 3.67 ms, mean error 10 to 15 ms later 81.6 W; fall: 90% after 3.03 ms, mean error 10 to 15 ms later 45.7 W; Vdc 601.6..606.1
+power step m rise: 90% of 1220 W after 0.43 ms, mean error 10 to 15 ms later 2.5 W; fall: 90% after 0.78 ms, mean error 10 to 15 ms later 1.5 W; Vdc 599.6..600.5

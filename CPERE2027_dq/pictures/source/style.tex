@@ -1,0 +1,26 @@
+% Build all figures with build.py in this folder. Sizes follow IEEE: 3.5 in (one column), 7.16 in (two columns), 8-pt Times.
+\documentclass[border=0pt]{standalone}
+\usepackage{newtxtext,newtxmath,amsmath,bm}
+\usepackage[american]{circuitikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,backgrounds}
+\pgfplotsset{compat=1.17}
+% the colour follows the method (proposed, PI-VOC) or the phase (a, b, c)
+\definecolor{db}{RGB}{0,98,178}\definecolor{pi}{RGB}{224,92,36}
+\definecolor{pa}{RGB}{31,78,158}\definecolor{pb}{RGB}{200,48,62}\definecolor{pc}{RGB}{230,160,0}\definecolor{ink}{gray}{0.2}
+\definecolor{cPI}{RGB}{214,230,250}\definecolor{cM}{RGB}{211,239,219}\definecolor{cS}{RGB}{230,223,249}\definecolor{cA}{RGB}{251,222,220}\definecolor{cL}{RGB}{253,232,208}\definecolor{cT}{RGB}{253,243,196}\definecolor{cG}{RGB}{228,238,248}
+\newcommand{\MM}{M$^{\text2}$PC}
+\input{values}% THD labels, printed by process.py
+\newcommand{\uu}{\bm u}
+\pgfplotsset{every axis/.append style={scale only axis,font=\footnotesize,axis line style={ink,line width=.5pt},tick style={ink,line width=.5pt},major tick length=2pt,
+  grid=major,grid style={gray!25,line width=.3pt},line join=round,legend style={draw=none,fill=none,font=\footnotesize,/tikz/every even column/.append style={column sep=6pt}},
+  legend cell align=left,label style={font=\footnotesize},xlabel style={yshift=2pt},tick label style={font=\footnotesize},xtick pos=bottom,ytick pos=left,tick align=outside,
+  xticklabel style={yshift=1pt},yticklabel style={xshift=1pt},ylabel style={yshift=-3pt},unbounded coords=jump}}
+\tikzset{x=1in,y=1in,ar/.style={-{Latex[length=1.6mm,width=1.3mm]},line width=.7pt},ln/.style={line width=.7pt},lb/.style={font=\footnotesize,inner sep=1.2pt},
+  bl/.style={draw=ink,line width=.6pt,rounded corners=1.5pt,align=center,font=\footnotesize,inner sep=3pt,fill=white},
+  sm/.style={draw=ink,circle,fill=white,line width=.6pt,inner sep=0pt,minimum size=.15in},sub/.style={font=\footnotesize,inner sep=0pt},
+  tag/.style={font=\footnotesize,fill=white,draw=gray!55,line width=.3pt,rounded corners=1.5pt,inner xsep=3pt,inner ysep=2pt}}
+\newcommand{\sumx}[1]{\draw[line width=.5pt] (#1.45)--(#1.225) (#1.135)--(#1.315);}
+\newcommand{\lab}[1]{\node[tag,anchor=north east] at (rel axis cs:.99,.965){#1};}
+\newcommand{\three}[2]{\foreach \p/\c in {a/pa,b/pb,c/pc}{\edef\x{\noexpand\addplot[\c,line width=#2] table[x=t,y=\p,col sep=comma]{data/#1.csv};}\x}}
