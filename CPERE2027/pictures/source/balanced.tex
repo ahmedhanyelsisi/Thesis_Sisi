@@ -1,12 +1,10 @@
 \input{style}
 \begin{document}
 \begin{tikzpicture}
-\useasboundingbox (-.50in,-1.01in) rectangle (3.00in,.79in);
-\begin{groupplot}[group style={group size=1 by 2,vertical sep=.09in,xlabels at=edge bottom,xticklabels at=edge bottom},width=2.90in,height=.56in,xmin=0,xmax=40,xtick={0,10,20,30,40},xlabel={Time (ms)},no markers]
-\nextgroupplot[ymin=-400,ymax=400,ytick={-300,0,300},ylabel={$e_{abc}$ (V)},ylabel style={yshift=-5pt},legend columns=3,legend style={at={(.5,1.02)},anchor=south}]
- \foreach \p/\c in {a/pa,b/pb,c/pc}{\edef\x{\noexpand\addplot[\c,line width=.9pt] table[x=t,y=\p,col sep=comma]{data/e0.csv};}\x} \legend{Phase $a$,Phase $b$,Phase $c$}
-\nextgroupplot[ymin=-3.7,ymax=3.7,ytick={-3,0,3},ylabel={$i_{abc}$ (A)}]
- \foreach \p/\c in {a/pa,b/pb,c/pc}{\edef\x{\noexpand\addplot[\c,line width=.7pt] table[x=t,y=\p,col sep=comma]{data/i0_db.csv};}\x}
+\useasboundingbox (-.47in,-1.24in) rectangle (3.03in,1.02in);
+\begin{groupplot}[group style={group size=1 by 2,vertical sep=.10in,xlabels at=edge bottom,xticklabels at=edge bottom},width=2.93in,height=.80in,xmin=0,xmax=40,xtick={0,5,...,40},xlabel={Time (ms)},no markers]
+\nextgroupplot[ymin=-380,ymax=560,ytick={-300,0,300},ylabel={$e_{abc}$ (V)},ylabel style={yshift=-5pt},legend columns=3,legend style={at={(.5,1.01)},anchor=south}] \three{bal_v}{1pt}\legend{Phase $a$,Phase $b$,Phase $c$}\lab{Grid voltages}
+\nextgroupplot[ymin=-3.4,ymax=5,ytick={-3,0,3},ylabel={$i_{abc}$ (A)}] \three{bal20_m}{.8pt}\lab{Grid currents, THD \THDbm\%}
 \end{groupplot}
 \end{tikzpicture}
 \end{document}

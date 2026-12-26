@@ -1,10 +1,10 @@
 \input{style}
 \begin{document}
 \begin{tikzpicture}
-\useasboundingbox (-.50in,-.34in) rectangle (3.00in,.83in);
-\begin{axis}[width=2.90in,height=.80in,xmin=0,xmax=700,ymin=598,ymax=609,ytick={600,602,604,606,608},xtick={0,100,...,700},xlabel={Time (ms)},ylabel={$V_{dc}$ (V)},legend columns=1,legend style={at={(.98,.96)},anchor=north east}]
-\addplot[pi,line width=1.1pt] table[x expr=1000*\thisrow{t},y=pi,col sep=comma]{data/load.csv}; \addplot[db,line width=1.1pt] table[x expr=1000*\thisrow{t},y=db,col sep=comma]{data/load.csv}; \legend{PI-VOC,Proposed}
-\draw[ink,dashed,line width=.5pt] (axis cs:100,598)--(axis cs:100,609); \node[lb,anchor=west,align=left] at (axis cs:4,604.6){$300\,\Omega$}; \node[lb,anchor=west] at (axis cs:300,604.6){$R_l=450\,\Omega$};
+\useasboundingbox (-.47in,-.35in) rectangle (3.03in,.99in);
+\begin{axis}[width=2.93in,height=.95in,xmin=-50,xmax=300,ymin=598,ymax=610,xtick={-50,0,...,300},xticklabels={0,50,100,150,200,250,300,350},ytick={598,600,...,608},xlabel={Time (ms)},ylabel={$V_{dc}$ (V)},legend columns=2,legend style={at={(.98,.96)},anchor=north east}]
+\addplot[pi,line width=1.2pt] table[x=t,y=pi,col sep=comma]{data/load.csv}; \addplot[db,line width=1.2pt,dash pattern=on 5pt off 2pt] table[x=t,y=m,col sep=comma]{data/load.csv}; \legend{PI-VOC,Proposed}
+\draw[ink,densely dotted,line width=.7pt] (axis cs:0,598)--(axis cs:0,610); \node[lb] at (axis cs:-25,608.7){300 $\Omega$}; \node[lb,anchor=west] at (axis cs:2,608.7){450 $\Omega$};
 \end{axis}
 \end{tikzpicture}
 \end{document}

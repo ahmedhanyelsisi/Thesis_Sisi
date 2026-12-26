@@ -1,9 +1,12 @@
 \input{style}
 \begin{document}
 \begin{tikzpicture}
-\useasboundingbox (-.50in,-.34in) rectangle (3.00in,.83in);
-\begin{axis}[width=2.90in,height=.80in,xmin=0,xmax=16,ymin=1.1,ymax=2.0,ytick={1.2,1.4,1.6,1.8,2.0},xtick={0,2,...,16},xlabel={Time (ms)},ylabel={$P$ (kW)},legend columns=1,legend style={at={(.995,.97)},anchor=north east}]
-\addplot[gray,dashed,line width=.7pt] coordinates{(0,1.21)(1,1.21)(1,1.81)(9,1.81)(9,1.21)(16,1.21)}; \addplot[pi,line width=1.1pt] table[x=t,y=pi,col sep=comma]{data/step.csv}; \addplot[db,line width=1.1pt] table[x=t,y=db,col sep=comma]{data/step.csv}; \legend{Reference step,PI-VOC,Proposed}
-\end{axis}
+\useasboundingbox (-.47in,-.95in) rectangle (3.03in,1.08in);
+\begin{groupplot}[group style={group size=1 by 2,vertical sep=.10in,xlabels at=edge bottom,xticklabels at=edge bottom},width=2.93in,height=.52in,xmin=-2,xmax=23,xtick={-2,3,...,23},xticklabels={0,5,10,15,20,25},xlabel={Time (ms)},no markers]
+\nextgroupplot[height=.87in,ymin=1.0,ymax=2.05,ytick={1.0,1.2,...,2.0},ylabel={$P$ (kW)},legend columns=3,legend style={at={(.5,1.01)},anchor=south}]
+\addplot[ink,dashed,line width=.8pt] table[x=t,y expr=\thisrow{ref}/1000,col sep=comma]{data/step.csv}; \addplot[pi,line width=1pt] table[x=t,y expr=\thisrow{pp}/1000,col sep=comma]{data/step.csv}; \addplot[db,line width=1pt] table[x=t,y expr=\thisrow{pm}/1000,col sep=comma]{data/step.csv}; \legend{Reference $P^*$,PI-VOC,Proposed}
+\nextgroupplot[ymin=-.35,ymax=.35,ytick={-.3,0,.3},ylabel={$Q$ (kvar)}]
+\addplot[pi,line width=1pt] table[x=t,y expr=\thisrow{qp}/1000,col sep=comma]{data/step.csv}; \addplot[db,line width=1pt] table[x=t,y expr=\thisrow{qm}/1000,col sep=comma]{data/step.csv};
+\end{groupplot}
 \end{tikzpicture}
 \end{document}

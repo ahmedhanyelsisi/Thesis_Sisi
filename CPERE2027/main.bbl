@@ -85,18 +85,6 @@ E.~T. Andrew, K.~H. Ahmed, and D.~Holliday, ``A new model predictive current
   controller for grid-connected converters in unbalanced grids,'' \emph{IEEE
   Trans. Power Electron.}, vol.~37, no.~8, pp. 9175--9186, Aug. 2022.
 
-\bibitem{garcia19}
-C.~F. Garcia, C.~A. Silva, J.~R. Rodriguez, P.~Zanchetta, and S.~A. Odhano,
-  ``Modulated model-predictive control with optimized overmodulation,''
-  \emph{IEEE J. Emerg. Sel. Topics Power Electron.}, vol.~7, no.~1, pp.
-  404--413, Mar. 2019.
-
-\bibitem{sarajian21}
-A.~Sarajian, C.~F. Garcia, Q.~Guan, P.~Wheeler, D.~A. Khaburi, R.~Kennel,
-  J.~Rodriguez, and M.~Abdelrahem, ``Overmodulation methods for modulated model
-  predictive control and space vector modulation,'' \emph{IEEE Trans. Power
-  Electron.}, vol.~36, no.~4, pp. 4549--4559, Apr. 2021.
-
 \bibitem{noguchi98}
 T.~Noguchi, H.~Tomiki, S.~Kondo, and I.~Takahashi, ``Direct power control of
   {PWM} converter without power-source voltage sensors,'' \emph{IEEE Trans.

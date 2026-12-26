@@ -1,21 +1,23 @@
 \input{style}
 \begin{document}
 \begin{circuitikz}[line width=.6pt,line cap=round]
-\useasboundingbox (0,.05) rectangle (3.5,1.47);
+\useasboundingbox (0,-.02) rectangle (3.5,1.66);
 \ctikzset{bipoles/length=.34in,tripoles/nigbt/height=1.0,bipoles/thickness=1}
-\fill[cA!60] (1.52,.08) rectangle (2.66,1.44);
-\foreach \y/\n in {.92/a,.76/b,.60/c}{
- \draw (.12,\y)--(.205,\y); \draw[fill=white] (.28,\y) circle[radius=.07]; \draw[line width=.5pt] (.24,\y) sin (.26,\y+.025) cos (.28,\y) sin (.30,\y-.025) cos (.32,\y); \draw (.35,\y)--(.52,\y);
- \draw (.52,\y) to[L,inductors/scale=.55] (.90,\y) to[R,resistors/scale=.5] (1.28,\y)--(1.52,\y);}
-\draw (.12,.92)--(.12,.60); \fill (.12,.76) circle[radius=.016];
-\node[lb] at (.28,1.07){$e_{abc}$}; \node[lb] at (.71,1.05){$L$}; \node[lb] at (1.09,1.05){$R$}; \draw[-{Latex[length=1.3mm]}] (1.30,1.0)--(1.48,1.0); \node[lb,above] at (1.39,1.0){$i_{abc}$};
+\begin{scope}[on background layer]
+\foreach \a/\b/\c/\n in {.03/.47/cG/Grid,.51/1.31/cT/Filter,1.50/2.66/cA/AFE rectifier,2.70/3.47/cL/DC link and load}{\fill[\c!70,rounded corners=2pt] (\a,.0) rectangle (\b,1.50); \node[lb,font=\footnotesize\itshape] at ({(\a+\b)/2},1.585){\n};}
+\end{scope}
+\foreach \y in {.92,.76,.60}{
+ \draw (.10,\y)--(.205,\y); \draw[fill=white] (.28,\y) circle[radius=.07]; \draw[line width=.5pt] (.24,\y) sin (.26,\y+.025) cos (.28,\y) sin (.30,\y-.025) cos (.32,\y); \draw (.35,\y)--(.54,\y);
+ \draw (.54,\y) to[L,inductors/scale=.55] (.91,\y) to[R,resistors/scale=.5] (1.28,\y)--(1.52,\y);}
+\draw (.10,.92)--(.10,.60); \fill (.10,.76) circle[radius=.016];
+\node[lb] at (.28,1.08){$e_{abc}$}; \node[lb] at (.725,1.06){$L$}; \node[lb] at (1.095,1.06){$R$}; \draw[-{Latex[length=1.3mm]}] (1.31,1.0)--(1.48,1.0); \node[lb,above] at (1.395,1.0){$i_{abc}$};
 \draw (1.5,.92)--(1.76,.92) (1.5,.76)--(1.72,.76) (1.80,.76)--(2.12,.76) (1.5,.60)--(1.72,.60) (1.80,.60)--(2.08,.60) (2.16,.60)--(2.48,.60);
 \foreach \x/\y in {1.76/.76,1.76/.60,2.12/.60}{\draw (\x-.04,\y) arc[start angle=180,end angle=0,radius=.04];}
 \foreach \x/\y/\u/\w in {1.76/.92/1/4,2.12/.76/3/6,2.48/.60/5/2}{\fill (\x,\y) circle[radius=.018];
  \begin{scope}[transform shape,scale=.56]\node[nigbt,bodydiode](U) at (\x/.56,1.20/.56){}; \node[nigbt,bodydiode](W) at (\x/.56,.33/.56){};\end{scope}
  \draw (U.C)--(\x,1.44) (U.E)--(\x,\y) (\x,\y)--(W.C) (W.E)--(\x,.08); \node[lb] at (\x-.13,1.335){$S_{\u}$}; \node[lb] at (\x-.13,.195){$S_{\w}$};}
 \draw (1.76,1.44)--(3.24,1.44) (1.76,.08)--(3.24,.08);
-\draw (2.86,1.44) to[C,capacitors/scale=.55] (2.86,.08); \draw (3.24,1.44) to[R,resistors/scale=.6] (3.24,.08);
-\node[lb,left] at (2.80,.76){$C$}; \node[lb,right] at (3.29,.76){$R_l$}; \node[lb] at (3.05,.92){$+$}; \node[lb] at (3.06,.77){$V_{dc}$}; \node[lb] at (3.05,.62){$-$};
+\draw (2.90,1.44) to[C,capacitors/scale=.55] (2.90,.08); \draw (3.24,1.44) to[R,resistors/scale=.6] (3.24,.08);
+\node[lb,left] at (2.85,.76){$C$}; \node[lb,right] at (3.28,.76){$R_l$}; \node[lb] at (3.07,1.10){$+$}; \node[lb] at (3.075,.76){$V_{dc}$}; \node[lb] at (3.07,.42){$-$};
 \end{circuitikz}
 \end{document}

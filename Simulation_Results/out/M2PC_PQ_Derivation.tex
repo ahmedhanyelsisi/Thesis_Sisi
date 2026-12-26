@@ -19,7 +19,7 @@
 \allowdisplaybreaks
 
 \title{Dead-beat based modulated model predictive control\\ of active and reactive power for a three-phase AFE rectifier\\[4pt]
-\large Derivation of the equations used in \code{M2PC\_PQ.m}}
+\large Derivation of the equations used in \code{M2PC\_PQ.m} and \code{DCLink\_PI.m}}
 \author{}
 \date{}
 
@@ -33,11 +33,13 @@ The controller keeps the structure of the conventional M2PC of [A], but the cont
 \begin{itemize}[nosep]
 \item the active-power reference $P^*$ is the output of the DC-link voltage controller,
 \item the reactive-power reference is $Q^*=0$, for unity power factor,
-\item the cost function is the tracking error of $P$ and $Q$.
+\item the cost function contains the tracking error and the variation of $P$ and $Q$, with equal weights ($\lambda=1$).
 \end{itemize}
+The control is split into two functions. \code{DCLink\_PI.m} runs every \SI{1}{ms} and gives $P^*$. \code{M2PC\_PQ.m} runs every $\Ts=\SI{100}{\micro s}$ and gives the rectifier voltage.
+
 On an unbalanced grid, the input \code{Sinusoidal} selects between constant power (\code{0}, Section~\ref{sec:unb}) and sinusoidal currents (\code{1}, Section~\ref{sec:sin}).
 
-\textbf{[A]} A.~H.~Elsisi, M.~R.~Amer, A.~Mahgoub, \emph{Modulated Model Predictive Control M2PC for Active Front-End Rectifier Under Unbalanced Grid Voltages} (a70). Used here: the zero-vector prediction, the dead-beat voltage reference, the duty cycles, and the cost $J=d_1g_i+d_2g_j$.
+\textbf{[A]} A.~H.~Elsisi, M.~R.~Amer, A.~Mahgoub, \emph{Modulated Model Predictive Control M2PC for Active Front-End Rectifier Under Unbalanced Grid Voltages} (a70). Used here: the zero-vector prediction, the dead-beat voltage reference, the duty cycles, and the cost $J=|d_1g_i|+|d_2g_j|$ with tracking and variation terms. The absolute errors of [A] are replaced by squared errors (Section~\ref{sec:J}).
 
 \textbf{[B]} L.~Tarisciotti et al., \emph{Model Predictive Control for Shunt Active Filters with Fixed Switching Frequency}, 2017. Used here: $P$ and $Q$ as the terms of the cost function, with $P^*$ from the DC-link and $Q^*=0$. Its duty cycles, taken from the ratio of the costs, are replaced by those of [A] (Section~\ref{sec:ratio}).
 
@@ -119,6 +121,12 @@ The output is limited to the power that corresponds to the \SI{7}{A} limit of th
 \end{equation}
 The integrator is frozen while the limit is active.
 
+\paragraph{Implementation in \code{DCLink\_PI.m}.} The function is called every $T_v=\SI{1}{ms}$. With $\varepsilon=V_{dc}^*-V_{dc}$ and the integrator state $x_I$ in watts,
+\begin{equation*}
+P^*(m)=K_p\,\varepsilon(m)+x_I(m),\qquad x_I(m{+}1)=x_I(m)+K_iT_v\,\varepsilon(m),
+\end{equation*}
+and $P^*$ is held for the ten sampling periods until the next call. The hold delays $P^*$ by \SI{0.5}{ms} on average, which is only \ang{1.8} of phase at the \SI{10}{Hz} crossover, so the gains \eqref{eq:gains} are kept. The function does not measure the grid voltage, so it uses the limit \eqref{eq:plim} of the balanced \SI{110}{V} grid, $P_\mathrm{max}=\SI{1155}{W}$. \code{M2PC\_PQ.m} applies \eqref{eq:plim} again with the measured $|\ve|$ at every $\Ts$, so the current limit also holds during a voltage sag.
+
 \emph{Relation to [B].} There, $P^*$ is the load power plus a term proportional to $V_{dc}^{*2}-V_{dc}^2$. Around $V_{dc}^*$ that term is a proportional controller. The load current is not measured here, so the integral part of \eqref{eq:pi} supplies the load power.
 
 \subsection{Reactive power}
@@ -126,13 +134,36 @@ The integrator is frozen while the limit is active.
 Q^*=0,\qquad \vy^*=\begin{bmatrix}P^*\\0\end{bmatrix}.\label{eq:ref}
 \end{equation}
 
+\section{Cost function and power target}\label{sec:target}
+
+The controller has two objectives for the average powers $\vy=[P\;Q]\T$ of the next period: reach the references, and change little with respect to the present powers. Both are written as squared errors with equal weights:
+\begin{equation}
+F(\vy)=\underbrace{(P^*-P)^2+(Q^*-Q)^2}_{\text{tracking}}+\underbrace{\bigl(P(k)-P\bigr)^2+\bigl(Q(k)-Q\bigr)^2}_{\text{variation}} .\label{eq:F}
+\end{equation}
+Setting the derivatives to zero,
+\begin{equation*}
+\frac{\partial F}{\partial P}=-2(P^*-P)-2\bigl(P(k)-P\bigr)=0,\qquad
+\frac{\partial F}{\partial Q}=-2(Q^*-Q)-2\bigl(Q(k)-Q\bigr)=0,
+\end{equation*}
+gives the power target
+\begin{equation}
+\boxed{\;P_t=\frac{P^*+P(k)}2,\qquad Q_t=\frac{Q^*+Q(k)}2,\qquad \vy_t=\begin{bmatrix}P_t\\Q_t\end{bmatrix}\;}\label{eq:target}
+\end{equation}
+This is the code line \code{yt = (yref + y)/2}. If the target is reached, $\vy(k{+}1)=\vy_t$, the error that is left is
+\begin{equation}
+\vy^*-\vy(k{+}1)=\tfrac12\bigl[\vy^*-\vy(k)\bigr],\label{eq:half}
+\end{equation}
+so half of the error is corrected in each period. For constant references the error is below \SI{2}{\percent} after six periods (\SI{0.6}{ms}) and goes to zero, because $\vy_t=\vy^*$ when $\vy(k)=\vy^*$.
+
+\emph{General weight.} With a weight $\lambda$ on the variation terms the target is $\vy_t=(\vy^*+\lambda\vy(k))/(1+\lambda)$. The classical dead-beat law is the case $\lambda=0$. Here $\lambda=1$ is fixed, so there is no weight to tune.
+
 \section{Dead-beat voltage reference}
 
-Set $\vy(k{+}1)=\vy^*$ in \eqref{eq:ypred} and solve for the voltage with \eqref{eq:Minv}:
+Set $\vy(k{+}1)=\vy_t$ in \eqref{eq:ypred} and solve for the voltage with \eqref{eq:Minv}:
 \begin{equation}
-\boxed{\;\vu^*(k)=\frac{2L}{3\Ts}\,\M^{-1}(k{+}1)\,\bigl[\vy^0(k{+}1)-\vy^*\bigr]\;}\label{eq:db}
+\boxed{\;\vu^*(k)=\frac{2L}{3\Ts}\,\M^{-1}(k{+}1)\,\bigl[\vy^0(k{+}1)-\vy_t\bigr]\;}\label{eq:db}
 \end{equation}
-With $\Delta P=P^0(k{+}1)-P^*$, $\Delta Q=Q^0(k{+}1)-Q^*$ and $\ve$ taken at $k{+}1$,
+With $\Delta P=P^0(k{+}1)-P_t$, $\Delta Q=Q^0(k{+}1)-Q_t$ and $\ve$ taken at $k{+}1$,
 \begin{equation}
 u^*_\alpha=\frac{2L}{3\Ts|\ve|^2}\,(e_\alpha\Delta P+e_\beta\Delta Q),\qquad
 u^*_\beta=\frac{2L}{3\Ts|\ve|^2}\,(e_\beta\Delta P-e_\alpha\Delta Q).\label{eq:dbab}
@@ -140,54 +171,76 @@ u^*_\beta=\frac{2L}{3\Ts|\ve|^2}\,(e_\beta\Delta P-e_\alpha\Delta Q).\label{eq:d
 
 \paragraph{Link with [A].} Inserting \eqref{eq:y0} in \eqref{eq:db},
 \begin{equation}
-\vu^*(k)=\frac{L}{\Ts}\bigl[\vi^0(k{+}1)-\vi^*(k{+}1)\bigr],\qquad
-\vi^*=\tfrac23\,\M^{-1}\vy^*=\frac{2P^*}{3|\ve|^2}\,\ve .\label{eq:equiv}
+\vu^*(k)=\frac{L}{\Ts}\bigl[\vi^0(k{+}1)-\vi_t(k{+}1)\bigr],\qquad
+\vi_t=\tfrac23\,\M^{-1}\vy_t .\label{eq:equiv}
 \end{equation}
-This is the dead-beat law (18)--(19) of [A]. On a balanced grid the implied current reference is $i_d^*=2P^*/(3|\ve|)$, $i_q^*=0$, so the two controllers then have the same target. The difference is that the direction of $\vi^*$ comes from the measured grid voltage and not from the PLL angle.
+This has the form of the dead-beat law (18)--(19) of [A], with $\vi_t$ in place of the current reference. In steady state $\vy_t=\vy^*$ and $\vi_t=\frac{2P^*}{3|\ve|^2}\,\ve$, which on a balanced grid is $i_d^*=2P^*/(3|\ve|)$, $i_q^*=0$. The two controllers then have the same steady state. The direction of $\vi_t$ comes from the measured grid voltage, so no PLL angle is needed.
 
 Equations (18)--(19) of [A] give the voltage with the opposite sign to \eqref{eq:equiv}. In \code{MPC\_Lab\_AB.slx} this is corrected by the two gains of $-1$ (\code{Gain3}, \code{Gain4}) after \code{ModulatorTimes}. The new function already returns the rectifier voltage, so its outputs are connected \emph{after} those gains.
 
-\section{Modulation: duty cycles and cost function}
+\section{Modulation: duty cycles and sector selection}\label{sec:mod}
 
 \subsection{Duty cycles}
 The active vectors are
 \begin{equation}
 \bm V_n=\tfrac23V_{dc}\begin{bmatrix}\cos\frac{(n-1)\pi}3\\[2pt]\sin\frac{(n-1)\pi}3\end{bmatrix},\quad n=1\dots6 .\label{eq:vec}
 \end{equation}
-In each sector the pair is $(\bm V_i,\bm V_j)=(\bm V_n,\bm V_{n+1})$, and the mean voltage over $\Ts$ must equal $\vu^*$:
+In each sector the pair is $(\bm V_i,\bm V_j)=(\bm V_n,\bm V_{n+1})$. In the sector that contains $\vu^*$, the mean voltage over $\Ts$ must equal $\vu^*$:
 \begin{equation}
 d_1\bm V_i+d_2\bm V_j=\vu^*,\qquad d_0=1-d_1-d_2 .\label{eq:volt}
 \end{equation}
-Cramer's rule gives the counterparts of eqs.~(15)--(17) of [A]:
+Cramer's rule gives the duty cycles. As in eqs.~(15)--(16) of [A], the absolute value is taken in all six sectors:
 \begin{equation}
-d_1=\frac{u^*_\alpha V_{j\beta}-u^*_\beta V_{j\alpha}}{V_{i\alpha}V_{j\beta}-V_{i\beta}V_{j\alpha}},\qquad
-d_2=\frac{V_{i\alpha}u^*_\beta-V_{i\beta}u^*_\alpha}{V_{i\alpha}V_{j\beta}-V_{i\beta}V_{j\alpha}} .\label{eq:duty}
+d_1=\left|\frac{u^*_\alpha V_{j\beta}-u^*_\beta V_{j\alpha}}{V_{i\alpha}V_{j\beta}-V_{i\beta}V_{j\alpha}}\right|,\qquad
+d_2=\left|\frac{V_{i\alpha}u^*_\beta-V_{i\beta}u^*_\alpha}{V_{i\alpha}V_{j\beta}-V_{i\beta}V_{j\alpha}}\right| .\label{eq:duty}
 \end{equation}
-Equations (15)--(16) of [A] take the absolute value. Here the sign is kept, because a negative duty cycle means that $\vu^*$ is not in that sector; the sector is then discarded. If $d_1+d_2>1$ (over-modulation) both are divided by $d_1+d_2$ and $d_0=0$, which keeps the direction of $\vu^*$ and puts it on the hexagon.
+In the sector of $\vu^*$ both values are positive before the absolute value, so \eqref{eq:volt} is satisfied. In the other sectors at least one value was negative (or zero, if $\vu^*$ lies on a vector), so the voltage would be wrong. The cost function has to reject these sectors.
 
-\paragraph{Why this is a power dead-beat.} Let $\vy^i$ and $\vy^j$ be the predictions \eqref{eq:ypred} with $\bm V_i$ and $\bm V_j$ applied for the whole period. Since \eqref{eq:ypred} is linear in $\vu$ apart from the constant $\vy^0$,
+\paragraph{Why this is a power dead-beat.} Let $\vy^i$ and $\vy^j$ be the predictions \eqref{eq:ypred} with $\bm V_i$ and $\bm V_j$ applied for the whole period. Since \eqref{eq:ypred} is linear in $\vu$ apart from the constant $\vy^0$, in the sector of $\vu^*$
 \begin{equation}
-d_0\vy^0+d_1\vy^i+d_2\vy^j=\vy^0-\frac{3\Ts}{2L}\M\,(d_1\bm V_i+d_2\bm V_j)=\vy^* .\label{eq:bary}
+d_0\vy^0+d_1\vy^i+d_2\vy^j=\vy^0-\frac{3\Ts}{2L}\M\,(d_1\bm V_i+d_2\bm V_j)=\vy_t .\label{eq:bary}
 \end{equation}
-The average of the three predicted power pairs, weighted with the duty cycles, is the reference.
+The average of the three predicted power pairs, weighted with the duty cycles, is the target \eqref{eq:target}.
 
-\subsection{Cost function}
-Each active vector has a local cost, which is eqs.~(20)--(21) of [A] with $i_d,i_q$ replaced by $P,Q$:
+\subsection{Cost function}\label{sec:J}
+Each active vector has a local cost. It is \eqref{eq:F} evaluated at the power predicted for that vector, with the same four terms as eqs.~(20)--(21) of [A]:
 \begin{align}
-g_i&=\bigl|P^*-P^i(k{+}1)\bigr|+\bigl|Q^*-Q^i(k{+}1)\bigr|+\bigl|P(k)-P^i(k{+}1)\bigr|+\bigl|Q(k)-Q^i(k{+}1)\bigr|,\notag\\
-g_j&=\bigl|P^*-P^j(k{+}1)\bigr|+\bigl|Q^*-Q^j(k{+}1)\bigr|+\bigl|P(k)-P^j(k{+}1)\bigr|+\bigl|Q(k)-Q^j(k{+}1)\bigr|.\label{eq:g}
+g_i&=\bigl(P^*-P^i\bigr)^2+\bigl(Q^*-Q^i\bigr)^2+\bigl(P(k)-P^i\bigr)^2+\bigl(Q(k)-Q^i\bigr)^2,\notag\\
+g_j&=\bigl(P^*-P^j\bigr)^2+\bigl(Q^*-Q^j\bigr)^2+\bigl(P(k)-P^j\bigr)^2+\bigl(Q(k)-Q^j\bigr)^2,\label{eq:g}
 \end{align}
-The first two terms are the $P$ and $Q$ terms of the cost function (12) of [B] with $\lambda_2=\lambda_3=1$; both are powers, so no weighting is needed. The $V_{dc}$ term of [B] is not needed because the voltage controller already acts through $P^*$. The last two terms penalise ripple, as in [A]. The sector cost and the applied voltage are
+where $P^i,Q^i,P^j,Q^j$ are predicted for $k{+}1$. All terms are squared powers, so they need no scaling. The $V_{dc}$ term of [B] is not needed because the voltage controller already acts through $P^*$. The cost of a sector and the applied voltage are
 \begin{equation}
-J=d_1g_i+d_2g_j,\qquad \vu(k)=d_1\bm V_i+d_2\bm V_j\ \text{ of the feasible sector with minimum }J .\label{eq:J}
+J=|d_1g_i|+|d_2g_j|,\qquad \vu(k)=\frac{d_1\bm V_i+d_2\bm V_j}{\max(d_1+d_2,\,1)}\ \text{ of the sector with minimum }J .\label{eq:J}
 \end{equation}
+The division only acts in over-modulation, when $d_1+d_2>1$. It gives $d_0=0$, keeps the direction of $\vu^*$ and puts the voltage on the hexagon.
 
-\textbf{What $J$ decides.} Once sectors with a negative duty cycle are discarded, only the sector that contains $\vu^*$ is left, so in normal operation the feasibility test selects the sector. $J$ only separates two neighbours when $\vu^*$ lies on their common vector, and both then give the same voltage. The output is therefore the dead-beat voltage \eqref{eq:db} limited to the hexagon. The existing M2PC in \code{MPC\_Lab\_AB.slx} behaves in the same way: it keeps the sign of the duty cycles and does not discard any sector, so every sector satisfies \eqref{eq:volt} and returns the same dead-beat voltage.
+\subsection{Why the minimum of $J$ is the correct sector}\label{sec:proof}
+Expanding the squares in \eqref{eq:g} around the target \eqref{eq:target},
+\begin{equation}
+g_i=2\,\bigl|\vy^i-\vy_t\bigr|^2+\tfrac12\bigl|\vy^*-\vy(k)\bigr|^2 .\label{eq:gsplit}
+\end{equation}
+The second term is the same for all vectors. The first one follows from \eqref{eq:ypred} and \eqref{eq:db}, because $\M$ only rotates, mirrors and scales a vector by $|\ve|$:
+\begin{equation}
+\vy^i-\vy_t=\frac{3\Ts}{2L}\,\M\,(\vu^*-\bm V_i)\;\Rightarrow\;
+g_i=2c^2\,|\bm V_i-\vu^*|^2+\kappa,\quad c=\frac{3\Ts|\ve|}{2L},\quad \kappa=\tfrac12\bigl|\vy^*-\vy(k)\bigr|^2 .\label{eq:gu}
+\end{equation}
+The cost of a vector therefore measures its distance from the dead-beat voltage. Let $V=\tfrac23V_{dc}$, let $\vu^*$ have the length $r$ and the angle $\theta$ inside its sector ($0\le\theta\le\ang{60}$), and let $d_2'$ be the second duty cycle of the next sector. Inserting \eqref{eq:duty} and \eqref{eq:gu} in \eqref{eq:J} gives
+\begin{equation}
+J_\text{next}-J_\text{correct}=d_2'\,\bigl[2c^2\bigl(V^2+r^2-4rV\cos(\ang{120}-\theta)\bigr)+\kappa\bigr]\;\ge\;d_2'\,\bigl[2c^2(V-r)^2+\kappa\bigr]\;\ge0,\label{eq:proof}
+\end{equation}
+because $\cos(\ang{120}-\theta)\le\tfrac12$. The previous sector gives the same result by symmetry. The difference is zero when $d_2'=0$, that is when $\vu^*$ lies on the common vector and both sectors give the same voltage. The three remaining sectors were checked numerically together with these two: at \num{20000} random operating points, \num{14386} of them in over-modulation, the selected voltage was equal to the dead-beat voltage limited to the hexagon within \SI{e-12}{V} (\code{test\_M2PC\_PQ.m}).
+
+\subsection{What the cost function does}
+\begin{itemize}[nosep]
+\item\textbf{It sets the target.} The tracking and variation terms give \eqref{eq:target}. This changes the voltage, the duty cycles and the dynamics (Section~\ref{sec:delay}).
+\item\textbf{It selects the sector.} The minimum of $J$ is the sector that contains $\vu^*$. The angle of $\vu^*$ would give the same sector, so this step replaces the sector detection and does not change the voltage.
+\end{itemize}
+The dead-beat step in between calculates the voltage and the duty cycles.
 
 \subsection{Why the cost ratio of [B] is not used}\label{sec:ratio}
-Reference [B] takes $d_n=K/J_n$. For a single controlled variable, with errors $+a$ for one vector and $-b$ for the other, this gives $d_1=b/(a+b)$ and $d_2=a/(a+b)$, which does cancel the average error. With two controlled variables a cost only measures the \emph{size} of the error and loses its direction, so the weighted error is not zero in general. The duty cycles \eqref{eq:duty} satisfy \eqref{eq:bary} exactly.
+Reference [B] takes $d_n=K/J_n$. For a single controlled variable, with errors $+a$ for one vector and $-b$ for the other, this gives $d_1=b/(a+b)$ and $d_2=a/(a+b)$, which does cancel the average error. With two controlled variables a cost only measures the \emph{size} of the error and loses its direction, so the weighted error is not zero in general. The duty cycles \eqref{eq:duty} of the selected sector satisfy \eqref{eq:bary} exactly.
 
-\section{Computation delay}
+\section{Computation delay and inductance error}\label{sec:delay}
 
 In \code{MPC\_Lab\_AB.slx} the duty cycles computed at $k$ reach the PWM comparators in the same period, with no unit delay, so \eqref{eq:db} is used directly (\code{DELAY = false}). On a DSP the voltage computed at $k$ is applied at $k{+}1$. The state is then first advanced by one period with the voltage $\vu(k)$ that is already being applied:
 \begin{equation}
@@ -195,12 +248,31 @@ In \code{MPC\_Lab\_AB.slx} the duty cycles computed at $k$ reach the PWM compara
 \end{equation}
 The prediction, dead-beat and modulation steps are then applied to $\hat{\vi}(k{+}1)$ and $\ve(k{+}1)$, so the target instant is $k{+}2$. This is the two-step prediction of [A] and [B] (\code{DELAY = true}).
 
-The setting has to match the plant. With $R\approx0$, the closed-loop current obeys
+The setting should match the plant. With $R\approx0$, the current error obeys
 \begin{align}
-\text{delay present, not compensated:}\quad& z^2-z+1=0,\quad |z|=1 &&\text{(sustained oscillation at }1/6\Ts),\notag\\
-\text{no delay, but compensated:}\quad& z^2+z-1=0,\quad z=-1.618 &&\text{(unstable)}.\label{eq:mismatch}
+\text{delay present, not compensated:}\quad& z^2-z+\tfrac12=0,\quad |z|=0.71,\notag\\
+\text{no delay, but compensated:}\quad& z^2-\tfrac12=0,\quad z=\pm0.71 .\label{eq:mismatch}
 \end{align}
-For an error in the inductance used by the controller, $\hat L$, the pole is $z=1-\hat L/L$, so the loop stays stable for $\hat L<2L$.
+Both cases are stable but oscillate before they settle. With the classical dead-beat law ($\lambda=0$) the first case is a sustained oscillation ($|z|=1$) and the second is unstable ($z=-1.62$).
+
+\textbf{Inductance error.} If the controller uses $\hat L$ and the filter has $L$, the current error obeys
+\begin{align}
+\text{no delay:}\quad& z=1-\frac{\hat L}{2L} &&\Rightarrow\ \text{stable for }\hat L<4L,\notag\\
+\text{delay, compensated:}\quad& z^2-\tfrac12z+\tfrac12\Bigl(\frac{\hat L}L-1\Bigr)=0 &&\Rightarrow\ \text{stable for }\hat L<3L .\label{eq:Lerr}
+\end{align}
+For $\lambda=0$ the limit is $\hat L<2L$ in both cases. Table~\ref{tab:L} gives the overshoot of a reference step for an inductance that is estimated \SI{50}{\percent} too high.
+
+\begin{table}[h]\centering\small
+\caption{Overshoot of a reference step calculated with the current-error equations for $\hat L=1.5L$, $R=0$, without over-modulation.}\label{tab:L}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Classical dead-beat ($\lambda=0$) & This controller ($\lambda=1$)\\
+\midrule
+No delay (\code{DELAY = false}) & \SI{50}{\percent} & \SI{0}{\percent}\\
+One-sample delay, compensated (\code{DELAY = true}) & \SI{50}{\percent} & \SI{12}{\percent}\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Behaviour under an unbalanced grid}\label{sec:unb}
 
@@ -236,14 +308,13 @@ During the first \SI{5}{ms}, while the buffer fills, the grid is taken as balanc
 
 \textbf{Controlled powers.} With $\M^+$ equal to $\M$ in \eqref{eq:y} but built from $\ve^+$,
 \begin{equation}
-\vy^+=\begin{bmatrix}P^+\\Q^+\end{bmatrix}=\tfrac32\,\M^+\vi,\qquad \vy^*=\begin{bmatrix}P^*\\0\end{bmatrix}.\label{eq:yplus}
+\vy^+=\begin{bmatrix}P^+\\Q^+\end{bmatrix}=\tfrac32\,\M^+\vi,\qquad \vy_t^+=\tfrac12\left(\begin{bmatrix}P^*\\0\end{bmatrix}+\vy^+(k)\right).\label{eq:yplus}
 \end{equation}
 $\ve^+$ is advanced to $k{+}1$ with \eqref{eq:edisc}, which is exact for it. The predicted current $\vi^0$ in \eqref{eq:idisc} still uses the \emph{measured} voltage $\ve$, because that is the voltage across the filter. The dead-beat law keeps its form:
 \begin{equation}
-\boxed{\;\vu^*(k)=\frac{2L}{3\Ts|\ve^+|^2}\,\M^+(k{+}1)\,\bigl[\tfrac32\,\M^+(k{+}1)\,\vi^0(k{+}1)-\vy^*\bigr]
-=\frac{L}{\Ts}\Bigl[\vi^0(k{+}1)-\frac{2P^*}{3|\ve^+|^2}\,\ve^+(k{+}1)\Bigr]\;}\label{eq:dbsin}
+\boxed{\;\vu^*(k)=\frac{2L}{3\Ts|\ve^+|^2}\,\M^+(k{+}1)\,\bigl[\tfrac32\,\M^+(k{+}1)\,\vi^0(k{+}1)-\vy_t^+\bigr]\;}\label{eq:dbsin}
 \end{equation}
-The implied current reference is a balanced sine wave in phase with $\ve^+$. The modulation and the cost function (Section 7) are unchanged, with $P^+,Q^+$ in place of $P,Q$. In \eqref{eq:plim}, $|\ve|$ is replaced by $|\ve^+|$.
+In steady state the current is $\frac{2P^*}{3|\ve^+|^2}\,\ve^+$, a balanced sine wave in phase with $\ve^+$. The modulation and the cost function (Section~\ref{sec:mod}) are unchanged, with $P^+,Q^+$ in place of $P,Q$. In \eqref{eq:plim}, $|\ve|$ is replaced by $|\ve^+|$.
 
 \textbf{Grid power.} The sinusoidal current makes the real grid power oscillate. With $i=\frac{2P^*}{3E^+}e^{j\omega t}$ and phases chosen as zero,
 \begin{equation}
@@ -255,31 +326,43 @@ On a balanced grid $\ve^+=\ve$, and the two settings are the same.
 
 \section{Algorithm}
 
-At every sampling instant:
+\textbf{Every \SI{1}{ms}, \code{DCLink\_PI.m}:} measure $V_{dc}$ and calculate $P^*$ from \eqref{eq:pi}, limited to $P_\mathrm{max}$.
+
+\textbf{Every $\Ts=\SI{100}{\micro s}$, \code{M2PC\_PQ.m}:}
 \begin{enumerate}[nosep]
 \item Measure $v_{abc}$, $i_{abc}$, $V_{dc}$; apply \eqref{eq:clarke}.
 \item Update the buffer. If \code{Sinusoidal = 1}, take $\ve^+$ from \eqref{eq:epos} in place of $\ve$ in the power equations (Section~\ref{sec:sin}).
-\item Voltage controller: $P^*$ from \eqref{eq:pi}, limited by \eqref{eq:plim}; $Q^*=0$.
+\item Read $P^*$ and limit it with \eqref{eq:plim}; $Q^*=0$.
 \item If the plant has a computation delay, advance the state with \eqref{eq:delay}.
 \item Compute $P(k)$, $Q(k)$ from \eqref{eq:y}; predict $\ve(k{+}1)$, $\vi^0(k{+}1)$ and $P^0,Q^0$ with \eqref{eq:edisc}--\eqref{eq:y0}.
+\item Power target $P_t,Q_t$ of the cost function from \eqref{eq:target}.
 \item Dead-beat voltage $\vu^*$ from \eqref{eq:dbab}.
-\item For the six sectors: duty cycles \eqref{eq:duty}, discard if negative, limit if $d_1+d_2>1$, costs \eqref{eq:g} and \eqref{eq:J}.
+\item For the six sectors: duty cycles \eqref{eq:duty}, predictions \eqref{eq:ypred}, costs \eqref{eq:g} and \eqref{eq:J}.
 \item Output $v_\alpha,v_\beta$ of the sector with minimum $J$ to the SVM.
 \end{enumerate}
 
-\section{Connecting the function in \code{MPC\_Lab\_AB.slx}}
+\section{Connecting the functions in \code{MPC\_Lab\_AB.slx}}
 
+\code{Voltage\_Loop} is already triggered every \SI{1}{ms} and \code{Current\_Loop} every \SI{100}{\micro s}, so each function goes into the subsystem with its own rate.
+
+\textbf{In \code{SWC\_MPCC/Voltage\_Loop}:}
 \begin{enumerate}[nosep]
-\item Open \code{SWC\_MPCC/Current\_Loop}. Add a MATLAB Function block and paste \code{M2PC\_PQ.m} into it.
-\item Inputs: a 3-input Mux of the tags \code{MPCC\_f32GridVoltageA/B/C} to \code{Vabc}, a 3-input Mux of \code{MPCC\_f32GridCurrentA/B/C} to \code{Iabc}, and \code{MPCC\_f32DCLinkVoltage} to \code{Vdc}.
+\item Add a MATLAB Function block and paste \code{DCLink\_PI.m} into it. Connect the output of \code{Cast To Single} to \code{Vdc}.
+\item Delete the line from \code{Switch} to the output port \code{MPCC\_f32DGridCurrentReference}. Connect \code{Pref} to this port through a Data Type Conversion block set to \code{single}. The signal keeps its old name but now carries $P^*$ in watts.
+\end{enumerate}
+
+\textbf{In \code{SWC\_MPCC/Current\_Loop}:}
+\begin{enumerate}[nosep]
+\item Add a MATLAB Function block and paste \code{M2PC\_PQ.m} into it. If the previous version is already there, replace its code; the block then has the new input \code{Pref} at position 4, and \code{Sinusoidal} moves to position 5.
+\item Inputs: a 3-input Mux of the tags \code{MPCC\_f32GridVoltageA/B/C} to \code{Vabc}, a 3-input Mux of \code{MPCC\_f32GridCurrentA/B/C} to \code{Iabc}, \code{MPCC\_f32DCLinkVoltage} to \code{Vdc}, and a From block with the tag \code{MPCC\_f32DGridCurrentReference} to \code{Pref}.
 \item Connect a Constant block with the value 1 or 0 to \code{Sinusoidal}. If the Constant is placed inside \code{Current\_Loop}, keep its default sample time (\code{inf}), because this is a triggered subsystem.
 \item Delete the line from \code{Gain3} to the Goto block with tag \code{D} (\code{Goto29}) and the line from \code{Gain4} to the Goto block with tag \code{Q} (\code{Goto32}). Connect \code{v\_alpha} to \code{Goto29} and \code{v\_beta} to \code{Goto32}. In this model the tags \code{D} and \code{Q} carry the $\alpha$ and $\beta$ voltages that feed the SVM.
 \end{enumerate}
-Everything else stays as it is. The old controller keeps running in parallel but no longer drives the PWM. The voltage controller is inside the function, so \code{Voltage\_Loop} is not used either.
+Everything else stays as it is. The old controller keeps running in parallel but no longer drives the PWM. Its internal signals have no meaning now, because its current reference is $P^*$ in watts.
 
 \section{Simulation check}\label{sec:res}
 
-The function was tested in a copy of \code{MPC\_Lab\_AB.slx} (switched rectifier, \SI{10}{kHz} carrier, $\Ts=\SI{100}{\micro s}$, $V_{dc}^*=\SI{300}{V}$, $R_l=\SI{140}{\ohm}$), and the existing dead-beat M2PC of the model was run under the same conditions. Values are taken over the last \SI{0.1}{s}; the THD includes orders 2 to 40 and is given for the worst phase.
+The two functions were tested in a copy of \code{MPC\_Lab\_AB.slx}, connected as described above (switched rectifier, \SI{10}{kHz} carrier, $\Ts=\SI{100}{\micro s}$, $V_{dc}^*=\SI{300}{V}$, $R_l=\SI{140}{\ohm}$), and the existing dead-beat M2PC of the model was run under the same conditions. Values are taken over the last \SI{0.1}{s}; the THD includes orders 2 to 40 and is given for the worst phase, and the peak current is averaged over one switching period.
 
 \begin{table}[h]\centering\small
 \caption{Steady state in the switched model.}\label{tab:res}
@@ -289,29 +372,29 @@ Grid (V) & Controller & {Mean $Q$} & {$P$ ripple} & {$Q$ ripple} & {$V_{dc}$ rip
 $v_a/v_b/v_c$ & & {(var)} & {\SI{100}{Hz} (W)} & {\SI{100}{Hz} (var)} & {\SI{100}{Hz} (V)} & {(\%)} & {(A)}\\
 \midrule
 110/110/110 & Existing M2PC & -17.3 & 0.1 & 0.3 & 0.00 & 0.38 & 3.99\\
-            & \code{Sinusoidal = 0} & 0.7 & 0.5 & 0.2 & 0.01 & 0.24 & 4.00\\
-            & \code{Sinusoidal = 1} & 0.7 & 0.5 & 0.2 & 0.01 & 0.24 & 4.00\\
+            & \code{Sinusoidal = 0} & 0.6 & 1.1 & 0.7 & 0.03 & 0.65 & 4.01\\
+            & \code{Sinusoidal = 1} & 0.6 & 1.1 & 0.7 & 0.03 & 0.65 & 4.01\\
 \addlinespace
 110/90/130  & Existing M2PC & -16.9 & 71.9 & 68.9 & 1.75 & 0.71 & 4.03\\
-            & \code{Sinusoidal = 0} & 0.8 & 5.3 & 3.7 & 0.48 & 10.67 & 4.41\\
-            & \code{Sinusoidal = 1} & 1.1 & 69.1 & 68.4 & 1.69 & 0.60 & 4.04\\
+            & \code{Sinusoidal = 0} & 0.3 & 11.1 & 7.1 & 0.62 & 10.86 & 4.41\\
+            & \code{Sinusoidal = 1} & 0.6 & 72.2 & 67.9 & 1.76 & 0.65 & 4.05\\
 \addlinespace
 70/110/110  & Existing M2PC & -16.1 & 94.1 & 90.0 & 2.30 & 0.83 & 4.61\\
-            & \code{Sinusoidal = 0} & 0.6 & 6.9 & 5.1 & 0.79 & 14.15 & 5.30\\
-            & \code{Sinusoidal = 1} & 1.2 & 91.2 & 90.2 & 2.25 & 0.76 & 4.61\\
+            & \code{Sinusoidal = 0} & 0.8 & 13.9 & 9.5 & 0.96 & 14.13 & 5.31\\
+            & \code{Sinusoidal = 1} & 1.1 & 94.0 & 89.3 & 2.30 & 0.77 & 4.63\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Balanced grid.} The two controllers are equivalent, as \eqref{eq:equiv} predicts. The mean reactive power is closer to zero, most likely because the grid voltage is advanced to $k{+}1$.
+\textbf{Balanced grid.} The two controllers have the same peak current and power, as \eqref{eq:equiv} predicts. The mean reactive power is closer to zero, most likely because the grid voltage is advanced to $k{+}1$. The low-order THD is \SI{0.65}{\percent}. The previous version of the function ($\lambda=0$, voltage controller inside, every $\Ts$) gives \SI{0.19}{\percent} in the same test. With the variation term only half of an error is corrected in each period, so small disturbances leave a larger error.
 
-\textbf{Unbalanced grid, \code{Sinusoidal = 0}.} $P$ and $Q$ follow their references and the DC-link ripple falls by a factor of about three, but the current is distorted. Equation \eqref{eq:thd} predicts a THD of \SI{10.56}{\percent} and \SI{13.93}{\percent} for the two grids; the simulation gives \SI{10.67}{\percent} and \SI{14.15}{\percent}.
+\textbf{Unbalanced grid, \code{Sinusoidal = 0}.} $P$ and $Q$ follow their references and the DC-link ripple falls by a factor of 2.4 to 2.8, but the current is distorted. Equation \eqref{eq:thd} predicts a THD of \SI{10.56}{\percent} and \SI{13.93}{\percent} for the two grids; the simulation gives \SI{10.86}{\percent} and \SI{14.13}{\percent}.
 
-\textbf{Unbalanced grid, \code{Sinusoidal = 1}.} The current is sinusoidal and balanced: the THD is at most \SI{0.76}{\percent} and the negative-sequence current at most \SI{0.81}{\percent}. Equation \eqref{eq:psin} predicts a power ripple of \SI{68.6}{W} and \SI{90.5}{W}; the simulation gives \SI{69.1}{W} and \SI{91.2}{W}. The remaining THD comes mainly from the \SI{100}{Hz} ripple of $V_{dc}$, which passes through the voltage controller into $P^*$.
+\textbf{Unbalanced grid, \code{Sinusoidal = 1}.} The current is sinusoidal and balanced: the THD is at most \SI{0.77}{\percent} and the negative-sequence current at most \SI{0.79}{\percent}. Equation \eqref{eq:psin} predicts a power ripple of \SI{68.6}{W} and \SI{90.5}{W}; the simulation gives \SI{72.2}{W} and \SI{94.0}{W}. The THD is close to the \SI{0.65}{\percent} of the balanced grid.
 
-\textbf{Changing the input while running.} Figure~\ref{fig:switch} shows the change from 0 to 1 on the unbalanced grid. The current becomes sinusoidal without a current peak (\SI{4.07}{A}), and $V_{dc}$ stays between 297.3 and \SI{301.9}{V}.
+\textbf{Changing the input while running.} Figure~\ref{fig:switch} shows the change from 0 to 1 on the unbalanced grid. The current becomes sinusoidal without a current peak (\SI{4.08}{A}), and $V_{dc}$ stays between 297.2 and \SI{302.0}{V}.
 
-\textbf{Load step} (\SI{140}{\ohm} to \SI{280}{\ohm}, balanced grid). $V_{dc}$ peaks at \SI{333.7}{V} and is back within \SI{1}{\percent} after \SI{62}{ms} with either setting. The existing controller gives \SI{334.4}{V} and \SI{61}{ms}. The two agree because the voltage loop has the same dynamics.
+\textbf{Load step} (\SI{140}{\ohm} to \SI{280}{\ohm}, balanced grid). $V_{dc}$ peaks at \SI{334.8}{V} and is back within \SI{1}{\percent} after \SI{60}{ms} (\code{Sinusoidal = 0}). The existing controller gives \SI{334.4}{V} and \SI{61}{ms}. The two agree because the voltage loop has the same dynamics, so the \SI{1}{ms} rate of \code{DCLink\_PI.m} is fast enough.
 
 \textbf{Start-up} from an empty capacitor on a balanced grid. $V_{dc}$ peaks at \SI{317}{V}; the existing controller has no visible overshoot (\SI{300.2}{V}).
 
@@ -325,7 +408,7 @@ $v_a/v_b/v_c$ & & {(var)} & {\SI{100}{Hz} (W)} & {\SI{100}{Hz} (var)} & {\SI{100
 \caption{Switched model, grid 110/90/130~V: \code{Sinusoidal} changes from 0 to 1 at \SI{40}{ms} (dashed line).}\label{fig:switch}
 \end{figure}
 
-Dead time, measurement noise, a distorted grid, frequency drift and the DSP were not tested. \code{DELAY = true} was tested on an averaged model only (\code{test\_M2PC\_PQ.m}).
+In the switched model, an inductance error, dead time, measurement noise, a distorted grid and frequency drift were not tested. The DSP was not tested either. The inductance error of Table~\ref{tab:L} was checked on an averaged model with \code{M2PC\_PQ.m}, which gave an overshoot of \SI{0}{\percent} without delay and \SI{12.4}{\percent} with delay. \code{DELAY = true} was tested on an averaged model only (\code{test\_M2PC\_PQ.m}).
 
 \section{Points to correct in [A]}
 \begin{itemize}[nosep]
@@ -337,10 +420,11 @@ Dead time, measurement noise, a distorted grid, frequency drift and the DSP were
 
 \section{Limits}
 \begin{itemize}[nosep]
+\item The variation term makes the power response slower: a reference step is reached after about six periods instead of one. A constant prediction error is also doubled in steady state, because only half of the error is corrected in each period.
 \item With \code{Sinusoidal = 0}, the current on an unbalanced grid is distorted according to \eqref{eq:thd}, and harmonics of the grid voltage enter the current in the same way.
-\item With \code{Sinusoidal = 1}, $\ve^+$ needs a quarter period (\SI{5}{ms}) to settle after a sudden change of the grid voltage. In the averaged model, a sag of phase $a$ from 110 to \SI{70}{V} gave a peak of \SI{4.61}{A}, against \SI{4.56}{A} in the new steady state. The delay $N_4$ assumes \SI{50}{Hz} and $\Ts=\SI{100}{\micro s}$ and must be changed with them.
-\item With \code{Sinusoidal = 0}, the rotation \eqref{eq:edisc} is exact for the positive sequence only. The negative sequence leaves an error of about $2\omega\Ts|E^-|$ in $\ve(k{+}1)$, which leaves a \SI{100}{Hz} ripple in $P$ of about \SI{1}{\percent} (Table~\ref{tab:res}), and about \SI{2}{\percent} with \code{DELAY = true}, where the rotation is applied twice. The predictor $\ve(k{+}1)=2\cos(\omega\Ts)\,\ve(k)-\ve(k{-}1)$ is exact for both sequences and removes most of this ripple in the averaged model, but it amplifies measurement noise, so it is not used.
-\item There is no integral action on $P$ and $Q$. Errors in $R$, $L$ or the dead time appear as a small offset in $Q$; the offset in $P$ is removed by the voltage controller.
+\item With \code{Sinusoidal = 1}, $\ve^+$ needs a quarter period (\SI{5}{ms}) to settle after a sudden change of the grid voltage. In the averaged model, a sag of phase $a$ from 110 to \SI{70}{V} gave a peak of \SI{4.65}{A}, against \SI{4.57}{A} in the new steady state. The delay $N_4$ assumes \SI{50}{Hz} and $\Ts=\SI{100}{\micro s}$ and must be changed with them.
+\item With \code{Sinusoidal = 0}, the rotation \eqref{eq:edisc} is exact for the positive sequence only. The negative sequence leaves an error of about $2\omega\Ts|E^-|$ in $\ve(k{+}1)$, which leaves a \SI{100}{Hz} ripple in $P$ of about \SI{2}{\percent} (Table~\ref{tab:res}), and up to \SI{4}{\percent} with \code{DELAY = true}, where the rotation is applied twice. The predictor $\ve(k{+}1)=2\cos(\omega\Ts)\,\ve(k)-\ve(k{-}1)$ is exact for both sequences and removes most of this ripple in the averaged model, but it amplifies measurement noise, so it is not used.
+\item There is no integral action on $P$ and $Q$. Errors in $R$, $L$ or the dead time appear as an offset in $Q$; the offset in $P$ is removed by the voltage controller.
 \end{itemize}
 
 \end{document}

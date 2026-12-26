@@ -1,0 +1,23 @@
+1 us  L=20 bal PI   THD 5.33  2-50 3.92  I1 2.610-2.625  neg 0.33%  pf 0.9986  Q -6.2  P100 4 W  dVdc 0.13  h5 2.35 h7 2.91 h11 0.34 h13 0.60 h3 0.27
+1 us  L=20 bal M2PC THD 4.22  2-50 2.10  I1 2.614-2.618  neg 0.10%  pf 0.9991  Q 1.7  P100 2 W  dVdc 0.06  h5 1.52 h7 1.11 h11 0.24 h13 0.51 h3 0.02
+1 us  L=20 u30 PI   THD 5.62  2-50 4.01  I1 2.562-2.674  neg 2.47%  pf 0.9958  Q -4.6  P100 89 W  dVdc 0.27  h5 2.62 h7 2.75 h11 0.36 h13 0.73 h3 0.23
+1 us  L=20 u30 M2PC THD 4.40  2-50 2.23  I1 2.601-2.645  neg 1.06%  pf 0.9960  Q 2.2  P100 71 W  dVdc 0.21  h5 1.54 h7 0.95 h11 0.05 h13 0.38 h3 0.20
+1 us  L=20 u76 PI   THD 6.70  2-50 5.31  I1 2.457-2.687  neg 5.52%  pf 0.9834  Q -0.8  P100 265 W  dVdc 0.74  h5 2.96 h7 2.36 h11 0.36 h13 0.13 h3 3.02
+1 us  L=20 u76 M2PC THD 4.88  2-50 2.64  I1 2.557-2.684  neg 2.85%  pf 0.9806  Q 3.9  P100 196 W  dVdc 0.50  h5 1.18 h7 1.06 h11 0.36 h13 0.33 h3 1.15
+1 us  L=30 bal PI   THD 5.49  2-50 4.12  I1 2.611-2.620  neg 0.21%  pf 0.9985  Q -6.0  P100 7 W  dVdc 0.08  h5 2.39 h7 3.04 h11 0.31 h13 0.81 h3 0.75
+1 us  L=30 bal M2PC THD 3.95  2-50 1.51  I1 2.616-2.620  neg 0.09%  pf 0.9988  Q -35.3  P100 2 W  dVdc 0.05  h5 1.06 h7 0.74 h11 0.12 h13 0.36 h3 0.16
+0.5 us  L=20 bal PI   THD 5.10  2-50 3.58  I1 2.608-2.626  neg 0.39%  pf 0.9987  Q -6.4  P100 2 W  dVdc 0.13  h5 2.82 h7 2.04 h11 0.50 h13 0.35 h3 0.23
+0.5 us  L=20 bal M2PC THD 4.13  2-50 1.94  I1 2.614-2.618  neg 0.08%  pf 0.9991  Q -0.3  P100 2 W  dVdc 0.06  h5 1.51 h7 0.99 h11 0.48 h13 0.14 h3 0.09
+0.5 us  L=20 u30 PI   THD 5.27  2-50 3.81  I1 2.563-2.654  neg 2.06%  pf 0.9961  Q -5.1  P100 102 W  dVdc 0.27  h5 2.66 h7 1.80 h11 0.57 h13 0.26 h3 1.14
+0.5 us  L=20 u30 M2PC THD 4.30  2-50 1.93  I1 2.598-2.641  neg 1.00%  pf 0.9961  Q 0.1  P100 74 W  dVdc 0.20  h5 1.32 h7 0.99 h11 0.39 h13 0.27 h3 0.23
+0.5 us  L=20 u76 PI   THD 5.80  2-50 4.25  I1 2.474-2.702  neg 5.17%  pf 0.9827  Q -0.0  P100 245 W  dVdc 0.59  h5 3.06 h7 1.35 h11 0.47 h13 0.20 h3 1.33
+0.5 us  L=20 u76 M2PC THD 4.83  2-50 2.42  I1 2.566-2.678  neg 2.53%  pf 0.9804  Q 3.5  P100 191 W  dVdc 0.48  h5 1.54 h7 0.74 h11 0.41 h13 0.21 h3 0.85
+0.5 us  L=30 bal PI   THD 4.98  2-50 3.40  I1 2.614-2.621  neg 0.18%  pf 0.9988  Q -6.3  P100 5 W  dVdc 0.08  h5 2.60 h7 2.04 h11 0.47 h13 0.29 h3 0.34
+0.5 us  L=30 bal M2PC THD 3.95  2-50 1.48  I1 2.617-2.620  neg 0.07%  pf 0.9988  Q -35.5  P100 1 W  dVdc 0.06  h5 1.15 h7 0.69 h11 0.32 h13 0.15 h3 0.07
+start: within 1 % after 72 ms, max 600.0 V, peak current 6.00 A
+load step p rise 6.71 V at 34 ms, within 1 V after 141 ms, within 0.5 V 175 ms; 450 ohm THD 7.42 (2-50 5.05), of rated current 4.94 (2-50 3.36)
+load step m rise 6.49 V at 31 ms, within 1 V after 142 ms, within 0.5 V 178 ms; 450 ohm THD 6.08 (2-50 2.68), of rated current 4.06 (2-50 1.79)
+power step p up   from 1209 W: 10% 0.29 ms, 90% 2.18 ms, 95% 2.37 ms; max 112 %; |Q| max 108 var; mean of last 5 ms 1839 W
+power step p down from 1841 W: 10% 0.33 ms, 90% 2.67 ms, 95% 3.57 ms; max 111 %; |Q| max 104 var; mean of last 5 ms 1237 W
+power step m up   from 1220 W: 10% 0.11 ms, 90% 0.43 ms, 95% 0.50 ms; max 106 %; |Q| max 55 var; mean of last 5 ms 1820 W
+power step m down from 1819 W: 10% 0.17 ms, 90% 0.64 ms, 95% 0.69 ms; max 104 %; |Q| max 50 var; mean of last 5 ms 1217 W
